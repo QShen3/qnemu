@@ -53,6 +53,7 @@ jobs:
             qt6-base-dev \
             qt6-multimedia-dev \
             qt6-declarative-dev \
+            qt6-sensors-dev \
             libarchive-dev \
             libgtest-dev \
             libgmock-dev
@@ -115,6 +116,7 @@ jobs:
             mingw-w64-ucrt-x86_64-qt6-base
             mingw-w64-ucrt-x86_64-qt6-multimedia
             mingw-w64-ucrt-x86_64-qt6-declarative
+            mingw-w64-ucrt-x86_64-qt6-sensors
             mingw-w64-ucrt-x86_64-gtest
             mingw-w64-ucrt-x86_64-libarchive
 
@@ -149,7 +151,7 @@ jobs:
         with:
           version: '6.8.3'
           arch: win64_msvc2022_64
-          modules: 'qtmultimedia'
+          modules: 'qtmultimedia qtsensors'
           cache: true
 
       - name: Install vcpkg dependencies
@@ -199,6 +201,7 @@ jobs:
             qt6-base-dev \
             qt6-multimedia-dev \
             qt6-declarative-dev \
+            qt6-sensors-dev \
             libarchive-dev \
             libgtest-dev \
             libgmock-dev

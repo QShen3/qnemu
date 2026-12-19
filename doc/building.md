@@ -4,7 +4,7 @@
 
 - A C++20 compiler (GCC >= 9, Clang >= 12, or MSVC 2019+)
 - CMake >= 3.16 (>= 3.20 for the bundled presets)
-- Qt >= 6.3 with Core, Gui, Multimedia, Concurrent, Qml, Quick,
+- Qt >= 6.3 with Core, Gui, Multimedia, Sensors, Concurrent, Qml, Quick,
   QuickControls2 and QuickDialogs2
 - libarchive >= 3.x (ROM archive support)
 - Qt Sensors (system accelerometer input for MBC7)
@@ -68,7 +68,7 @@ Debian/Ubuntu:
 
 ```bash
 sudo apt install cmake ninja-build qt6-base-dev qt6-multimedia-dev \
-    qt6-declarative-dev libarchive-dev libgtest-dev libgmock-dev
+    qt6-declarative-dev qt6-sensors-dev libarchive-dev libgtest-dev libgmock-dev
 ```
 
 Homebrew's libarchive is keg-only; CMake finds it automatically when `brew` is
