@@ -5,13 +5,16 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <ctime>
 #include <filesystem>
+#include <fstream>
 #include <utility>
 #include <vector>
 
 #include <QTemporaryDir>
 #include <gtest/gtest.h>
 
+#include "qnemu/gb/cartridge/mbc/GbHuc3.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc6.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc7.h"
 #include "qnemu/save/SaveManager.h"
@@ -174,6 +177,88 @@ TEST(SaveManagerTest, MissingFilesLeaveTargetUnchanged)
 
     EXPECT_FALSE(manager.load(target));
     EXPECT_EQ(target.ram, std::vector<uint8_t>({0xAA, 0xBB}));
+}
+
+namespace
+{
+
+qnemu::GbHuc3 makeHuc3()
+{
+    std::vector<std::array<uint8_t, qnemu::RomBankSize>> romBanks(4);
+    std::vector<std::array<uint8_t, qnemu::RamBankSize>> ramBanks(4);
+    return qnemu::GbHuc3(std::move(romBanks), std::move(ramBanks), 0xFE);
+}
+
+}  // namespace
+
+TEST(SaveManagerTest, Huc3SaveContainsRamAndVariableRtc)
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+
+    auto target = makeHuc3();
+    std::vector<uint8_t> expectedRam(target.ramSize());
+    for (std::size_t i = 0; i < expectedRam.size(); ++i) {
+        expectedRam.at(i) = static_cast<uint8_t>(i * 13U + 5U);
+    }
+    target.loadRam(expectedRam);
+    target.advanceRtc(125);
+
+    qnemu::SaveManager manager(
+        directory.path().toStdString(), "/roms/Robopon Sun.gb");
+    ASSERT_TRUE(manager.save(target));
+
+    constexpr std::size_t rtcHeaderSize = 4 + 1 + 8;
+    constexpr std::size_t huc3RtcSize = qnemu::GbHuc3::registerCount + 1;
+    EXPECT_EQ(std::filesystem::file_size(manager.ramPath()), 0x8000);
+    EXPECT_EQ(std::filesystem::file_size(manager.rtcPath()),
+        rtcHeaderSize + huc3RtcSize);
+
+    auto loaded = makeHuc3();
+    ASSERT_TRUE(manager.load(loaded));
+    EXPECT_EQ(loaded.dumpRam(), expectedRam);
+
+    const std::vector<uint8_t> expectedRtc = target.dumpRtc();
+    const std::vector<uint8_t> loadedRtc = loaded.dumpRtc();
+    ASSERT_EQ(loadedRtc.size(), expectedRtc.size());
+    for (std::size_t i = 0; i < qnemu::GbHuc3::registerCount; ++i) {
+        EXPECT_EQ(loadedRtc.at(i), expectedRtc.at(i));
+    }
+    EXPECT_GE(loadedRtc.back(), expectedRtc.back());
+    EXPECT_LE(loadedRtc.back(), static_cast<uint8_t>(expectedRtc.back() + 1U));
+}
+
+TEST(SaveManagerTest, Huc3RtcVariableBlobAdvancesElapsedTime)
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+
+    auto source = makeHuc3();
+    source.advanceRtc(100U * 60U);
+    const std::vector<uint8_t> rtc = source.dumpRtc();
+
+    qnemu::SaveManager manager(
+        directory.path().toStdString(), "/roms/Pocket Family GB2.gb");
+    std::vector<uint8_t> fileData = {'Q', 'N', 'R', 'T', 2};
+    const uint64_t savedTime = static_cast<uint64_t>(std::time(nullptr)) - 3600U;
+    for (std::size_t i = 0; i < 8; ++i) {
+        fileData.push_back(static_cast<uint8_t>((savedTime >> (8 * i)) & 0xFF));
+    }
+    fileData.insert(fileData.end(), rtc.begin(), rtc.end());
+
+    {
+        std::ofstream output(manager.rtcPath(), std::ios::binary);
+        ASSERT_TRUE(output.is_open());
+        output.write(reinterpret_cast<const char*>(fileData.data()),
+            static_cast<std::streamsize>(fileData.size()));
+    }
+
+    auto loaded = makeHuc3();
+    ASSERT_TRUE(manager.load(loaded));
+    const std::vector<uint8_t> loadedRtc = loaded.dumpRtc();
+    const uint16_t minutes = static_cast<uint16_t>(loadedRtc.at(0x10)
+        | (loadedRtc.at(0x11) << 4) | (loadedRtc.at(0x12) << 8));
+    EXPECT_EQ(minutes, 160);
 }
 
 }  // namespace qnemuTest

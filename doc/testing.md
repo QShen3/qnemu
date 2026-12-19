@@ -1,6 +1,6 @@
 # Testing QNEmu
 
-QNEmu has 325 unit tests plus 173 curated test ROMs (Blargg, Mooneye
+QNEmu has 359 unit tests plus 173 curated test ROMs (Blargg, Mooneye
 and acid2) registered with CTest. The curated set registers only passing ROMs;
 every registered ROM test passes.
 
@@ -283,8 +283,9 @@ and `boot_regs-sgb` / `boot_hwio-S` on SGB.
 The curated CTest set registers only passing ROMs. The following ROMs are
 deliberately not registered and fail when run directly:
 
-- HuC3, Camera and TAMA5 are not implemented (see the README's
-  cartridge table).
+- Camera and TAMA5 are not implemented (see the README's cartridge table).
+  HuC3 is implemented at the mapper/RTC protocol level; its speaker and IR
+  peer are not wired to host audio/IR backends yet.
 - The Mobile Adapter GB serial device / HTTP server is not emulated. MBC6
   SRAM and main flash persistence are implemented; the hidden service region
   and sector-0 protection bit are not part of the standard save layout.

@@ -231,13 +231,21 @@ The MMU and memory blocks have their own tests in `tests/gb/mmu/` and
 | HuC1   | ✅ | ROM/RAM/battery; IR port not connected |
 | MMM01  | ✅ | menu header in the last 32 KiB; game-select masks; multiplex mode |
 | M161   | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across 0000-7FFF |
-| HuC3   | ❌ | not implemented |
+| HuC3   | ✅ | ROM/RAM banking, RTC mailbox/register file, event time; speaker/IR not wired |
 | Camera / TAMA5 | ❌ | not implemented |
 
 MBC3's RTC protocol and persistence via a timestamped `.rtc` file are
 implemented. MBC30 is selected for MBC3 headers with 64 KiB SRAM (or a 4 MiB
 ROM). HuC1 reports "no light" from its IR register because no IR backend is
-connected yet. MBC6 models the MX29F008 flash command set (ID, status,
+connected yet. HuC3 implements the MBC5-style 7-bit ROM and RAM banking, the
+A000-BFFF mode window (RAM read-only/RW, RTC command/response/semaphore and
+IR), the 256-nybble RTC register file with its 7-bit mailbox command protocol,
+minute/day counters, atomic time copy/set with event-time adjustment and the
+two-step `$6E` tone trigger. Its RAM is persisted in `.sav` and the RTC
+register file and sub-minute seconds in a variable-length `.rtc` blob. The
+tone output and IR peer are not wired to host backends yet.
+
+MBC6 models the MX29F008 flash command set (ID, status,
 128-byte page program, sector/chip erase, sector 0 protection and the hidden
 256-byte map) in memory; Net de Get boots to its title screen, and the SRAM
 plus 1 MiB main flash are persisted in the standard mGBA-compatible `.sav`
@@ -273,14 +281,16 @@ the game's save format:
 
 ```text
 <save folder>/<ROM stem>.sav   raw SRAM/EEPROM (plus MBC6 flash, when applicable)
-<save folder>/<ROM stem>.rtc   MBC3 RTC registers + timestamp
+<save folder>/<ROM stem>.rtc   MBC3 RTC registers / HuC3 register file + timestamp
 ```
 
 `.sav` files are written for battery-backed MBC1/MBC2/MBC3/MBC5/MBC6/MBC7,
-MBC30, MMM01 and no-MBC carts. MBC3 RTC carts additionally get an `.rtc` file; when the
-ROM is loaded again, elapsed wall-clock time is applied unless the RTC was
-halted. Saves are written when a ROM is switched or the emulator closes. The
-save folder is configured in **Settings → General**.
+MBC30, MMM01, HuC1, HuC3 and no-MBC carts. MBC3 and HuC3 RTC carts
+additionally get an `.rtc` file; when the ROM is loaded again, elapsed
+wall-clock time is applied unless the RTC was halted (MBC3). MBC3 uses the
+5-byte version-1 payload; HuC3 writes a version-2 blob holding the 256 nybbles
+and sub-minute seconds. Saves are written when a ROM is switched or the
+emulator closes. The save folder is configured in **Settings → General**.
 
 ## Input
 

@@ -29,7 +29,9 @@ namespace
 
 constexpr std::array<uint8_t, 4> RtcMagic = {'Q', 'N', 'R', 'T'};
 constexpr uint8_t RtcVersion = 1;
+constexpr uint8_t RtcVariableVersion = 2;
 constexpr std::size_t RtcHeaderSize = RtcMagic.size() + 1 + 8;
+constexpr std::size_t RtcLegacyPayloadSize = 5;
 
 uint64_t currentUnixTime()
 {
@@ -87,24 +89,33 @@ bool SaveManager::load(SaveTarget& target)
         QFile file(QString::fromStdString(rtcFilePath));
         if (file.open(QIODevice::ReadOnly)) {
             const QByteArray bytes = file.readAll();
-            if (static_cast<std::size_t>(bytes.size()) >= RtcHeaderSize + 5
-                && std::equal(RtcMagic.begin(), RtcMagic.end(),
-                    reinterpret_cast<const uint8_t*>(bytes.constData()))
-                && static_cast<uint8_t>(bytes.at(RtcMagic.size())) == RtcVersion) {
-                const auto* data = reinterpret_cast<const uint8_t*>(bytes.constData());
-                uint64_t savedTime = 0;
-                for (std::size_t i = 0; i < 8; ++i) {
-                    savedTime |= static_cast<uint64_t>(data[RtcMagic.size() + 1 + i]) << (8 * i);
+            const auto* data = reinterpret_cast<const uint8_t*>(bytes.constData());
+            const std::size_t size = static_cast<std::size_t>(bytes.size());
+            if (size >= RtcHeaderSize
+                && std::equal(RtcMagic.begin(), RtcMagic.end(), data)) {
+                const uint8_t version = data[RtcMagic.size()];
+                std::vector<uint8_t> rtc;
+                if (version == RtcVersion && size >= RtcHeaderSize + RtcLegacyPayloadSize) {
+                    rtc.assign(data + RtcHeaderSize,
+                        data + RtcHeaderSize + RtcLegacyPayloadSize);
+                } else if (version == RtcVariableVersion && size > RtcHeaderSize) {
+                    rtc.assign(data + RtcHeaderSize, data + size);
                 }
+                if (!rtc.empty()) {
+                    uint64_t savedTime = 0;
+                    for (std::size_t i = 0; i < 8; ++i) {
+                        savedTime |= static_cast<uint64_t>(
+                            data[RtcMagic.size() + 1 + i]) << (8 * i);
+                    }
 
-                std::vector<uint8_t> rtc(data + RtcHeaderSize, data + RtcHeaderSize + 5);
-                target.loadRtc(rtc);
+                    target.loadRtc(rtc);
 
-                const uint64_t now = currentUnixTime();
-                if (now > savedTime) {
-                    target.advanceRtc(now - savedTime);
+                    const uint64_t now = currentUnixTime();
+                    if (now > savedTime) {
+                        target.advanceRtc(now - savedTime);
+                    }
+                    loaded = true;
                 }
-                loaded = true;
             }
         }
     }
@@ -134,11 +145,13 @@ bool SaveManager::save(SaveTarget& target)
 
     if (target.hasRtc()) {
         const std::vector<uint8_t> rtc = target.dumpRtc();
-        if (rtc.size() == 5) {
+        if (!rtc.empty()) {
             std::vector<uint8_t> data;
             data.reserve(RtcHeaderSize + rtc.size());
             data.insert(data.end(), RtcMagic.begin(), RtcMagic.end());
-            data.push_back(RtcVersion);
+            data.push_back(rtc.size() == RtcLegacyPayloadSize
+                ? RtcVersion
+                : RtcVariableVersion);
 
             const uint64_t now = currentUnixTime();
             for (std::size_t i = 0; i < 8; ++i) {

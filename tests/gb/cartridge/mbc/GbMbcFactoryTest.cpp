@@ -22,6 +22,7 @@
 
 #include "qnemu/gb/cartridge/mbc/GbCircuitMbc.h"
 #include "qnemu/gb/cartridge/mbc/GbHuc1.h"
+#include "qnemu/gb/cartridge/mbc/GbHuc3.h"
 #include "qnemu/gb/cartridge/mbc/GbM161.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc1.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc1M.h"
@@ -64,6 +65,7 @@ const std::tuple<uint8_t, size_t> typesOfMbc[] = {
     {0x1E, typeid(qnemu::GbMbc5).hash_code()},
     {0x20, typeid(qnemu::GbMbc6).hash_code()},
     {0x22, typeid(qnemu::GbMbc7).hash_code()},
+    {0xFE, typeid(qnemu::GbHuc3).hash_code()},
     {0xFF, typeid(qnemu::GbHuc1).hash_code()},
 };
 

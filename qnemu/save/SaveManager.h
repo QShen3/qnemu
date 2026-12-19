@@ -18,7 +18,7 @@ namespace qnemu
  *
  * File names are derived from the ROM stem:
  *   <stem>.sav   raw battery-backed cartridge data
- *   <stem>.rtc   MBC3 RTC registers + wall-clock timestamp
+ *   <stem>.rtc   MBC3/HuC3 RTC state + wall-clock timestamp
  *
  * The directory is injected so a future settings page can change it without
  * touching the save format.

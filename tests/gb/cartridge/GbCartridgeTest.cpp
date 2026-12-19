@@ -230,4 +230,51 @@ TEST(GbCartridgeTest, LoadsM161Cartridge)
     EXPECT_FALSE(cartridge.hasRtc());
 }
 
+TEST(GbCartridgeTest, LoadsHuc3Cartridge)
+{
+    constexpr std::size_t bankCount = 4;
+    std::vector<uint8_t> data(bankCount * qnemu::RomBankSize, 0);
+    for (std::size_t bank = 0; bank < bankCount; ++bank) {
+        data.at(bank * qnemu::RomBankSize + 0x200) = static_cast<uint8_t>(bank);
+    }
+    std::copy(nintendoLogo.begin(), nintendoLogo.end(), data.begin() + 0x104);
+    const std::string title = "ROBOPON";
+    std::copy(title.begin(), title.end(), data.begin() + 0x134);
+    data.at(0x147) = 0xFE;  // HuC-3
+    data.at(0x148) = 0x01;  // 64 KiB
+    data.at(0x149) = 0x03;  // 32 KiB RAM
+    data.at(0x14A) = 0x01;
+    data.at(0x14B) = 0x31;
+    uint8_t checksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        checksum = static_cast<uint8_t>(checksum - data.at(i) - 1);
+    }
+    data.at(0x14D) = checksum;
+
+    const qnemu::GbCartridgeHeader bufferHeader = qnemu::GbCartridge::readHeader(data);
+    EXPECT_EQ(bufferHeader.title, "ROBOPON");
+    EXPECT_EQ(bufferHeader.type, 0xFE);
+
+    const qnemu::GbMbcFactory factory;
+    qnemu::GbCartridge cartridge(factory);
+    ASSERT_NO_THROW(cartridge.load(data));
+    EXPECT_EQ(cartridge.cartridgeHeader().title, "ROBOPON");
+    EXPECT_EQ(cartridge.cartridgeHeader().type, 0xFE);
+    EXPECT_TRUE(cartridge.hasBattery());
+    EXPECT_TRUE(cartridge.hasRtc());
+    EXPECT_EQ(cartridge.ramSize(), 0x8000);
+
+    EXPECT_EQ(cartridge.read(0x0200), 0);
+    EXPECT_EQ(cartridge.read(0x4200), 1);
+    cartridge.write(0x2000, 0x03);
+    EXPECT_EQ(cartridge.read(0x4200), 3);
+
+    cartridge.write(0x0000, 0x0B);
+    cartridge.write(0xA000, 0x62);
+    cartridge.write(0x0000, 0x0D);
+    cartridge.write(0xA000, 0xFE);
+    cartridge.write(0x0000, 0x0C);
+    EXPECT_EQ(cartridge.read(0xA000), 0xE1);
+}
+
 }  // namespace qnemuTest

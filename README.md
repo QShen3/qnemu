@@ -43,7 +43,8 @@ goal is to support more consoles and handhelds with the same host layer.
 | MMM01 | ✅ | multi-game compilations; menu header at end of ROM, game-select masks, multiplex mode |
 | M161 | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across the full ROM window |
 | HuC1 | ✅ | IR port not connected |
-| HuC3, Camera, TAMA5 | ❌ | not implemented |
+| HuC3 | ✅ | ROM/RAM banking, RTC protocol/event time, tone + IR registers; speaker/IR not connected |
+| Camera, TAMA5 | ❌ | not implemented |
 
 ## Build
 
@@ -114,7 +115,8 @@ shared between them.
 
 ## Known limitations
 
-- HuC3, Camera and TAMA5 cartridges are not implemented.
+- Camera and TAMA5 cartridges are not implemented.  HuC3's speaker and IR
+  peer are not wired to host audio/IR backends yet.
 - The Mobile Adapter GB serial device / HTTP server is not emulated, so
   Net de Get's download path remains unavailable even though downloaded flash
   contents now persist in its `.sav` file.
@@ -141,10 +143,10 @@ shared between them.
 | OAM DMA / HDMA | ✅ unit + Mooneye |
 | Serial link (2/4 players) | ✅ unit + ROM tests |
 | Infrared link | ✅ unit + two-instance ROM test |
-| MBC1–MBC7, HuC1, MBC30 | ✅ (see cartridge table) |
+| MBC1–MBC7, HuC1, HuC3, MBC30 | ✅ (see cartridge table) |
 | Boot ROMs (DMG/CGB/SGB) | ✅ Mooneye boot tests + acid2 |
 | CGB DMG colorization | ✅ unit + manual |
-| Battery saves / save manager / MBC3 RTC | ✅ unit |
+| Battery saves / save manager / MBC3 + HuC3 RTC | ✅ unit |
 | QML UI, library, archives, filters, settings, screenshots, key profiles | ✅ |
 | Save states | ❌ |
 | Speed setting / video filtering / Vulkan / DirectX | ❌ |
