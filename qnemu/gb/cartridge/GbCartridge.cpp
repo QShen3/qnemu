@@ -29,6 +29,25 @@ constexpr uint8_t nintendoLogoData[] = {
     0xBB, 0xBB, 0x67, 0x63, 0x6E, 0x0E, 0xEC, 0xCC, 0xDD, 0xDC, 0x99, 0x9F, 0xBB, 0xB9, 0x33, 0x3E,
 };
 
+namespace
+{
+
+bool isMmm01Header(const uint8_t* headerBytes)
+{
+    const uint8_t type = headerBytes[0x147];
+    if (type < 0x0B || type > 0x0D) {
+        return false;
+    }
+    for (std::size_t i = 0; i < sizeof(nintendoLogoData); ++i) {
+        if (headerBytes[0x104 + i] != nintendoLogoData[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+}  // namespace
+
 const std::map<uint8_t, std::string> licenseCodeMap {
     {0x00, "None"},                  {0x01, "Nintendo R&D1"},         {0x08, "Capcom"},                   {0x09, "hot-b"},
     {0x0A, "jaleco"},                {0x0B, "coconuts"},              {0x0C, "elite systems"},            {0x13, "Electronic Arts"},
@@ -149,44 +168,62 @@ void GbCartridge::load(const char* filePath)
 void GbCartridge::load(const std::vector<uint8_t>& buffer)
 {
     romSize = buffer.size();
+    if (romSize < 0x150) {
+        throw std::runtime_error("Cartridge file is not correct!");
+    }
+
+    std::vector<uint8_t> rotated;
+    if (romSize >= 0x10000 && buffer.at(0x147) >= 0x0B && buffer.at(0x147) <= 0x0D
+        && findHeaderOffset(buffer) == 0) {
+        // Some MMM01 dumps keep the 32 KiB menu at the start of the file.
+        // Move it to the end so it matches the hardware's menu mapping.
+        rotated = buffer;
+        std::rotate(rotated.begin(), rotated.begin() + 0x8000, rotated.end());
+    }
+    const std::vector<uint8_t>& romData = rotated.empty() ? buffer : rotated;
+    const std::size_t headerOffset = findHeaderOffset(romData);
+    if (headerOffset + 0x150 > romData.size()) {
+        throw std::runtime_error("Cartridge file is not correct!");
+    }
     const size_t romBankCounts = romSize / RomBankSize;
 
-    if (buffer.at(0x143) == 0xC0) {
+    if (romData.at(headerOffset + 0x143) == 0xC0) {
         gbcCartridge = true;
     } else {
         gbcCartridge = false;
     }
 
-    if (!validate(buffer)) {
+    if (!validate(romData, headerOffset)) {
         throw std::runtime_error("Cartridge file is not correct!");
     }
 
-    std::copy_n(buffer.begin() + 0x134, 16, header.titleBytes.begin());
+    std::copy_n(romData.begin() + static_cast<std::ptrdiff_t>(headerOffset + 0x134), 16,
+        header.titleBytes.begin());
     title.assign(reinterpret_cast<const char*>(header.titleBytes.data()), 15);
     const std::size_t titleEnd = title.find('\0');
     if (titleEnd != std::string::npos) {
         title.resize(titleEnd);
     }
-    publisher = getPublisherFromCartridge(buffer);
+    publisher = getPublisherFromHeader(romData.data() + headerOffset);
     header.title = title;
     header.publisher = publisher;
-    header.region = buffer.at(0x14A) == 0 ? "Japan" : "World";
-    header.oldLicensee = buffer.at(0x14B);
-    header.newLicensee = {buffer.at(0x144), buffer.at(0x145)};
+    header.region = romData.at(headerOffset + 0x14A) == 0 ? "Japan" : "World";
+    header.oldLicensee = romData.at(headerOffset + 0x14B);
+    header.newLicensee = {romData.at(headerOffset + 0x144), romData.at(headerOffset + 0x145)};
 
-    ramSizeBytes = getRamSizeFromCartridge(buffer.at(0x149));
+    ramSizeBytes = getRamSizeFromCartridge(romData.at(headerOffset + 0x149));
     const size_t ramBankCounts = ramSizeBytes == 0x800 ? 1 : ramSizeBytes / RamBankSize;
 
-    type = buffer.at(0x147);
-    japanCartridge = buffer.at(0x14A) == 0 ? true : false;
-    header.cgb = (buffer.at(0x143) & 0x80) != 0;
+    type = romData.at(headerOffset + 0x147);
+    japanCartridge = romData.at(headerOffset + 0x14A) == 0 ? true : false;
+    header.cgb = (romData.at(headerOffset + 0x143) & 0x80) != 0;
     header.cgbOnly = gbcCartridge;
     header.type = type;
 
     std::vector<std::array<uint8_t, RomBankSize>> romBanks(romBankCounts);
     std::vector<std::array<uint8_t, RamBankSize>> ramBanks(ramBankCounts);
     for (size_t bank = 0; bank < romBankCounts; ++bank) {
-        const auto begin = buffer.begin() + static_cast<std::ptrdiff_t>(bank * RomBankSize);
+        const auto begin = romData.begin() + static_cast<std::ptrdiff_t>(bank * RomBankSize);
         std::copy_n(begin, RomBankSize, romBanks[bank].begin());
     }
     mbc = gbMbcFactory.create(std::move(romBanks), std::move(ramBanks), type);
@@ -250,41 +287,35 @@ void GbCartridge::advanceRtc(uint64_t seconds)
     }
 }
 
-GbCartridgeHeader GbCartridge::readHeader(const std::string& filePath)
+std::size_t GbCartridge::findHeaderOffset(const std::vector<uint8_t>& buffer)
 {
-    std::ifstream input(filePath, std::ios::in | std::ios::binary);
-    if (!input.is_open()) {
-        throw std::runtime_error("Load cartridge file failed!");
+    if (buffer.size() < 0x8000) {
+        return 0;
     }
-
-    std::array<uint8_t, 0x150> headerBytes {};
-    input.read(reinterpret_cast<char*>(headerBytes.data()),
-        static_cast<std::streamsize>(headerBytes.size()));
-    if (input.gcount() != static_cast<std::streamsize>(headerBytes.size())) {
-        throw std::runtime_error("Cartridge file is not correct!");
+    const std::size_t footerOffset = buffer.size() - 0x8000;
+    if (footerOffset + 0x150 > buffer.size()) {
+        return 0;
     }
-
-    return readHeader(std::vector<uint8_t>(headerBytes.begin(), headerBytes.end()));
+    if (!isMmm01Header(buffer.data() + footerOffset)) {
+        return 0;
+    }
+    return footerOffset;
 }
 
-GbCartridgeHeader GbCartridge::readHeader(const std::vector<uint8_t>& buffer)
+GbCartridgeHeader GbCartridge::parseHeader(const uint8_t* headerBytes)
 {
-    if (buffer.size() < 0x150) {
-        throw std::runtime_error("Cartridge file is not correct!");
-    }
-
     GbCartridgeHeader header;
-    header.cgb = (buffer.at(0x143) & 0x80) != 0;
-    header.cgbOnly = buffer.at(0x143) == 0xC0;
-    header.type = buffer.at(0x147);
-    header.publisher = getPublisherFromCartridge(buffer);
-    header.region = buffer.at(0x14A) == 0 ? "Japan" : "World";
-    std::copy_n(buffer.begin() + 0x134, 16, header.titleBytes.begin());
-    header.oldLicensee = buffer.at(0x14B);
-    header.newLicensee = {buffer.at(0x144), buffer.at(0x145)};
+    header.cgb = (headerBytes[0x143] & 0x80) != 0;
+    header.cgbOnly = headerBytes[0x143] == 0xC0;
+    header.type = headerBytes[0x147];
+    header.publisher = getPublisherFromHeader(headerBytes);
+    header.region = headerBytes[0x14A] == 0 ? "Japan" : "World";
+    std::copy_n(headerBytes + 0x134, 16, header.titleBytes.begin());
+    header.oldLicensee = headerBytes[0x14B];
+    header.newLicensee = {headerBytes[0x144], headerBytes[0x145]};
 
     for (std::size_t i = 0x134; i <= 0x142; ++i) {
-        const char character = static_cast<char>(buffer.at(i));
+        const char character = static_cast<char>(headerBytes[i]);
         if (character == '\0') {
             break;
         }
@@ -300,11 +331,57 @@ GbCartridgeHeader GbCartridge::readHeader(const std::vector<uint8_t>& buffer)
     return header;
 }
 
-std::string GbCartridge::getPublisherFromCartridge(const std::vector<uint8_t>& buffer)
+GbCartridgeHeader GbCartridge::readHeader(const std::string& filePath)
+{
+    std::ifstream input(filePath, std::ios::in | std::ios::binary);
+    if (!input.is_open()) {
+        throw std::runtime_error("Load cartridge file failed!");
+    }
+
+    std::array<uint8_t, 0x150> headerBytes {};
+    input.read(reinterpret_cast<char*>(headerBytes.data()),
+        static_cast<std::streamsize>(headerBytes.size()));
+    if (input.gcount() != static_cast<std::streamsize>(headerBytes.size())) {
+        throw std::runtime_error("Cartridge file is not correct!");
+    }
+
+    input.seekg(0, std::ios::end);
+    const std::streamoff fileSize = input.tellg();
+    if (fileSize >= 0x8000) {
+        std::array<uint8_t, 0x150> footerBytes {};
+        input.seekg(static_cast<std::streamoff>(fileSize - 0x8000), std::ios::beg);
+        input.read(reinterpret_cast<char*>(footerBytes.data()),
+            static_cast<std::streamsize>(footerBytes.size()));
+        if (input.gcount() == static_cast<std::streamsize>(footerBytes.size())
+            && isMmm01Header(footerBytes.data())) {
+            headerBytes = footerBytes;
+        }
+    }
+
+    return parseHeader(headerBytes.data());
+}
+
+GbCartridgeHeader GbCartridge::readHeader(const std::vector<uint8_t>& buffer)
+{
+    if (buffer.size() < 0x150) {
+        throw std::runtime_error("Cartridge file is not correct!");
+    }
+    const std::size_t headerOffset = findHeaderOffset(buffer);
+    if (headerOffset + 0x150 > buffer.size()) {
+        throw std::runtime_error("Cartridge file is not correct!");
+    }
+    return parseHeader(buffer.data() + headerOffset);
+}
+
+std::string GbCartridge::getPublisherFromHeader(const uint8_t* headerBytes)
 {
     std::string cartridgePublisher;
-    if (buffer.at(0x14B) == 0x33) {
-        char newLicenseCode[3] = {static_cast<char>(buffer.at(0x144)), static_cast<char>(buffer.at(0x145)), 0};
+    if (headerBytes[0x14B] == 0x33) {
+        char newLicenseCode[3] = {
+            static_cast<char>(headerBytes[0x144]),
+            static_cast<char>(headerBytes[0x145]),
+            0,
+        };
         if (newLicenseCodeMap.contains(std::string(newLicenseCode))) {
             cartridgePublisher = newLicenseCodeMap.at(std::string(newLicenseCode));
         }
@@ -313,7 +390,7 @@ std::string GbCartridge::getPublisherFromCartridge(const std::vector<uint8_t>& b
         }
     }
     else {
-        const uint8_t licenseCode = buffer.at(0x14B);
+        const uint8_t licenseCode = headerBytes[0x14B];
         if (licenseCodeMap.contains(licenseCode)) {
             cartridgePublisher = licenseCodeMap.at(licenseCode);
         }
@@ -349,30 +426,39 @@ size_t GbCartridge::getRomSizeFromCartridge(uint8_t flag)
     throw std::runtime_error("Cartridge file is not correct!");
 }
 
-bool GbCartridge::validate(const std::vector<uint8_t>& buffer) const
+bool GbCartridge::validate(const std::vector<uint8_t>& buffer, const std::size_t headerOffset) const
 {
     for (size_t i = 0x104; i < 0x134; i++) {
-        if (buffer.at(i) != nintendoLogoData[i - 0x104]) {
+        if (buffer.at(headerOffset + i) != nintendoLogoData[i - 0x104]) {
             return false;
         }
     }
 
-    if (getRomSizeFromCartridge(buffer.at(0x148)) != romSize) {
+    const bool isMmm01 = headerOffset != 0 && isMmm01Header(buffer.data() + headerOffset);
+    if (isMmm01) {
+        // MMM01 headers sit in the menu bank at the end of the ROM.  Some
+        // dumps leave the header ROM-size field describing the menu rather
+        // than the whole cartridge, so validate the actual file layout.
+        if (romSize < 0x8000 || romSize > 0x80'0000 || (romSize & (romSize - 1)) != 0) {
+            return false;
+        }
+    } else if (getRomSizeFromCartridge(buffer.at(headerOffset + 0x148)) != romSize) {
         return false;
     }
 
     uint8_t headerCheckSum = 0;
     for (size_t i = 0x134; i <= 0x014C; i++) {
-        headerCheckSum = headerCheckSum - buffer.at(i) - 1;
+        headerCheckSum = headerCheckSum - buffer.at(headerOffset + i) - 1;
     }
-    if (buffer.at(0x14D) != headerCheckSum) {
+    if (buffer.at(headerOffset + 0x14D) != headerCheckSum) {
         return false;
     }
 
     if (gbcCartridge) {
+        const std::size_t checksumOffset = headerOffset + 0x14E;
         uint16_t checkSum = std::accumulate(buffer.begin(), buffer.end(), 0);
-        checkSum = checkSum - buffer.at(0x14E) - buffer.at(0x14F);
-        if (checkSum != ((buffer.at(0x14E) << 8) | buffer.at(0x14F))) {
+        checkSum = checkSum - buffer.at(checksumOffset) - buffer.at(checksumOffset + 1);
+        if (checkSum != ((buffer.at(checksumOffset) << 8) | buffer.at(checksumOffset + 1))) {
             return false;
         }
     }

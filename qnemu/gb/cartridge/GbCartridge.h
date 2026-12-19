@@ -55,10 +55,12 @@ public:
     void advanceRtc(uint64_t seconds) override;
 
 private:
-    static std::string getPublisherFromCartridge(const std::vector<uint8_t>& buffer);
+    static std::size_t findHeaderOffset(const std::vector<uint8_t>& buffer);
+    static GbCartridgeHeader parseHeader(const uint8_t* headerBytes);
+    static std::string getPublisherFromHeader(const uint8_t* headerBytes);
     static size_t getRamSizeFromCartridge(uint8_t flag);
     static size_t getRomSizeFromCartridge(uint8_t flag);
-    bool validate(const std::vector<uint8_t>& buffer) const;
+    bool validate(const std::vector<uint8_t>& buffer, std::size_t headerOffset) const;
 
     const GbMbcFactoryInterface& gbMbcFactory;
     bool gbcCartridge;

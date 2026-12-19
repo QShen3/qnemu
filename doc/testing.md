@@ -283,7 +283,7 @@ and `boot_regs-sgb` / `boot_hwio-S` on SGB.
 The curated CTest set registers only passing ROMs. The following ROMs are
 deliberately not registered and fail when run directly:
 
-- MMM01, HuC3, Camera and TAMA5 are not implemented (see the README's
+- HuC3, Camera and TAMA5 are not implemented (see the README's
   cartridge table).
 - The Mobile Adapter GB serial device / HTTP server is not emulated. MBC6
   SRAM and main flash persistence are implemented; the hidden service region

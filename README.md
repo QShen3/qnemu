@@ -40,8 +40,9 @@ goal is to support more consoles and handhelds with the same host layer.
 | MBC5 | ✅ | 9-bit ROM bank, 16 RAM banks, rumble bit |
 | MBC6 | ✅ | Net de Get; 32 KiB SRAM + 1 MiB flash persisted in `.sav` |
 | MBC7 | ✅ | Kirby Tilt 'n' Tumble; EEPROM save + accelerometer |
+| MMM01 | ✅ | multi-game compilations; menu header at end of ROM, game-select masks, multiplex mode |
 | HuC1 | ✅ | IR port not connected |
-| MMM01, HuC3, Camera, TAMA5 | ❌ | not implemented |
+| HuC3, Camera, TAMA5 | ❌ | not implemented |
 
 ## Build
 
@@ -112,7 +113,7 @@ shared between them.
 
 ## Known limitations
 
-- MMM01, HuC3, Camera and TAMA5 cartridges are not implemented.
+- HuC3, Camera and TAMA5 cartridges are not implemented.
 - The Mobile Adapter GB serial device / HTTP server is not emulated, so
   Net de Get's download path remains unavailable even though downloaded flash
   contents now persist in its `.sav` file.

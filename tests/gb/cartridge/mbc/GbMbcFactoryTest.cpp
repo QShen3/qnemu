@@ -30,6 +30,7 @@
 #include "qnemu/gb/cartridge/mbc/GbMbc5.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc6.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc7.h"
+#include "qnemu/gb/cartridge/mbc/GbMmm01.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcFactory.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcFactoryInterface.h"
 #include "qnemu/gb/const.h"
@@ -46,6 +47,9 @@ const std::tuple<uint8_t, size_t> typesOfMbc[] = {
     {0x3, typeid(qnemu::GbMbc1).hash_code()},
     {0x5, typeid(qnemu::GbMbc2).hash_code()},
     {0x6, typeid(qnemu::GbMbc2).hash_code()},
+    {0xB, typeid(qnemu::GbMmm01).hash_code()},
+    {0xC, typeid(qnemu::GbMmm01).hash_code()},
+    {0xD, typeid(qnemu::GbMmm01).hash_code()},
     {0xF, typeid(qnemu::GbMbc3).hash_code()},
     {0x10, typeid(qnemu::GbMbc3).hash_code()},
     {0x11, typeid(qnemu::GbMbc3).hash_code()},

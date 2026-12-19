@@ -229,7 +229,7 @@ The MMU and memory blocks have their own tests in `tests/gb/mmu/` and
 | MBC6   | ✅ | Net de Get; dual ROM/flash windows, RAM banking, persisted flash contents |
 | MBC7   | ✅ | Kirby Tilt 'n' Tumble; 256-byte EEPROM + latched accelerometer |
 | HuC1   | ✅ | ROM/RAM/battery; IR port not connected |
-| MMM01  | ❌ | not implemented |
+| MMM01  | ✅ | menu header in the last 32 KiB; game-select masks; multiplex mode |
 | HuC3   | ❌ | not implemented |
 | Camera / TAMA5 | ❌ | not implemented |
 
@@ -249,6 +249,14 @@ battery-backed. The host updates a thread-safe normalized accelerometer state;
 `GbMbc7` samples it only after the `$55` erase / `$AA` latch sequence and maps
 the axes around `$81D0` with roughly `$70` per g.
 
+MMM01 cartridges store their boot menu and cartridge header in the last 32 KiB
+of the ROM. `GbCartridge` reads the header from that menu bank when the usual
+start-of-ROM header belongs to the first contained game. `GbMmm01` boots in
+unmapped mode with the last two 16 KiB banks visible, implements the maskable
+ROM/RAM bank registers, the MBC1 mode-write lock, multiplex mode and the
+game-bank-0 to bank-1 remapping, then behaves like an MBC1 once Mapping Enable
+is set. Battery-backed (`$0D`) RAM uses the standard `.sav` layout.
+
 ## Saves
 
 Battery-backed cartridges are saved as raw cartridge state, without interpreting
@@ -260,7 +268,7 @@ the game's save format:
 ```
 
 `.sav` files are written for battery-backed MBC1/MBC2/MBC3/MBC5/MBC6/MBC7,
-MBC30 and no-MBC carts. MBC3 RTC carts additionally get an `.rtc` file; when the
+MBC30, MMM01 and no-MBC carts. MBC3 RTC carts additionally get an `.rtc` file; when the
 ROM is loaded again, elapsed wall-clock time is applied unless the RTC was
 halted. Saves are written when a ROM is switched or the emulator closes. The
 save folder is configured in **Settings → General**.

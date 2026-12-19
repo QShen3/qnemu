@@ -11,6 +11,11 @@
 #pragma warning( pop )
 #endif
 
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <string>
 #include <vector>
 
 #include <QtCore/QFile>
@@ -19,9 +24,41 @@
 #include "mock/gb/cartridge/mbc/MockGbMbc.h"
 #include "mock/gb/cartridge/mbc/MockGbMbcFactory.h"
 #include "qnemu/gb/cartridge/GbCartridge.h"
+#include "qnemu/gb/cartridge/mbc/GbMbcFactory.h"
+#include "qnemu/gb/const.h"
 
 namespace qnemuTest
 {
+
+namespace
+{
+
+constexpr std::array<uint8_t, 48> nintendoLogo = {
+    0xCE, 0xED, 0x66, 0x66, 0xCC, 0x0D, 0x00, 0x0B, 0x03, 0x73, 0x00, 0x83,
+    0x00, 0x0C, 0x00, 0x0D, 0x00, 0x08, 0x11, 0x1F, 0x88, 0x89, 0x00, 0x0E,
+    0xDC, 0xCC, 0x6E, 0xE6, 0xDD, 0xDD, 0xD9, 0x99, 0xBB, 0xBB, 0x67, 0x63,
+    0x6E, 0x0E, 0xEC, 0xCC, 0xDD, 0xDC, 0x99, 0x9F, 0xBB, 0xB9, 0x33, 0x3E,
+};
+
+void writeMenuHeader(std::vector<uint8_t>& buffer, uint8_t type)
+{
+    const std::size_t footer = buffer.size() - 0x8000;
+    std::copy(nintendoLogo.begin(), nintendoLogo.end(), buffer.begin() + footer + 0x104);
+    const std::string title = "MMM01 MENU";
+    std::copy(title.begin(), title.end(), buffer.begin() + footer + 0x134);
+    buffer.at(footer + 0x147) = type;
+    buffer.at(footer + 0x148) = 0x00;  // intentionally not the cartridge size
+    buffer.at(footer + 0x149) = 0x00;
+    buffer.at(footer + 0x14A) = 0x00;
+    buffer.at(footer + 0x14B) = 0x01;
+    uint8_t checksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        checksum = static_cast<uint8_t>(checksum - buffer.at(footer + i) - 1);
+    }
+    buffer.at(footer + 0x14D) = checksum;
+}
+
+}  // namespace
 
 TEST(GbCartridgeTest, TEST1)
 {
@@ -89,6 +126,64 @@ TEST(GbCartridgeTest, ReadHeaderCgbOnlyFlag)
         qnemu::GbCartridge::readHeader(path.toStdString());
     EXPECT_TRUE(header.cgb);
     EXPECT_TRUE(header.cgbOnly);
+}
+
+TEST(GbCartridgeTest, LoadsMmm01FooterHeader)
+{
+    constexpr std::size_t bankCount = 8;
+    std::vector<uint8_t> data(bankCount * qnemu::RomBankSize, 0);
+    for (std::size_t bank = 0; bank < bankCount; ++bank) {
+        data.at(bank * qnemu::RomBankSize + 0x200) = static_cast<uint8_t>(bank);
+    }
+    writeMenuHeader(data, 0x0B);
+
+    const qnemu::GbCartridgeHeader bufferHeader = qnemu::GbCartridge::readHeader(data);
+    EXPECT_EQ(bufferHeader.title, "MMM01 MENU");
+    EXPECT_EQ(bufferHeader.type, 0x0B);
+    EXPECT_EQ(bufferHeader.publisher, "Nintendo R&D1");
+
+    const qnemu::GbMbcFactory factory;
+    qnemu::GbCartridge cartridge(factory);
+    ASSERT_NO_THROW(cartridge.load(data));
+    const qnemu::GbCartridgeHeader header = cartridge.cartridgeHeader();
+    EXPECT_EQ(header.title, "MMM01 MENU");
+    EXPECT_EQ(header.type, 0x0B);
+    EXPECT_EQ(cartridge.read(0x0200), 6);
+    EXPECT_EQ(cartridge.read(0x4200), 7);
+
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+    const QString path = directory.filePath(QStringLiteral("menu.gb"));
+    QFile file(path);
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+    ASSERT_EQ(file.write(reinterpret_cast<const char*>(data.data()),
+        static_cast<qint64>(data.size())), static_cast<qint64>(data.size()));
+    file.close();
+
+    const qnemu::GbCartridgeHeader fileHeader =
+        qnemu::GbCartridge::readHeader(path.toStdString());
+    EXPECT_EQ(fileHeader.title, "MMM01 MENU");
+    EXPECT_EQ(fileHeader.type, 0x0B);
+}
+
+TEST(GbCartridgeTest, LoadsRotatedMmm01Dump)
+{
+    constexpr std::size_t bankCount = 8;
+    std::vector<uint8_t> data(bankCount * qnemu::RomBankSize, 0);
+    for (std::size_t bank = 0; bank < bankCount; ++bank) {
+        data.at(bank * qnemu::RomBankSize + 0x200) = static_cast<uint8_t>(bank);
+    }
+    writeMenuHeader(data, 0x0B);
+    std::rotate(data.begin(), data.end() - 0x8000, data.end());
+
+    const qnemu::GbMbcFactory factory;
+    qnemu::GbCartridge cartridge(factory);
+    ASSERT_NO_THROW(cartridge.load(data));
+    const qnemu::GbCartridgeHeader header = cartridge.cartridgeHeader();
+    EXPECT_EQ(header.title, "MMM01 MENU");
+    EXPECT_EQ(header.type, 0x0B);
+    EXPECT_EQ(cartridge.read(0x0200), 6);
+    EXPECT_EQ(cartridge.read(0x4200), 7);
 }
 
 }  // namespace qnemuTest

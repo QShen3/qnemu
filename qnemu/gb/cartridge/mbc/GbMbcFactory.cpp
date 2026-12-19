@@ -18,6 +18,7 @@
 #include "qnemu/gb/cartridge/mbc/GbMbc5.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc6.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc7.h"
+#include "qnemu/gb/cartridge/mbc/GbMmm01.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcFactory.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcInterface.h"
 #include "qnemu/gb/const.h"
@@ -68,6 +69,8 @@ std::unique_ptr<GbMbcInterface> GbMbcFactory::create(std::vector<std::array<uint
         }
     } else if (type == 0x5 || type == 0x6) {
         mbc = std::make_unique<GbMbc2>(std::move(romBanks), std::move(ramBanks), type);
+    } else if (type >= 0x0B && type <= 0x0D) {
+        mbc = std::make_unique<GbMmm01>(std::move(romBanks), std::move(ramBanks), type);
     } else if (type >= 0x0F && type <= 0x13) {
         // MBC30 is an MBC3 with 64 KiB SRAM (and usually a 4 MiB ROM).
         if (ramBanks.size() == 8 || romBanks.size() == 256) {
