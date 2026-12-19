@@ -186,4 +186,48 @@ TEST(GbCartridgeTest, LoadsRotatedMmm01Dump)
     EXPECT_EQ(cartridge.read(0x4200), 7);
 }
 
+TEST(GbCartridgeTest, LoadsM161Cartridge)
+{
+    constexpr std::size_t bankCount = 16;  // 256 KiB = eight 32 KiB banks.
+    std::vector<uint8_t> data(bankCount * qnemu::RomBankSize, 0);
+    for (std::size_t bank = 0; bank < bankCount; ++bank) {
+        data.at(bank * qnemu::RomBankSize + 0x200) = static_cast<uint8_t>(bank);
+    }
+    std::copy(nintendoLogo.begin(), nintendoLogo.end(), data.begin() + 0x104);
+    const std::string title = "TETRIS SET";
+    std::copy(title.begin(), title.end(), data.begin() + 0x134);
+    data.at(0x146) = 0x03;  // SGB support, as on the Mani 4 in 1 cart.
+    data.at(0x147) = 0x10;  // Header says MBC3, board is actually M161.
+    data.at(0x148) = 0x03;  // 256 KiB.
+    data.at(0x149) = 0x00;  // No SRAM.
+    data.at(0x14A) = 0x00;
+    data.at(0x14B) = 0x01;
+    uint8_t checksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        checksum = static_cast<uint8_t>(checksum - data.at(i) - 1);
+    }
+    data.at(0x14D) = checksum;
+
+    const qnemu::GbCartridgeHeader bufferHeader = qnemu::GbCartridge::readHeader(data);
+    EXPECT_EQ(bufferHeader.title, "TETRIS SET");
+    EXPECT_EQ(bufferHeader.type, 0x10);
+
+    const qnemu::GbMbcFactory factory;
+    qnemu::GbCartridge cartridge(factory);
+    ASSERT_NO_THROW(cartridge.load(data));
+    const qnemu::GbCartridgeHeader header = cartridge.cartridgeHeader();
+    EXPECT_EQ(header.title, "TETRIS SET");
+    EXPECT_EQ(header.type, 0x10);
+
+    EXPECT_EQ(cartridge.read(0x0200), 0);
+    EXPECT_EQ(cartridge.read(0x4200), 1);
+    cartridge.write(0x2000, 0x05);
+    EXPECT_EQ(cartridge.read(0x0200), 10);
+    EXPECT_EQ(cartridge.read(0x4200), 11);
+    cartridge.write(0x2000, 0x02);
+    EXPECT_EQ(cartridge.read(0x0200), 10);
+    EXPECT_FALSE(cartridge.hasBattery());
+    EXPECT_FALSE(cartridge.hasRtc());
+}
+
 }  // namespace qnemuTest

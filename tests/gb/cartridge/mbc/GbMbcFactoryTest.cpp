@@ -22,6 +22,7 @@
 
 #include "qnemu/gb/cartridge/mbc/GbCircuitMbc.h"
 #include "qnemu/gb/cartridge/mbc/GbHuc1.h"
+#include "qnemu/gb/cartridge/mbc/GbM161.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc1.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc1M.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc2.h"
@@ -111,6 +112,64 @@ TEST_F(GbMbcFactoryTest, DetectsMbc30)
 
     auto mbc = gbMbcFactory.create(std::move(romBanks), std::move(ramBanks), 0x10);
     EXPECT_NE(dynamic_cast<qnemu::GbMbc30*>(mbc.get()), nullptr);
+}
+
+namespace
+{
+
+void writeValidHeaderChecksum(std::array<uint8_t, qnemu::RomBankSize>& bank)
+{
+    uint8_t checksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        checksum = static_cast<uint8_t>(checksum - bank.at(i) - 1);
+    }
+    bank.at(0x14D) = checksum;
+}
+
+}  // namespace
+
+TEST_F(GbMbcFactoryTest, DetectsKnownM161Cartridge)
+{
+    const qnemu::GbMbcFactory gbMbcFactory;
+    std::vector<std::array<uint8_t, qnemu::RomBankSize>> romBanks(16);
+    auto& header = romBanks.front();
+    static constexpr std::array<uint8_t, 10> title = {
+        'T', 'E', 'T', 'R', 'I', 'S', ' ', 'S', 'E', 'T',
+    };
+    std::copy(title.begin(), title.end(), header.begin() + 0x134);
+    header.at(0x147) = 0x10;
+    header.at(0x148) = 0x03;
+    header.at(0x149) = 0x00;
+    writeValidHeaderChecksum(header);
+
+    auto mbc = gbMbcFactory.create(
+        std::move(romBanks), std::vector<std::array<uint8_t, qnemu::RamBankSize>>(), 0x10);
+    EXPECT_NE(dynamic_cast<qnemu::GbM161*>(mbc.get()), nullptr);
+}
+
+TEST_F(GbMbcFactoryTest, DetectsM161FromSecondBankHeader)
+{
+    const qnemu::GbMbcFactory gbMbcFactory;
+    std::vector<std::array<uint8_t, qnemu::RomBankSize>> romBanks(16);
+    auto& header = romBanks.front();
+    static constexpr std::array<uint8_t, 11> title = {
+        'M', 'U', 'L', 'T', 'I', 'G', 'A', 'M', 'E', 'S', ' ',
+    };
+    std::copy(title.begin(), title.end(), header.begin() + 0x134);
+    header.at(0x147) = 0x10;
+    header.at(0x148) = 0x03;
+    header.at(0x149) = 0x00;
+    writeValidHeaderChecksum(header);
+
+    auto& secondHeader = romBanks.at(2);
+    std::copy(title.begin(), title.end(), secondHeader.begin() + 0x134);
+    secondHeader.at(0x147) = 0x00;
+    secondHeader.at(0x148) = 0x00;
+    writeValidHeaderChecksum(secondHeader);
+
+    auto mbc = gbMbcFactory.create(
+        std::move(romBanks), std::vector<std::array<uint8_t, qnemu::RamBankSize>>(), 0x10);
+    EXPECT_NE(dynamic_cast<qnemu::GbM161*>(mbc.get()), nullptr);
 }
 
 TEST_F(GbMbcFactoryTest, CreateMbcWithInvalidType)

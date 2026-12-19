@@ -230,6 +230,7 @@ The MMU and memory blocks have their own tests in `tests/gb/mmu/` and
 | MBC7   | ✅ | Kirby Tilt 'n' Tumble; 256-byte EEPROM + latched accelerometer |
 | HuC1   | ✅ | ROM/RAM/battery; IR port not connected |
 | MMM01  | ✅ | menu header in the last 32 KiB; game-select masks; multiplex mode |
+| M161   | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across 0000-7FFF |
 | HuC3   | ❌ | not implemented |
 | Camera / TAMA5 | ❌ | not implemented |
 
@@ -256,6 +257,14 @@ unmapped mode with the last two 16 KiB banks visible, implements the maskable
 ROM/RAM bank registers, the MBC1 mode-write lock, multiplex mode and the
 game-bank-0 to bank-1 remapping, then behaves like an MBC1 once Mapping Enable
 is set. Battery-backed (`$0D`) RAM uses the standard `.sav` layout.
+
+M161 has no cartridge type code of its own: the only known cartridge (Mani's
+4 in 1) declares type `$10` and the title `TETRIS SET`. `GbMbcFactory` detects
+that signature, and generic 2-8 bank images with a valid plain-ROM header in
+the second 32 KiB bank, as `GbM161`. The first write to `$0000-$7FFF` latches
+the low three data bits into the 74HC161A and maps the selected 32 KiB bank
+over the whole ROM window; the latch then stays locked until reset. There is
+no SRAM or battery.
 
 ## Saves
 

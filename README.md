@@ -41,6 +41,7 @@ goal is to support more consoles and handhelds with the same host layer.
 | MBC6 | ✅ | Net de Get; 32 KiB SRAM + 1 MiB flash persisted in `.sav` |
 | MBC7 | ✅ | Kirby Tilt 'n' Tumble; EEPROM save + accelerometer |
 | MMM01 | ✅ | multi-game compilations; menu header at end of ROM, game-select masks, multiplex mode |
+| M161 | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across the full ROM window |
 | HuC1 | ✅ | IR port not connected |
 | HuC3, Camera, TAMA5 | ❌ | not implemented |
 

@@ -2,6 +2,8 @@
  *  Copyright [2022] <qazxdrcssc2006@163.com>
  */
 
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <stdexcept>
@@ -10,6 +12,7 @@
 
 #include "qnemu/gb/cartridge/mbc/GbCircuitMbc.h"
 #include "qnemu/gb/cartridge/mbc/GbHuc1.h"
+#include "qnemu/gb/cartridge/mbc/GbM161.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc1.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc1M.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc2.h"
@@ -50,6 +53,46 @@ bool isMbc1Multicart(const std::vector<std::array<uint8_t, RomBankSize>>& romBan
     return true;
 }
 
+bool hasValidHeaderChecksum(const std::array<uint8_t, RomBankSize>& bank)
+{
+    uint8_t checksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        checksum = static_cast<uint8_t>(checksum - bank.at(i) - 1);
+    }
+    return bank.at(0x14D) == checksum;
+}
+
+bool isM161(const std::vector<std::array<uint8_t, RomBankSize>>& romBanks, uint8_t type)
+{
+    // M161 has no cartridge type code of its own.  The only known cartridge
+    // (Mani 4 in 1) declares type $10 and the title "TETRIS SET".  Also accept
+    // generic 2..8 bank images with a plain-ROM header in the second 32 KiB
+    // bank, matching the heuristic used by other emulators.
+    if (romBanks.size() < 4 || romBanks.size() > 16 || (romBanks.size() % 2) != 0) {
+        return false;
+    }
+    const auto& header = romBanks.front();
+    if (header.at(0x149) > 0x02 || !hasValidHeaderChecksum(header)) {
+        return false;
+    }
+    static constexpr std::array<uint8_t, 10> tetrisSetTitle = {
+        'T', 'E', 'T', 'R', 'I', 'S', ' ', 'S', 'E', 'T',
+    };
+    if (std::equal(tetrisSetTitle.begin(), tetrisSetTitle.end(),
+            header.begin() + 0x134)) {
+        return true;
+    }
+    if (type != 0x10) {
+        return false;
+    }
+    const auto& secondHeader = romBanks.at(2);
+    if (!hasValidHeaderChecksum(secondHeader)) {
+        return false;
+    }
+    const uint8_t secondType = secondHeader.at(0x147);
+    return secondType == 0x00 || secondType == 0x08 || secondType == 0x09;
+}
+
 }  // namespace
 
 std::unique_ptr<GbMbcInterface> GbMbcFactory::create(std::vector<std::array<uint8_t, RomBankSize>>&& romBanks,
@@ -57,7 +100,9 @@ std::unique_ptr<GbMbcInterface> GbMbcFactory::create(std::vector<std::array<uint
 {
     std::unique_ptr<GbMbcInterface> mbc;
 
-    if (type == 0x0 || type == 0x8 || type == 0x9) {
+    if (isM161(romBanks, type)) {
+        mbc = std::make_unique<GbM161>(std::move(romBanks), std::move(ramBanks), type);
+    } else if (type == 0x0 || type == 0x8 || type == 0x9) {
         mbc = std::make_unique<GbCircuitMbc>(std::move(romBanks), std::move(ramBanks), type);
     } else if (type == 0x1 || type == 0x2 || type == 0x3) {
         if (isMbc1Multicart(romBanks)) {
