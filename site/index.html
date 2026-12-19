@@ -20,11 +20,11 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#library">Skip to the game list</a>
+  <a class="skip-link" href="#library" data-i18n="skip">Skip to the game list</a>
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="./" aria-label="QNEmu compatibility home">
+      <a class="brand" href="./" aria-label="QNEmu compatibility home" data-i18n-attr="aria-label:brand.home">
         <svg class="brand-icon" viewBox="0 0 30 30" aria-hidden="true">
           <rect x="4" y="2" width="22" height="26" rx="5" fill="#f4f0df" stroke="#0f2e21" stroke-width="2"/>
           <rect x="8" y="6" width="14" height="10" rx="1.5" fill="#9bbc0f"/>
@@ -35,13 +35,19 @@
           <rect x="19" y="20" width="3" height="3" rx="1" fill="#0f2e21"/>
         </svg>
         <span class="brand-name">QNEmu</span>
-        <span class="brand-tag">Compatibility</span>
+        <span class="brand-tag" data-i18n="brand.tag">Compatibility</span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#library">Library</a>
-        <a href="#about">How it works</a>
+      <nav class="site-nav" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
+        <a href="#library" data-i18n="nav.library">Library</a>
+        <a href="#about" data-i18n="nav.about">How it works</a>
         <a class="nav-out" href="https://github.com/QShen3/qnemu" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+        <select class="language-select" id="language-select" aria-label="Language" title="Language" data-i18n-attr="aria-label:nav.language;title:nav.language">
+          <option value="en">English</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" data-i18n-attr="aria-label:nav.theme;title:nav.theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
@@ -57,48 +63,48 @@
   <main>
     <section class="hero">
       <div class="wrap hero-inner">
-        <p class="eyebrow"><span class="pixel-mark" aria-hidden="true"></span> Game Boy · Game Boy Color</p>
-        <h1>Compatibility <span class="accent-text">tracker</span></h1>
-        <p class="lede">Every official No-Intro release, tracked against QNEmu's cartridge support and real play-test results.</p>
+        <p class="eyebrow"><span class="pixel-mark" aria-hidden="true"></span> <span data-i18n="hero.eyebrow">Game Boy · Game Boy Color</span></p>
+        <h1 data-i18n-html="hero.title">Compatibility <span class="accent-text">tracker</span></h1>
+        <p class="lede" data-i18n="hero.lede">Every official No-Intro release, tracked against QNEmu's cartridge support and real play-test results.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#library">Browse the library</a>
-          <a class="btn btn-ghost" href="https://github.com/QShen3/qnemu/blob/main/compat/README.md" rel="noopener">Record a result <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="#library" data-i18n="hero.browse">Browse the library</a>
+          <a class="btn btn-ghost" href="https://github.com/QShen3/qnemu/blob/main/compat/README.md" rel="noopener"><span data-i18n="hero.record">Record a result</span> <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-tags" aria-label="Collection details">
-          <span><strong id="hero-total">—</strong> official ROMs</span>
+        <div class="hero-tags" aria-label="Collection details" data-i18n-attr="aria-label:hero.tags.aria">
+          <span><strong id="hero-total">—</strong> <span data-i18n="hero.tags.roms">official ROMs</span></span>
           <span><strong id="hero-gb">—</strong> GB</span>
           <span><strong id="hero-gbc">—</strong> GBC</span>
-          <span>Snapshot <strong id="hero-snapshot">—</strong></span>
+          <span><span data-i18n="hero.tags.snapshot">Snapshot</span> <strong id="hero-snapshot">—</strong></span>
         </div>
       </div>
     </section>
 
-    <section class="stats-band" aria-label="Compatibility summary">
+    <section class="stats-band" aria-label="Compatibility summary" data-i18n-attr="aria-label:stats.aria">
       <div class="wrap stats-grid">
         <article class="stat-card">
-          <p class="stat-label">Official ROMs</p>
+          <p class="stat-label" data-i18n="stats.total">Official ROMs</p>
           <p class="stat-value" id="stat-total">—</p>
-          <p class="stat-note" id="stat-total-note">No-Intro official set</p>
+          <p class="stat-note" id="stat-total-note" data-i18n="stats.total.defaultNote">No-Intro official set</p>
         </article>
         <article class="stat-card">
-          <p class="stat-label">Play-tested</p>
+          <p class="stat-label" data-i18n="stats.tested">Play-tested</p>
           <p class="stat-value" id="stat-tested">—</p>
-          <p class="stat-note" id="stat-tested-note">Records in playability.json</p>
+          <p class="stat-note" id="stat-tested-note" data-i18n="stats.tested.none">No play-tests recorded yet</p>
         </article>
         <article class="stat-card stat-playable">
-          <p class="stat-label">Playable</p>
+          <p class="stat-label" data-i18n="stats.playable">Playable</p>
           <p class="stat-value" id="stat-playable">—</p>
-          <p class="stat-note" id="stat-playable-note">Confirmed playable</p>
+          <p class="stat-note" id="stat-playable-note" data-i18n="stats.playable.none">Waiting for the first playable result</p>
         </article>
         <article class="stat-card stat-issues">
-          <p class="stat-label">Known issues</p>
+          <p class="stat-label" data-i18n="stats.issues">Known issues</p>
           <p class="stat-value" id="stat-issues">—</p>
-          <p class="stat-note" id="stat-issues-note">Tested issues and unsupported mappers</p>
+          <p class="stat-note" id="stat-issues-note" data-i18n="stats.issues.defaultNote">Tested issues and unsupported mappers</p>
         </article>
         <article class="stat-card stat-untested">
-          <p class="stat-label">Untested</p>
+          <p class="stat-label" data-i18n="stats.untested">Untested</p>
           <p class="stat-value" id="stat-untested">—</p>
-          <p class="stat-note" id="stat-untested-note">Awaiting a play-test</p>
+          <p class="stat-note" id="stat-untested-note" data-i18n="stats.untested.defaultNote">Awaiting a play-test</p>
         </article>
       </div>
     </section>
@@ -106,66 +112,66 @@
     <section class="library-section wrap" id="library">
       <div class="section-heading">
         <div>
-          <p class="eyebrow eyebrow-dark">Library</p>
-          <h2>Official ROM list</h2>
+          <p class="eyebrow eyebrow-dark" data-i18n="library.eyebrow">Library</p>
+          <h2 data-i18n="library.title">Official ROM list</h2>
         </div>
-        <p class="section-note" id="library-source">Loading snapshot…</p>
+        <p class="section-note" id="library-source" data-i18n="library.source.loading">Loading snapshot…</p>
       </div>
 
-      <form class="toolbar card" id="filters" role="search" aria-label="Filter games" novalidate>
+      <form class="toolbar card" id="filters" role="search" aria-label="Filter games" data-i18n-attr="aria-label:filters.aria" novalidate>
         <div class="field field-search">
-          <label for="search-input">Search</label>
+          <label for="search-input" data-i18n="filters.search">Search</label>
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7"/>
               <path d="m20 20-3.2-3.2"/>
             </svg>
-            <input id="search-input" type="search" placeholder="Title, publisher, serial…" autocomplete="off" spellcheck="false">
+            <input id="search-input" type="search" placeholder="Title, publisher, serial…" data-i18n-attr="placeholder:filters.search.placeholder" autocomplete="off" spellcheck="false">
           </div>
         </div>
         <div class="field">
-          <label for="platform-filter">Platform</label>
+          <label for="platform-filter" data-i18n="filters.platform">Platform</label>
           <select id="platform-filter"></select>
         </div>
         <div class="field">
-          <label for="status-filter">Status</label>
+          <label for="status-filter" data-i18n="filters.status">Status</label>
           <select id="status-filter"></select>
         </div>
         <div class="field">
-          <label for="mapper-filter">Cartridge</label>
+          <label for="mapper-filter" data-i18n="filters.cartridge">Cartridge</label>
           <select id="mapper-filter"></select>
         </div>
         <div class="field">
-          <label for="region-filter">Region</label>
+          <label for="region-filter" data-i18n="filters.region">Region</label>
           <select id="region-filter"></select>
         </div>
         <div class="field">
-          <label for="sort-select">Sort</label>
+          <label for="sort-select" data-i18n="filters.sort">Sort</label>
           <select id="sort-select">
-            <option value="title-asc">Title A–Z</option>
-            <option value="title-desc">Title Z–A</option>
-            <option value="year-desc">Year: newest</option>
-            <option value="year-asc">Year: oldest</option>
-            <option value="publisher-asc">Publisher A–Z</option>
+            <option value="title-asc" data-i18n="sort.titleAsc">Title A–Z</option>
+            <option value="title-desc" data-i18n="sort.titleDesc">Title Z–A</option>
+            <option value="year-desc" data-i18n="sort.yearDesc">Year: newest</option>
+            <option value="year-asc" data-i18n="sort.yearAsc">Year: oldest</option>
+            <option value="publisher-asc" data-i18n="sort.publisherAsc">Publisher A–Z</option>
           </select>
         </div>
-        <button class="btn-reset" id="reset-filters" type="button" hidden>Reset</button>
+        <button class="btn-reset" id="reset-filters" type="button" data-i18n="filters.reset" hidden>Reset</button>
       </form>
 
       <div class="results-bar">
-        <p class="results-summary" id="results-summary" aria-live="polite">Loading compatibility data…</p>
-        <div class="pagination" id="pagination-top" aria-label="Pagination"></div>
+        <p class="results-summary" id="results-summary" aria-live="polite" data-i18n="results.loading">Loading compatibility data…</p>
+        <div class="pagination" id="pagination-top" aria-label="Pagination" data-i18n-attr="aria-label:pagination.aria"></div>
       </div>
 
       <div class="table-card card">
         <div class="state-panel" id="error-panel" hidden>
-          <h3>Could not load the compatibility data</h3>
-          <p id="error-message">The data file could not be read.</p>
-          <p class="small">Serve this folder over HTTP, for example with <code>python3 -m http.server --directory _site</code>, or open the deployed GitHub Pages site.</p>
+          <h3 data-i18n="error.title">Could not load the compatibility data</h3>
+          <p id="error-message" data-i18n="error.default">The data file could not be read.</p>
+          <p class="small" data-i18n-html="error.hint">Serve this folder over HTTP, for example with <code>python3 -m http.server --directory _site</code>, or open the deployed GitHub Pages site.</p>
         </div>
         <div class="state-panel" id="empty-panel" hidden>
-          <h3>No games match these filters</h3>
-          <p>Try a different search term or <button class="link-button" id="empty-reset" type="button">reset all filters</button>.</p>
+          <h3 data-i18n="empty.title">No games match these filters</h3>
+          <p><span data-i18n="empty.before">Try a different search term or </span><button class="link-button" id="empty-reset" type="button"><span data-i18n="empty.reset">reset all filters</span></button><span data-i18n="empty.after">.</span></p>
         </div>
         <noscript>
           <div class="state-panel">
@@ -177,74 +183,74 @@
           <table class="games-table" id="games-table">
             <thead>
               <tr>
-                <th class="col-game" scope="col">Game</th>
-                <th class="col-platform" scope="col">Platform</th>
-                <th class="col-cart" scope="col">Cartridge</th>
-                <th class="col-status" scope="col">Status</th>
+                <th class="col-game" scope="col" data-i18n="table.game">Game</th>
+                <th class="col-platform" scope="col" data-i18n="table.platform">Platform</th>
+                <th class="col-cart" scope="col" data-i18n="table.cartridge">Cartridge</th>
+                <th class="col-status" scope="col" data-i18n="table.status">Status</th>
               </tr>
             </thead>
             <tbody id="games-body">
-              <tr><td class="loading-cell" colspan="4">Loading…</td></tr>
+              <tr><td class="loading-cell" colspan="4" data-i18n="table.loading">Loading…</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="pagination pagination-bottom" id="pagination-bottom" aria-label="Pagination"></div>
+        <div class="pagination pagination-bottom" id="pagination-bottom" aria-label="Pagination" data-i18n-attr="aria-label:pagination.aria"></div>
       </div>
     </section>
 
     <section class="about-section wrap" id="about">
       <div class="section-heading">
         <div>
-          <p class="eyebrow eyebrow-dark">About</p>
-          <h2>How this list is built</h2>
+          <p class="eyebrow eyebrow-dark" data-i18n="about.eyebrow">About</p>
+          <h2 data-i18n="about.title">How this list is built</h2>
         </div>
-        <p class="section-note">Official releases only · No-Intro as the authority</p>
+        <p class="section-note" data-i18n="about.note">Official releases only · No-Intro as the authority</p>
       </div>
 
       <div class="info-grid">
         <article class="info-card card">
-          <h3>No-Intro official set</h3>
-          <p>The list is generated from QNEmu's built-in <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a> / No-Intro snapshot. Only entries marked <strong>official</strong> are included; prototypes, aftermarket releases, unlicensed carts, pirates, homebrew and demos are excluded.</p>
+          <h3 data-i18n="about.official.title">No-Intro official set</h3>
+          <p data-i18n-html="about.official.body">The list is generated from QNEmu's built-in <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a> / No-Intro snapshot. Only entries marked <strong>official</strong> are included; prototypes, aftermarket releases, unlicensed carts, pirates, homebrew and demos are excluded.</p>
           <dl class="mini-facts">
-            <div><dt>Snapshot</dt><dd id="meta-dat-versions">—</dd></div>
-            <div><dt>Source commit</dt><dd><a id="meta-source-commit" href="https://github.com/libretro/libretro-database" rel="noopener"><code>—</code></a></dd></div>
-            <div><dt>Built</dt><dd id="meta-generated">—</dd></div>
+            <div><dt data-i18n="about.facts.snapshot">Snapshot</dt><dd id="meta-dat-versions">—</dd></div>
+            <div><dt data-i18n="about.facts.commit">Source commit</dt><dd><a id="meta-source-commit" href="https://github.com/libretro/libretro-database" rel="noopener"><code>—</code></a></dd></div>
+            <div><dt data-i18n="about.facts.built">Built</dt><dd id="meta-generated">—</dd></div>
           </dl>
         </article>
 
         <article class="info-card card">
-          <h3>Playability records</h3>
-          <p>Play-test results live in <code>compat/playability.json</code>, one record per No-Intro SHA-1. Each record stores a status plus optional notes, the QNEmu version or commit tested and the test date. Games without a record stay <strong>Untested</strong>.</p>
-          <div class="code-block"><code>python3 tools/compat.py set "Tetris (World) (Rev 1)" \
+          <h3 data-i18n="about.records.title">Playability records</h3>
+          <p data-i18n-html="about.records.body">Play-test results live in <code>compat/playability.json</code>, one record per No-Intro SHA-1. Each record stores a status plus optional notes, the QNEmu version or commit tested and the test date. Games without a record stay <strong>Untested</strong>.</p>
+          <div class="code-block"><code data-i18n="about.records.example">python3 tools/compat.py set "Tetris (World) (Rev 1)" \
   --status playable --notes "Boots and plays through."</code></div>
-          <p class="small"><a href="https://github.com/QShen3/qnemu/blob/main/compat/README.md" rel="noopener">Recording guide</a> · <a href="https://github.com/QShen3/qnemu/blob/main/compat/playability.json" rel="noopener">playability.json</a></p>
+          <p class="small"><a href="https://github.com/QShen3/qnemu/blob/main/compat/README.md" rel="noopener" data-i18n="about.records.guide">Recording guide</a> · <a href="https://github.com/QShen3/qnemu/blob/main/compat/playability.json" rel="noopener" data-i18n="about.records.data">playability.json</a></p>
         </article>
 
         <article class="info-card card">
-          <h3>Cartridge support</h3>
-          <p>Mapper and hardware tags come from real cartridge headers matched by SHA-1. If a region or revision is missing from the header snapshot, the value is inferred from another release with the same title and marked as inferred. Unsupported cartridge hardware is flagged automatically.</p>
+          <h3 data-i18n="about.cartridge.title">Cartridge support</h3>
+          <p data-i18n="about.cartridge.body">Mapper and hardware tags come from real cartridge headers matched by SHA-1. If a region or revision is missing from the header snapshot, the value is inferred from another release with the same title and marked as inferred. Unsupported cartridge hardware is flagged automatically.</p>
           <div class="chip-row" id="mapper-chips"></div>
-          <p class="small">Green = implemented by QNEmu, red = not implemented. Click a chip to filter the library. Mapper support alone does not guarantee bug-free play.</p>
+          <p class="small" data-i18n="about.cartridge.legend">Green = implemented by QNEmu, red = not implemented. Click a chip to filter the library. Mapper support alone does not guarantee bug-free play.</p>
         </article>
       </div>
 
-      <h3 class="subheading">Status legend</h3>
+      <h3 class="subheading" data-i18n="about.legend.title">Status legend</h3>
       <div class="legend-grid" id="status-legend"></div>
 
       <div class="info-grid lower-grid">
         <article class="info-card card contribute-card">
-          <h3>Adding a play-test result</h3>
+          <h3 data-i18n="about.contribute.title">Adding a play-test result</h3>
           <ol class="steps">
-            <li><strong>Find the ROM.</strong> <code>python3 tools/compat.py find "tetris"</code> shows the exact No-Intro name, platform and SHA-1.</li>
-            <li><strong>Record what happened.</strong> Run <code>python3 tools/compat.py set "&lt;name&gt;" --status playable --notes "…" --tested-with "&lt;version&gt;"</code>. Statuses: playable, minor-issues, major-issues, unplayable, untested.</li>
-            <li><strong>Build and share.</strong> Run <code>python3 tools/build_compat_site.py</code>, check the result, then open a pull request. GitHub Actions deploys <code>main</code> to Pages automatically.</li>
+            <li data-i18n-html="about.contribute.step1"><strong>Find the ROM.</strong> <code>python3 tools/compat.py find "tetris"</code> shows the exact No-Intro name, platform and SHA-1.</li>
+            <li data-i18n-html="about.contribute.step2"><strong>Record what happened.</strong> Run <code>python3 tools/compat.py set "&lt;name&gt;" --status playable --notes "…" --tested-with "&lt;version&gt;"</code>. Statuses: playable, minor-issues, major-issues, unplayable, untested.</li>
+            <li data-i18n-html="about.contribute.step3"><strong>Build and share.</strong> Run <code>python3 tools/build_compat_site.py</code>, check the result, then open a pull request. GitHub Actions deploys <code>main</code> to Pages automatically.</li>
           </ol>
         </article>
         <article class="info-card card attribution-card">
-          <h3>Sources &amp; license</h3>
-          <p>ROM metadata comes from <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a> (No-Intro data), licensed <a id="meta-license" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Cartridge facts are derived from ROM headers; only metadata such as mapper, memory features and CGB/SGB flags is stored, never ROM contents.</p>
-          <p>Play-test records are hand-authored notes from QNEmu contributors. QNEmu's source code is MIT-licensed. Game titles and trademarks belong to their respective owners.</p>
-          <p class="small"><a href="data/qnemu-compat.json" rel="noopener">Raw site data (JSON)</a> · <a href="https://github.com/QShen3/qnemu" rel="noopener">QNEmu on GitHub</a></p>
+          <h3 data-i18n="about.sources.title">Sources &amp; license</h3>
+          <p data-i18n-html="about.sources.body1">ROM metadata comes from <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a> (No-Intro data), licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Cartridge facts are derived from ROM headers; only metadata such as mapper, memory features and CGB/SGB flags is stored, never ROM contents.</p>
+          <p data-i18n="about.sources.body2">Play-test records are hand-authored notes from QNEmu contributors. QNEmu's source code is MIT-licensed. Game titles and trademarks belong to their respective owners.</p>
+          <p class="small"><a href="data/qnemu-compat.json" rel="noopener" data-i18n="about.sources.raw">Raw site data (JSON)</a> · <a href="https://github.com/QShen3/qnemu" rel="noopener" data-i18n="about.sources.github">QNEmu on GitHub</a></p>
         </article>
       </div>
     </section>
@@ -252,15 +258,15 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <p><strong>QNEmu</strong> — an open-source Game Boy &amp; Game Boy Color emulator.</p>
+      <p data-i18n-html="footer.tagline"><strong>QNEmu</strong> — an open-source Game Boy &amp; Game Boy Color emulator.</p>
       <p class="footer-links">
-        <a href="https://github.com/QShen3/qnemu" rel="noopener">Source</a>
+        <a href="https://github.com/QShen3/qnemu" rel="noopener" data-i18n="footer.source">Source</a>
         <span aria-hidden="true">·</span>
-        <a href="https://github.com/QShen3/qnemu/tree/main/doc" rel="noopener">Docs</a>
+        <a href="https://github.com/QShen3/qnemu/tree/main/doc" rel="noopener" data-i18n="footer.docs">Docs</a>
         <span aria-hidden="true">·</span>
-        <a href="data/qnemu-compat.json" rel="noopener">Data</a>
+        <a href="data/qnemu-compat.json" rel="noopener" data-i18n="footer.data">Data</a>
         <span aria-hidden="true">·</span>
-        <span id="footer-built">Compatibility data</span>
+        <span id="footer-built" data-i18n="footer.compat">Compatibility data</span>
       </p>
     </div>
   </footer>
@@ -269,12 +275,13 @@
     <div class="dialog-shell">
       <header class="dialog-head">
         <div class="dialog-badges" id="dialog-badges"></div>
-        <button class="dialog-close" id="dialog-close" type="button" aria-label="Close game details">×</button>
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Close game details" data-i18n-attr="aria-label:dialog.close">×</button>
       </header>
       <div class="dialog-body" id="dialog-body"></div>
     </div>
   </dialog>
 
+  <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

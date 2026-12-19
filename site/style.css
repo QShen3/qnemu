@@ -119,13 +119,25 @@ html {
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   font-size: 16px;
   line-height: 1.55;
   background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+html[lang="zh-TW"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang TC",
+    "Microsoft JhengHei UI", "Microsoft JhengHei", "Hiragino Sans CNS", "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+html[lang="ja"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Yu Gothic UI",
+    "Yu Gothic", "Hiragino Sans", "Meiryo", "Helvetica Neue", Arial, sans-serif;
 }
 
 body.modal-open {
@@ -263,6 +275,36 @@ input {
   cursor: pointer;
 }
 
+.language-select {
+  height: 36px;
+  max-width: 108px;
+  margin-left: 4px;
+  padding: 0 24px 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  background-color: rgba(255, 255, 255, 0.04);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f4f1e4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px;
+  color: var(--hero-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.language-select:hover {
+  background-color: rgba(255, 255, 255, 0.11);
+}
+
+.language-select option {
+  color: #18251d;
+  background: #fffdf6;
+}
+
 .icon-button:hover {
   background: rgba(255, 255, 255, 0.11);
 }
@@ -325,6 +367,14 @@ input {
   line-height: 1.04;
   letter-spacing: -0.035em;
   font-weight: 800;
+}
+
+html[lang="zh-CN"] .hero h1,
+html[lang="zh-TW"] .hero h1,
+html[lang="ja"] .hero h1 {
+  font-size: clamp(2.05rem, 4.6vw, 3.55rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
 }
 
 .accent-text {
@@ -1597,8 +1647,22 @@ input[type="search"]::-webkit-search-cancel-button {
     display: none;
   }
 
+  .site-nav a[href="#library"] {
+    display: none;
+  }
+
   .header-row {
     min-height: 58px;
+    gap: 10px;
+  }
+
+  .site-nav {
+    gap: 2px;
+  }
+
+  .language-select {
+    padding: 0 22px 0 8px;
+    background-position: right 7px center;
   }
 
   .dialog-grid {
@@ -1625,6 +1689,28 @@ input[type="search"]::-webkit-search-cancel-button {
 
   .dialog-shell {
     max-height: calc(100vh - 16px);
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-name {
+    font-size: 0.98rem;
+  }
+
+  .site-nav a {
+    padding: 6px 6px;
+    font-size: 0.8rem;
+  }
+
+  .language-select {
+    max-width: 96px;
+    margin-left: 0;
+    padding: 0 20px 0 7px;
+    background-position: right 5px center;
+  }
+
+  .icon-button {
+    margin-left: 0;
   }
 }
 

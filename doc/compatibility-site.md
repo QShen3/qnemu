@@ -22,13 +22,15 @@ No-Intro snapshot plus play-test records and cartridge-header metadata.
   test date.
 - Search, platform / status / cartridge / region filters, sorting, pagination,
   shareable URLs (`?q=`, `?platform=`, `?status=`, `?mapper=`, `?region=`,
-  `?sort=`, `?page=`) and per-game deep links (`#game=<sha1>`).
+  `?sort=`, `?page=`, `?lang=`) and per-game deep links (`#game=<sha1>`).
+- Four interface languages: English, Simplified Chinese (`zh-CN`), Traditional
+  Chinese (`zh-TW`) and Japanese (`ja`).
 
 ## Files
 
 | Path | Purpose |
 | ---- | ------- |
-| `site/` | Static templates: `index.html`, `app.js`, `style.css`, `favicon.svg` |
+| `site/` | Static templates: `index.html`, `app.js`, `i18n.js`, `style.css`, `favicon.svg` |
 | `compat/playability.json` | Hand-authored play-test records keyed by SHA-1 |
 | `compat/cartridge-types.json` | Generated cartridge-header snapshot (metadata only) |
 | `compat/README.md` | Workflow for recording playability results |
@@ -77,6 +79,38 @@ releases; they are automatically marked `unsupported`.
 | `unplayable` | Manual | Does not boot or cannot be used |
 | `untested` | Manual or default | No play-test recorded yet |
 | `unsupported` | Derived from mapper | Cartridge hardware is not implemented |
+
+## Interface languages
+
+`site/i18n.js` holds the English, Simplified Chinese, Traditional Chinese and
+Japanese dictionaries plus language-code normalization. The language picker in
+the header switches the whole interface without reloading the page; static
+markup is tagged with `data-i18n` (text), `data-i18n-html` (text with inline
+markup) and `data-i18n-attr` (translated attributes), while `site/app.js`
+translates dynamic content (statuses, regions, cartridge features, dialogs,
+pagination and summaries).
+
+Language selection order:
+
+1. `?lang=` query parameter (`en`, `zh-CN`, `zh-TW`, `ja`; also accepts forms
+   such as `zh-Hans`, `zh-Hant`, `zh-TW`, `ja-JP` and normalizes them);
+2. `localStorage["qnemu-lang"]` saved by the language picker;
+3. the browser's preferred languages (`navigator.languages`);
+4. English fallback.
+
+Non-English choices are written to the URL as `?lang=...` together with the
+filter state, so shared links keep their language. `<html lang>` and the page
+title/meta description are updated on every switch. Game titles, No-Intro
+names and manual notes in `playability.json` are shown as authored.
+
+To add a language, add an entry to `languages` and a complete dictionary to
+`translations` in `site/i18n.js` (matching every key in the English block), then
+run `python3 tools/build_compat_site.py --output _site`.
+
+On narrow screens the header keeps the brand, GitHub link, compact language
+selector and theme toggle; the Library navigation link is hidden below 640px
+so everything fits down to 320px widths. CJK font stacks are selected through
+the `<html lang>` attribute for Japanese and Traditional Chinese.
 
 ## Cartridge header snapshot
 

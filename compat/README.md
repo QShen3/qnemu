@@ -12,7 +12,9 @@ This folder feeds the QNEmu compatibility tracker on GitHub Pages
 The public page lists every **official** Game Boy / Game Boy Color entry from
 QNEmu's built-in No-Intro snapshot (3,149 entries in the 2026.10.07 snapshot).
 Prototypes, aftermarket, unlicensed, pirate, homebrew and demo dumps are not
-included.
+included. The interface is available in English, Simplified Chinese,
+Traditional Chinese and Japanese; see
+[`doc/compatibility-site.md`](../doc/compatibility-site.md) for details.
 
 ## Statuses
 

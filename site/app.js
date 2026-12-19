@@ -1,10 +1,33 @@
 (() => {
   'use strict';
 
+  const I18N = window.QNEMU_I18N;
+  const LANGUAGES = I18N.languages;
+  const MESSAGES = I18N.translations;
+  const DEFAULT_LANGUAGE = I18N.defaultLanguage || 'en';
   const PAGE_SIZE = 100;
   const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
   const SORT_KEYS = new Set(['title-asc', 'title-desc', 'year-desc', 'year-asc', 'publisher-asc']);
-  const LANGUAGE_NAMES = {
+
+  const LANGUAGE_BCP47 = {
+    En: 'en',
+    Ja: 'ja',
+    Fr: 'fr',
+    De: 'de',
+    Es: 'es',
+    It: 'it',
+    Nl: 'nl',
+    Pt: 'pt',
+    Sv: 'sv',
+    No: 'no',
+    Da: 'da',
+    Fi: 'fi',
+    Zh: 'zh',
+    Ko: 'ko',
+    Pl: 'pl',
+    Ru: 'ru',
+  };
+  const LANGUAGE_NAMES_FALLBACK = {
     En: 'English',
     Ja: 'Japanese',
     Fr: 'French',
@@ -22,18 +45,32 @@
     Pl: 'Polish',
     Ru: 'Russian',
   };
-  const CGB_LABELS = {
-    dmg: 'DMG (original Game Boy)',
-    'cgb-compatible': 'CGB compatible (dual mode)',
-    'cgb-only': 'CGB only',
+  const CGB_LABEL_KEYS = {
+    dmg: 'cgb.dmg',
+    'cgb-compatible': 'cgb.cgb-compatible',
+    'cgb-only': 'cgb.cgb-only',
   };
-  const STATUS_SOURCE_LABELS = {
-    record: 'Playability record',
-    mapper: 'Derived from the cartridge mapper',
-    default: 'Default (no play-test record yet)',
+  const STATUS_SOURCE_KEYS = {
+    record: 'statusSource.record',
+    mapper: 'statusSource.mapper',
+    default: 'statusSource.default',
+  };
+  const MAPPER_LABEL_KEYS = {
+    'ROM only': 'mapper.romOnly',
+    Camera: 'mapper.camera',
+  };
+  const FEATURE_KEYS = {
+    RAM: 'feature.RAM',
+    Battery: 'feature.Battery',
+    RTC: 'feature.RTC',
+    Tilt: 'feature.Tilt',
+    EEPROM: 'feature.EEPROM',
+    Flash: 'feature.Flash',
+    Camera: 'feature.Camera',
   };
 
   const state = {
+    lang: DEFAULT_LANGUAGE,
     meta: null,
     entries: [],
     entryBySha1: new Map(),
@@ -47,6 +84,8 @@
     mapper: '',
     region: '',
     sort: 'title-asc',
+    activeSha1: null,
+    loadError: null,
   };
 
   const el = {};
@@ -89,7 +128,6 @@
       metaDatVersions: 'meta-dat-versions',
       metaSourceCommit: 'meta-source-commit',
       metaGenerated: 'meta-generated',
-      metaLicense: 'meta-license',
       mapperChips: 'mapper-chips',
       statusLegend: 'status-legend',
       footerBuilt: 'footer-built',
@@ -98,10 +136,49 @@
       dialogBody: 'dialog-body',
       dialogClose: 'dialog-close',
       themeToggle: 'theme-toggle',
+      languageSelect: 'language-select',
     };
     for (const [key, id] of Object.entries(ids)) {
       el[key] = document.getElementById(id);
     }
+  }
+
+  function getLanguage() {
+    return LANGUAGES.find((language) => language.code === state.lang) || LANGUAGES[0];
+  }
+
+  function t(key, vars) {
+    const current = MESSAGES[state.lang] || {};
+    const fallback = MESSAGES[DEFAULT_LANGUAGE] || {};
+    let template = Object.prototype.hasOwnProperty.call(current, key) ? current[key] : fallback[key];
+    if (template === undefined) template = key;
+    if (vars) {
+      template = template.replace(/\{(\w+)\}/g, (match, name) =>
+        Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : match
+      );
+    }
+    return template;
+  }
+
+  function detectInitialLanguage() {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = I18N.normalizeLanguage(params.get('lang'));
+    if (fromUrl) return fromUrl;
+    try {
+      const saved = I18N.normalizeLanguage(localStorage.getItem('qnemu-lang'));
+      if (saved) return saved;
+    } catch (error) {
+      // Storage may be unavailable; fall through to browser detection.
+    }
+    const candidates =
+      navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language];
+    for (const candidate of candidates) {
+      const normalized = I18N.normalizeLanguage(candidate);
+      if (normalized) return normalized;
+    }
+    return DEFAULT_LANGUAGE;
   }
 
   function escapeHtml(value) {
@@ -122,7 +199,7 @@
   }
 
   function formatNumber(value) {
-    return Number(value || 0).toLocaleString('en-US');
+    return Number(value || 0).toLocaleString(getLanguage().locale || 'en-US');
   }
 
   function percent(part, total) {
@@ -135,7 +212,7 @@
     if (!Number.isFinite(value) || value <= 0) return '—';
     if (value % (1024 * 1024) === 0) return `${value / (1024 * 1024)} MiB`;
     if (value % 1024 === 0) return `${value / 1024} KiB`;
-    return `${value} bytes`;
+    return `${value} ${t('dialog.bytes')}`;
   }
 
   function snapshotLabel(datVersions) {
@@ -147,15 +224,71 @@
     return entries.map(([key, value]) => `${key} ${value}`).join(' · ');
   }
 
+  function languageName(code) {
+    const bcp47 = LANGUAGE_BCP47[code];
+    if (!bcp47) return code;
+    try {
+      if (typeof Intl.DisplayNames === 'function') {
+        const locale = getLanguage().locale || 'en-US';
+        const name = new Intl.DisplayNames([locale], { type: 'language' }).of(bcp47);
+        if (name && name.toLowerCase() !== bcp47) return name;
+      }
+    } catch (error) {
+      // Fall back to the built-in English names below.
+    }
+    return LANGUAGE_NAMES_FALLBACK[code] || code;
+  }
+
   function formatLanguages(entry) {
-    const names = (entry.languages || []).map((code) => LANGUAGE_NAMES[code] || code);
-    let text = names.length ? names.join(', ') : 'Unknown';
-    if (entry.languagesInferred) text += ' (inferred from region)';
+    const names = (entry.languages || []).map(languageName);
+    const separator = t('list.separator');
+    let text = names.length ? names.join(separator) : t('dialog.unknown');
+    if (entry.languagesInferred) text += t('dialog.inferredFromRegion');
     return text;
   }
 
+  function regionLabel(raw) {
+    if (!raw) return '—';
+    const separator = t('list.separator');
+    return raw
+      .split(/\s*,\s*/)
+      .map((token) => {
+        const key = `region.${token}`;
+        const label = t(key);
+        return label === key ? token : label;
+      })
+      .join(separator);
+  }
+
+  function mapperLabel(mapper) {
+    const key = MAPPER_LABEL_KEYS[mapper];
+    return key ? t(key) : mapper;
+  }
+
+  function featureLabel(feature) {
+    const key = FEATURE_KEYS[feature];
+    return key ? t(key) : feature;
+  }
+
   function statusLabel(status) {
+    const key = `status.${status}.label`;
+    const label = t(key);
+    if (label !== key) return label;
     return state.statusMeta.get(status)?.label || status;
+  }
+
+  function statusDescription(status) {
+    const key = `status.${status}.description`;
+    const description = t(key);
+    if (description !== key) return description;
+    return state.statusMeta.get(status)?.description || '';
+  }
+
+  function entryNote(entry) {
+    if (entry.statusSource === 'mapper' && entry.cartridge) {
+      return t('notes.unsupportedMapper', { mapper: mapperLabel(entry.cartridge.mapper) });
+    }
+    return entry.notes || '';
   }
 
   function buildSearchText(entry) {
@@ -240,6 +373,32 @@
     });
   }
 
+  function applyStaticTranslations() {
+    const language = getLanguage();
+    document.documentElement.lang = language.htmlLang || language.code;
+    document.title = t('meta.title');
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', t('meta.description'));
+
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      node.textContent = t(node.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((node) => {
+      node.innerHTML = t(node.dataset.i18nHtml);
+    });
+    document.querySelectorAll('[data-i18n-attr]').forEach((node) => {
+      node.dataset.i18nAttr.split(';').forEach((pair) => {
+        const separator = pair.indexOf(':');
+        if (separator <= 0) return;
+        const attribute = pair.slice(0, separator).trim();
+        const key = pair.slice(separator + 1).trim();
+        if (attribute && key) node.setAttribute(attribute, t(key));
+      });
+    });
+    el.languageSelect.value = state.lang;
+    applyThemeButton();
+  }
+
   function populateFilters() {
     const meta = state.meta;
     const counts = meta.counts;
@@ -247,23 +406,23 @@
     const entriesByMapper = mapperSupport.entriesByMapper || {};
 
     fillSelect(el.platformFilter, [
-      ['', 'All platforms'],
+      ['', t('filters.platform.all')],
       ['GB', 'Game Boy'],
       ['GBC', 'Game Boy Color'],
     ]);
 
     fillSelect(el.statusFilter, [
-      ['', 'All statuses'],
-      ...meta.statuses.map((status) => [status.id, status.label]),
+      ['', t('filters.status.all')],
+      ...meta.statuses.map((status) => [status.id, statusLabel(status.id)]),
     ]);
 
-    const mapperOptions = [['', 'All cartridges']];
+    const mapperOptions = [['', t('filters.mapper.all')]];
     for (const mapper of Object.keys(entriesByMapper)) {
-      mapperOptions.push([mapper, mapper]);
+      mapperOptions.push([mapper, mapperLabel(mapper)]);
     }
     const unknownCount = counts.mapperSources?.unknown || 0;
     if (unknownCount > 0) {
-      mapperOptions.push(['__unknown__', 'Unknown header']);
+      mapperOptions.push(['__unknown__', t('filters.mapper.unknown')]);
     }
     fillSelect(el.mapperFilter, mapperOptions);
 
@@ -272,11 +431,21 @@
       const region = entry.region || 'Unknown';
       regionCounts.set(region, (regionCounts.get(region) || 0) + 1);
     }
-    const regions = Array.from(regionCounts.keys()).sort((a, b) => collator.compare(a, b));
+    const regionCollator = new Intl.Collator(getLanguage().locale || 'en-US', {
+      sensitivity: 'base',
+    });
+    const regions = Array.from(regionCounts.keys()).sort((a, b) =>
+      regionCollator.compare(regionLabel(a), regionLabel(b))
+    );
     fillSelect(el.regionFilter, [
-      ['', 'All regions'],
-      ...regions.map((region) => [region, region]),
+      ['', t('filters.region.all')],
+      ...regions.map((region) => [region, regionLabel(region)]),
     ]);
+
+    el.platformFilter.value = state.platform;
+    el.statusFilter.value = state.status;
+    el.mapperFilter.value = state.mapper;
+    el.regionFilter.value = state.region;
   }
 
   function populateStaticContent() {
@@ -287,7 +456,10 @@
     el.heroGb.textContent = formatNumber(meta.platformCounts?.GB || 0);
     el.heroGbc.textContent = formatNumber(meta.platformCounts?.GBC || 0);
     el.heroSnapshot.textContent = snapshotLabel(meta.datVersions);
-    el.librarySource.textContent = `No-Intro ${snapshotLabel(meta.datVersions)} · ${formatNumber(meta.total)} official entries`;
+    el.librarySource.textContent = t('library.source.value', {
+      snapshot: snapshotLabel(meta.datVersions),
+      total: formatNumber(meta.total),
+    });
 
     const tested = counts.tested || 0;
     const playable = counts.status?.playable || 0;
@@ -303,16 +475,21 @@
     el.statTotalNote.textContent = `${formatNumber(meta.platformCounts?.GB || 0)} GB · ${formatNumber(meta.platformCounts?.GBC || 0)} GBC`;
     el.statTested.textContent = formatNumber(tested);
     el.statTestedNote.textContent = tested
-      ? `${percent(tested, meta.total)} of the official set`
-      : 'No play-tests recorded yet';
+      ? t('stats.tested.percent', { percent: percent(tested, meta.total) })
+      : t('stats.tested.none');
     el.statPlayable.textContent = formatNumber(playable);
     el.statPlayableNote.textContent = tested
-      ? `${percent(playable, meta.total)} of all official ROMs`
-      : 'Waiting for the first playable result';
+      ? t('stats.playable.percent', { percent: percent(playable, meta.total) })
+      : t('stats.playable.none');
     el.statIssues.textContent = formatNumber(knownIssues);
-    el.statIssuesNote.textContent = `${formatNumber(testsIssues)} play-test ${testsIssues === 1 ? 'issue' : 'issues'} · ${formatNumber(unsupported)} unsupported mapper${unsupported === 1 ? '' : 's'}`;
+    el.statIssuesNote.textContent = t('stats.issues.note', {
+      tests: formatNumber(testsIssues),
+      unsupported: formatNumber(unsupported),
+    });
     el.statUntested.textContent = formatNumber(untested);
-    el.statUntestedNote.textContent = `${percent(untested, meta.total)} awaiting a play-test`;
+    el.statUntestedNote.textContent = t('stats.untested.percent', {
+      percent: percent(untested, meta.total),
+    });
 
     el.metaDatVersions.textContent = `No-Intro ${snapshotLabel(meta.datVersions)}`;
     if (meta.sourceCommit) {
@@ -322,16 +499,16 @@
       el.metaSourceCommit.innerHTML = `<code>${escapeHtml(meta.sourceCommit.slice(0, 10))}</code>`;
     }
     el.metaGenerated.textContent = meta.generated ? meta.generated.slice(0, 10) : '—';
-    el.metaLicense.textContent = meta.sourceLicense || 'CC BY-SA 4.0';
-    if (meta.sourceLicenseUrl) el.metaLicense.href = meta.sourceLicenseUrl;
-    el.footerBuilt.textContent = meta.generated ? `Built ${meta.generated.slice(0, 10)}` : 'Compatibility data';
+    el.footerBuilt.textContent = meta.generated
+      ? t('footer.built', { date: meta.generated.slice(0, 10) })
+      : t('footer.compat');
 
     el.statusLegend.innerHTML = meta.statuses
       .map((status) => {
         const count = counts.status?.[status.id] || 0;
         return `<div class="legend-item">
-          <span class="status-badge status-${escapeHtml(status.id)}"><span class="status-dot"></span>${escapeHtml(status.label)}</span>
-          <p>${escapeHtml(status.description)}</p>
+          <span class="status-badge status-${escapeHtml(status.id)}"><span class="status-dot"></span>${escapeHtml(statusLabel(status.id))}</span>
+          <p>${escapeHtml(statusDescription(status.id))}</p>
           <span class="legend-count">${formatNumber(count)}</span>
         </div>`;
       })
@@ -341,14 +518,15 @@
     const mapperChips = [];
     for (const [mapper, count] of Object.entries(counts.mapperSupport?.entriesByMapper || {})) {
       const tone = supported.has(mapper) ? 'supported' : 'unsupported';
+      const label = mapperLabel(mapper);
       mapperChips.push(
-        `<button class="mapper-chip ${tone}" type="button" data-mapper="${escapeHtml(mapper)}" title="Filter the library by ${escapeHtml(mapper)}">${escapeHtml(mapper)} <span>${formatNumber(count)}</span></button>`
+        `<button class="mapper-chip ${tone}" type="button" data-mapper="${escapeHtml(mapper)}" title="${escapeHtml(t('chip.filterBy', { mapper: label }))}">${escapeHtml(label)} <span>${formatNumber(count)}</span></button>`
       );
     }
     const unknownCount = counts.mapperSources?.unknown || 0;
     if (unknownCount > 0) {
       mapperChips.push(
-        `<button class="mapper-chip unknown" type="button" data-mapper="__unknown__" title="Entries without a cartridge header in the snapshot">Unknown header <span>${formatNumber(unknownCount)}</span></button>`
+        `<button class="mapper-chip unknown" type="button" data-mapper="__unknown__" title="${escapeHtml(t('chip.unknownHeaderTitle'))}">${escapeHtml(t('mapper.unknownHeader'))} <span>${formatNumber(unknownCount)}</span></button>`
       );
     }
     el.mapperChips.innerHTML = mapperChips.join('');
@@ -380,6 +558,7 @@
   function syncUrl() {
     const url = new URL(window.location.href);
     const params = new URLSearchParams();
+    if (state.lang && state.lang !== DEFAULT_LANGUAGE) params.set('lang', state.lang);
     if (state.query) params.set('q', state.query);
     if (state.platform) params.set('platform', state.platform);
     if (state.status) params.set('status', state.status);
@@ -416,29 +595,34 @@
     if (cartridge) {
       const inferred =
         cartridge.source === 'inferred'
-          ? ' <span class="inferred-mark" title="Inferred from another release with the same title" aria-label="Inferred">≈</span>'
+          ? ` <span class="inferred-mark" title="${escapeHtml(t('entry.inferredTitle'))}" aria-label="${escapeHtml(t('entry.inferredAria'))}">≈</span>`
           : '';
       const features = (cartridge.features || []).filter(
         (feature) => feature.toLowerCase() !== cartridge.mapper.toLowerCase()
       );
       const featureHtml = features.length
-        ? `<div class="cart-features">${escapeHtml(features.join(' · '))}</div>`
+        ? `<div class="cart-features">${escapeHtml(features.map(featureLabel).join(' · '))}</div>`
         : '';
-      cartHtml = `<div class="cart-line"><span class="cart-mapper${cartridge.supported ? '' : ' cart-unsupported'}">${escapeHtml(cartridge.mapper)}</span>${inferred}</div>${featureHtml}`;
+      cartHtml = `<div class="cart-line"><span class="cart-mapper${cartridge.supported ? '' : ' cart-unsupported'}">${escapeHtml(mapperLabel(cartridge.mapper))}</span>${inferred}</div>${featureHtml}`;
     }
 
-    const subParts = [entry.publisher || entry.developer, entry.year || '', entry.region].filter(Boolean);
-    const note = entry.notes
-      ? `<div class="status-note" title="${escapeHtml(entry.notes)}">${escapeHtml(entry.notes)}</div>`
+    const subParts = [
+      entry.publisher || entry.developer,
+      entry.year || '',
+      regionLabel(entry.region),
+    ].filter(Boolean);
+    const noteText = entryNote(entry);
+    const note = noteText
+      ? `<div class="status-note" title="${escapeHtml(noteText)}">${escapeHtml(noteText)}</div>`
       : '';
-    const description = state.statusMeta.get(entry.status)?.description || '';
+    const description = statusDescription(entry.status);
     const platformClass = entry.platform === 'GBC' ? 'pill-gbc' : 'pill-gb';
     const mobileCart = cartridge
-      ? `<span>${escapeHtml(cartridge.mapper)}${cartridge.source === 'inferred' ? ' ≈' : ''}</span>`
+      ? `<span>${escapeHtml(mapperLabel(cartridge.mapper))}${cartridge.source === 'inferred' ? ' ≈' : ''}</span>`
       : '';
     return `<tr data-sha1="${escapeHtml(entry.sha1)}">
       <td class="col-game">
-        <button class="game-title-button" type="button" title="Open game details">${escapeHtml(entry.title)}</button>
+        <button class="game-title-button" type="button" title="${escapeHtml(t('table.openDetails'))}">${escapeHtml(entry.title)}</button>
         <div class="game-sub">${escapeHtml(subParts.join(' · '))}</div>
         <div class="mobile-meta"><span class="pill ${platformClass}">${escapeHtml(entry.platform)}</span>${mobileCart}</div>
       </td>
@@ -456,14 +640,14 @@
   function paginationHtml() {
     const page = state.page;
     const pages = state.pages;
-    const button = (target, symbol, label, disabled) =>
-      `<button class="page-btn" type="button" data-page="${target}" aria-label="${label}"${disabled ? ' disabled' : ''}>${symbol}</button>`;
+    const button = (target, symbol, labelKey, disabled) =>
+      `<button class="page-btn" type="button" data-page="${target}" aria-label="${escapeHtml(t(labelKey))}"${disabled ? ' disabled' : ''}>${symbol}</button>`;
     return [
-      button(1, '«', 'First page', page === 1),
-      button(page - 1, '‹', 'Previous page', page === 1),
-      `<span class="page-info">Page <strong>${page}</strong> of ${pages}</span>`,
-      button(page + 1, '›', 'Next page', page === pages),
-      button(pages, '»', 'Last page', page === pages),
+      button(1, '«', 'pagination.first', page === 1),
+      button(page - 1, '‹', 'pagination.prev', page === 1),
+      `<span class="page-info">${t('pagination.page', { page, pages })}</span>`,
+      button(page + 1, '›', 'pagination.next', page === pages),
+      button(pages, '»', 'pagination.last', page === pages),
     ].join('');
   }
 
@@ -485,15 +669,20 @@
       el.gamesBody.innerHTML = '';
       el.paginationTop.innerHTML = '';
       el.paginationBottom.innerHTML = '';
-      el.resultsSummary.textContent = `No games match these filters (${formatNumber(total)} official ROMs in total).`;
+      el.resultsSummary.textContent = t('results.empty', { total: formatNumber(total) });
       return;
     }
 
     el.gamesBody.innerHTML = slice.map(rowHtml).join('');
     const first = start + 1;
     const last = Math.min(start + PAGE_SIZE, matches);
-    const filteredNote = matches !== total ? ` (of ${formatNumber(total)} official ROMs)` : '';
-    el.resultsSummary.innerHTML = `Showing <strong>${formatNumber(first)}–${formatNumber(last)}</strong> of <strong>${formatNumber(matches)}</strong> matching games${filteredNote}`;
+    const key = matches !== total ? 'results.showingFiltered' : 'results.showing';
+    el.resultsSummary.innerHTML = t(key, {
+      first: formatNumber(first),
+      last: formatNumber(last),
+      count: formatNumber(matches),
+      total: formatNumber(total),
+    });
     const pagesHtml = pages > 1 ? paginationHtml() : '';
     el.paginationTop.innerHTML = pagesHtml;
     el.paginationBottom.innerHTML = pagesHtml;
@@ -547,6 +736,7 @@
   function openGame(sha1, options = {}) {
     const entry = state.entryBySha1.get(String(sha1).toUpperCase());
     if (!entry) return;
+    state.activeSha1 = entry.sha1;
     fillDialog(entry);
     if (!el.gameDialog.open) {
       if (typeof el.gameDialog.showModal === 'function') {
@@ -565,62 +755,64 @@
     return `<div class="hash-row">
       <span>${escapeHtml(label)}</span>
       <code class="hash-value">${escapeHtml(shown)}</code>
-      <button class="copy-btn" type="button" data-copy="${escapeHtml(shown)}">Copy</button>
+      <button class="copy-btn" type="button" data-copy="${escapeHtml(shown)}">${escapeHtml(t('dialog.copy'))}</button>
     </div>`;
   }
 
   function fillDialog(entry) {
-    const status = state.statusMeta.get(entry.status) || {
-      label: entry.status,
-      description: '',
-    };
     const cartridge = entry.cartridge;
     const platformClass = entry.platform === 'GBC' ? 'pill-gbc' : 'pill-gb';
+    const label = statusLabel(entry.status);
+    const description = statusDescription(entry.status);
     el.dialogBadges.innerHTML = `
       <span class="pill ${platformClass}">${escapeHtml(entry.platform)}</span>
-      <span class="status-badge status-${escapeHtml(entry.status)}"><span class="status-dot"></span>${escapeHtml(status.label)}</span>`;
-    el.dialogClose.setAttribute('aria-label', `Close details for ${entry.title}`);
+      <span class="status-badge status-${escapeHtml(entry.status)}"><span class="status-dot"></span>${escapeHtml(label)}</span>`;
+    el.dialogClose.setAttribute('aria-label', t('dialog.closeFor', { title: entry.title }));
 
     let cartSection;
     if (cartridge) {
       const features = cartridge.features
         .filter((feature) => feature.toLowerCase() !== cartridge.mapper.toLowerCase())
-        .map((feature) => `<span class="feature-chip">${escapeHtml(feature)}</span>`)
+        .map((feature) => `<span class="feature-chip">${escapeHtml(featureLabel(feature))}</span>`)
         .join('');
       const featuresHtml = features
         ? `<div class="feature-chips">${features}</div>`
-        : '<span class="detail-muted" style="margin:0">None</span>';
+        : `<span class="detail-muted" style="margin:0">${escapeHtml(t('dialog.hardwareNone'))}</span>`;
       const sourceText =
         cartridge.source === 'inferred'
-          ? 'Inferred from another release of the same title (header not matched directly).'
-          : 'Read from the cartridge header matched by SHA-1.';
+          ? t('dialog.cartSourceInferred')
+          : t('dialog.cartSourceRom');
+      const cgbKey = CGB_LABEL_KEYS[cartridge.cgb];
+      const cgbText = cgbKey ? t(cgbKey) : cartridge.cgb;
       cartSection = `<section class="detail-block">
-        <h3>Cartridge</h3>
+        <h3>${escapeHtml(t('dialog.cartridge'))}</h3>
         <p class="cart-headline">
-          <strong>${escapeHtml(cartridge.mapper)}</strong>
+          <strong>${escapeHtml(mapperLabel(cartridge.mapper))}</strong>
           <code>0x${cartridge.type.toString(16).toUpperCase().padStart(2, '0')}</code>
-          <span class="support-tag ${cartridge.supported ? 'supported' : 'unsupported'}">${cartridge.supported ? 'Implemented' : 'Not implemented'}</span>
+          <span class="support-tag ${cartridge.supported ? 'supported' : 'unsupported'}">${escapeHtml(t(cartridge.supported ? 'support.implemented' : 'support.unsupported'))}</span>
         </p>
         <p class="detail-muted">${escapeHtml(sourceText)}</p>
         <dl class="detail-list">
-          <dt>Hardware</dt><dd>${featuresHtml}</dd>
-          <dt>CGB mode</dt><dd>${escapeHtml(CGB_LABELS[cartridge.cgb] || cartridge.cgb)}</dd>
-          <dt>SGB flag</dt><dd>${cartridge.sgb ? 'SGB enhanced' : '—'}</dd>
+          <dt>${escapeHtml(t('dialog.hardware'))}</dt><dd>${featuresHtml}</dd>
+          <dt>${escapeHtml(t('dialog.cgbMode'))}</dt><dd>${escapeHtml(cgbText)}</dd>
+          <dt>${escapeHtml(t('dialog.sgbFlag'))}</dt><dd>${cartridge.sgb ? escapeHtml(t('dialog.sgbEnhanced')) : '—'}</dd>
         </dl>
       </section>`;
     } else {
       cartSection = `<section class="detail-block">
-        <h3>Cartridge</h3>
-        <p class="detail-muted" style="margin-top:0">The cartridge header for this release was not part of the local snapshot, so mapper details are unknown. The entry is still part of the official No-Intro list.</p>
+        <h3>${escapeHtml(t('dialog.cartridge'))}</h3>
+        <p class="detail-muted" style="margin-top:0">${escapeHtml(t('dialog.cartSourceUnknown'))}</p>
       </section>`;
     }
 
-    const noteHtml = entry.notes
-      ? `<div class="dialog-note"><strong>Notes</strong>${escapeHtml(entry.notes)}</div>`
+    const noteText = entryNote(entry);
+    const noteHtml = noteText
+      ? `<div class="dialog-note"><strong>${escapeHtml(t('dialog.notes'))}</strong>${escapeHtml(noteText)}</div>`
       : '';
-    const sourceLabel = STATUS_SOURCE_LABELS[entry.statusSource] || entry.statusSource || '—';
+    const sourceKey = STATUS_SOURCE_KEYS[entry.statusSource];
+    const sourceLabel = sourceKey ? t(sourceKey) : entry.statusSource || '—';
     const linkHtml = entry.link
-      ? `<p style="margin:10px 0 0"><a class="dialog-link" href="${escapeHtml(entry.link)}" target="_blank" rel="noopener noreferrer">Reference link ↗</a></p>`
+      ? `<p style="margin:10px 0 0"><a class="dialog-link" href="${escapeHtml(entry.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('dialog.referenceLink'))}</a></p>`
       : '';
     const yearText = entry.year ? String(entry.year) : '—';
     const sizeText = formatSize(entry.size);
@@ -631,34 +823,34 @@
       ${noteHtml}
       <div class="dialog-grid">
         <section class="detail-block">
-          <h3>Release</h3>
+          <h3>${escapeHtml(t('dialog.release'))}</h3>
           <dl class="detail-list">
-            <dt>Publisher</dt><dd>${escapeHtml(entry.publisher || '—')}</dd>
-            <dt>Developer</dt><dd>${escapeHtml(entry.developer || '—')}</dd>
-            <dt>Genre</dt><dd>${escapeHtml(entry.genre || '—')}</dd>
-            <dt>Released</dt><dd>${escapeHtml(yearText)}</dd>
-            <dt>Region</dt><dd>${escapeHtml(entry.region || '—')}</dd>
-            <dt>Languages</dt><dd>${escapeHtml(formatLanguages(entry))}</dd>
-            <dt>Serial</dt><dd>${escapeHtml(entry.serial || '—')}</dd>
-            <dt>ROM size</dt><dd>${escapeHtml(sizeText)} (${formatNumber(entry.size)} bytes)</dd>
+            <dt>${escapeHtml(t('dialog.publisher'))}</dt><dd>${escapeHtml(entry.publisher || '—')}</dd>
+            <dt>${escapeHtml(t('dialog.developer'))}</dt><dd>${escapeHtml(entry.developer || '—')}</dd>
+            <dt>${escapeHtml(t('dialog.genre'))}</dt><dd>${escapeHtml(entry.genre || '—')}</dd>
+            <dt>${escapeHtml(t('dialog.released'))}</dt><dd>${escapeHtml(yearText)}</dd>
+            <dt>${escapeHtml(t('dialog.region'))}</dt><dd>${escapeHtml(regionLabel(entry.region))}</dd>
+            <dt>${escapeHtml(t('dialog.languages'))}</dt><dd>${escapeHtml(formatLanguages(entry))}</dd>
+            <dt>${escapeHtml(t('dialog.serial'))}</dt><dd>${escapeHtml(entry.serial || '—')}</dd>
+            <dt>${escapeHtml(t('dialog.romSize'))}</dt><dd>${escapeHtml(sizeText)} (${formatNumber(entry.size)} ${escapeHtml(t('dialog.bytes'))})</dd>
           </dl>
         </section>
         ${cartSection}
         <section class="detail-block detail-wide">
-          <h3>Play-test record</h3>
+          <h3>${escapeHtml(t('dialog.playtest'))}</h3>
           <div class="status-line">
-            <span class="status-badge status-${escapeHtml(entry.status)}"><span class="status-dot"></span>${escapeHtml(status.label)}</span>
-            <span class="detail-muted">${escapeHtml(status.description || '')}</span>
+            <span class="status-badge status-${escapeHtml(entry.status)}"><span class="status-dot"></span>${escapeHtml(label)}</span>
+            <span class="detail-muted">${escapeHtml(description)}</span>
           </div>
           <dl class="detail-list">
-            <dt>Source</dt><dd>${escapeHtml(sourceLabel)}</dd>
-            <dt>Tested with</dt><dd>${escapeHtml(entry.testedWith || '—')}</dd>
-            <dt>Tested on</dt><dd>${escapeHtml(entry.testedOn || '—')}</dd>
+            <dt>${escapeHtml(t('dialog.source'))}</dt><dd>${escapeHtml(sourceLabel)}</dd>
+            <dt>${escapeHtml(t('dialog.testedWith'))}</dt><dd>${escapeHtml(entry.testedWith || '—')}</dd>
+            <dt>${escapeHtml(t('dialog.testedOn'))}</dt><dd>${escapeHtml(entry.testedOn || '—')}</dd>
           </dl>
           ${linkHtml}
         </section>
         <section class="detail-block detail-wide">
-          <h3>Identifiers</h3>
+          <h3>${escapeHtml(t('dialog.identifiers'))}</h3>
           <div class="hash-list">
             ${hashRow('SHA-1', entry.sha1)}
             ${hashRow('CRC32', entry.crc32)}
@@ -666,6 +858,17 @@
           </div>
         </section>
       </div>`;
+  }
+
+  function resetDialogState() {
+    state.activeSha1 = null;
+    document.body.classList.remove('modal-open');
+    if (window.location.hash.startsWith('#game=')) setUrlHash('');
+  }
+
+  function closeDialog() {
+    if (el.gameDialog.open) el.gameDialog.close();
+    resetDialogState();
   }
 
   function openFromHash() {
@@ -678,7 +881,7 @@
         return;
       }
     }
-    if (el.gameDialog && el.gameDialog.open) el.gameDialog.close();
+    if (el.gameDialog && el.gameDialog.open) closeDialog();
   }
 
   async function copyText(text) {
@@ -709,8 +912,36 @@
   function applyThemeButton() {
     const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     const next = current === 'dark' ? 'light' : 'dark';
-    el.themeToggle.setAttribute('aria-label', `Switch to ${next} theme`);
-    el.themeToggle.title = `Switch to ${next} theme`;
+    const text = t(next === 'dark' ? 'theme.switchDark' : 'theme.switchLight');
+    el.themeToggle.setAttribute('aria-label', text);
+    el.themeToggle.title = text;
+  }
+
+  function switchLanguage(code, options = {}) {
+    const normalized = I18N.normalizeLanguage(code);
+    if (!normalized) return;
+    state.lang = normalized;
+    if (options.persist !== false) {
+      try {
+        localStorage.setItem('qnemu-lang', normalized);
+      } catch (error) {
+        // Storage may be disabled; language still applies for this visit.
+      }
+    }
+    applyStaticTranslations();
+    if (state.meta) {
+      populateFilters();
+      populateStaticContent();
+      renderResults();
+      updateResetVisibility();
+      if (el.gameDialog.open && state.activeSha1) {
+        const entry = state.entryBySha1.get(state.activeSha1);
+        if (entry) fillDialog(entry);
+      }
+      syncUrl();
+    } else if (state.loadError) {
+      displayLoadError();
+    }
   }
 
   function bindEvents() {
@@ -723,6 +954,10 @@
         // Storage may be disabled; the theme still applies for this visit.
       }
       applyThemeButton();
+    });
+
+    el.languageSelect.addEventListener('change', () => {
+      switchLanguage(el.languageSelect.value);
     });
 
     el.filters.addEventListener('submit', (event) => {
@@ -789,41 +1024,49 @@
       scrollToLibrary();
     });
 
-    el.dialogClose.addEventListener('click', () => el.gameDialog.close());
+    el.dialogClose.addEventListener('click', closeDialog);
     el.gameDialog.addEventListener('click', (event) => {
-      if (event.target === el.gameDialog) el.gameDialog.close();
+      if (event.target === el.gameDialog) closeDialog();
     });
-    el.gameDialog.addEventListener('close', () => {
-      document.body.classList.remove('modal-open');
-      if (window.location.hash.startsWith('#game=')) setUrlHash('');
+    el.gameDialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeDialog();
     });
+    el.gameDialog.addEventListener('close', resetDialogState);
     el.dialogBody.addEventListener('click', async (event) => {
       const button = event.target.closest('button[data-copy]');
       if (!button) return;
       const text = button.getAttribute('data-copy') || '';
       const ok = await copyText(text);
-      button.textContent = ok ? 'Copied' : 'Copy failed';
+      button.textContent = ok ? t('dialog.copied') : t('dialog.copyFailed');
       window.clearTimeout(button._copyTimer);
       button._copyTimer = window.setTimeout(() => {
-        button.textContent = 'Copy';
+        button.textContent = t('dialog.copy');
       }, 1400);
     });
 
     window.addEventListener('hashchange', openFromHash);
   }
 
-  function showError(error) {
-    console.error(error);
+  function displayLoadError() {
+    const error = state.loadError || {};
     el.errorPanel.hidden = false;
     el.emptyPanel.hidden = true;
+    el.librarySource.textContent = t('results.unavailable');
     el.gamesTable.hidden = true;
     el.paginationTop.hidden = true;
     el.paginationBottom.hidden = true;
-    el.resultsSummary.textContent = 'Compatibility data unavailable.';
-    const message = error && error.message ? error.message : '';
+    el.resultsSummary.textContent = t('results.unavailable');
+    const message = error.message || '';
     el.errorMessage.textContent = message
-      ? `The data file could not be loaded (${message}).`
-      : 'The data file could not be loaded.';
+      ? t('error.loaded', { message })
+      : t('error.unknown');
+  }
+
+  function showError(error) {
+    console.error(error);
+    state.loadError = error instanceof Error ? error : new Error(String(error || ''));
+    displayLoadError();
   }
 
   async function loadData() {
@@ -838,6 +1081,7 @@
         throw new Error('missing status metadata');
       }
       state.meta = data.meta;
+      state.loadError = null;
       state.statusMeta = new Map(data.meta.statuses.map((status) => [status.id, status]));
       state.entries = data.entries.map((entry) => ({
         ...entry,
@@ -858,8 +1102,9 @@
 
   function init() {
     cacheElements();
+    state.lang = detectInitialLanguage();
     bindEvents();
-    applyThemeButton();
+    applyStaticTranslations();
     loadData();
   }
 
