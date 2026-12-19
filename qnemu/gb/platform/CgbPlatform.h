@@ -25,6 +25,7 @@ class CgbPpu;
 class DisplayInterface;
 class InputInterface;
 class SoundInterface;
+class SoundSourceInterface;
 
 /**
  * Game Boy Color (CGB) platform.
@@ -42,7 +43,8 @@ public:
         std::unique_ptr<SoundInterface> sound,
         std::shared_ptr<InputInterface> input,
         std::shared_ptr<GbSerialLink> serialLink,
-        std::shared_ptr<GbInfraredLink> infraredLink);
+        std::shared_ptr<GbInfraredLink> infraredLink,
+        std::shared_ptr<SoundSourceInterface> externalSound = nullptr);
     ~CgbPlatform() override;
 
     void reset(const GbCartridgeHeader& header) override;

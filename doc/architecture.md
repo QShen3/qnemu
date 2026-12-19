@@ -231,7 +231,7 @@ The MMU and memory blocks have their own tests in `tests/gb/mmu/` and
 | HuC1   | ✅ | ROM/RAM/battery; IR port not connected |
 | MMM01  | ✅ | menu header in the last 32 KiB; game-select masks; multiplex mode |
 | M161   | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across 0000-7FFF |
-| HuC3   | ✅ | ROM/RAM banking, RTC mailbox/register file, event time; speaker/IR not wired |
+| HuC3   | ✅ | ROM/RAM banking, RTC mailbox/register file, event time, on-cartridge speaker tones |
 | Camera / TAMA5 | ❌ | not implemented |
 
 MBC3's RTC protocol and persistence via a timestamped `.rtc` file are
@@ -243,7 +243,11 @@ IR), the 256-nybble RTC register file with its 7-bit mailbox command protocol,
 minute/day counters, atomic time copy/set with event-time adjustment and the
 two-step `$6E` tone trigger. Its RAM is persisted in `.sav` and the RTC
 register file and sub-minute seconds in a variable-length `.rtc` blob. The
-tone output and IR peer are not wired to host backends yet.
+four built-in tones play through `GbHuc3Speaker`, a shared per-T-cycle
+`SoundSourceInterface` mixed by `GbApu` (even while the APU is powered off);
+the RTC semaphore reports busy while a tone is playing. The exact MCU tone ROM
+is undocumented, so the built-in tone waveforms are approximated. The IR peer
+is not wired to a host backend yet.
 
 MBC6 models the MX29F008 flash command set (ID, status,
 128-byte page program, sector/chip erase, sector 0 protection and the hidden

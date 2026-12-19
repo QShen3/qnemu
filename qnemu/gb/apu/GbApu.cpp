@@ -11,6 +11,7 @@
 
 #include "qnemu/gb/apu/GbApu.h"
 #include "qnemu/gb/const.h"
+#include "qnemu/sound/SoundSourceInterface.h"
 
 namespace qnemu
 {
@@ -52,9 +53,11 @@ void GbApu::Biquad::reset()
 GbApu::GbApu(std::unique_ptr<SoundInterface> sound,
     std::array<std::unique_ptr<GbChannelInterface>, 4> channels,
     bool cgb,
-    uint32_t fadeInFrames) :
+    uint32_t fadeInFrames,
+    std::shared_ptr<SoundSourceInterface> externalSound) :
     sound(std::move(sound)),
     channels(std::move(channels)),
+    externalSound(std::move(externalSound)),
     cgb(cgb),
     fadeInFrames(fadeInFrames)
 {
@@ -236,15 +239,19 @@ void GbApu::divApuTick()
 
 void GbApu::step()
 {
-    if (!powered) {
+    if (powered) {
+        for (auto& channel : channels) {
+            channel->step();
+        }
+        mixAndAccumulate();
+    } else if (!externalSound
+        || (!externalSound->isPlaying() && externalAccum == 0.0)) {
         return;
     }
 
-    for (auto& channel : channels) {
-        channel->step();
+    if (externalSound) {
+        externalAccum += externalSound->sampleLevel();
     }
-
-    mixAndAccumulate();
 
     ++sampleCycles;
     sampleAccumulator += SampleRate;
@@ -306,6 +313,11 @@ void GbApu::emitSample()
         mixAccumLeft / static_cast<int64_t>(sampleCycles));
     const int32_t right = static_cast<int32_t>(
         mixAccumRight / static_cast<int64_t>(sampleCycles));
+    double external = 0;
+    if (externalSound) {
+        external = externalAccum / static_cast<double>(sampleCycles);
+        externalAccum = 0;
+    }
 
     mixAccumLeft = 0;
     mixAccumRight = 0;
@@ -333,6 +345,12 @@ void GbApu::emitSample()
         outputLeft *= gain;
         outputRight *= gain;
         --fadeInRemaining;
+    }
+
+    if (externalSound) {
+        const double level = external * ExternalSoundScale;
+        outputLeft += level;
+        outputRight += level;
     }
 
     constexpr double MaxMix = 4.0 * 15.0 * 8.0;  // 4 channels, ±15, volume 8
@@ -382,6 +400,7 @@ void GbApu::reset()
     dacsEnabled = false;
     capacitorLeft = 0;
     capacitorRight = 0;
+    externalAccum = 0;
     sampleCount = 0;
 
     if (sound) {

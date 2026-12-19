@@ -68,10 +68,13 @@ void writeNibbles(std::array<uint8_t, GbHuc3::registerCount>& registers,
 }  // namespace
 
 GbHuc3::GbHuc3(std::vector<std::array<uint8_t, RomBankSize>>&& romBanks,
-        std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type) :
+        std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type,
+        std::shared_ptr<GbHuc3Speaker> speakerState) :
     romBanks(std::move(romBanks)),
     ramBanks(std::move(ramBanks)),
-    type(type)
+    type(type),
+    speaker(speakerState ? std::move(speakerState)
+                         : std::make_shared<GbHuc3Speaker>())
 {
     GbHuc3::reset();
 }
@@ -108,9 +111,9 @@ uint8_t GbHuc3::read(uint16_t address) const
             return static_cast<uint8_t>(0x80 | (commandArgument_ & 0x70)
                 | (response_ & 0x0F));
         case modeRtcSemaphore:
-            // Ready semaphore: bit 0 set, D7 open bus high.  Commands
-            // execute synchronously so the MCU is always ready here.
-            return 0x81;
+            // Ready semaphore: bit 0 is clear while the MCU is busy
+            // playing a tone, D7 is open bus high.
+            return static_cast<uint8_t>(0x80 | (speaker->isPlaying() ? 0x00 : 0x01));
         case modeInfrared:
             // No IR peer is connected; same "no light" response as HuC1.
             return 0xC0;
@@ -181,6 +184,8 @@ void GbHuc3::write(uint16_t address, const uint8_t value)
 
 void GbHuc3::step()
 {
+    speaker->step();
+
     ++rtcCycleAccumulator_;
     if (rtcCycleAccumulator_ < CpuFrequency) {
         return;
@@ -197,6 +202,8 @@ void GbHuc3::step()
 
 void GbHuc3::reset()
 {
+    speaker->reset();
+
     mode_ = 0;
     romBankNumber_ = 1;
     ramBankNumber_ = 0;
@@ -431,6 +438,7 @@ void GbHuc3::handleToneCommand()
     if (registers_.at(registerToneEnable) == 1) {
         toneTriggered_ = true;
         toneSelection_ = static_cast<uint8_t>(registers_.at(registerToneSelect) & 0x03);
+        speaker->startTone(toneSelection_);
     }
 }
 

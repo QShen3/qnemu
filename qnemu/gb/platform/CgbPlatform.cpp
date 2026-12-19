@@ -38,7 +38,8 @@ CgbPlatform::CgbPlatform(std::shared_ptr<GbCartridgeInterface> cartridge,
         std::unique_ptr<SoundInterface> sound,
         std::shared_ptr<InputInterface> input,
         std::shared_ptr<GbSerialLink> serialLink,
-        std::shared_ptr<GbInfraredLink> infraredLink) :
+        std::shared_ptr<GbInfraredLink> infraredLink,
+        std::shared_ptr<SoundSourceInterface> externalSound) :
     cartridge_(std::move(cartridge)),
     display_(std::move(display)),
     input_(std::move(input))
@@ -50,7 +51,7 @@ CgbPlatform::CgbPlatform(std::shared_ptr<GbCartridgeInterface> cartridge,
         std::make_unique<GbChannel4>(),
     };
     auto apu = std::make_unique<GbApu>(std::move(sound), std::move(channels),
-        true, GbApu::DefaultFadeInFrames);
+        true, GbApu::DefaultFadeInFrames, std::move(externalSound));
 
     interruptHandler_ = std::make_shared<GbInterruptHandler>();
     auto workRam = std::make_unique<CgbWorkRam>();

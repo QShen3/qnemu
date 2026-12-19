@@ -7,8 +7,10 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <vector>
 
+#include "qnemu/gb/cartridge/mbc/GbHuc3Speaker.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcInterface.h"
 #include "qnemu/gb/const.h"
 
@@ -28,9 +30,9 @@ namespace qnemu
  * $10-$12) then the 12-bit day counter (3 nybbles at $13-$15).  Setting
  * the time requires $06 == 1 and $07 == 0 and clears $06; the event time
  * at $58-$5D is shifted by the same delta so its remaining duration is
- * preserved.  The speaker output and IR peer are not connected yet: the
- * tone trigger is latched for a future audio backend and IR reads report
- * "no light".
+ * preserved.  Triggering extended command $E twice plays the selected
+ * built-in tone through the on-cartridge speaker while the host semaphore
+ * reports busy; IR reads report "no light" (no peer backend).
  */
 class GbHuc3 : public GbMbcInterface
 {
@@ -52,7 +54,8 @@ public:
 
     GbHuc3() = delete;
     GbHuc3(std::vector<std::array<uint8_t, RomBankSize>>&& romBanks,
-        std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type);
+        std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type,
+        std::shared_ptr<GbHuc3Speaker> speaker = nullptr);
     ~GbHuc3() override = default;
 
     uint8_t read(uint16_t address) const override;
@@ -90,6 +93,7 @@ private:
     std::vector<std::array<uint8_t, RomBankSize>> romBanks;
     std::vector<std::array<uint8_t, RamBankSize>> ramBanks;
     uint8_t type;
+    std::shared_ptr<GbHuc3Speaker> speaker;
 
     uint8_t mode_ = 0;
     uint8_t romBankNumber_ = 1;

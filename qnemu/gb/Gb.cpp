@@ -11,6 +11,7 @@
 #include "qnemu/display/DisplayInterface.h"
 #include "qnemu/gb/Gb.h"
 #include "qnemu/gb/cartridge/GbCartridge.h"
+#include "qnemu/gb/cartridge/mbc/GbHuc3Speaker.h"
 #include "qnemu/gb/platform/GameBoyPlatform.h"
 #include "qnemu/gb/platform/PlatformFactory.h"
 #include "qnemu/input/InputInterface.h"
@@ -28,12 +29,13 @@ Gb::Gb(GbPlatform platformKind,
     display(std::move(displayInterface)),
     input(std::move(inputInterface)),
     accelerometer(std::make_shared<AccelerometerState>()),
-    mbcFactory(accelerometer)
+    huc3Speaker(std::make_shared<GbHuc3Speaker>()),
+    mbcFactory(accelerometer, huc3Speaker)
 {
     sound = soundInterface.get();
     cartridge = std::make_shared<GbCartridge>(mbcFactory);
     platform = createPlatform(platformKind, cartridge, display, std::move(soundInterface),
-        input, std::move(serialLink), std::move(infraredLink));
+        input, std::move(serialLink), std::move(infraredLink), huc3Speaker);
     if (input) {
         input->setAccelerometerCallback(
             [state = accelerometer](float x, float y) { state->set(x, y); });
@@ -84,6 +86,9 @@ void Gb::loadCartridge(const std::vector<uint8_t>& buffer,
 
 void Gb::finishCartridgeLoad(const std::string& saveIdentity)
 {
+    // Stop any cartridge tone left over from the previous ROM.
+    huc3Speaker->reset();
+
     // The platform owns its boot ROM and reset sequence.  CGB hardware starts
     // in CGB mode even for DMG-only cartridges; its boot ROM selects the
     // per-game compatibility palette and switches to DMG mode through KEY0.

@@ -86,6 +86,7 @@ private:
     std::shared_ptr<DisplayInterface> display;
     std::shared_ptr<InputInterface> input;
     std::shared_ptr<AccelerometerState> accelerometer;
+    std::shared_ptr<GbHuc3Speaker> huc3Speaker;
     const GbMbcFactory mbcFactory;
     std::unique_ptr<SaveManager> saveManager;
     std::string saveDirectory;

@@ -361,4 +361,29 @@ TEST(GbHuc3Test, ToneTriggerAndInfraredRegister)
     EXPECT_EQ(mbc.read(0xA000), 0xC0);
 }
 
+TEST(GbHuc3Test, SpeakerToneDrivesSemaphoreBusy)
+{
+    auto speaker = std::make_shared<qnemu::GbHuc3Speaker>();
+    qnemu::GbHuc3 mbc(makeRomBanks(4), RamBanks(1), 0xFE, speaker);
+
+    writeRegister(mbc, 0x26, 0);
+    writeRegister(mbc, 0x27, 1);
+    executeCommand(mbc, 0x6E);
+    executeCommand(mbc, 0x6E);
+
+    selectMode(mbc, qnemu::GbHuc3::modeRtcSemaphore);
+    EXPECT_EQ(mbc.read(0xA000) & 0x01, 0x00);
+    EXPECT_TRUE(speaker->isPlaying());
+
+    uint32_t cycles = 0;
+    const uint32_t maxCycles = 3U * qnemu::CpuFrequency;
+    while (speaker->isPlaying() && cycles < maxCycles) {
+        mbc.step();
+        ++cycles;
+    }
+    EXPECT_FALSE(speaker->isPlaying());
+    EXPECT_LT(cycles, maxCycles);
+    EXPECT_EQ(mbc.read(0xA000) & 0x01, 0x01);
+}
+
 }  // namespace qnemuTest

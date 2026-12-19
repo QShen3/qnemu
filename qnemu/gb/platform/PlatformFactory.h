@@ -18,6 +18,7 @@ class GbCartridgeInterface;
 class DisplayInterface;
 class InputInterface;
 class SoundInterface;
+class SoundSourceInterface;
 
 std::unique_ptr<GameBoyPlatform> createPlatform(GbPlatform platform,
     std::shared_ptr<GbCartridgeInterface> cartridge,
@@ -25,6 +26,7 @@ std::unique_ptr<GameBoyPlatform> createPlatform(GbPlatform platform,
     std::unique_ptr<SoundInterface> sound,
     std::shared_ptr<InputInterface> input,
     std::shared_ptr<GbSerialLink> serialLink,
-    std::shared_ptr<GbInfraredLink> infraredLink);
+    std::shared_ptr<GbInfraredLink> infraredLink,
+    std::shared_ptr<SoundSourceInterface> externalSound = nullptr);
 
 }  // namespace qnemu

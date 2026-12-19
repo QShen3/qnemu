@@ -16,6 +16,7 @@
 #include "qnemu/gb/apu/GbChannel2.h"
 #include "qnemu/gb/apu/GbChannel3.h"
 #include "qnemu/gb/apu/GbChannel4.h"
+#include "qnemu/gb/cartridge/mbc/GbHuc3Speaker.h"
 #include "tests/support/FakeSound.h"
 
 namespace qnemuTest
@@ -221,6 +222,67 @@ TEST_F(GbApuTest, FadeInSuppressesDacEnablePop)
         peak = std::max(peak, std::abs(static_cast<int>(fadeSound->frames[i].first)));
     }
     EXPECT_GT(peak, 1000);
+}
+
+TEST_F(GbApuTest, HuC3SpeakerMixesIntoOutput)
+{
+    auto sound = std::make_unique<FakeSound>();
+    auto* capture = sound.get();
+    auto speaker = std::make_shared<qnemu::GbHuc3Speaker>();
+    std::array<std::unique_ptr<qnemu::GbChannelInterface>, 4> channels {
+        std::make_unique<qnemu::GbChannel1>(),
+        std::make_unique<qnemu::GbChannel2>(),
+        std::make_unique<qnemu::GbChannel3>(),
+        std::make_unique<qnemu::GbChannel4>(),
+    };
+    auto localApu = std::make_unique<qnemu::GbApu>(
+        std::move(sound), std::move(channels), true, 0, speaker);
+
+    speaker->startTone(3);
+    for (uint32_t i = 0; i < 100000 && speaker->isPlaying(); ++i) {
+        speaker->step();
+        localApu->step();
+    }
+
+    ASSERT_GT(capture->frames.size(), 10U);
+    int peak = 0;
+    for (std::size_t i = 0; i < capture->frames.size(); ++i) {
+        const auto [left, right] = capture->frames[i];
+        EXPECT_EQ(left, right);
+        peak = std::max(peak, std::abs(static_cast<int>(left)));
+    }
+    EXPECT_GT(peak, 500);
+}
+
+TEST_F(GbApuTest, HuC3SpeakerMixesWhileApuPoweredOff)
+{
+    auto sound = std::make_unique<FakeSound>();
+    auto* capture = sound.get();
+    auto speaker = std::make_shared<qnemu::GbHuc3Speaker>();
+    std::array<std::unique_ptr<qnemu::GbChannelInterface>, 4> channels {
+        std::make_unique<qnemu::GbChannel1>(),
+        std::make_unique<qnemu::GbChannel2>(),
+        std::make_unique<qnemu::GbChannel3>(),
+        std::make_unique<qnemu::GbChannel4>(),
+    };
+    auto localApu = std::make_unique<qnemu::GbApu>(
+        std::move(sound), std::move(channels), true, 0, speaker);
+    localApu->write(0xFF26, 0x00);
+
+    speaker->startTone(1);
+    for (uint32_t i = 0; i < 100000 && speaker->isPlaying(); ++i) {
+        speaker->step();
+        localApu->step();
+    }
+
+    ASSERT_FALSE(capture->frames.empty());
+    int peak = 0;
+    for (std::size_t i = 0; i < capture->frames.size(); ++i) {
+        const auto [left, right] = capture->frames[i];
+        EXPECT_EQ(left, right);
+        peak = std::max(peak, std::abs(static_cast<int>(left)));
+    }
+    EXPECT_GT(peak, 500);
 }
 
 }  // namespace qnemuTest

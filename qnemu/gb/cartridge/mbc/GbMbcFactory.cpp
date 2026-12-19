@@ -134,7 +134,8 @@ std::unique_ptr<GbMbcInterface> GbMbcFactory::create(std::vector<std::array<uint
         mbc = std::make_unique<GbMbc7>(
             std::move(romBanks), std::move(ramBanks), type, accelerometer);
     } else if (type == 0xFE) {
-        mbc = std::make_unique<GbHuc3>(std::move(romBanks), std::move(ramBanks), type);
+        mbc = std::make_unique<GbHuc3>(
+            std::move(romBanks), std::move(ramBanks), type, huc3Speaker);
     } else if (type == 0xFF) {
         mbc = std::make_unique<GbHuc1>(std::move(romBanks), std::move(ramBanks), type);
     } else {

@@ -16,6 +16,8 @@
 namespace qnemu
 {
 
+class SoundSourceInterface;
+
 /**
  * Game Boy Audio Processing Unit.
  *
@@ -32,10 +34,13 @@ public:
     /// Fade-in used to suppress the DAC-enable click.  20 ms at 44.1 kHz.
     static constexpr uint32_t DefaultFadeInFrames = SampleRate / 50;
 
+    /// `externalSound` is an optional mono per-cycle source (for example the
+    /// HuC-3 cartridge speaker) mixed into the APU output after filtering.
     GbApu(std::unique_ptr<SoundInterface> sound,
         std::array<std::unique_ptr<GbChannelInterface>, 4> channels,
         bool cgb = true,
-        uint32_t fadeInFrames = 0);
+        uint32_t fadeInFrames = 0,
+        std::shared_ptr<SoundSourceInterface> externalSound = nullptr);
     ~GbApu() override = default;
 
     uint8_t read(uint16_t address) const override;
@@ -85,6 +90,7 @@ private:
 
     std::unique_ptr<SoundInterface> sound;
     std::array<std::unique_ptr<GbChannelInterface>, 4> channels;
+    std::shared_ptr<SoundSourceInterface> externalSound;
     bool cgb = true;
 
     uint8_t nr50 = 0x77;  // FF24 master volume
@@ -117,6 +123,11 @@ private:
     uint32_t fadeInFrames = 0;
     uint32_t fadeInRemaining = 0;
     bool hadDacs = false;
+
+    // External mono source (HuC-3 speaker) sampled per T-cycle and averaged
+    // over each output sample.  1.0 maps to 1/3 of full scale.
+    static constexpr double ExternalSoundScale = 160.0;
+    double externalAccum = 0;
 
     static constexpr std::size_t SampleBatchFrames = 512;
     std::array<int16_t, SampleBatchFrames * 2> sampleBuffer{};

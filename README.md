@@ -43,7 +43,7 @@ goal is to support more consoles and handhelds with the same host layer.
 | MMM01 | ✅ | multi-game compilations; menu header at end of ROM, game-select masks, multiplex mode |
 | M161 | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across the full ROM window |
 | HuC1 | ✅ | IR port not connected |
-| HuC3 | ✅ | ROM/RAM banking, RTC protocol/event time, tone + IR registers; speaker/IR not connected |
+| HuC3 | ✅ | ROM/RAM banking, RTC protocol/event time, on-cartridge speaker tones; IR not connected |
 | Camera, TAMA5 | ❌ | not implemented |
 
 ## Build
@@ -115,8 +115,9 @@ shared between them.
 
 ## Known limitations
 
-- Camera and TAMA5 cartridges are not implemented.  HuC3's speaker and IR
-  peer are not wired to host audio/IR backends yet.
+- Camera and TAMA5 cartridges are not implemented.  HuC3's on-cartridge
+  speaker plays the four built-in tones mixed into the APU output; its IR
+  peer is not wired to a host IR backend yet.
 - The Mobile Adapter GB serial device / HTTP server is not emulated, so
   Net de Get's download path remains unavailable even though downloaded flash
   contents now persist in its `.sav` file.
