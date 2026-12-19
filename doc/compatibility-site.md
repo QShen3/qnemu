@@ -1,0 +1,154 @@
+# Compatibility tracker (GitHub Pages)
+
+The compatibility tracker records how well QNEmu runs every official Game Boy
+and Game Boy Color release. It is a static site generated from the built-in
+No-Intro snapshot plus play-test records and cartridge-header metadata.
+
+- Live site: <https://blog.qshen.cc/qnemu/> (`qshen3.github.io/qnemu/`
+  redirects there through the user site's custom domain)
+- Recording results: [`compat/README.md`](../compat/README.md)
+
+## What the page shows
+
+- All **3,149 official entries** from the pinned No-Intro snapshot
+  (`qnemu/data/romdb.json`, DAT 2026.10.07: 1,664 GB and 1,485 GBC).
+  Non-official statuses (prototype, aftermarket, unlicensed, pirate, homebrew,
+  demo) are excluded.
+- Per-game publisher, developer, genre, year, region, languages, serial, ROM
+  size, CRC32, MD5 and SHA-1 from the database.
+- Cartridge mapper, hardware features (RAM, Battery, RTC, Tilt, EEPROM, Flash,
+  Camera), CGB mode and SGB flag, read from real cartridge headers.
+- A playability status, optional notes, the QNEmu version/commit tested and the
+  test date.
+- Search, platform / status / cartridge / region filters, sorting, pagination,
+  shareable URLs (`?q=`, `?platform=`, `?status=`, `?mapper=`, `?region=`,
+  `?sort=`, `?page=`) and per-game deep links (`#game=<sha1>`).
+
+## Files
+
+| Path | Purpose |
+| ---- | ------- |
+| `site/` | Static templates: `index.html`, `app.js`, `style.css`, `favicon.svg` |
+| `compat/playability.json` | Hand-authored play-test records keyed by SHA-1 |
+| `compat/cartridge-types.json` | Generated cartridge-header snapshot (metadata only) |
+| `compat/README.md` | Workflow for recording playability results |
+| `tools/compat_common.py` | Shared validation, loaders and atomic JSON writers |
+| `tools/compat.py` | CLI to find entries and add/update/remove records |
+| `tools/scan_cartridge_headers.py` | Reads ROM headers from a local set and writes `cartridge-types.json` |
+| `tools/build_compat_site.py` | Merges everything, copies `site/` and writes `_site/` |
+| `.github/workflows/pages.yml` | Builds and deploys `_site/` to GitHub Pages on `main` |
+| `_site/` | Generated output (ignored by git) |
+
+## Build pipeline
+
+`python3 tools/build_compat_site.py --output _site`:
+
+1. Loads `qnemu/data/romdb.json` and keeps entries whose `status` is
+   `official`.
+2. Loads and validates `compat/playability.json`. Every record must reference
+   an official SHA-1; unknown fields, invalid statuses/dates/links and
+   non-official entries fail the build. `unsupported` cannot be authored
+   manually.
+3. Loads `compat/cartridge-types.json` and attaches headers matching by SHA-1.
+   For an official entry without a header, if **all** matched releases with the
+   same platform and No-Intro title share one cartridge signature (type, mapper,
+   support, features, CGB, SGB), that value is cloned and marked `inferred`.
+   Conflicting groups and titles with no matched release stay `null` (unknown).
+4. Resolves each entry's status with this priority:
+   1. a manual record in `playability.json` (including `untested` with notes);
+   2. an unsupported cartridge mapper (`supported: false`) becomes
+      `unsupported` with a derived note;
+   3. otherwise `untested`.
+5. Copies `site/` to `_site/`, writes compact `_site/data/qnemu-compat.json`
+   plus `.nojekyll`, and prints coverage counts.
+
+The current snapshot has 2,453 exact header matches, 553 inferred headers and
+143 entries whose mapper is unknown. Camera (`0xFC`, 3 entries) and TAMA5
+(`0xFD`, 1 entry) are the only unsupported cartridge types among official
+releases; they are automatically marked `unsupported`.
+
+### Statuses
+
+| Status | Source | Meaning |
+| ------ | ------ | ------- |
+| `playable` | Manual | Boots and plays through normally |
+| `minor-issues` | Manual | Playable with minor glitches or missing optional features |
+| `major-issues` | Manual | Boots, but significant parts are broken or missing |
+| `unplayable` | Manual | Does not boot or cannot be used |
+| `untested` | Manual or default | No play-test recorded yet |
+| `unsupported` | Derived from mapper | Cartridge hardware is not implemented |
+
+## Cartridge header snapshot
+
+`python3 tools/scan_cartridge_headers.py <ROM directories...>` walks a local
+ROM collection read-only. It accepts single-ROM `.zip` archives and loose
+`.gb` / `.gbc` / `.sgb` files, hashes each ROM, keeps only SHA-1 matches
+against official No-Intro entries, and stores header facts:
+
+- mapper classification mirroring `GbMbcFactory` (including the MBC1M and
+  M161 heuristics, MBC30 detection, MMM01, HuC1/HuC3, MBC6, MBC7, Camera and
+  TAMA5);
+- feature tags derived from the type byte (for example MBC3+RTC, MBC7 Tilt +
+  EEPROM, MBC6 Flash);
+- CGB mode from `0x143` (`0x80` dual-mode, `0xC0` CGB-only, otherwise DMG) and
+  SGB flag from `0x146 == 0x03`.
+
+ROM contents, file paths and header titles from the ROMs are never written to
+the snapshot. A curated local set that filtered duplicate regions covers the
+majority of entries directly; inference fills some gaps and leaves the rest
+unknown rather than guessing.
+
+## Local preview
+
+```bash
+python3 tools/build_compat_site.py --output _site
+python3 -m http.server --directory _site 8000
+# open http://127.0.0.1:8000/
+```
+
+The page fetches `./data/qnemu-compat.json`, so it needs HTTP(S); opening
+`_site/index.html` directly from disk shows an error panel with the same hint.
+
+## GitHub Pages deployment
+
+- Repository settings: **Pages → Build and deployment → Source: GitHub
+  Actions**.
+- `.github/workflows/pages.yml` runs on pushes to `main` touching `site/`,
+  `compat/`, `qnemu/data/romdb.json`, the build scripts or the workflow itself,
+  and on `workflow_dispatch`. It validates the Python tools, runs the site
+  build, uploads `_site/` with `actions/upload-pages-artifact` and deploys with
+  `actions/deploy-pages`.
+- Concurrency group `pages` with `cancel-in-progress: false` avoids cancelling
+  a deployment in flight.
+- Site URL: <https://blog.qshen.cc/qnemu/>. Because the user site
+  (`QShen3/qshen3.github.io`) has the custom domain `blog.qshen.cc`,
+  `https://qshen3.github.io/qnemu/` redirects to the same path on that
+  domain.
+
+## Updating the No-Intro snapshot
+
+1. Refresh `qnemu/data/romdb.json` with `tools/build_rom_database.py` (see
+   [`rom-database.md`](rom-database.md)).
+2. Run `python3 tools/build_compat_site.py --output _site` locally. Entries
+   removed or renamed in the snapshot make existing SHA-1 records fail with an
+   explicit message; fix those records before committing.
+3. If new official entries appear, optionally extend the local ROM set and
+   rerun `tools/scan_cartridge_headers.py`.
+4. Commit and push; the Pages workflow rebuilds and redeploys.
+
+## Generated data schema
+
+`_site/data/qnemu-compat.json`:
+
+- `meta`: build timestamp, No-Intro source/version/license fields, status
+  metadata, counts, mapper support summary.
+- `entries[]`: one object per official ROM with `sha1`, `name`, `title`,
+  `platform`, `region`, `languages`, `languagesInferred`, `developer`,
+  `publisher`, `genre`, `year`, `serial`, `size`, `crc32`, `md5`, `cartridge`
+  (`type`, `mapper`, `supported`, `features`, `cgb`, `sgb`, `source`:
+  `rom` / `inferred`, or `null`), `status`, `statusSource`
+  (`record` / `mapper` / `default`), `notes`, `testedWith`, `testedOn` and
+  `link`.
+
+The data is derived from libretro-database / No-Intro (CC BY-SA 4.0) and
+shows the required credit in the page footer and About section.

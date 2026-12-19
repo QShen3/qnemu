@@ -1,12 +1,15 @@
 # QNEmu
 
 [![CI](https://github.com/QShen3/qnemu/actions/workflows/ci.yml/badge.svg)](https://github.com/QShen3/qnemu/actions/workflows/ci.yml)
+[![Pages](https://github.com/QShen3/qnemu/actions/workflows/pages.yml/badge.svg)](https://github.com/QShen3/qnemu/actions/workflows/pages.yml)
 
 QNEmu is a Nintendo Game Boy / Game Boy Color emulator written in C++20.
 It is also a study project for computer architecture and software design: the
 code is split into small, testable hardware blocks, with host-facing display,
 sound and save services kept outside the console implementation. The long-term
 goal is to support more consoles and handhelds with the same host layer.
+Per-game compatibility against the official No-Intro set is tracked at
+<https://blog.qshen.cc/qnemu/>.
 
 ![QNEmu running a game](doc/play.png)
 
@@ -93,6 +96,7 @@ management.
 | [`doc/boot-roms.md`](doc/boot-roms.md) | Shipped boot ROMs, licensing and startup behaviour |
 | [`doc/serial-link.md`](doc/serial-link.md) | Link cable, DMG-07 four-player adapter, infrared |
 | [`doc/rom-database.md`](doc/rom-database.md) | No-Intro snapshot sources, status rules, regeneration |
+| [`doc/compatibility-site.md`](doc/compatibility-site.md) | GitHub Pages compatibility tracker, data pipeline, deployment |
 
 ## Project structure
 

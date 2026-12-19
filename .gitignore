@@ -23,3 +23,10 @@ third_party/sgb-boot/src/*.o
 
 # User-supplied boot ROM dumps (never commit these)
 local-bootroms/
+
+# GitHub Pages build output
+_site/
+
+# Python tooling
+__pycache__/
+*.pyc

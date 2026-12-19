@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sha1": "819EFDE3EBD0F52B080A8307979803914D029035",
+      "status": "untested",
+      "notes": "Mobile Adapter GB is not emulated, so the download path is unavailable."
+    }
+  ]
+}
