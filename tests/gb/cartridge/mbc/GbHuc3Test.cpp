@@ -5,12 +5,14 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <utility>
 #include <vector>
 
 #include <gtest/gtest.h>
 
 #include "qnemu/gb/cartridge/mbc/GbHuc3.h"
+#include "qnemu/gb/infrared/GbLocalInfraredLink.h"
 #include "qnemu/gb/const.h"
 
 namespace qnemuTest
@@ -384,6 +386,37 @@ TEST(GbHuc3Test, SpeakerToneDrivesSemaphoreBusy)
     EXPECT_FALSE(speaker->isPlaying());
     EXPECT_LT(cycles, maxCycles);
     EXPECT_EQ(mbc.read(0xA000) & 0x01, 0x01);
+}
+
+TEST(GbHuc3Test, InfraredLinkSeesPeerLed)
+{
+    const auto [firstLink, secondLink] = qnemu::createLocalInfraredLinkPair();
+    qnemu::GbHuc3 first(makeRomBanks(4), RamBanks(1), 0xFE, nullptr, firstLink);
+    qnemu::GbHuc3 second(makeRomBanks(4), RamBanks(1), 0xFE, nullptr, secondLink);
+
+    selectMode(first, qnemu::GbHuc3::modeInfrared);
+    selectMode(second, qnemu::GbHuc3::modeInfrared);
+    EXPECT_EQ(second.read(0xA000), 0xC0);
+    EXPECT_EQ(second.read(0xBFFF), 0xC0);
+
+    first.write(0xA000, 0x01);
+    EXPECT_EQ(second.read(0xA000), 0xC1);
+    EXPECT_EQ(second.read(0xBFFF), 0xC1);
+    EXPECT_EQ(first.read(0xA000), 0xC0);
+
+    first.write(0xA000, 0x00);
+    EXPECT_EQ(second.read(0xA000), 0xC0);
+
+    first.write(0xA000, 0x01);
+    EXPECT_EQ(second.read(0xA000), 0xC1);
+    selectMode(first, qnemu::GbHuc3::modeRamReadWrite);
+    EXPECT_EQ(second.read(0xA000), 0xC0);
+
+    selectMode(first, qnemu::GbHuc3::modeInfrared);
+    first.write(0xA000, 0x01);
+    EXPECT_EQ(second.read(0xA000), 0xC1);
+    first.reset();
+    EXPECT_EQ(second.read(0xA000), 0xC0);
 }
 
 }  // namespace qnemuTest

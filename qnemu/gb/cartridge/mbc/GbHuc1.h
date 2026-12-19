@@ -7,10 +7,12 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <vector>
 
 #include "qnemu/gb/cartridge/mbc/GbMbcInterface.h"
 #include "qnemu/gb/const.h"
+#include "qnemu/gb/infrared/GbInfraredLink.h"
 
 namespace qnemu
 {
@@ -19,9 +21,9 @@ namespace qnemu
  * HuC1: Hudson Soft's ROM/RAM banking mapper with an infrared port.
  *
  * RAM is always enabled in RAM mode; the 0000-1FFF register only switches
- * A000-BFFF between cartridge RAM and the IR register.  The IR hardware is
- * not connected to another Game Boy, so reads return "no light" (0xC0) and
- * writes only update the local output latch.
+ * A000-BFFF between cartridge RAM and the IR register.  In IR mode, bit 0 of
+ * the register drives the local LED and reads report $C1 when the peer's LED
+ * is lit or $C0 when no light is seen.
  */
 class GbHuc1 : public GbMbcInterface
 {
@@ -34,8 +36,9 @@ public:
 
     GbHuc1() = delete;
     GbHuc1(std::vector<std::array<uint8_t, RomBankSize>>&& romBanks,
-        std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type);
-    ~GbHuc1() override = default;
+        std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type,
+        std::shared_ptr<GbInfraredLink> infraredLink = nullptr);
+    ~GbHuc1() override;
 
     uint8_t read(uint16_t address) const override;
     void write(uint16_t address, const uint8_t value) override;
@@ -50,6 +53,7 @@ private:
     std::vector<std::array<uint8_t, RomBankSize>> romBanks;
     std::vector<std::array<uint8_t, RamBankSize>> ramBanks;
     uint8_t type;
+    std::shared_ptr<GbInfraredLink> infraredLink;
 
     bool irMode = false;
     uint8_t irOutput = 0;

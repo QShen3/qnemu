@@ -157,7 +157,7 @@ Dialog {
         Label {
             Layout.fillWidth: true
             text: dialog.infrared
-                ? qsTr("Choose the save each player uses. Infrared link needs two Game Boy Color games; keep both screens close.")
+                ? qsTr("Choose the save each player uses. Infrared link needs two CGB-capable or HuC1/HuC3 games; keep both screens close.")
                 : qsTr("Choose the save each player uses. “Game save” is the file used in single-player, so progress carries over. Use a “Link save” when several players share the same ROM.")
             color: dialog.textColor
             font.pixelSize: 11
@@ -228,7 +228,7 @@ Dialog {
             Layout.fillWidth: true
             Layout.topMargin: 2
             text: dialog.infrared
-                ? qsTr("Infrared uses the Game Boy Color IR port; both games must be CGB-capable.")
+                ? qsTr("Infrared uses the Game Boy Color IR port or HuC1/HuC3 cartridge IR hardware; both games must support IR.")
                 : qsTr("Four-player games use the DMG-07 adapter protocol; two-player games use a direct link cable.")
             color: dialog.faintColor
             font.pixelSize: 10

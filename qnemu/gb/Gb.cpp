@@ -30,7 +30,7 @@ Gb::Gb(GbPlatform platformKind,
     input(std::move(inputInterface)),
     accelerometer(std::make_shared<AccelerometerState>()),
     huc3Speaker(std::make_shared<GbHuc3Speaker>()),
-    mbcFactory(accelerometer, huc3Speaker)
+    mbcFactory(accelerometer, huc3Speaker, infraredLink)
 {
     sound = soundInterface.get();
     cartridge = std::make_shared<GbCartridge>(mbcFactory);

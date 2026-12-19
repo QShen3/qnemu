@@ -285,7 +285,8 @@ deliberately not registered and fail when run directly:
 
 - Camera and TAMA5 are not implemented (see the README's cartridge table).
   HuC3 is implemented at the mapper/RTC/speaker level (built-in tone waveforms
-  are approximated); its IR peer is not wired to a host backend yet.
+  are approximated). HuC1/HuC3 cartridge IR is wired to the local IR link for
+  two-game play; external IR devices are not emulated.
 - The Mobile Adapter GB serial device / HTTP server is not emulated. MBC6
   SRAM and main flash persistence are implemented; the hidden service region
   and sector-0 protection bit are not part of the standard save layout.

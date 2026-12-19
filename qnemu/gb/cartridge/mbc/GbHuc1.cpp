@@ -12,12 +12,22 @@ namespace qnemu
 {
 
 GbHuc1::GbHuc1(std::vector<std::array<uint8_t, RomBankSize>>&& romBanks,
-        std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type) :
+        std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type,
+        std::shared_ptr<GbInfraredLink> infraredLink) :
     romBanks(std::move(romBanks)),
     ramBanks(std::move(ramBanks)),
-    type(type)
+    type(type),
+    infraredLink(std::move(infraredLink))
 {
     GbHuc1::reset();
+}
+
+GbHuc1::~GbHuc1()
+{
+    if (infraredLink) {
+        infraredLink->setLed(false);
+        infraredLink->reset();
+    }
 }
 
 uint8_t GbHuc1::read(uint16_t address) const
@@ -33,9 +43,8 @@ uint8_t GbHuc1::read(uint16_t address) const
 
     if (address >= externalRamStart && address <= externalRamEnd) {
         if (irMode) {
-            // No IR peer is connected.  C0 means "no light seen"; the local
-            // output latch is kept for a future IR backend.
-            return 0xC0;
+            const bool lightSeen = infraredLink && infraredLink->peerLed();
+            return static_cast<uint8_t>(0xC0 | (lightSeen ? 0x01 : 0x00));
         }
         if (ramBanks.empty()) {
             return 0xFF;
@@ -54,6 +63,9 @@ void GbHuc1::write(uint16_t address, const uint8_t value)
         irMode = (value & 0x0F) == 0x0E;
         if (!irMode) {
             irOutput = 0;
+            if (infraredLink) {
+                infraredLink->setLed(false);
+            }
         }
         return;
     }
@@ -73,6 +85,9 @@ void GbHuc1::write(uint16_t address, const uint8_t value)
     if (address >= externalRamStart && address <= externalRamEnd) {
         if (irMode) {
             irOutput = static_cast<uint8_t>(value & 0x01);
+            if (infraredLink) {
+                infraredLink->setLed(irOutput != 0);
+            }
             return;
         }
         if (ramBanks.empty()) {
@@ -92,6 +107,10 @@ void GbHuc1::reset()
     irOutput = 0;
     romBankNumber = 0;
     ramBankNumber = 0;
+    if (infraredLink) {
+        infraredLink->setLed(false);
+        infraredLink->reset();
+    }
 }
 
 bool GbHuc1::hasBattery() const

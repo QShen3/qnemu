@@ -69,14 +69,24 @@ void writeNibbles(std::array<uint8_t, GbHuc3::registerCount>& registers,
 
 GbHuc3::GbHuc3(std::vector<std::array<uint8_t, RomBankSize>>&& romBanks,
         std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type,
-        std::shared_ptr<GbHuc3Speaker> speakerState) :
+        std::shared_ptr<GbHuc3Speaker> speakerState,
+        std::shared_ptr<GbInfraredLink> infraredLink) :
     romBanks(std::move(romBanks)),
     ramBanks(std::move(ramBanks)),
     type(type),
     speaker(speakerState ? std::move(speakerState)
-                         : std::make_shared<GbHuc3Speaker>())
+                         : std::make_shared<GbHuc3Speaker>()),
+    infraredLink_(std::move(infraredLink))
 {
     GbHuc3::reset();
+}
+
+GbHuc3::~GbHuc3()
+{
+    if (infraredLink_) {
+        infraredLink_->setLed(false);
+        infraredLink_->reset();
+    }
 }
 
 uint8_t GbHuc3::read(uint16_t address) const
@@ -114,9 +124,10 @@ uint8_t GbHuc3::read(uint16_t address) const
             // Ready semaphore: bit 0 is clear while the MCU is busy
             // playing a tone, D7 is open bus high.
             return static_cast<uint8_t>(0x80 | (speaker->isPlaying() ? 0x00 : 0x01));
-        case modeInfrared:
-            // No IR peer is connected; same "no light" response as HuC1.
-            return 0xC0;
+        case modeInfrared: {
+            const bool lightSeen = infraredLink_ && infraredLink_->peerLed();
+            return static_cast<uint8_t>(0xC0 | (lightSeen ? 0x01 : 0x00));
+        }
         default:
             return 0xFF;
         }
@@ -129,7 +140,14 @@ uint8_t GbHuc3::read(uint16_t address) const
 void GbHuc3::write(uint16_t address, const uint8_t value)
 {
     if (address < romBankNumberAddress) {
-        mode_ = static_cast<uint8_t>(value & 0x0F);
+        const uint8_t nextMode = static_cast<uint8_t>(value & 0x0F);
+        if (mode_ == modeInfrared && nextMode != modeInfrared) {
+            irOutput_ = 0;
+            if (infraredLink_) {
+                infraredLink_->setLed(false);
+            }
+        }
+        mode_ = nextMode;
         return;
     }
     if (address < ramBankNumberAddress) {
@@ -173,6 +191,9 @@ void GbHuc3::write(uint16_t address, const uint8_t value)
             return;
         case modeInfrared:
             irOutput_ = static_cast<uint8_t>(value & 0x01);
+            if (infraredLink_) {
+                infraredLink_->setLed(irOutput_ != 0);
+            }
             return;
         default:
             return;
@@ -219,6 +240,11 @@ void GbHuc3::reset()
     toneArmed_ = false;
     toneTriggered_ = false;
     toneSelection_ = 0;
+
+    if (infraredLink_) {
+        infraredLink_->setLed(false);
+        infraredLink_->reset();
+    }
 }
 
 bool GbHuc3::hasBattery() const

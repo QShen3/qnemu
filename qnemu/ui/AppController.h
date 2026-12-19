@@ -142,6 +142,7 @@ private:
         QString displayName;
         bool cgbOnly = false;
         bool cgbCapable = false;
+        bool cartridgeInfrared = false;
     };
 
     void setWindowTitle(const QString& newTitle);

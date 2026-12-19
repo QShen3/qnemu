@@ -36,6 +36,7 @@
 #include "qnemu/gb/cartridge/mbc/GbMbcFactory.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcFactoryInterface.h"
 #include "qnemu/gb/const.h"
+#include "qnemu/gb/infrared/GbLocalInfraredLink.h"
 
 namespace qnemuTest
 {
@@ -186,6 +187,24 @@ TEST_F(GbMbcFactoryTest, CreateMbcWithInvalidType)
             throw;
         }
     }, std::runtime_error);
+}
+
+TEST_F(GbMbcFactoryTest, PassesInfraredLinkToHucCartridges)
+{
+    const auto [firstLink, secondLink] = qnemu::createLocalInfraredLinkPair();
+    const qnemu::GbMbcFactory firstFactory(nullptr, nullptr, firstLink);
+    const qnemu::GbMbcFactory secondFactory(nullptr, nullptr, secondLink);
+
+    auto sender = firstFactory.create({}, {}, 0xFF);
+    auto receiver = secondFactory.create({}, {}, 0xFE);
+    sender->write(0x0000, 0x0E);
+    receiver->write(0x0000, 0x0E);
+    EXPECT_EQ(receiver->read(0xA000), 0xC0);
+
+    sender->write(0xA000, 0x01);
+    EXPECT_EQ(receiver->read(0xA000), 0xC1);
+    sender->write(0xA000, 0x00);
+    EXPECT_EQ(receiver->read(0xA000), 0xC0);
 }
 
 }  // namespace qnemuTest

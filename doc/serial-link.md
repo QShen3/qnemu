@@ -1,9 +1,10 @@
 # Serial link
 
 QNEmu implements the Game Boy serial port (`FF01` SB / `FF02` SC), a
-two-player link cable, a four-player DMG-07 adapter and the Game Boy Color
-infrared port (`FF56` RP).  This is the foundation for local multiplayer; a
-socket transport for network play can be added behind the same interface.
+two-player link cable, a four-player DMG-07 adapter and infrared link
+(the Game Boy Color `FF56` port and HuC1/HuC3 cartridge IR).  This is the
+foundation for local multiplayer; a socket transport for network play can be
+added behind the same interface.
 
 ## Registers and timing
 
@@ -79,8 +80,30 @@ continuous light, matching the Pan Docs signal-fade behaviour.  The IR register
 is only routed in native CGB mode; DMG compatibility mode reads `0xFF`.
 
 The UI offers **Link cable** or **Infrared** in the library's Link banner.
-Infrared forces two players and launches both ROMs on the CGB platform; a
-DMG-only ROM is rejected.  `--rom A --ir-rom B` starts the same mode directly.
+Infrared forces two players.  CGB-capable games use the console `FF56` port and
+are launched on the CGB platform; a DMG-only ROM without cartridge IR is
+rejected.  HuC1 and HuC3 cartridges use their on-cartridge IR hardware, so they
+run on their normal launch platform and may also be paired with a CGB-capable
+game using `FF56`.  `--rom A --ir-rom B` starts the same mode directly.
+
+## HuC1 / HuC3 cartridge infrared
+
+HuC1 and HuC3 put an IR LED and phototransistor on the cartridge PCB, so the
+same hardware works on DMG, SGB and CGB consoles.  The mapper exposes a single
+IR register at `A000-BFFF` when IR mode is selected in `0000-1FFF`:
+
+| Mapper | IR mode select | Register behaviour |
+| --- | --- | --- |
+| HuC1 | lower nibble = `$E` | Write bit 0 drives the LED; reads return `$C1` if the peer LED is lit, `$C0` otherwise |
+| HuC3 | mode `$E` | Same register; other mode values expose RAM or the RTC mailbox |
+
+The register has no CGB-style read-enable bits and no 3 ms signal fade.
+`GbHuc1` and `GbHuc3` receive one endpoint of `GbInfraredLink` through
+`GbMbcFactory`, drive `setLed()` when the LED bit is written, and sample
+`peerLed()` when the game reads the register.  Leaving IR mode, resetting or
+destroying the mapper turns the local LED off.  Because the transport is just
+an LED/peer-LED pair, HuC1, HuC3 and CGB `FF56` systems can all be paired with
+each other for two-player IR play.
 
 ## UI
 
@@ -96,7 +119,9 @@ DMG-only ROM is rejected.  `--rom A --ir-rom B` starts the same mode directly.
 - For a Pokémon trade between Red and Blue, leave both players on **Game save**:
   the trade is written back to `Red.sav` and `Blue.sav`.  For multiple copies
   of the same ROM, give each additional player a link save.
-- Infrared link uses the GBC IR port, so both games must be CGB-capable.  The
+- Infrared link uses either the CGB IR port or HuC1/HuC3 cartridge IR, so each
+  game must be CGB-capable or use a HuC1/HuC3 cartridge.  CGB-only IR sessions
+  force the CGB platform; cartridge IR keeps the normal launch platform.  The
   same save-slot setup applies.
 - A row's `⋯` menu also has **Save data...**, a save manager for that ROM:
   play any slot in single-player, rename the four slots, copy between slots,
@@ -133,6 +158,9 @@ DMG-only ROM is rejected.  `--rom A --ir-rom B` starts the same mode directly.
 - `tests/gb/infrared/GbInfraredLinkTest.cpp` runs two CGB systems with
   `tests/rom/infrared/ir_sender.gb` and `ir_receiver.gb`; the sender pulses the
   LED, the receiver acknowledges, and both write a pass to SRAM.
+- `tests/gb/cartridge/mbc/GbHuc1Test.cpp`, `GbHuc3Test.cpp` and
+  `GbMbcFactoryTest.cpp` cover the HuC1/HuC3 IR register, LED off on mode
+  exit/reset, peer-light reads and factory link wiring.
 - `tests/ui/SavePathsTest.cpp` checks that the path shown in the link setup
   dialog is the same path `SaveManager` will actually read and write, and
   covers copying saves with and without a sibling `.rtc`.
@@ -143,9 +171,11 @@ DMG-only ROM is rejected.  `--rom A --ir-rom B` starts the same mode directly.
   adapters and the 16-player FaceBall cable are not implemented.
 - The adapter's packet timing is rounded from Pan Docs.  Games that depend on
   exact DMG-07 microsecond timing may need further calibration.
-- Infrared supports two GBCs only.  External IR devices (Pokémon Pikachu 2,
-  Pocket Sakura, TV remotes) and the RP ambient-light/read-enable quirk are not
-  emulated.
+- Infrared supports two systems only.  External IR devices (GB KISS LINK, PC
+  modems, Pokémon Pikachu 2, Pocket Sakura, TV remotes) are not emulated, and
+  the cartridge IR model has no range/positioning or ambient-light timing
+  beyond sampling the peer LED on CPU reads.  The CGB RP ambient-light/
+  read-enable quirk is not emulated.
 - SB writes during an active two-player transfer are not blended into the
   outgoing byte; games normally write SB before starting the transfer.
 - The start of an internally clocked transfer is not phase-aligned to DIV, so

@@ -228,16 +228,18 @@ The MMU and memory blocks have their own tests in `tests/gb/mmu/` and
 | MBC5   | ✅ | 9-bit ROM bank, 16 RAM banks, rumble bit |
 | MBC6   | ✅ | Net de Get; dual ROM/flash windows, RAM banking, persisted flash contents |
 | MBC7   | ✅ | Kirby Tilt 'n' Tumble; 256-byte EEPROM + latched accelerometer |
-| HuC1   | ✅ | ROM/RAM/battery; IR port not connected |
+| HuC1   | ✅ | ROM/RAM/battery; cartridge IR link (GB KISS game-to-game) |
 | MMM01  | ✅ | menu header in the last 32 KiB; game-select masks; multiplex mode |
 | M161   | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across 0000-7FFF |
-| HuC3   | ✅ | ROM/RAM banking, RTC mailbox/register file, event time, on-cartridge speaker tones |
+| HuC3   | ✅ | ROM/RAM banking, RTC mailbox/register file, event time, on-cartridge speaker tones, cartridge IR link |
 | Camera / TAMA5 | ❌ | not implemented |
 
 MBC3's RTC protocol and persistence via a timestamped `.rtc` file are
 implemented. MBC30 is selected for MBC3 headers with 64 KiB SRAM (or a 4 MiB
-ROM). HuC1 reports "no light" from its IR register because no IR backend is
-connected yet. HuC3 implements the MBC5-style 7-bit ROM and RAM banking, the
+ROM). In IR mode HuC1 exposes its IR register at `$A000-$BFFF` when
+`$0000-$1FFF` is written with `$0E`: bit 0 drives the LED, and reads return
+`$C1` when the link peer's LED is lit or `$C0` otherwise. HuC3 implements the
+MBC5-style 7-bit ROM and RAM banking, the
 A000-BFFF mode window (RAM read-only/RW, RTC command/response/semaphore and
 IR), the 256-nybble RTC register file with its 7-bit mailbox command protocol,
 minute/day counters, atomic time copy/set with event-time adjustment and the
@@ -246,8 +248,12 @@ register file and sub-minute seconds in a variable-length `.rtc` blob. The
 four built-in tones play through `GbHuc3Speaker`, a shared per-T-cycle
 `SoundSourceInterface` mixed by `GbApu` (even while the APU is powered off);
 the RTC semaphore reports busy while a tone is playing. The exact MCU tone ROM
-is undocumented, so the built-in tone waveforms are approximated. The IR peer
-is not wired to a host backend yet.
+is undocumented, so the built-in tone waveforms are approximated. HuC3 mode
+`$E` exposes the same IR register at `$A000-$BFFF` as HuC1. Both HuC1 and HuC3
+receive a shared `GbInfraredLink` endpoint through `GbMbcFactory`, so cartridge
+IR works on DMG, SGB and CGB platforms and pairs with CGB `FF56` infrared
+sessions. External IR devices (GB KISS LINK, TV remotes) are still not
+emulated.
 
 MBC6 models the MX29F008 flash command set (ID, status,
 128-byte page program, sector/chip erase, sector 0 protection and the hidden

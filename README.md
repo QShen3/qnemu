@@ -42,8 +42,8 @@ goal is to support more consoles and handhelds with the same host layer.
 | MBC7 | ✅ | Kirby Tilt 'n' Tumble; EEPROM save + accelerometer |
 | MMM01 | ✅ | multi-game compilations; menu header at end of ROM, game-select masks, multiplex mode |
 | M161 | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across the full ROM window |
-| HuC1 | ✅ | IR port not connected |
-| HuC3 | ✅ | ROM/RAM banking, RTC protocol/event time, on-cartridge speaker tones; IR not connected |
+| HuC1 | ✅ | ROM/RAM banking + cartridge IR link |
+| HuC3 | ✅ | ROM/RAM banking, RTC protocol/event time, cart speaker tones, cartridge IR link |
 | Camera, TAMA5 | ❌ | not implemented |
 
 ## Build
@@ -116,8 +116,9 @@ shared between them.
 ## Known limitations
 
 - Camera and TAMA5 cartridges are not implemented.  HuC3's on-cartridge
-  speaker plays the four built-in tones mixed into the APU output; its IR
-  peer is not wired to a host IR backend yet.
+  speaker plays the four built-in tones mixed into the APU output; HuC1 and
+  HuC3 cartridge IR can link two games, while PC/peripheral IR devices are not
+  emulated yet.
 - The Mobile Adapter GB serial device / HTTP server is not emulated, so
   Net de Get's download path remains unavailable even though downloaded flash
   contents now persist in its `.sav` file.
@@ -143,7 +144,7 @@ shared between them.
 | CPU / PPU / APU / interrupts / timer | ✅ unit + ROM tests |
 | OAM DMA / HDMA | ✅ unit + Mooneye |
 | Serial link (2/4 players) | ✅ unit + ROM tests |
-| Infrared link | ✅ unit + two-instance ROM test |
+| Infrared link | ✅ CGB port + HuC1/HuC3 cartridge IR (unit + two-instance ROM test) |
 | MBC1–MBC7, HuC1, HuC3, MBC30 | ✅ (see cartridge table) |
 | Boot ROMs (DMG/CGB/SGB) | ✅ Mooneye boot tests + acid2 |
 | CGB DMG colorization | ✅ unit + manual |

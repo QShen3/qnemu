@@ -5,12 +5,14 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <utility>
 #include <vector>
 
 #include <gtest/gtest.h>
 
 #include "qnemu/gb/cartridge/mbc/GbHuc1.h"
+#include "qnemu/gb/infrared/GbLocalInfraredLink.h"
 #include "qnemu/gb/const.h"
 
 namespace qnemuTest
@@ -72,6 +74,45 @@ TEST(GbHuc1Test, RomRamAndIrMode)
     qnemu::GbHuc1 other(std::move(otherRomBanks), std::move(otherRamBanks), 0xFF);
     other.loadRam(dump);
     EXPECT_EQ(other.dumpRam(), dump);
+}
+
+TEST(GbHuc1Test, InfraredLinkSeesPeerLed)
+{
+    const auto [firstLink, secondLink] = qnemu::createLocalInfraredLinkPair();
+    auto firstRomBanks = makeRomBanks(4);
+    auto secondRomBanks = makeRomBanks(4);
+    std::vector<std::array<uint8_t, qnemu::RamBankSize>> firstRamBanks(1);
+    std::vector<std::array<uint8_t, qnemu::RamBankSize>> secondRamBanks(1);
+    qnemu::GbHuc1 first(std::move(firstRomBanks), std::move(firstRamBanks), 0xFF,
+        firstLink);
+    qnemu::GbHuc1 second(std::move(secondRomBanks), std::move(secondRamBanks), 0xFF,
+        secondLink);
+
+    first.write(qnemu::GbHuc1::irSelectAddress, 0x0E);
+    second.write(qnemu::GbHuc1::irSelectAddress, 0x0E);
+    EXPECT_EQ(second.read(0xA000), 0xC0);
+    EXPECT_EQ(second.read(0xBFFF), 0xC0);
+
+    first.write(0xA000, 0x01);
+    EXPECT_EQ(second.read(0xA000), 0xC1);
+    EXPECT_EQ(second.read(0xBFFF), 0xC1);
+    // Reads report the incoming light, not the local output latch.
+    EXPECT_EQ(first.read(0xA000), 0xC0);
+
+    first.write(0xA000, 0x00);
+    EXPECT_EQ(second.read(0xA000), 0xC0);
+
+    // Leaving IR mode drops the LED even if it was left on.
+    first.write(0xA000, 0x01);
+    EXPECT_EQ(second.read(0xA000), 0xC1);
+    first.write(qnemu::GbHuc1::irSelectAddress, 0x0A);
+    EXPECT_EQ(second.read(0xA000), 0xC0);
+
+    first.write(qnemu::GbHuc1::irSelectAddress, 0x0E);
+    first.write(0xA000, 0x01);
+    EXPECT_EQ(second.read(0xA000), 0xC1);
+    first.reset();
+    EXPECT_EQ(second.read(0xA000), 0xC0);
 }
 
 }  // namespace qnemuTest

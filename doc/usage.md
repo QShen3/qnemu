@@ -15,8 +15,9 @@ startup; without it, use **File → Open...**.
 
 For link play, `--rom game1.gb --link-rom game2.gb` starts a two-player link
 session directly. Repeat `--link-rom` up to three times for a three- or
-four-player session. `--rom game1.gbc --ir-rom game2.gbc` starts a two-player
-Game Boy Color infrared session (which cannot be combined with `--link-rom`).
+four-player session. `--rom game1.gb --ir-rom game2.gb` starts a two-player
+infrared session (which cannot be combined with `--link-rom`). Either game can
+use the Game Boy Color IR port or HuC1/HuC3 cartridge IR.
 See [`serial-link.md`](serial-link.md) for the transport details.
 
 Link play can also be started from the UI: the library header and each game's
@@ -25,7 +26,9 @@ players) and the game window opens with the corresponding number of screens.
 Click a screen to give it keyboard focus; Space or Ctrl+P pauses all players.
 Two-player sessions use a direct link cable; four-player sessions emulate the
 DMG-07 adapter. The Link banner also offers **Infrared**, which forces two
-players and launches both ROMs on the CGB platform; a DMG-only ROM is rejected.
+players. CGB-capable games use the console IR port; HuC1/HuC3 cartridges use
+their on-cartridge IR hardware and keep their normal launch platform; other
+games are rejected.
 
 Before starting, a setup dialog chooses the save for each player. The default
 **Game save** is the file used in single-player, so Pokémon trades and other

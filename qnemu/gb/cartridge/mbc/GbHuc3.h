@@ -13,6 +13,7 @@
 #include "qnemu/gb/cartridge/mbc/GbHuc3Speaker.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcInterface.h"
 #include "qnemu/gb/const.h"
+#include "qnemu/gb/infrared/GbInfraredLink.h"
 
 namespace qnemu
 {
@@ -32,7 +33,8 @@ namespace qnemu
  * at $58-$5D is shifted by the same delta so its remaining duration is
  * preserved.  Triggering extended command $E twice plays the selected
  * built-in tone through the on-cartridge speaker while the host semaphore
- * reports busy; IR reads report "no light" (no peer backend).
+ * reports busy.  In IR mode, bit 0 drives the local LED and reads report
+ * $C1 when the peer's LED is lit or $C0 when no light is seen.
  */
 class GbHuc3 : public GbMbcInterface
 {
@@ -55,8 +57,9 @@ public:
     GbHuc3() = delete;
     GbHuc3(std::vector<std::array<uint8_t, RomBankSize>>&& romBanks,
         std::vector<std::array<uint8_t, RamBankSize>>&& ramBanks, uint8_t type,
-        std::shared_ptr<GbHuc3Speaker> speaker = nullptr);
-    ~GbHuc3() override = default;
+        std::shared_ptr<GbHuc3Speaker> speaker = nullptr,
+        std::shared_ptr<GbInfraredLink> infraredLink = nullptr);
+    ~GbHuc3() override;
 
     uint8_t read(uint16_t address) const override;
     void write(uint16_t address, const uint8_t value) override;
@@ -94,6 +97,7 @@ private:
     std::vector<std::array<uint8_t, RamBankSize>> ramBanks;
     uint8_t type;
     std::shared_ptr<GbHuc3Speaker> speaker;
+    std::shared_ptr<GbInfraredLink> infraredLink_;
 
     uint8_t mode_ = 0;
     uint8_t romBankNumber_ = 1;

@@ -15,6 +15,7 @@
 #include "qnemu/gb/cartridge/mbc/GbMbcFactoryInterface.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcInterface.h"
 #include "qnemu/gb/const.h"
+#include "qnemu/gb/infrared/GbInfraredLink.h"
 
 namespace qnemu
 {
@@ -23,11 +24,13 @@ class GbMbcFactory : public GbMbcFactoryInterface
 {
     public:
         explicit GbMbcFactory(std::shared_ptr<AccelerometerState> accelerometer = nullptr,
-            std::shared_ptr<GbHuc3Speaker> huc3Speaker = nullptr) :
+            std::shared_ptr<GbHuc3Speaker> huc3Speaker = nullptr,
+            std::shared_ptr<GbInfraredLink> infraredLink = nullptr) :
             accelerometer(accelerometer ? std::move(accelerometer)
                                         : std::make_shared<AccelerometerState>()),
             huc3Speaker(huc3Speaker ? std::move(huc3Speaker)
-                                    : std::make_shared<GbHuc3Speaker>())
+                                    : std::make_shared<GbHuc3Speaker>()),
+            infraredLink(std::move(infraredLink))
         {
         }
         ~GbMbcFactory() override = default;
@@ -38,6 +41,7 @@ class GbMbcFactory : public GbMbcFactoryInterface
     private:
         std::shared_ptr<AccelerometerState> accelerometer;
         std::shared_ptr<GbHuc3Speaker> huc3Speaker;
+        std::shared_ptr<GbInfraredLink> infraredLink;
 };
 
 }  // namespace qnemu

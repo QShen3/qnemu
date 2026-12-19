@@ -361,14 +361,15 @@ void AppController::startInfraredGame(const QStringList& paths,
     try {
         const auto [firstIr, secondIr] = createLocalInfraredLinkPair();
         auto firstGame = loadGame(paths.at(0), linkDisplayItems.at(0),
-            saveDirectoryForSlot(saveSlots.at(0).toInt()), nullptr, firstIr,
-            GbPlatform::gbc);
+            saveDirectoryForSlot(saveSlots.at(0).toInt()), nullptr, firstIr);
         auto secondGame = loadGame(paths.at(1), linkDisplayItems.at(1),
-            saveDirectoryForSlot(saveSlots.at(1).toInt()), nullptr, secondIr,
-            GbPlatform::gbc);
+            saveDirectoryForSlot(saveSlots.at(1).toInt()), nullptr, secondIr);
 
-        if (!firstGame.cgbCapable || !secondGame.cgbCapable) {
-            setStatusText(tr("Infrared link requires Game Boy Color games"));
+        const auto supportsInfrared = [](const LoadedGame& game) {
+            return game.cgbCapable || game.cartridgeInfrared;
+        };
+        if (!supportsInfrared(firstGame) || !supportsInfrared(secondGame)) {
+            setStatusText(tr("Infrared link requires CGB-capable or HuC1/HuC3 games"));
             return;
         }
 
@@ -781,7 +782,13 @@ AppController::LoadedGame AppController::loadGame(const QString& path, EmulatorI
         header = GbCartridge::readHeader(path.toStdString());
     }
 
-    const GbPlatform targetPlatform = platformOverride.value_or(launchPlatform(header));
+    const bool cartridgeInfrared = header.type == 0xFE || header.type == 0xFF;
+    GbPlatform targetPlatform = platformOverride.value_or(launchPlatform(header));
+    if (infraredLink && !cartridgeInfrared) {
+        // Console IR (FF56) only exists on the CGB platform; HuC1/HuC3
+        // cartridge IR works on whichever platform the game normally uses.
+        targetPlatform = GbPlatform::gbc;
+    }
 
     auto sound = std::make_unique<DefaultSound>();
     auto system = std::make_unique<Gb>(targetPlatform, display,
@@ -794,7 +801,8 @@ AppController::LoadedGame AppController::loadGame(const QString& path, EmulatorI
         system->loadCartridge(path.toStdString().c_str());
     }
 
-    return {std::move(system), displayName, header.cgbOnly, header.cgb};
+    return {std::move(system), displayName, header.cgbOnly, header.cgb,
+        cartridgeInfrared};
 }
 
 void AppController::closeCurrentGame()
