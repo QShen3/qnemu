@@ -75,6 +75,22 @@ TYPE_INFO: dict[int, tuple[str, list[str], bool]] = {
 
 RAM_BANKS_BY_CODE = {0: 0, 1: 1, 2: 1, 3: 4, 4: 16, 5: 8}
 MBC1M_LOGO_PREFIX = bytes([0xCE, 0xED, 0x66, 0x66, 0xCC, 0x0D, 0x00, 0x0B])
+NINTENDO_LOGO = bytes(
+    [
+        0xCE, 0xED, 0x66, 0x66, 0xCC, 0x0D, 0x00, 0x0B, 0x03, 0x73, 0x00, 0x83,
+        0x00, 0x0C, 0x00, 0x0D, 0x00, 0x08, 0x11, 0x1F, 0x88, 0x89, 0x00, 0x0E,
+        0xDC, 0xCC, 0x6E, 0xE6, 0xDD, 0xDD, 0xD9, 0x99, 0xBB, 0xBB, 0x67, 0x63,
+        0x6E, 0x0E, 0xEC, 0xCC, 0xDD, 0xDC, 0x99, 0x9F, 0xBB, 0xB9, 0x33, 0x3E,
+    ]
+)
+# The later Mani 4 in 1 carts use an MMM01 menu bank at the end of the ROM
+# with an MBC3-type footer header.  Match GbCartridge's signature check.
+MANI_MMM01_TITLES = {
+    b"BOUKENJIMA2 SET": 0x00,
+    b"BUBBLEBOBBLE SET": 0xC6,
+    b"GANBARUGA SET": 0x90,
+    b"RTYPE 2 SET": 0x32,
+}
 
 
 def header_checksum(data: bytes, offset: int = 0) -> bool:
@@ -111,14 +127,51 @@ def is_mbc1_multicart(data: bytes, bank_count: int) -> bool:
     return data[offset : offset + len(MBC1M_LOGO_PREFIX)] == MBC1M_LOGO_PREFIX
 
 
+def is_mmm01_header(data: bytes, offset: int) -> bool:
+    """Match GbCartridge's footer/header MMM01 detection."""
+    if offset < 0 or offset + 0x150 > len(data):
+        return False
+    if data[offset + 0x104 : offset + 0x134] != NINTENDO_LOGO:
+        return False
+    cart_type = data[offset + 0x147]
+    if cart_type in (0x0B, 0x0C, 0x0D):
+        return True
+    if cart_type != 0x11 or not header_checksum(data, offset):
+        return False
+    title = data[offset + 0x134 : offset + 0x144].split(b"\0", 1)[0]
+    return MANI_MMM01_TITLES.get(title) == data[offset + 0x14D]
+
+
+def find_mmm01_header_offset(data: bytes) -> int | None:
+    if len(data) >= 0x8000:
+        footer = len(data) - 0x8000
+        if is_mmm01_header(data, footer):
+            return footer
+    if is_mmm01_header(data, 0):
+        return 0
+    return None
+
+
 def describe_cartridge(data: bytes) -> dict:
     cart_type = data[0x147]
     bank_count = len(data) // ROM_BANK_SIZE
+    mmm01_offset = find_mmm01_header_offset(data)
 
     if is_m161(data, bank_count, cart_type):
         mapper, features, supported = "M161", [], True
+        header_offset = 0
+    elif mmm01_offset is not None:
+        raw_type = data[mmm01_offset + 0x147]
+        if raw_type == 0x11:
+            cart_type = 0x0B  # Mani MMM01 menu footer claims MBC3.
+            mapper, features, supported = "MMM01", [], True
+        else:
+            cart_type = raw_type
+            mapper, features, supported = TYPE_INFO[raw_type]
+        header_offset = mmm01_offset
     elif cart_type in TYPE_INFO:
         mapper, features, supported = TYPE_INFO[cart_type]
+        header_offset = 0
         if cart_type in (0x01, 0x02, 0x03) and is_mbc1_multicart(data, bank_count):
             mapper = "MBC1M"
         elif 0x0F <= cart_type <= 0x13:
@@ -127,8 +180,9 @@ def describe_cartridge(data: bytes) -> dict:
                 mapper = "MBC30"
     else:
         mapper, features, supported = f"Unknown (0x{cart_type:02X})", [], False
+        header_offset = 0
 
-    cgb_flag = data[0x143]
+    cgb_flag = data[header_offset + 0x143]
     if cgb_flag == 0xC0:
         cgb = "cgb-only"
     elif cgb_flag == 0x80:
@@ -142,7 +196,7 @@ def describe_cartridge(data: bytes) -> dict:
         "supported": supported,
         "features": list(features),
         "cgb": cgb,
-        "sgb": data[0x146] == 0x03,
+        "sgb": data[header_offset + 0x146] == 0x03,
     }
 
 

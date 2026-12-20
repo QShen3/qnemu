@@ -3,16 +3,16 @@
   "entries": [
     {
       "sha1": "0030295574E4C518FF5CDF20FEBF6B6737426468",
-      "status": "unplayable",
-      "notes": "Fails to load: cartridge validation reports \"Cartridge file is not correct!\".",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; MMM01 menu appears and Ganbaruga (first entry) starts.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "065851358F6720D4926FAA42B015DA68CAFA6C28",
-      "status": "unplayable",
-      "notes": "Freezes during the opening sequence; screen updates stop and input is ignored.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title menu and opening cutscene play without freezing.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -38,37 +38,37 @@
     },
     {
       "sha1": "0FA85AF4827F141CF3E6788B3BFDBC134D1A80C5",
-      "status": "unplayable",
-      "notes": "Shows a blank screen after the boot logo and never recovers; input is ignored.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title menu, new-game intro, and name entry work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "162B0AB1FCFCF9B7AC888F137FEDC41264219CF9",
-      "status": "unplayable",
-      "notes": "Starting a new game freezes on the street intro scene; input is ignored.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title menu, new-game confirmation, street intro and house dialogue work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "18C3E0A015FA79C8694B8554E3C46FD67F034C71",
-      "status": "unplayable",
-      "notes": "Entering Game Select from the title screen locks up with an illegal opcode, so no game can be played.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "19E6FB8B61EC20025061B2703079DB926BE93C96",
-      "status": "unplayable",
-      "notes": "Crashes with an illegal opcode during startup and locks up on a blank screen.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; license screens and title menu work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "1A1AE34A3EC668D9A69C9C851C0291752DC63238",
-      "status": "unplayable",
-      "notes": "Shows a blank screen after the boot logo and never recovers; input is ignored.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title sequence and options/begin-game menu work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -80,16 +80,16 @@
     },
     {
       "sha1": "1C79EB31A6754B4E96D33A182D36833208DC7177",
-      "status": "unplayable",
-      "notes": "Fails to load: cartridge validation reports \"Cartridge file is not correct!\".",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; MMM01 menu appears and R-Type II (first entry) starts.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "1CDCF9810E98BA04378B2D6B555654722CB0ACF6",
-      "status": "unplayable",
-      "notes": "Freezes after the boot logo with the LCD off; CPU is stuck in an RST 38h loop.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title, room intro, and gameplay board work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -178,9 +178,9 @@
     },
     {
       "sha1": "64CCB3B41715080A9AA13970678AA9047FC7A9FD",
-      "status": "unplayable",
-      "notes": "Entering Game Select from the title screen locks up with an illegal opcode, so no game can be played.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -227,9 +227,9 @@
     },
     {
       "sha1": "71E605D62C80BD2905A5ED3CE6CC1590638F2F2F",
-      "status": "unplayable",
-      "notes": "Locks up with an illegal opcode shortly after the boot logo; screen stays blank.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title and Start into gameplay work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -253,16 +253,16 @@
     },
     {
       "sha1": "8450758A8338700468F862C73F344C63B921812F",
-      "status": "unplayable",
-      "notes": "Crashes with an illegal opcode right after the boot logo and leaves a blank screen.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title and Start into the map screen work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "84CC6452823EB05EE38679AEC86E3CC6E4A50E6F",
-      "status": "unplayable",
-      "notes": "Freezes after the boot logo with the LCD off; CPU is stuck in an RST 38h loop.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title, room intro, and gameplay board work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -302,9 +302,9 @@
     },
     {
       "sha1": "8DB8AD90505D9A2B4485E903B9F5D67BB9C0C149",
-      "status": "unplayable",
-      "notes": "Freezes during the opening sequence; screen updates stop and input is ignored.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title, intro sequence and name entry work on DMG.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -330,23 +330,23 @@
     },
     {
       "sha1": "9B6C536B403C62AF102E3800658C9DEC258BE249",
-      "status": "unplayable",
-      "notes": "Crashes with an illegal opcode during the opening sequence and freezes.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; logos and Lake Select screen with input work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "A05A530B3272634C8D3FEDB6FD6EAF8B00B5CF9C",
-      "status": "unplayable",
-      "notes": "Hangs on the startup publisher logos and never reaches the title screen; input is ignored.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; publisher logos, title, intro and first area load when skipping logos with A/B.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "A14CF8C28E8BCC573B7ED6543CB40D6B1467FA6B",
-      "status": "unplayable",
-      "notes": "Shows a blank screen after the boot logo and never recovers; input is ignored.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title sequence and options/begin-game menu work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -372,9 +372,9 @@
     },
     {
       "sha1": "AF4706DA224D794668F3B2C68AEA7B3C16452D83",
-      "status": "unplayable",
-      "notes": "Fails to load: cartridge validation reports \"Cartridge file is not correct!\".",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; MMM01 menu appears and The Adventure Island 2 (first entry) starts.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -386,9 +386,9 @@
     },
     {
       "sha1": "C0639D6C993690022200F2FA4B3094249B9335C0",
-      "status": "unplayable",
-      "notes": "Fails to load: cartridge validation reports \"Cartridge file is not correct!\".",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; MMM01 menu appears and Bubble Bobble and Elevator Action start.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -421,9 +421,9 @@
     },
     {
       "sha1": "CD7088D13F5B80F32C0FAE95A57969F6F33A9A02",
-      "status": "major-issues",
-      "notes": "Starting the default selection with A/Start crashes with an illegal opcode; selecting the other entry with Up/Down starts a playable game.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title and selection menu; the default entry starts Momotarou Dengeki without crashing.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -463,23 +463,23 @@
     },
     {
       "sha1": "DC37DF322B54A5DF5D04BC637E26B011B84598BF",
-      "status": "major-issues",
-      "notes": "Movement and B-button firing work, but pressing A to activate magic during gameplay can corrupt the screen and lock up the game in an RST 38h loop.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; gameplay, movement, and B/A inputs work without screen corruption or lockup.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "E413B0AB506CB12B68439CCC0A72E4664C112378",
-      "status": "unplayable",
-      "notes": "Crashes with an illegal opcode right after the boot logo and leaves a blank screen.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; copyright and cloud intro reach the title menu.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "EA432C3F2B0D92B4CF03D762E273ABC68F45F072",
-      "status": "unplayable",
-      "notes": "Starting from the title screen hangs on the intro cutscene; the idle title screen also crashes with an illegal opcode.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; publisher/logo sequence, idle title/attract, and intro cutscene after Start work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -491,9 +491,9 @@
     },
     {
       "sha1": "ED5F1110A9DB4C48D26D53AF0973E8B46FE7E4E1",
-      "status": "unplayable",
-      "notes": "Locks up with an illegal opcode shortly after the boot logo; screen stays blank.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title and Start into the first stage work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -505,9 +505,9 @@
     },
     {
       "sha1": "F3F7E37D64EEF74D65456BAE490E0A0B25897AC0",
-      "status": "unplayable",
-      "notes": "Freezes on a blank screen shortly after boot; input is ignored.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title and mode/sound select menus work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
@@ -519,16 +519,16 @@
     },
     {
       "sha1": "FB8B98AE16F79FD70D2C0F0911DFCB2FDF1E7149",
-      "status": "unplayable",
-      "notes": "Entering Game Select from the title screen locks up with an illegal opcode, so no game can be played.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     },
     {
       "sha1": "FC18F5137D6063CA1AFE20F5D3ED544E527E6BCF",
-      "status": "unplayable",
-      "notes": "Freezes during the intro/title sequence; screen updates stop and input is ignored.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title, name entry and confirmation screens work.",
+      "testedWith": "0181cff",
       "testedOn": "2026-12-20"
     }
   ]
