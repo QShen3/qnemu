@@ -16,6 +16,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "07295CD60AE44183EBECB013930727E0404169D5",
+      "status": "playable",
+      "notes": "Boots; mode/file select, World 1-1 movement, jumping, enemies, coins/score, death, and retry work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "0FA85AF4827F141CF3E6788B3BFDBC134D1A80C5",
       "status": "unplayable",
       "notes": "Shows a blank screen after the boot logo and never recovers; input is ignored.",
@@ -51,6 +58,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "1C091225688D966928CC74336DBEF2E07D12A47C",
+      "status": "playable",
+      "notes": "Boots; intro, file select, name entry, bedroom movement, dialogue, Shield acquisition, and exiting to the overworld work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "1C79EB31A6754B4E96D33A182D36833208DC7177",
       "status": "unplayable",
       "notes": "Fails to load: cartridge validation reports \"Cartridge file is not correct!\".",
@@ -65,6 +79,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "418203621B887CAA090215D97E3F509B79AFFD3E",
+      "status": "playable",
+      "notes": "Boots; World 1-1 movement, jumping, enemies, blocks, scoring, death/game over, and retry work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "64CCB3B41715080A9AA13970678AA9047FC7A9FD",
       "status": "unplayable",
       "notes": "Entering Game Select from the title screen locks up with an illegal opcode, so no game can be played.",
@@ -72,9 +93,30 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "6AB8D666E2BEBBB3FEE7796C8968AAB2EA21B8F9",
+      "status": "playable",
+      "notes": "Boots; tilt controls, tutorial, Level 1-1 rolling, block breaking, and scoring work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "71E605D62C80BD2905A5ED3CE6CC1590638F2F2F",
       "status": "unplayable",
       "notes": "Locks up with an illegal opcode shortly after the boot logo; screen stays blank.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "74591CC9501AF93873F9A5D3EB12DA12C0723BBC",
+      "status": "playable",
+      "notes": "Boots; gameplay, options, line clearing, scoring, and game over/restart work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "74A2FAD86B9A4C013149B1E214BC4600EFB1066D",
+      "status": "playable",
+      "notes": "Boots; intro, movement, jumping, shooting, cliff traversal, and Morph Ball work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -126,6 +168,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "AE65800302438E37A99E623A71D1C954D73C843E",
+      "status": "playable",
+      "notes": "Boots; file select, intro, Rice Beach Course 01 movement, block breaking, timer, and coin HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "AF4706DA224D794668F3B2C68AEA7B3C16452D83",
       "status": "unplayable",
       "notes": "Fails to load: cartridge validation reports \"Cartridge file is not correct!\".",
@@ -171,6 +220,13 @@
       "sha1": "ED5F1110A9DB4C48D26D53AF0973E8B46FE7E4E1",
       "status": "unplayable",
       "notes": "Locks up with an illegal opcode shortly after the boot logo; screen stays blank.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "F2F52230B536214EF7C9924F483392993E226CFB",
+      "status": "playable",
+      "notes": "Boots; new game, name entry, room movement, in-game menu, saving, and reloading SRAM/RTC work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
