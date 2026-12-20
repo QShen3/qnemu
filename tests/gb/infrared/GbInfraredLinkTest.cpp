@@ -57,8 +57,10 @@ TEST(GbInfraredLinkTest, TwoCgbSystemsExchangePulses)
         sender.loadCartridge(senderRom.toStdString().c_str());
         receiver.loadCartridge(receiverRom.toStdString().c_str());
 
-        ASSERT_TRUE(senderDisplay->waitForFrames(300U));
-        ASSERT_TRUE(receiverDisplay->waitForFrames(300U));
+        // The CGB boot palette fade takes about 147 emulated frames and the
+        // pulse exchange completes within a few more; 200 leaves a margin.
+        ASSERT_TRUE(senderDisplay->waitForFrames(200U));
+        ASSERT_TRUE(receiverDisplay->waitForFrames(200U));
     }
 
     const auto readResult = [](const QString& path) {

@@ -31,8 +31,10 @@ public:
     }
 
     /// Waits until at least `count` frames have been presented.
+    /// Coverage builds on busy runners can take several minutes for the
+    /// multi-system link tests, so keep a generous ceiling.
     bool waitForFrames(uint64_t count,
-        std::chrono::seconds timeout = std::chrono::seconds(180)) const
+        std::chrono::seconds timeout = std::chrono::seconds(600)) const
     {
         const auto deadline = std::chrono::steady_clock::now() + timeout;
         while (frameCount.load(std::memory_order_relaxed) < count) {

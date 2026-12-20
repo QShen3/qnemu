@@ -56,11 +56,10 @@ TEST(GbFourPlayerLinkTest, FourSystemsExchangePlayerIdsThroughTheAdapter)
     }
 
     // The ROM reports success by writing 1 to SRAM; the save is flushed when
-    // the systems are destroyed.  Wait for emulated frames instead of
-    // wall-clock time so coverage and debug builds reach the same point as
-    // fast release builds.
+    // the systems are destroyed.  The DMG boot and adapter handshake finish
+    // within about 160 emulated frames.
     for (const auto& display : displays) {
-        ASSERT_TRUE(display->waitForFrames(300U));
+        ASSERT_TRUE(display->waitForFrames(200U));
     }
 
     for (auto& system : systems) {

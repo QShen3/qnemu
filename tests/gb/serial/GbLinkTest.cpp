@@ -167,12 +167,12 @@ TEST(GbLinkTest, TwoSystemsExchangeBytesThroughTheLinkCable)
         master.loadCartridge(masterRomPath.toStdString().c_str());
         slave.loadCartridge(slaveRomPath.toStdString().c_str());
 
-        // The ROMs report their result through cartridge RAM, which is
-        // flushed when the systems are destroyed.  Wait for emulated frames
-        // instead of wall-clock time so coverage and debug builds reach the
-        // same point as fast release builds.
-        ASSERT_TRUE(masterDisplay->waitForFrames(300U));
-        ASSERT_TRUE(slaveDisplay->waitForFrames(300U));
+        // The ROM reports its result through cartridge RAM, which is
+        // flushed when the systems are destroyed.  Bootix takes about 108
+        // emulated frames and the master's two delay loops another ~52, so
+        // 200 frames leaves a margin without the old 300-frame wait.
+        ASSERT_TRUE(masterDisplay->waitForFrames(200U));
+        ASSERT_TRUE(slaveDisplay->waitForFrames(200U));
     }
 
     const auto readResult = [](const QString& path) {
