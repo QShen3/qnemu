@@ -26,7 +26,7 @@ Per-game compatibility against the official No-Intro set is tracked at
 - Super Game Boy command protocol, palette/attribute colorization and custom
   borders.
 - Battery-backed SRAM/EEPROM saves with named slots, backups and import/export,
-  plus MBC3 RTC and MBC6 flash persistence.
+  plus RTC (MBC3/TAMA5) and MBC6 flash persistence.
 - ZIP/7z/RAR ROM archives, a built-in No-Intro game database, parallel library
   scanning and text/region/language filters.
 - Qt Quick QML shell with platform-native styling.
@@ -47,7 +47,8 @@ Per-game compatibility against the official No-Intro set is tracked at
 | M161 | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across the full ROM window |
 | HuC1 | ✅ | ROM/RAM banking + cartridge IR link |
 | HuC3 | ✅ | ROM/RAM banking, RTC protocol/event time, cart speaker tones, cartridge IR link |
-| Camera, TAMA5 | ❌ | not implemented |
+| TAMA5 | ✅ | Bandai custom mapper; ROM banking, 32-byte battery RAM, TAMA6 commands, RTC calendar |
+| Camera | ❌ | not implemented |
 
 ## Build
 
@@ -119,10 +120,12 @@ shared between them.
 
 ## Known limitations
 
-- Camera and TAMA5 cartridges are not implemented.  HuC3's on-cartridge
-  speaker plays the four built-in tones mixed into the APU output; HuC1 and
-  HuC3 cartridge IR can link two games, while PC/peripheral IR devices are not
-  emulated yet.
+- Camera cartridges are not implemented. TAMA5 supports Bandai's custom
+  cartridge (Game de Hakken!! Tamagotchi - Osutchi to Mesutchi): ROM banking,
+  32-byte battery RAM, TAMA6 timer commands and the TC8521AM-compatible RTC.
+  HuC3's on-cartridge speaker plays the four built-in tones mixed into the APU
+  output; HuC1 and HuC3 cartridge IR can link two games, while PC/peripheral IR
+  devices are not emulated yet.
 - The Mobile Adapter GB serial device / HTTP server is not emulated, so
   Net de Get's download path remains unavailable even though downloaded flash
   contents now persist in its `.sav` file.

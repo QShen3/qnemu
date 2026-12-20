@@ -63,6 +63,10 @@ public:
     /// boot ROM.  CPU registers are applied by the runner.
     void applyBootState(BootModel model);
 
+    /// Load or save battery RAM/RTC through the emulator's SaveManager.
+    bool loadSaves(const std::string& directory, const std::string& romPath);
+    bool saveSaves(const std::string& directory, const std::string& romPath);
+
     uint8_t read(uint16_t address) override;
     void write(uint16_t address, uint8_t value) override;
     void tick(uint8_t cycles) override;
@@ -89,6 +93,10 @@ public:
     }
 
     uint64_t cycles() const { return cycles_; }
+
+    /// Simulated button state using the P1 polarity layout: bits 0-3 are
+    /// right/left/up/down and bits 4-7 are A/B/Select/Start.
+    void setButtons(uint8_t buttons) { buttons_ = buttons; }
 
 private:
     bool finishLoad(bool cgb, bool enablePpu, bool enableApu, bool sgb);
@@ -124,6 +132,7 @@ private:
     uint8_t wy_ = 0;
     uint8_t wx_ = 0;
     uint8_t joypad_ = 0xCF;
+    uint8_t buttons_ = 0;
     uint16_t ppuDivider_ = 0;
     bool freezeLy_ = false;
     bool serialTimingEnabled_ = false;

@@ -20,6 +20,7 @@
 #include "qnemu/gb/boot/GbSgbBootRom.h"
 #include "qnemu/gb/gpu/CgbPpu.h"
 #include "qnemu/gb/gpu/DmgPpu.h"
+#include "qnemu/save/SaveManager.h"
 #include "tests/rom/GbTestSystem.h"
 #include "tests/support/NullSound.h"
 
@@ -73,6 +74,24 @@ void GbTestSystem::enableBootRom(bool cgb, bool sgb)
         : sgb ? qnemu::sgbBootRom()
         : qnemu::dmgBootRom();
     bootRomEnabled_ = true;
+}
+
+bool GbTestSystem::loadSaves(const std::string& directory, const std::string& romPath)
+{
+    if (!cartridge) {
+        return false;
+    }
+    qnemu::SaveManager manager(directory, romPath);
+    return manager.load(*cartridge);
+}
+
+bool GbTestSystem::saveSaves(const std::string& directory, const std::string& romPath)
+{
+    if (!cartridge) {
+        return false;
+    }
+    qnemu::SaveManager manager(directory, romPath);
+    return manager.save(*cartridge);
 }
 
 bool GbTestSystem::finishLoad(bool cgb, bool enablePpu, bool enableApu, bool sgbMode)
@@ -283,7 +302,15 @@ uint8_t GbTestSystem::read(uint16_t address)
     }
 
     if (address == 0xFF00) {
-        return static_cast<uint8_t>(0xCF | (joypad_ & 0x30));
+        const uint8_t select = static_cast<uint8_t>(joypad_ & 0x30);
+        uint8_t pressed = 0;
+        if ((select & 0x10) == 0) {
+            pressed = static_cast<uint8_t>(pressed | (buttons_ & 0x0F));
+        }
+        if ((select & 0x20) == 0) {
+            pressed = static_cast<uint8_t>(pressed | ((buttons_ >> 4) & 0x0F));
+        }
+        return static_cast<uint8_t>(0xC0 | select | (0x0F & ~pressed));
     }
     if (address == serialDataAddress) {
         return serialData_;

@@ -23,6 +23,7 @@
 #include "qnemu/gb/cartridge/mbc/GbMbc6.h"
 #include "qnemu/gb/cartridge/mbc/GbMbc7.h"
 #include "qnemu/gb/cartridge/mbc/GbMmm01.h"
+#include "qnemu/gb/cartridge/mbc/GbTama5.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcFactory.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcInterface.h"
 #include "qnemu/gb/const.h"
@@ -133,6 +134,9 @@ std::unique_ptr<GbMbcInterface> GbMbcFactory::create(std::vector<std::array<uint
     } else if (type == 0x22) {
         mbc = std::make_unique<GbMbc7>(
             std::move(romBanks), std::move(ramBanks), type, accelerometer);
+    } else if (type == 0xFD) {
+        mbc = std::make_unique<GbTama5>(
+            std::move(romBanks), std::move(ramBanks), type);
     } else if (type == 0xFE) {
         mbc = std::make_unique<GbHuc3>(
             std::move(romBanks), std::move(ramBanks), type, huc3Speaker,

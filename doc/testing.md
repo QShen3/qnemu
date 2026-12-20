@@ -1,6 +1,6 @@
 # Testing QNEmu
 
-QNEmu has 365 unit tests plus 173 curated test ROMs (Blargg, Mooneye
+QNEmu has 381 unit tests plus 173 curated test ROMs (Blargg, Mooneye
 and acid2) registered with CTest. The curated set registers only passing ROMs;
 every registered ROM test passes.
 
@@ -40,6 +40,14 @@ result protocols:
 
 # patch ROM bytes before loading (repeatable, offset=hex)
 ./build/tests/rom/gb_test_runner path/to/test.gb --patch 0x4401=000000
+
+# hold buttons for a frame range (repeatable; useful for headless play-tests)
+./build/tests/rom/gb_test_runner game.gb --ppu --frames 7200 \
+    --press 1100-1130:start --press 1600-1630:a
+
+# load/save battery RAM and RTC through SaveManager for multi-run tests
+./build/tests/rom/gb_test_runner game.gb --ppu --frames 7200 \
+    --save-dir build/saves/game
 
 # reproduce a model's post-boot CPU/DIV/I/O state without a boot ROM
 ./build/tests/rom/gb_test_runner path/to/boot_test.gb \
@@ -283,7 +291,7 @@ and `boot_regs-sgb` / `boot_hwio-S` on SGB.
 The curated CTest set registers only passing ROMs. The following ROMs are
 deliberately not registered and fail when run directly:
 
-- Camera and TAMA5 are not implemented (see the README's cartridge table).
+- Camera cartridges are not implemented (see the README's cartridge table).
   HuC3 is implemented at the mapper/RTC/speaker level (built-in tone waveforms
   are approximated). HuC1/HuC3 cartridge IR is wired to the local IR link for
   two-game play; external IR devices are not emulated.

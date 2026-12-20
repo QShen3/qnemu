@@ -37,6 +37,48 @@ struct RomPatch
     std::vector<uint8_t> bytes;
 };
 
+struct ButtonPress
+{
+    uint64_t startFrame;
+    uint64_t endFrame;
+    uint8_t buttons;
+};
+
+bool parseButtons(const std::string& text, uint8_t& buttons)
+{
+    buttons = 0;
+    std::size_t position = 0;
+    while (position <= text.size()) {
+        const auto comma = text.find(',', position);
+        const std::string name = text.substr(position,
+            comma == std::string::npos ? std::string::npos : comma - position);
+        if (name == "right") {
+            buttons |= 0x01;
+        } else if (name == "left") {
+            buttons |= 0x02;
+        } else if (name == "up") {
+            buttons |= 0x04;
+        } else if (name == "down") {
+            buttons |= 0x08;
+        } else if (name == "a") {
+            buttons |= 0x10;
+        } else if (name == "b") {
+            buttons |= 0x20;
+        } else if (name == "select") {
+            buttons |= 0x40;
+        } else if (name == "start") {
+            buttons |= 0x80;
+        } else {
+            return false;
+        }
+        if (comma == std::string::npos) {
+            break;
+        }
+        position = comma + 1;
+    }
+    return true;
+}
+
 Result textResult(const std::string& output)
 {
     const auto failed = output.rfind("Failed");
@@ -82,6 +124,9 @@ void printUsage(const char* program)
               << "  --compare-image P   compare the final frame with a PNG\n"
               << "  --dump-frame P      write the final frame as a binary PPM\n"
               << "  --patch OFF=HEX     patch the ROM image before loading (repeatable)\n"
+              << "  --press A-B:BUTTONS hold buttons for frames [A, B) (repeatable)\n"
+              << "                      buttons: right,left,up,down,a,b,select,start\n"
+              << "  --save-dir DIR      load and save .sav/.rtc files in DIR\n"
               << "  --boot-model M      post-boot model: dmg0, dmgabc, mgb, sgb, sgb2\n"
               << "  --boot-rom          execute the model's bundled boot ROM\n"
               << "  --verbose           stream serial output as it is produced\n";
@@ -153,11 +198,13 @@ int main(int argc, char** argv)
     uint64_t frames = 0;
     std::string compareImage;
     std::string dumpFrame;
+    std::string saveDirectory;
     bool enablePpu = false;
     bool enableApu = false;
     bool enableBootRom = false;
     bool verbose = false;
     std::vector<RomPatch> patches;
+    std::vector<ButtonPress> buttonPresses;
 
     for (int index = 1; index < argc; ++index) {
         const std::string argument = argv[index];
@@ -191,6 +238,30 @@ int main(int argc, char** argv)
                     std::strtoul(hex.substr(position, 2).c_str(), nullptr, 16)));
             }
             patches.push_back(std::move(patch));
+        } else if (argument == "--press" && index + 1 < argc) {
+            const std::string specification = argv[++index];
+            const auto rangeSeparator = specification.find('-');
+            const auto buttonSeparator = specification.find(':');
+            if (rangeSeparator == std::string::npos
+                || buttonSeparator == std::string::npos
+                || rangeSeparator > buttonSeparator) {
+                std::cerr << "Invalid press, expected A-B:BUTTONS: " << specification << '\n';
+                return 2;
+            }
+            ButtonPress press;
+            press.startFrame = std::strtoull(
+                specification.substr(0, rangeSeparator).c_str(), nullptr, 10);
+            press.endFrame = std::strtoull(
+                specification.substr(rangeSeparator + 1,
+                    buttonSeparator - rangeSeparator - 1).c_str(), nullptr, 10);
+            if (press.endFrame <= press.startFrame
+                || !parseButtons(specification.substr(buttonSeparator + 1), press.buttons)) {
+                std::cerr << "Invalid press, expected A-B:BUTTONS: " << specification << '\n';
+                return 2;
+            }
+            buttonPresses.push_back(press);
+        } else if (argument == "--save-dir" && index + 1 < argc) {
+            saveDirectory = argv[++index];
         } else if (argument == "--boot-model" && index + 1 < argc) {
             bootModel = argv[++index];
         } else if (argument == "--boot-rom") {
@@ -297,6 +368,9 @@ int main(int argc, char** argv)
         std::cerr << "Failed to load ROM: " << romPath << '\n';
         return 2;
     }
+    if (!saveDirectory.empty()) {
+        system.loadSaves(saveDirectory, romPath);
+    }
 
     if (hasBootModel) {
         system.applyBootState(boot);
@@ -367,8 +441,22 @@ int main(int argc, char** argv)
     const auto start = std::chrono::steady_clock::now();
     uint64_t steps = 0;
 
+    auto persistSaves = [&]() {
+        if (!saveDirectory.empty()) {
+            system.saveSaves(saveDirectory, romPath);
+        }
+    };
+
     if (frameMode) {
         while (system.frameCount() < frames && cpu.cycles() < maxCycles) {
+            uint8_t buttons = 0;
+            const uint64_t frame = system.frameCount();
+            for (const auto& press : buttonPresses) {
+                if (frame >= press.startFrame && frame < press.endFrame) {
+                    buttons = static_cast<uint8_t>(buttons | press.buttons);
+                }
+            }
+            system.setButtons(buttons);
             cpu.step();
             ++steps;
             if ((steps & 0xFFFFF) == 0) {
@@ -381,6 +469,7 @@ int main(int argc, char** argv)
         }
 
         if (system.frameCount() < frames) {
+            persistSaves();
             std::cout << "Rendered frames: " << system.frameCount() << '\n';
             std::cout << "Cycles: " << cpu.cycles() << '\n';
             std::cout << "TIMEOUT / UNKNOWN\n";
@@ -403,6 +492,7 @@ int main(int argc, char** argv)
             comparison = compareWithImage(compareImage, *frame);
         }
 
+        persistSaves();
         std::cout << "Rendered frames: " << system.frameCount() << '\n';
         std::cout << "Cycles: " << cpu.cycles() << '\n';
         if (comparison == 2) {
@@ -512,6 +602,7 @@ int main(int argc, char** argv)
         std::cout << "Invalid opcodes: " << cpu.invalidOpcodeCount() << '\n';
     }
 
+    persistSaves();
     if (result == Result::pass) {
         std::cout << "PASS\n";
         return 0;

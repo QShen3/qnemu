@@ -241,7 +241,8 @@ The MMU and memory blocks have their own tests in `tests/gb/mmu/` and
 | MMM01  | ✅ | menu header in the last 32 KiB; game-select masks; multiplex mode |
 | M161   | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across 0000-7FFF |
 | HuC3   | ✅ | ROM/RAM banking, RTC mailbox/register file, event time, on-cartridge speaker tones, cartridge IR link |
-| Camera / TAMA5 | ❌ | not implemented |
+| TAMA5  | ✅ | Bandai custom mapper; 16 KiB ROM banking, 32-byte RAM, TAMA6 commands, TC8521AM-compatible RTC |
+| Camera | ❌ | not implemented |
 
 MBC3's RTC protocol and persistence via a timestamped `.rtc` file are
 implemented. MBC30 is selected for MBC3 headers with 64 KiB SRAM (or a 4 MiB
@@ -296,6 +297,18 @@ the low three data bits into the 74HC161A and maps the selected 32 KiB bank
 over the whole ROM window; the latch then stays locked until reset. There is
 no SRAM or battery.
 
+TAMA5 is Bandai's custom hardware used only by Game de Hakken!! Tamagotchi -
+Osutchi to Mesutchi. `GbTama5` implements the `$A000`/`$A001` nibble register
+interface: registers 0/1 select the 16 KiB ROM bank mapped at `$4000-$7FFF`,
+registers 4-7 issue 32-byte RAM transfers, TAMA6 commands (timer enable/disable,
+minute/hour set/get, alarm enable/disable) and transparent RTC register
+transfers. The TC8521AM-compatible RTC models the timer, alarm and two free
+pages, 12/24-hour clock, weekday, month lengths and leap-year nibble, ticking
+at 1 Hz while its timer-enable bit is set. The 32-byte RAM is persisted in
+`.sav` and the four 13-nibble pages plus the shared PAGE register in a
+variable-length `.rtc` blob. TAMA6 commands seen only during start-up/clock
+initialization (`$02`, `$03`, `$12`) are accepted without additional state.
+
 ## Saves
 
 Battery-backed cartridges are saved as raw cartridge state, without interpreting
@@ -303,16 +316,18 @@ the game's save format:
 
 ```text
 <save folder>/<ROM stem>.sav   raw SRAM/EEPROM (plus MBC6 flash, when applicable)
-<save folder>/<ROM stem>.rtc   MBC3 RTC registers / HuC3 register file + timestamp
+<save folder>/<ROM stem>.rtc   MBC3 RTC registers / HuC3 register file / TAMA5 RTC pages + timestamp
 ```
 
 `.sav` files are written for battery-backed MBC1/MBC2/MBC3/MBC5/MBC6/MBC7,
-MBC30, MMM01, HuC1, HuC3 and no-MBC carts. MBC3 and HuC3 RTC carts
-additionally get an `.rtc` file; when the ROM is loaded again, elapsed
-wall-clock time is applied unless the RTC was halted (MBC3). MBC3 uses the
-5-byte version-1 payload; HuC3 writes a version-2 blob holding the 256 nybbles
-and sub-minute seconds. Saves are written when a ROM is switched or the
-emulator closes. The save folder is configured in **Settings → General**.
+MBC30, MMM01, HuC1, HuC3, TAMA5 and no-MBC carts. MBC3, HuC3 and TAMA5 RTC
+carts additionally get an `.rtc` file; when the ROM is loaded again, elapsed
+wall-clock time is applied unless the RTC was halted (MBC3) or its timer is
+disabled (TAMA5). MBC3 uses the 5-byte version-1 payload; HuC3 writes a
+version-2 blob holding the 256 nybbles and sub-minute seconds; TAMA5 writes
+53 bytes (four 13-nibble pages plus the PAGE register). Saves are written when
+a ROM is switched or the emulator closes. The save folder is configured in
+**Settings → General**.
 
 ## Input
 
