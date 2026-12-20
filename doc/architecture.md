@@ -123,7 +123,9 @@ GUI thread:
 - `Registers` is a portable plain struct; flags use the usual `Z N H C` byte,
   with no anonymous unions or endianness assumptions.
 - Interrupts are handled at instruction boundaries: IME, the EI
-  one-instruction delay, IF/IE priority, HALT, the HALT bug and STOP.
+  one-instruction delay, IF/IE priority, HALT, the HALT bug and STOP. When an
+  interrupt dispatch takes over the next fetch, any armed HALT bug is cleared
+  so it cannot corrupt the first instruction of the handler.
 - `GbCpuBus` adapts the MMU's 1 T-cycle `step()` to the CPU's 4 T-cycle bus
   accesses. The emulation thread lives in `Gb`, not in the CPU.
 
@@ -150,6 +152,10 @@ The PPU is split into four Qt-free pieces under `qnemu/gb/gpu`:
 STAT interrupts use an edge/blocking line rather than firing on every mode
 change. On CGB, the mode-2 STAT source is pulsed on the final dot of line 143,
 one dot before VBlank; DMG/SGB pulse it at the VBlank boundary instead.
+Writing STAT on DMG/SGB briefly acts as if all STAT interrupt enables were
+set, reproducing the spurious STAT interrupt relied on by Zerd no Densetsu
+and Road Rash; CGB hardware (including its DMG compatibility mode) does not
+have this quirk.
 `GbCpuBus` also implements CGB `KEY0`/`KEY1` and double-speed switching,
 including halving the number of peripheral dots per CPU T-cycle. Object fetch
 penalties follow the tile-wait rule from Pan Docs; sprites at the left edge
@@ -270,7 +276,10 @@ the axes around `$81D0` with roughly `$70` per g.
 
 MMM01 cartridges store their boot menu and cartridge header in the last 32 KiB
 of the ROM. `GbCartridge` reads the header from that menu bank when the usual
-start-of-ROM header belongs to the first contained game. `GbMmm01` boots in
+start-of-ROM header belongs to the first contained game. Later Mani 4 in 1
+carts (Taito/Tomy/irem/Hudson collections) also use MMM01 but their footer
+header still claims MBC3 (`$11`); those menus are recognized by their known
+title/checksum signatures and normalized to MMM01. `GbMmm01` boots in
 unmapped mode with the last two 16 KiB banks visible, implements the maskable
 ROM/RAM bank registers, the MBC1 mode-write lock, multiplex mode and the
 game-bank-0 to bank-1 remapping, then behaves like an MBC1 once Mapping Enable

@@ -12,6 +12,7 @@
 #include <numeric>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -32,10 +33,45 @@ constexpr uint8_t nintendoLogoData[] = {
 namespace
 {
 
+bool isManiMmm01Header(const uint8_t* headerBytes, uint8_t type)
+{
+    // The later Mani 4 in 1 carts use the MMM01 board but their footer
+    // header still declares MBC3 (type $11).  Identify the known menu
+    // headers by title and header checksum, like flash-cart dumpers do.
+    static constexpr std::pair<std::string_view, uint8_t> knownHeaders[] = {
+        {"BOUKENJIMA2 SET", 0x00},
+        {"BUBBLEBOBBLE SET", 0xC6},
+        {"GANBARUGA SET", 0x90},
+        {"RTYPE 2 SET", 0x32},
+    };
+    if (type != 0x11) {
+        return false;
+    }
+    const char* titleBegin = reinterpret_cast<const char*>(headerBytes + 0x134);
+    std::string_view title(titleBegin, 16);
+    const std::size_t nul = title.find('\0');
+    if (nul != std::string_view::npos) {
+        title = title.substr(0, nul);
+    }
+    uint8_t checksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        checksum = static_cast<uint8_t>(checksum - headerBytes[i] - 1);
+    }
+    if (headerBytes[0x14D] != checksum) {
+        return false;
+    }
+    for (const auto& [knownTitle, knownChecksum] : knownHeaders) {
+        if (title == knownTitle && checksum == knownChecksum) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool isMmm01Header(const uint8_t* headerBytes)
 {
     const uint8_t type = headerBytes[0x147];
-    if (type < 0x0B || type > 0x0D) {
+    if (!((type >= 0x0B && type <= 0x0D) || isManiMmm01Header(headerBytes, type))) {
         return false;
     }
     for (std::size_t i = 0; i < sizeof(nintendoLogoData); ++i) {
@@ -215,6 +251,12 @@ void GbCartridge::load(const std::vector<uint8_t>& buffer)
     const size_t ramBankCounts = ramSizeBytes == 0x800 ? 1 : ramSizeBytes / RamBankSize;
 
     type = romData.at(headerOffset + 0x147);
+    if (headerOffset != 0 && type == 0x11
+        && isManiMmm01Header(romData.data() + headerOffset, type)) {
+        // The Mani MMM01 menus keep an MBC3 type byte in their footer
+        // header; the board itself is an MMM01 without RAM.
+        type = 0x0B;
+    }
     japanCartridge = romData.at(headerOffset + 0x14A) == 0 ? true : false;
     header.cgb = (romData.at(headerOffset + 0x143) & 0x80) != 0;
     header.cgbOnly = gbcCartridge;
@@ -308,6 +350,9 @@ GbCartridgeHeader GbCartridge::parseHeader(const uint8_t* headerBytes)
     header.cgb = (headerBytes[0x143] & 0x80) != 0;
     header.cgbOnly = headerBytes[0x143] == 0xC0;
     header.type = headerBytes[0x147];
+    if (header.type == 0x11 && isManiMmm01Header(headerBytes, header.type)) {
+        header.type = 0x0B;
+    }
     header.publisher = getPublisherFromHeader(headerBytes);
     header.region = headerBytes[0x14A] == 0 ? "Japan" : "World";
     std::copy_n(headerBytes + 0x134, 16, header.titleBytes.begin());

@@ -700,6 +700,32 @@ TEST_F(GbCpuTest, HaltBugExecutesTheFollowingByteTwice)
     EXPECT_EQ(cpu.registers().pc, 0x0102);
 }
 
+TEST_F(GbCpuTest, HaltBugDoesNotLeakIntoInterruptHandlerFirstInstruction)
+{
+    load({0xFB, 0x76, 0x00});  // EI; HALT; NOP
+    cpu.registers().a = 0;
+    bus.memory[0x0040] = 0xC3;  // JP 0x0110
+    bus.memory[0x0041] = 0x10;
+    bus.memory[0x0042] = 0x01;
+    bus.memory[0x0110] = 0x3C;  // INC A
+    bus.memory[0xFF0F] = 0x01;
+    bus.memory[0xFFFF] = 0x01;
+
+    cpu.step();  // EI
+    cpu.step();  // HALT: IME is still 0, so the pending interrupt arms the bug
+    EXPECT_TRUE(cpu.interruptsEnabled());
+
+    cpu.step();  // Interrupt dispatch takes over the next fetch
+    EXPECT_EQ(cpu.registers().pc, 0x0040);
+
+    cpu.step();  // JP 0x0110 must fetch both operand bytes normally
+    EXPECT_EQ(cpu.registers().pc, 0x0110);
+
+    cpu.step();  // INC A
+    EXPECT_EQ(cpu.registers().a, 0x01);
+    EXPECT_EQ(cpu.registers().pc, 0x0111);
+}
+
 TEST_F(GbCpuTest, StopConsumesPaddingAndWaitsForJoypad)
 {
     load({0x10, 0x00, 0x3C});  // STOP 0; INC A

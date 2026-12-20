@@ -186,6 +186,46 @@ TEST(GbCartridgeTest, LoadsRotatedMmm01Dump)
     EXPECT_EQ(cartridge.read(0x4200), 7);
 }
 
+TEST(GbCartridgeTest, LoadsManiMmm01Cartridge)
+{
+    constexpr std::size_t bankCount = 8;
+    std::vector<uint8_t> data(bankCount * qnemu::RomBankSize, 0);
+    for (std::size_t bank = 0; bank < bankCount; ++bank) {
+        data.at(bank * qnemu::RomBankSize + 0x200) = static_cast<uint8_t>(bank);
+    }
+    constexpr std::size_t footer = (bankCount - 2) * qnemu::RomBankSize;
+    std::copy(nintendoLogo.begin(), nintendoLogo.end(), data.begin() + footer + 0x104);
+    const std::string title = "GANBARUGA SET";
+    std::copy(title.begin(), title.end(), data.begin() + footer + 0x134);
+    data.at(footer + 0x147) = 0x11;  // Header claims MBC3; board is MMM01.
+    data.at(footer + 0x148) = 0x00;
+    data.at(footer + 0x149) = 0x00;
+    data.at(footer + 0x14A) = 0x00;
+    data.at(footer + 0x14B) = 0x01;
+    data.at(footer + 0x14C) = 0x00;
+    uint8_t checksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        checksum = static_cast<uint8_t>(checksum - data.at(footer + i) - 1);
+    }
+    // Tune the revision byte so the header matches the known Mani checksum.
+    data.at(footer + 0x14C) = static_cast<uint8_t>(checksum - 0x90);
+    data.at(footer + 0x14D) = 0x90;
+
+    const qnemu::GbCartridgeHeader bufferHeader = qnemu::GbCartridge::readHeader(data);
+    EXPECT_EQ(bufferHeader.title, "GANBARUGA SET");
+    EXPECT_EQ(bufferHeader.type, 0x0B);
+
+    const qnemu::GbMbcFactory factory;
+    qnemu::GbCartridge cartridge(factory);
+    ASSERT_NO_THROW(cartridge.load(data));
+    const qnemu::GbCartridgeHeader header = cartridge.cartridgeHeader();
+    EXPECT_EQ(header.title, "GANBARUGA SET");
+    EXPECT_EQ(header.type, 0x0B);
+    EXPECT_EQ(cartridge.read(0x0200), 6);
+    EXPECT_EQ(cartridge.read(0x4200), 7);
+    EXPECT_FALSE(cartridge.hasBattery());
+}
+
 TEST(GbCartridgeTest, LoadsM161Cartridge)
 {
     constexpr std::size_t bankCount = 16;  // 256 KiB = eight 32 KiB banks.

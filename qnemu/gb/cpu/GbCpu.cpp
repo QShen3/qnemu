@@ -296,6 +296,11 @@ void GbCpu::dispatchInterrupt(uint8_t pending)
     imeDelay_ = 0;
     halted_ = false;
     stopped_ = false;
+    // The interrupt dispatch takes over the next instruction fetch, so a
+    // pending HALT bug (for example from an EI; HALT pair with an interrupt
+    // already pending, where EI enables IME at the end of HALT) must not
+    // prefix the handler's first instruction.
+    haltBug_ = false;
 
     // Hardware takes five M-cycles: two internal, push high, push low, then
     // the final internal cycle before the vector is fetched.

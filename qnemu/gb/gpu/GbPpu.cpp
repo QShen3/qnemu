@@ -735,7 +735,17 @@ void GbPpu::writeLcdc(uint8_t value)
 
 void GbPpu::writeStat(uint8_t value)
 {
-    registers_.stat = static_cast<uint8_t>((value & 0x78) | (registers_.stat & 0x07));
+    const uint8_t newStat = static_cast<uint8_t>((value & 0x78) | (registers_.stat & 0x07));
+    if (!video_->mode2InterruptPrecedesVBlank()) {
+        // DMG/SGB hardware briefly acts as if all STAT interrupt enables
+        // were set while STAT is written.  This can raise a spurious STAT
+        // interrupt in an active mode (used by Zerd no Densetsu and
+        // Road Rash).  The CGB does not exhibit this quirk, even in DMG
+        // compatibility mode.
+        registers_.stat = static_cast<uint8_t>(registers_.stat | 0x78);
+        updateStatIrq();
+    }
+    registers_.stat = newStat;
     updateStatIrq();
 }
 

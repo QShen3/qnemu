@@ -277,6 +277,33 @@ TEST_F(GbPpuTest, DmgMode2StatInterruptStartsWithVBlank)
     EXPECT_EQ(ppu->frameCount(), 1U);
 }
 
+TEST_F(GbPpuTest, DmgStatWriteRaisesSpuriousInterruptInVBlank)
+{
+    ppu->write(0xFF41, 0x00);
+    while (ppu->currentMode() != 1) {
+        ppu->step();
+    }
+    interruptHandler->write(0xFF0F, 0x00);
+
+    // Writing STAT on DMG briefly enables every STAT source, including
+    // mode 1, which is active during VBlank.
+    ppu->write(0xFF41, 0x40);
+    EXPECT_NE(interruptHandler->read(0xFF0F) & 0x02, 0);
+}
+
+TEST_F(GbPpuTest, CgbStatWriteDoesNotRaiseSpuriousInterrupt)
+{
+    qnemu::CgbPpu cgbPpu(display, interruptHandler);
+    cgbPpu.write(0xFF41, 0x00);
+    while (cgbPpu.currentMode() != 1) {
+        cgbPpu.step();
+    }
+    interruptHandler->write(0xFF0F, 0x00);
+
+    cgbPpu.write(0xFF41, 0x40);
+    EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x02, 0);
+}
+
 TEST_F(GbPpuTest, LycInterruptIsRequestedOnCoincidence)
 {
     interruptHandler->write(0xFFFF, 0x02);
