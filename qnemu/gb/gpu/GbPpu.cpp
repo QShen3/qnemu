@@ -496,6 +496,11 @@ void GbPpu::stepTiming()
         if (interruptHandler_) {
             interruptHandler_->requestVBlankInterrupt();
         }
+        // The LY=LYC comparator latches line 144 on the same tick the PPU
+        // enters VBlank.  Raising the STAT request ahead of VBlank would let
+        // a handler that waits for HBlank spin through the whole VBlank
+        // before the VBlank handler can run (Final Fantasy Legend II).
+        updateLyc();
         ++frameCount_;
         if (frameSink_) {
             std::array<uint8_t, 0x2000> vram {};
@@ -536,7 +541,14 @@ void GbPpu::stepTiming()
             windowLine_ = 0;
         }
         if (registers_.ly >= 144 || registers_.ly == 0) {
-            updateLyc();
+            if (registers_.ly == 144) {
+                // Line 144 is latched together with the VBlank transition
+                // on the first dot of the line.
+                registers_.setLycCoincidence(false);
+                updateStatIrq();
+            } else {
+                updateLyc();
+            }
         } else {
             // The LY=LYC comparator lags a little behind the LY increment;
             // the new result becomes visible at the start of the line.

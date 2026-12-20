@@ -155,7 +155,10 @@ one dot before VBlank; DMG/SGB pulse it at the VBlank boundary instead.
 Writing STAT on DMG/SGB briefly acts as if all STAT interrupt enables were
 set, reproducing the spurious STAT interrupt relied on by Zerd no Densetsu
 and Road Rash; CGB hardware (including its DMG compatibility mode) does not
-have this quirk.
+have this quirk. The LY=LYC comparator latches line 144 together with the
+VBlank transition, so a LYC=144 STAT request cannot outrun the VBlank
+interrupt (Final Fantasy Legend II relies on the VBlank handler running
+first).
 `GbCpuBus` also implements CGB `KEY0`/`KEY1` and double-speed switching,
 including halving the number of peripheral dots per CPU T-cycle. Object fetch
 penalties follow the tile-wait rule from Pan Docs; sprites at the left edge

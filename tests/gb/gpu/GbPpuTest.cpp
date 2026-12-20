@@ -277,6 +277,31 @@ TEST_F(GbPpuTest, DmgMode2StatInterruptStartsWithVBlank)
     EXPECT_EQ(ppu->frameCount(), 1U);
 }
 
+TEST_F(GbPpuTest, DmgLyc144InterruptLatchesWithVBlank)
+{
+    ppu->write(0xFF45, 144);
+    ppu->write(0xFF41, 0x40);
+
+    while (ppu->read(0xFF44) != 143) {
+        ppu->step();
+    }
+    for (int i = 0; i < 455; ++i) {
+        ppu->step();
+    }
+
+    interruptHandler->write(0xFF0F, 0x00);
+    ppu->step();
+    EXPECT_EQ(ppu->read(0xFF44), 144);
+    EXPECT_EQ(ppu->currentMode(), 0);
+    EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x02, 0);
+    EXPECT_EQ(ppu->frameCount(), 0U);
+
+    ppu->step();
+    EXPECT_EQ(ppu->currentMode(), 1);
+    EXPECT_EQ(ppu->frameCount(), 1U);
+    EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x03, 0x03);
+}
+
 TEST_F(GbPpuTest, DmgStatWriteRaisesSpuriousInterruptInVBlank)
 {
     ppu->write(0xFF41, 0x00);
