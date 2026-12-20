@@ -93,6 +93,20 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "279FB0223E362DB553B739B1B8F9C18B81D92413",
+      "status": "playable",
+      "notes": "Boots; player select, Round 1-1 gameplay, movement, bomb placement/explosions, timer, enemy counter, and game-over sequence work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "334F1A93346D55E1BE2967F0AF952E37AA52FCA7",
+      "status": "playable",
+      "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "418203621B887CAA090215D97E3F509B79AFFD3E",
       "status": "playable",
       "notes": "Boots; World 1-1 movement, jumping, enemies, blocks, scoring, death/game over, and retry work.",
@@ -103,6 +117,13 @@
       "sha1": "49B163F7E57702BC939D642A18F591DE55D92DAE",
       "status": "playable",
       "notes": "Boots; intro, name entry, room movement, menu, saving, and reloading SRAM/RTC work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "4E4DA0ED89C2BAAED64600F7EACA90AEEADC084E",
+      "status": "playable",
+      "notes": "Boots; game select, Manhole gameplay, controls, score/lives, and game-over sequence work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -121,9 +142,23 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "57347305AB297DAA4332564623C4A098E6DBB1A3",
+      "status": "playable",
+      "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "64CCB3B41715080A9AA13970678AA9047FC7A9FD",
       "status": "unplayable",
       "notes": "Entering Game Select from the title screen locks up with an illegal opcode, so no game can be played.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "696B9AD1E9CFB7112977C9A7C05CF64FE8423D8A",
+      "status": "playable",
+      "notes": "Boots; title/stage select, intro text, Crystal Castle gameplay, movement, jumping, and whip attacks work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -138,6 +173,13 @@
       "sha1": "6ED661BD1D6D8CDD48E1C10F8CA4E8DCBA49128E",
       "status": "playable",
       "notes": "Boots; file select, new file, opening stage movement, jumping, hazards, timer, and scoring work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "6F0901DB2B5DCAACE0215C0ABDC21A914FA21B65",
+      "status": "playable",
+      "notes": "Boots; intro story, stage gameplay, movement, jumping, and shooting work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -203,6 +245,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "89CC4F01653A6105EE5C00E10FC65AA1437FD320",
+      "status": "playable",
+      "notes": "Boots; title, opening Gangplank Galleon stage, movement, jumping, bananas, and lives/KONG HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "8A2898FFA17E25F43793F40C88421D840D372D3C",
       "status": "playable",
       "notes": "Boots; title, file select, Level 1 Grass Land gameplay, movement, and jumping work.",
@@ -224,6 +273,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "9A7DA0E4D3F49E4A0B94E85CD64E28A687D81260",
+      "status": "playable",
+      "notes": "Boots; intro story, Mercury stage intro, and stage movement, jumping, and shooting work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "9B6C536B403C62AF102E3800658C9DEC258BE249",
       "status": "unplayable",
       "notes": "Crashes with an illegal opcode during the opening sequence and freezes.",
@@ -241,6 +297,13 @@
       "sha1": "A14CF8C28E8BCC573B7ED6543CB40D6B1467FA6B",
       "status": "unplayable",
       "notes": "Shows a blank screen after the boot logo and never recovers; input is ignored.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "A6CE883727212E1AFB45B48431A46CFBC6F7F6EF",
+      "status": "playable",
+      "notes": "Boots; title, opening Cape Codswallop stage, movement, jumping, bananas, and lives/KONG HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -297,6 +360,13 @@
       "sha1": "CD7088D13F5B80F32C0FAE95A57969F6F33A9A02",
       "status": "major-issues",
       "notes": "Starting the default selection with A/Start crashes with an illegal opcode; selecting the other entry with Up/Down starts a playable game.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "CE81D3260E8C5E1DD241CAF6DE315EB3E63DBC15",
+      "status": "playable",
+      "notes": "Boots; game select, Donkey Kong gameplay, controls, score/lives, and game-over sequence work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
