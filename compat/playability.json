@@ -140,6 +140,20 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CD7088D13F5B80F32C0FAE95A57969F6F33A9A02",
+      "status": "major-issues",
+      "notes": "Starting the default selection with A/Start crashes with an illegal opcode; selecting the other entry with Up/Down starts a playable game.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "DC37DF322B54A5DF5D04BC637E26B011B84598BF",
+      "status": "major-issues",
+      "notes": "Movement and B-button firing work, but pressing A to activate magic during gameplay can corrupt the screen and lock up the game in an RST 38h loop.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "E413B0AB506CB12B68439CCC0A72E4664C112378",
       "status": "unplayable",
       "notes": "Crashes with an illegal opcode right after the boot logo and leaves a blank screen.",
