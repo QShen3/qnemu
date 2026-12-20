@@ -120,7 +120,9 @@ python3 -m http.server --directory _site 8000
 
 The build reads `qnemu/data/romdb.json`, `compat/playability.json` and
 `compat/cartridge-types.json`, copies `site/`, and writes
-`_site/data/qnemu-compat.json`. The output directory is ignored by git.
+`_site/data/qnemu-compat.json` (full dataset) plus the compact
+`qnemu-compat-index.json` and on-demand `qnemu-compat-hashes.json` used by the
+page. The output directory is ignored by git.
 
 GitHub Actions deploys `main` to Pages through
 `.github/workflows/pages.yml` whenever the site, compatibility data, ROM
@@ -131,7 +133,7 @@ architecture and deployment notes.
 ## License
 
 `qnemu/data/romdb.json` and the metadata derived from it (including the
-generated `_site/data/qnemu-compat.json`) come from libretro-database /
+generated `_site/data/qnemu-compat*.json` files) come from libretro-database /
 No-Intro and are licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The scripts
 and `playability.json` follow QNEmu's MIT license. See

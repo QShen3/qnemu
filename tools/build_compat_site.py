@@ -9,7 +9,11 @@ Inputs:
 
 Output:
   * _site/                     - complete static site, including
-                                 data/qnemu-compat.json
+                                 data/qnemu-compat.json (full dataset),
+                                 data/qnemu-compat-index.json (compact index
+                                 loaded on page open) and
+                                 data/qnemu-compat-hashes.json (hash columns
+                                 loaded on demand)
 
 Usage:
     python3 tools/build_compat_site.py
@@ -19,8 +23,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import collections
 import datetime as _dt
+import json
 import pathlib
 import shutil
 import sys
@@ -46,6 +52,53 @@ from compat_common import (  # noqa: E402
 )
 
 BUILD_MARKER = ".qnemu-compat-build"
+
+COMPACT_DATA_VERSION = 2
+HASH_DATA_VERSION = 1
+
+# Column order for the compact index file consumed by site/app.js.  Repeated
+# strings (and whole cartridge objects) live in dictionaries instead of being
+# serialized once per entry.  SHA-1/MD5/CRC32 are deliberately not part of the
+# index: they make up most of the bytes, do not compress well, and are only
+# needed for the detail dialog, hash deep links and hash searches.
+COMPACT_SCHEMA = [
+    "name",
+    "title",
+    "platform",
+    "region",
+    "languages",
+    "languagesInferred",
+    "developer",
+    "publisher",
+    "genre",
+    "year",
+    "serial",
+    "size",
+    "cartridge",
+    "status",
+    "statusSource",
+    "notes",
+    "testedWith",
+    "testedOn",
+    "link",
+]
+
+DICTIONARY_FIELDS = [
+    "platform",
+    "region",
+    "languages",
+    "developer",
+    "publisher",
+    "genre",
+    "serial",
+    "notes",
+    "testedWith",
+    "testedOn",
+    "link",
+    "cartridge",
+    "status",
+    "statusSource",
+]
 
 
 def cartridge_signature(cartridge: dict) -> tuple:
@@ -246,6 +299,77 @@ def build_site_data(
     }
 
 
+def build_compact_site_data(data: dict) -> tuple[dict, dict]:
+    """Encode the site dataset into a compact index plus separate hash columns."""
+    entries = data["entries"]
+    dictionaries: dict[str, list] = {field: [] for field in DICTIONARY_FIELDS}
+    dictionary_indexes: dict[str, dict] = {field: {} for field in DICTIONARY_FIELDS}
+
+    def intern(field: str, value):
+        key = tuple(value) if isinstance(value, list) else value
+        index = dictionary_indexes[field]
+        if key not in index:
+            index[key] = len(dictionaries[field])
+            dictionaries[field].append(list(value) if isinstance(value, list) else value)
+        return index[key]
+
+    def intern_cartridge(cartridge: dict | None) -> int:
+        if cartridge is None:
+            return -1
+        key = json.dumps(cartridge, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        index = dictionary_indexes["cartridge"]
+        if key not in index:
+            index[key] = len(dictionaries["cartridge"])
+            dictionaries["cartridge"].append(cartridge)
+        return index[key]
+
+    rows = []
+    for entry in entries:
+        rows.append(
+            [
+                entry.get("name", ""),
+                entry.get("title", entry.get("name", "")),
+                intern("platform", entry.get("platform", "")),
+                intern("region", entry.get("region", "")),
+                intern("languages", list(entry.get("languages") or [])),
+                1 if entry.get("languagesInferred") else 0,
+                intern("developer", entry.get("developer", "")),
+                intern("publisher", entry.get("publisher", "")),
+                intern("genre", entry.get("genre", "")),
+                int(entry.get("year") or 0),
+                intern("serial", entry.get("serial", "")),
+                int(entry.get("size") or 0),
+                intern_cartridge(entry.get("cartridge")),
+                intern("status", entry.get("status", "")),
+                intern("statusSource", entry.get("statusSource", "")),
+                intern("notes", entry.get("notes", "")),
+                intern("testedWith", entry.get("testedWith", "")),
+                intern("testedOn", entry.get("testedOn", "")),
+                intern("link", entry.get("link", "")),
+            ]
+        )
+
+    hash_columns: dict[str, list[str]] = {"sha1": [], "md5": [], "crc32": []}
+    for entry in entries:
+        for field in hash_columns:
+            value = entry.get(field, "")
+            if value:
+                packed = base64.b64encode(bytes.fromhex(value)).decode("ascii").rstrip("=")
+                hash_columns[field].append(packed)
+            else:
+                hash_columns[field].append("")
+
+    compact = {
+        "version": COMPACT_DATA_VERSION,
+        "meta": data["meta"],
+        "schema": COMPACT_SCHEMA,
+        "dictionaries": dictionaries,
+        "entries": rows,
+    }
+    hashes = {"version": HASH_DATA_VERSION, **hash_columns}
+    return compact, hashes
+
+
 def copy_site_files(site_dir: pathlib.Path, output_dir: pathlib.Path) -> None:
     if not (site_dir / "index.html").is_file():
         raise CompatError(f"site template is missing index.html: {site_dir}")
@@ -300,9 +424,16 @@ def main() -> int:
             print(f"warning: {args.cartridges} not found; mapper info will be unavailable", file=sys.stderr)
             cartridges = {}
         data = build_site_data(database, records, cartridges)
+        compact_data, hash_data = build_compact_site_data(data)
         prepare_output(args.output)
         copy_site_files(args.site, args.output)
         write_json_atomic(args.output / "data" / "qnemu-compat.json", data, compact=True)
+        write_json_atomic(
+            args.output / "data" / "qnemu-compat-index.json", compact_data, compact=True
+        )
+        write_json_atomic(
+            args.output / "data" / "qnemu-compat-hashes.json", hash_data, compact=True
+        )
         (args.output / ".nojekyll").write_text("", encoding="utf-8")
     except CompatError as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -325,8 +456,9 @@ def main() -> int:
         f"unsupported mapper entries: {counts['mapperSupport']['unsupportedEntries']}",
         file=sys.stderr,
     )
-    data_path = args.output / "data" / "qnemu-compat.json"
-    print(f"data: {data_path} ({data_path.stat().st_size:,} bytes)", file=sys.stderr)
+    for name in ("qnemu-compat.json", "qnemu-compat-index.json", "qnemu-compat-hashes.json"):
+        data_path = args.output / "data" / name
+        print(f"data: {data_path} ({data_path.stat().st_size:,} bytes)", file=sys.stderr)
     return 0
 
 

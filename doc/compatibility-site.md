@@ -61,8 +61,15 @@ No-Intro snapshot plus play-test records and cartridge-header metadata.
    2. an unsupported cartridge mapper (`supported: false`) becomes
       `unsupported` with a derived note;
    3. otherwise `untested`.
-5. Copies `site/` to `_site/`, writes compact `_site/data/qnemu-compat.json`
-   plus `.nojekyll`, and prints coverage counts.
+5. Copies `site/` to `_site/`, writes the data files plus `.nojekyll`, and
+   prints coverage counts:
+   - `_site/data/qnemu-compat.json`: full readable dataset (linked as raw data
+     and kept for external consumers);
+   - `_site/data/qnemu-compat-index.json`: compact column/dictionary-encoded
+     index fetched by the page on open (no hash columns, so a small payload);
+   - `_site/data/qnemu-compat-hashes.json`: base64-packed SHA-1, MD5 and CRC32
+     columns fetched after first render/on demand for dialogs, `#game=` deep
+     links and hash searches.
 
 The current snapshot has 2,453 exact header matches, 553 inferred headers and
 143 entries whose mapper is unknown. Camera (`0xFC`, 3 entries) and TAMA5
@@ -140,8 +147,11 @@ python3 -m http.server --directory _site 8000
 # open http://127.0.0.1:8000/
 ```
 
-The page fetches `./data/qnemu-compat.json`, so it needs HTTP(S); opening
-`_site/index.html` directly from disk shows an error panel with the same hint.
+The page preloads `./data/qnemu-compat-index.json` and then loads
+`./data/qnemu-compat-hashes.json` in the background, so it needs HTTP(S);
+opening `_site/index.html` directly from disk shows an error panel with the
+same hint. Both fetches use the default browser cache (honoring GitHub Pages'
+`Cache-Control`/ETag) instead of forcing revalidation on every visit.
 
 ## GitHub Pages deployment
 
@@ -172,7 +182,7 @@ The page fetches `./data/qnemu-compat.json`, so it needs HTTP(S); opening
 
 ## Generated data schema
 
-`_site/data/qnemu-compat.json`:
+`_site/data/qnemu-compat.json` (full raw dataset):
 
 - `meta`: build timestamp, No-Intro source/version/license fields, status
   metadata, counts, mapper support summary.
@@ -184,5 +194,31 @@ The page fetches `./data/qnemu-compat.json`, so it needs HTTP(S); opening
   (`record` / `mapper` / `default`), `notes`, `testedWith`, `testedOn` and
   `link`.
 
-The data is derived from libretro-database / No-Intro (CC BY-SA 4.0) and
-shows the required credit in the page footer and About section.
+`_site/data/qnemu-compat-index.json` (compact format used by `site/app.js`):
+
+- `version`: `2`.
+- `meta`: same object as the full dataset.
+- `schema`: column order for each row in `entries[]` (`name`, `title`,
+  `platform`, `region`, `languages`, `languagesInferred`, `developer`,
+  `publisher`, `genre`, `year`, `serial`, `size`, `cartridge`, `status`,
+  `statusSource`, `notes`, `testedWith`, `testedOn`, `link`).
+- `dictionaries`: string/array/object tables (`platform`, `region`,
+  `languages`, `developer`, `publisher`, `genre`, `serial`, `notes`,
+  `testedWith`, `testedOn`, `link`, `cartridge`, `status`, `statusSource`);
+  rows hold dictionary indexes instead of repeating values. A cartridge index
+  of `-1` means unknown (`null`), and `languagesInferred` is stored as `0`/`1`.
+- `entries[]`: one compact array per official ROM in the same order as the
+  full dataset.
+
+`_site/data/qnemu-compat-hashes.json` (on-demand hash columns):
+
+- `version`: `1`.
+- `sha1`, `md5`, `crc32`: arrays aligned with the compact `entries[]`; each
+  value is standard base64 of the raw hash bytes without `=` padding, which
+  `site/app.js` decodes back to uppercase hex.
+
+Hashes are omitted from the index because they are random-looking data that
+barely compresses; the index is substantially smaller and renders before the
+hash file arrives. The data is derived from libretro-database / No-Intro
+(CC BY-SA 4.0) and shows the required credit in the page footer and About
+section.

@@ -68,6 +68,26 @@
     Flash: 'feature.Flash',
     Camera: 'feature.Camera',
   };
+  const COMPACT_DATA_VERSION = 2;
+  const HASH_DATA_VERSION = 1;
+  const DICTIONARY_FIELDS = new Set([
+    'platform',
+    'region',
+    'languages',
+    'developer',
+    'publisher',
+    'genre',
+    'serial',
+    'notes',
+    'testedWith',
+    'testedOn',
+    'link',
+    'cartridge',
+    'status',
+    'statusSource',
+  ]);
+  const HEX_DIGITS = '0123456789ABCDEF';
+  const HASH_DATA_FIELDS = ['sha1', 'md5', 'crc32'];
 
   const state = {
     lang: DEFAULT_LANGUAGE,
@@ -84,7 +104,10 @@
     mapper: '',
     region: '',
     sort: 'title-asc',
-    activeSha1: null,
+    activeId: null,
+    hashesLoaded: false,
+    hashPromise: null,
+    hashError: null,
     loadError: null,
   };
 
@@ -312,6 +335,138 @@
     ]
       .join(' ')
       .toLowerCase();
+  }
+
+  function decodeHash(value) {
+    if (!value) return '';
+    const padding = '='.repeat((4 - (value.length % 4)) % 4);
+    let binary;
+    try {
+      binary = window.atob(value + padding);
+    } catch (error) {
+      return '';
+    }
+    let hex = '';
+    for (let index = 0; index < binary.length; index += 1) {
+      const byte = binary.charCodeAt(index);
+      hex += HEX_DIGITS[byte >> 4] + HEX_DIGITS[byte & 15];
+    }
+    return hex;
+  }
+
+  function decodeCompactIndex(data) {
+    if (!data || typeof data !== 'object' || data.version !== COMPACT_DATA_VERSION) {
+      throw new Error('unexpected data format');
+    }
+    if (!data.meta || !Array.isArray(data.meta.statuses)) {
+      throw new Error('missing status metadata');
+    }
+    if (!Array.isArray(data.schema) || !Array.isArray(data.entries) || !data.dictionaries) {
+      throw new Error('unexpected data format');
+    }
+    const schema = data.schema;
+    const dictionaries = data.dictionaries;
+    const entries = data.entries.map((row, id) => {
+      if (!Array.isArray(row) || row.length !== schema.length) {
+        throw new Error('unexpected data format');
+      }
+      const entry = { _id: id, sha1: '', md5: '', crc32: '' };
+      for (let index = 0; index < schema.length; index += 1) {
+        const field = schema[index];
+        let value = row[index];
+        if (DICTIONARY_FIELDS.has(field)) {
+          const table = dictionaries[field];
+          if (!Array.isArray(table)) throw new Error('unexpected data format');
+          value = field === 'cartridge' && value < 0 ? null : table[value];
+        } else if (field === 'languagesInferred') {
+          value = Boolean(value);
+        }
+        entry[field] = value;
+      }
+      entry._search = buildSearchText(entry);
+      return entry;
+    });
+    return { meta: data.meta, entries };
+  }
+
+  function queryNeedsHashes() {
+    if (!state.query) return false;
+    return state.query
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .some((term) => /^[0-9a-f]{4,}$/.test(term));
+  }
+
+  function applyHashData(data) {
+    if (!data || typeof data !== 'object' || data.version !== HASH_DATA_VERSION) {
+      throw new Error('unexpected hash data format');
+    }
+    const total = state.entries.length;
+    const columns = {};
+    for (const field of HASH_DATA_FIELDS) {
+      if (!Array.isArray(data[field]) || data[field].length !== total) {
+        throw new Error('unexpected hash data format');
+      }
+      columns[field] = data[field];
+    }
+    for (let index = 0; index < total; index += 1) {
+      const entry = state.entries[index];
+      for (const field of HASH_DATA_FIELDS) {
+        entry[field] = decodeHash(columns[field][index]);
+      }
+      entry._search = buildSearchText(entry);
+    }
+    state.entryBySha1 = new Map(state.entries.map((entry) => [entry.sha1, entry]));
+    state.hashesLoaded = true;
+    state.hashError = null;
+  }
+
+  function onHashesLoaded() {
+    const hash = window.location.hash || '';
+    if (state.activeId !== null && el.gameDialog && el.gameDialog.open) {
+      refillActiveDialog();
+      const entry = state.entries[state.activeId];
+      if (entry && entry.sha1 && !/^#game=/i.test(hash)) {
+        setUrlHash(`game=${entry.sha1}`);
+      }
+      return;
+    }
+    if (/^#game=/i.test(hash)) openFromHash();
+  }
+
+  function ensureHashes() {
+    if (state.hashesLoaded) return Promise.resolve(true);
+    if (state.hashPromise) return state.hashPromise;
+    state.hashPromise = (async () => {
+      try {
+        const response = await fetch('./data/qnemu-compat-hashes.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        applyHashData(data);
+        state.hashPromise = null;
+        onHashesLoaded();
+        return true;
+      } catch (error) {
+        console.warn('Could not load hash data:', error);
+        state.hashError = error instanceof Error ? error : new Error(String(error || ''));
+        state.hashPromise = null;
+        if (el.gameDialog && el.gameDialog.open) refillActiveDialog();
+        return false;
+      }
+    })();
+    return state.hashPromise;
+  }
+
+  function scheduleHashesPreload() {
+    const preload = () => {
+      if (!state.hashesLoaded) ensureHashes();
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(preload, { timeout: 2500 });
+    } else {
+      window.setTimeout(preload, 1200);
+    }
   }
 
   function compareTitle(a, b) {
@@ -620,7 +775,7 @@
     const mobileCart = cartridge
       ? `<span>${escapeHtml(mapperLabel(cartridge.mapper))}${cartridge.source === 'inferred' ? ' ≈' : ''}</span>`
       : '';
-    return `<tr data-sha1="${escapeHtml(entry.sha1)}">
+    return `<tr data-id="${entry._id}">
       <td class="col-game">
         <button class="game-title-button" type="button" title="${escapeHtml(t('table.openDetails'))}">${escapeHtml(entry.title)}</button>
         <div class="game-sub">${escapeHtml(subParts.join(' · '))}</div>
@@ -713,6 +868,11 @@
     renderResults();
     updateResetVisibility();
     syncUrl();
+    if (!state.hashesLoaded && queryNeedsHashes()) {
+      ensureHashes().then((loaded) => {
+        if (loaded && state.meta && state.query && queryNeedsHashes()) applyFilters();
+      });
+    }
   }
 
   function resetFilters() {
@@ -733,10 +893,19 @@
     applyFilters();
   }
 
-  function openGame(sha1, options = {}) {
-    const entry = state.entryBySha1.get(String(sha1).toUpperCase());
+  function refillActiveDialog() {
+    if (!el.gameDialog || !el.gameDialog.open || state.activeId === null) return;
+    const entry = state.entries[state.activeId];
     if (!entry) return;
-    state.activeSha1 = entry.sha1;
+    const scrollTop = el.dialogBody.scrollTop;
+    fillDialog(entry);
+    el.dialogBody.scrollTop = scrollTop;
+  }
+
+  function openGame(id, options = {}) {
+    const entry = state.entries[Number(id)];
+    if (!entry) return;
+    state.activeId = entry._id;
     fillDialog(entry);
     if (!el.gameDialog.open) {
       if (typeof el.gameDialog.showModal === 'function') {
@@ -746,16 +915,20 @@
       }
     }
     document.body.classList.add('modal-open');
-    if (options.updateHash !== false) setUrlHash(`game=${entry.sha1}`);
+    if (options.updateHash !== false && entry.sha1) setUrlHash(`game=${entry.sha1}`);
+    if (!state.hashesLoaded) ensureHashes();
     el.dialogBody.scrollTop = 0;
   }
 
   function hashRow(label, value) {
-    const shown = value || '—';
+    const shown = value || (state.hashError ? '—' : '…');
+    const copyAttrs = value
+      ? ` data-copy="${escapeHtml(value)}"`
+      : ' data-copy="" disabled';
     return `<div class="hash-row">
       <span>${escapeHtml(label)}</span>
       <code class="hash-value">${escapeHtml(shown)}</code>
-      <button class="copy-btn" type="button" data-copy="${escapeHtml(shown)}">${escapeHtml(t('dialog.copy'))}</button>
+      <button class="copy-btn" type="button"${copyAttrs}>${escapeHtml(t('dialog.copy'))}</button>
     </div>`;
   }
 
@@ -861,7 +1034,7 @@
   }
 
   function resetDialogState() {
-    state.activeSha1 = null;
+    state.activeId = null;
     document.body.classList.remove('modal-open');
     if (window.location.hash.startsWith('#game=')) setUrlHash('');
   }
@@ -876,8 +1049,13 @@
     const match = /^#game=([0-9A-Fa-f]{40})$/.exec(hash);
     if (match) {
       const sha1 = match[1].toUpperCase();
-      if (state.entryBySha1.has(sha1)) {
-        openGame(sha1, { updateHash: false });
+      if (!state.hashesLoaded) {
+        ensureHashes();
+        return;
+      }
+      const entry = state.entryBySha1.get(sha1);
+      if (entry) {
+        openGame(entry._id, { updateHash: false });
         return;
       }
     }
@@ -934,9 +1112,9 @@
       populateStaticContent();
       renderResults();
       updateResetVisibility();
-      if (el.gameDialog.open && state.activeSha1) {
-        const entry = state.entryBySha1.get(state.activeSha1);
-        if (entry) fillDialog(entry);
+      if (el.gameDialog.open && state.activeId !== null) {
+        const entry = state.entries[state.activeId];
+        if (entry) refillActiveDialog();
       }
       syncUrl();
     } else if (state.loadError) {
@@ -1008,9 +1186,9 @@
     el.paginationBottom.addEventListener('click', onPaginationClick);
 
     el.gamesBody.addEventListener('click', (event) => {
-      const row = event.target.closest('tr[data-sha1]');
+      const row = event.target.closest('tr[data-id]');
       if (!row) return;
-      openGame(row.dataset.sha1);
+      openGame(row.dataset.id);
     });
 
     el.mapperChips.addEventListener('click', (event) => {
@@ -1035,8 +1213,9 @@
     el.gameDialog.addEventListener('close', resetDialogState);
     el.dialogBody.addEventListener('click', async (event) => {
       const button = event.target.closest('button[data-copy]');
-      if (!button) return;
+      if (!button || button.disabled) return;
       const text = button.getAttribute('data-copy') || '';
+      if (!text) return;
       const ok = await copyText(text);
       button.textContent = ok ? t('dialog.copied') : t('dialog.copyFailed');
       window.clearTimeout(button._copyTimer);
@@ -1071,30 +1250,22 @@
 
   async function loadData() {
     try {
-      const response = await fetch('./data/qnemu-compat.json', { cache: 'no-cache' });
+      const response = await fetch('./data/qnemu-compat-index.json');
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
-      if (!data || typeof data !== 'object' || !data.meta || !Array.isArray(data.entries)) {
-        throw new Error('unexpected data format');
-      }
-      if (!Array.isArray(data.meta.statuses)) {
-        throw new Error('missing status metadata');
-      }
+      const data = decodeCompactIndex(await response.json());
       state.meta = data.meta;
       state.loadError = null;
       state.statusMeta = new Map(data.meta.statuses.map((status) => [status.id, status]));
-      state.entries = data.entries.map((entry) => ({
-        ...entry,
-        sha1: String(entry.sha1 || '').toUpperCase(),
-        _search: buildSearchText(entry),
-      }));
-      state.entryBySha1 = new Map(state.entries.map((entry) => [entry.sha1, entry]));
-      state.entries.sort(compareTitle);
+      state.entries = data.entries;
+      state.entryBySha1 = new Map();
+      state.hashesLoaded = false;
+      state.hashError = null;
       populateFilters();
       populateStaticContent();
       readUrlState();
       applyFilters();
       openFromHash();
+      scheduleHashesPreload();
     } catch (error) {
       showError(error);
     }
