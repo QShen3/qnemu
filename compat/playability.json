@@ -23,6 +23,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "0E3D3821710B07F68628EDDA071B928DF0C6A2F2",
+      "status": "playable",
+      "notes": "Boots; title/new game, name entry, intro, and island beach gameplay with movement, searching, item Take/Eat/Leave menu, and stats HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "0F8670A583255CFF3E5B7CA71B5D7454D928FC48",
       "status": "playable",
       "notes": "Boots; new game, name entry, intro, lab dialogue, and interactive tutorial menu/pages work.",
@@ -107,6 +114,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "3864AFA48A97DB826FFDA1D31A7FF9C6C315D5C9",
+      "status": "playable",
+      "notes": "Boots; title/intro, four-character naming, and party battle/status menu gameplay work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "418203621B887CAA090215D97E3F509B79AFFD3E",
       "status": "playable",
       "notes": "Boots; World 1-1 movement, jumping, enemies, blocks, scoring, death/game over, and retry work.",
@@ -149,6 +163,20 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "581A12695AE42BECAA078AC2694A11767A96DC61",
+      "status": "playable",
+      "notes": "Boots; name entry, opening gameplay, movement, and field interaction messages work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "5B85D2ACCD3877E80D73A7AD19D9F55C288F43CC",
+      "status": "playable",
+      "notes": "Boots; name/gender/pet setup, intro, and farm/farmhouse/barn/shed exploration with movement and dialogue work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "64CCB3B41715080A9AA13970678AA9047FC7A9FD",
       "status": "unplayable",
       "notes": "Entering Game Select from the title screen locks up with an illegal opcode, so no game can be played.",
@@ -159,6 +187,13 @@
       "sha1": "696B9AD1E9CFB7112977C9A7C05CF64FE8423D8A",
       "status": "playable",
       "notes": "Boots; title/stage select, intro text, Crystal Castle gameplay, movement, jumping, and whip attacks work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "6AB6890E8F688BCD87E97886A1748A4D9D341909",
+      "status": "major-issues",
+      "notes": "Boots and responds to input, but the title and dialogue/menu text render as corrupted horizontal stripes, making the game unreadable.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -259,6 +294,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "8B93C55EE2660C60CF86DD70058F96ACE98782C8",
+      "status": "playable",
+      "notes": "Boots; title/new game, Boy/Girl naming, and dungeon exploration with movement and HP/MP/WILL HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "8DB8AD90505D9A2B4485E903B9F5D67BB9C0C149",
       "status": "unplayable",
       "notes": "Freezes during the opening sequence; screen updates stop and input is ignored.",
@@ -269,6 +311,13 @@
       "sha1": "90979BAA1D0E24B41B5C304C5DDAF77450692D5A",
       "status": "playable",
       "notes": "Boots; Stage 1 Green Greens, movement, jumping, enemy encounters, and scoring work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "91A8E49BF6EAC5FE62EC2CC5E6DECBD08CE9B515",
+      "status": "playable",
+      "notes": "Boots; title/new game, mode select, intro story, and opening stage movement, jumping, and whip attacks work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -346,6 +395,20 @@
       "sha1": "C65820B2E52D00E6CE60E0A432FAB002FEC4386F",
       "status": "playable",
       "notes": "Boots; New Game opening/story scenes, movement, jumping, and enemy encounters work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "C877449BA0889FDCACF23C49B0611D0CA57283C5",
+      "status": "playable",
+      "notes": "Boots; title menu, intro dialogue, and opening highway stage movement, jumping, and shooting work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "CB1811AC8969F6B683DF954B57138DD28EBB40FF",
+      "status": "playable",
+      "notes": "Boots; mode select, intro dialogue, and opening highway stage movement, jumping, and shooting work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -444,6 +507,13 @@
       "sha1": "F3F7E37D64EEF74D65456BAE490E0A0B25897AC0",
       "status": "unplayable",
       "notes": "Freezes on a blank screen shortly after boot; input is ignored.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "F7058F31DDAEC63F3B9C45EE9CAF3C8E2CAE1CA8",
+      "status": "playable",
+      "notes": "Boots; intro, mode select, and Area 1-1 top-down gameplay, movement, and field interactions work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
