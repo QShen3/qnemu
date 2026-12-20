@@ -192,9 +192,9 @@
     },
     {
       "sha1": "6AB6890E8F688BCD87E97886A1748A4D9D341909",
-      "status": "major-issues",
-      "notes": "Boots and responds to input, but the title and dialogue/menu text render as corrupted horizontal stripes, making the game unreadable.",
-      "testedWith": "e61ff85",
+      "status": "playable",
+      "notes": "Boots; title logo, menu, and intro text render correctly after fixing LYC=144/VBlank interrupt ordering.",
+      "testedWith": "1d01c8a",
       "testedOn": "2026-12-20"
     },
     {
