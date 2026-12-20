@@ -72,9 +72,9 @@ No-Intro snapshot plus play-test records and cartridge-header metadata.
      links and hash searches.
 
 The current snapshot has 2,453 exact header matches, 553 inferred headers and
-143 entries whose mapper is unknown. Camera (`0xFC`, 3 entries) and TAMA5
-(`0xFD`, 1 entry) are the only unsupported cartridge types among official
-releases; they are automatically marked `unsupported`.
+143 entries whose mapper is unknown. Camera (`0xFC`, 3 entries) is the only
+unsupported cartridge type among official releases; it is automatically marked
+`unsupported`.
 
 ### Statuses
 

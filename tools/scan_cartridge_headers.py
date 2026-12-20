@@ -68,7 +68,7 @@ TYPE_INFO: dict[int, tuple[str, list[str], bool]] = {
     0x20: ("MBC6", ["RAM", "Flash", "Battery"], True),
     0x22: ("MBC7", ["EEPROM", "Battery", "Tilt"], True),
     0xFC: ("Camera", ["Camera"], False),
-    0xFD: ("TAMA5", [], False),
+    0xFD: ("TAMA5", ["RAM", "Battery", "RTC"], True),
     0xFE: ("HuC3", ["RAM", "Battery", "RTC"], True),
     0xFF: ("HuC1", ["RAM", "Battery"], True),
 }

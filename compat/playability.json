@@ -609,6 +609,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "E61F7FAAD888E5A1C56FFE66FA3C0330B5EE459B",
+      "status": "playable",
+      "notes": "Boots; title/start menus, new-game time/date setup, egg and name entry, room gameplay, room menu, saving, and continue work with RTC persistence.",
+      "testedWith": "c22952a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "EA432C3F2B0D92B4CF03D762E273ABC68F45F072",
       "status": "playable",
       "notes": "Boots; publisher/logo sequence, idle title/attract, and intro cutscene after Start work.",

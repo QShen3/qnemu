@@ -2206,7 +2206,7 @@
     "E5F29C654687221C5E4D4BDBC456FD08F32946A6": {"type":25,"mapper":"MBC5","supported":true,"features":[],"cgb":"cgb-only","sgb":false},
     "E61039C52C053A8AE1BDFFFA3F694934569BB570": {"type":1,"mapper":"MBC1","supported":true,"features":[],"cgb":"dmg","sgb":false},
     "E61D564E1FF19EB4B7C62A6CD96214F2BCA4B01D": {"type":27,"mapper":"MBC5","supported":true,"features":["RAM","Battery"],"cgb":"cgb-only","sgb":false},
-    "E61F7FAAD888E5A1C56FFE66FA3C0330B5EE459B": {"type":253,"mapper":"TAMA5","supported":false,"features":[],"cgb":"dmg","sgb":true},
+    "E61F7FAAD888E5A1C56FFE66FA3C0330B5EE459B": {"type":253,"mapper":"TAMA5","supported":true,"features":["RAM","Battery","RTC"],"cgb":"dmg","sgb":true},
     "E62B70188B146B82196F09720E99C7DD6F03036F": {"type":1,"mapper":"MBC1","supported":true,"features":[],"cgb":"dmg","sgb":true},
     "E669D47B124A1E12D73F4AC80D8B4C0F917CB058": {"type":1,"mapper":"MBC1","supported":true,"features":[],"cgb":"dmg","sgb":false},
     "E6738767434F53AF8221FB06513C0758AB228A94": {"type":25,"mapper":"MBC5","supported":true,"features":[],"cgb":"cgb-only","sgb":false},
