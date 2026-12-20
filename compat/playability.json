@@ -184,6 +184,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "5313C62C51B9B5417F764FE67B687F403F9765BB",
+      "status": "playable",
+      "notes": "Boots; title/file select, name entry, and outfit color setup work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "57347305AB297DAA4332564623C4A098E6DBB1A3",
       "status": "playable",
       "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
@@ -212,6 +219,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "66273F0B52F9FF2BE875B1428ADD267A5F01ADB0",
+      "status": "playable",
+      "notes": "Boots; title, opening area gameplay, movement, enemies/dinosaurs, and HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "696B9AD1E9CFB7112977C9A7C05CF64FE8423D8A",
       "status": "playable",
       "notes": "Boots; title/stage select, intro text, Crystal Castle gameplay, movement, jumping, and whip attacks work.",
@@ -233,6 +247,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "6E8A43BC0C18129D74FF3322658A2CE8C24D201E",
+      "status": "playable",
+      "notes": "Boots; title/configuration, player select, and Stage 1 side-scrolling movement, attacks/jumps, enemies, and life HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "6ED661BD1D6D8CDD48E1C10F8CA4E8DCBA49128E",
       "status": "playable",
       "notes": "Boots; file select, new file, opening stage movement, jumping, hazards, timer, and scoring work.",
@@ -243,6 +264,13 @@
       "sha1": "6F0901DB2B5DCAACE0215C0ABDC21A914FA21B65",
       "status": "playable",
       "notes": "Boots; intro story, stage gameplay, movement, jumping, and shooting work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "6FD4B31D410CA98452ADA0A1F3C0E2590E7DF099",
+      "status": "playable",
+      "notes": "Boots; title/new game, character select, mission intro, and Downtown top-down movement and HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -282,6 +310,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "76901B7E5CADF9611DD4FAC52E8501155C1E33A2",
+      "status": "playable",
+      "notes": "Boots; title/intro, name entry/confirmation, and opening ship cabin movement and dialogue work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "7F2062E51B4FC87378C1D5E6B9578C9277B94E0B",
       "status": "playable",
       "notes": "Boots; title/new game, character/name setup, clubhouse dialogue, course select, and golf shot gameplay with HUD/club select work.",
@@ -292,6 +327,13 @@
       "sha1": "819EFDE3EBD0F52B080A8307979803914D029035",
       "status": "untested",
       "notes": "Mobile Adapter GB is not emulated, so the download path is unavailable."
+    },
+    {
+      "sha1": "81B4E56AE235FBB123D7AD4BD7C1D96C3B69EB72",
+      "status": "playable",
+      "notes": "Boots; title/intro, street stage movement, jumping/attacks, enemies, and HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
     },
     {
       "sha1": "8450758A8338700468F862C73F344C63B921812F",
@@ -371,6 +413,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "9402014D14969432142ABFDE728C6F1A10EE4DAC",
+      "status": "minor-issues",
+      "notes": "Pinball tables, flippers, launching, scoring, ball save, and bonus rounds work; rumble output is not implemented.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "9A7DA0E4D3F49E4A0B94E85CD64E28A687D81260",
       "status": "playable",
       "notes": "Boots; intro story, Mercury stage intro, and stage movement, jumping, and shooting work.",
@@ -409,6 +458,13 @@
       "sha1": "A302CDDC085D65CA778153E2A591BD648CE963C9",
       "status": "playable",
       "notes": "Boots; intro cutscene, top-down facility gameplay, movement, and item-alert tutorial dialogue work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "A68451E7D3ACCD81B240C4B60A1F552E39211EDE",
+      "status": "playable",
+      "notes": "Boots; title/intro, name entry/confirmation, and opening ship cabin movement and dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -511,6 +567,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "D407B9C20C5381F46EC460858539A5B6F559E04F",
+      "status": "playable",
+      "notes": "Boots; name/gender/pet setup, intro, and farm/farmhouse/barn/bedroom exploration with dialogue work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "D7037C83E1AE5B39BDE3C30787637BA1D4C48CE2",
       "status": "playable",
       "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
@@ -592,6 +655,13 @@
       "status": "playable",
       "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
       "testedWith": "0181cff",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "FBBDB1D2073BAFA45943CB5F4D4AAE5648120089",
+      "status": "playable",
+      "notes": "Boots; title/intro, The Pride Lands stage, movement, jumping/attacks, enemies, and HUD work.",
+      "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
     {
