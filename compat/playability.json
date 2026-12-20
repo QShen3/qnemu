@@ -86,6 +86,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "49B163F7E57702BC939D642A18F591DE55D92DAE",
+      "status": "playable",
+      "notes": "Boots; intro, name entry, room movement, menu, saving, and reloading SRAM/RTC work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "64CCB3B41715080A9AA13970678AA9047FC7A9FD",
       "status": "unplayable",
       "notes": "Entering Game Select from the title screen locks up with an illegal opcode, so no game can be played.",
@@ -96,6 +103,13 @@
       "sha1": "6AB8D666E2BEBBB3FEE7796C8968AAB2EA21B8F9",
       "status": "playable",
       "notes": "Boots; tilt controls, tutorial, Level 1-1 rolling, block breaking, and scoring work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "6ED661BD1D6D8CDD48E1C10F8CA4E8DCBA49128E",
+      "status": "playable",
+      "notes": "Boots; file select, new file, opening stage movement, jumping, hazards, timer, and scoring work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -140,9 +154,23 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "880374FB978B18AF4AA529E2E32F7FFB4D7DD2F4",
+      "status": "playable",
+      "notes": "Boots; intro, file select, name entry, save slot creation, dialogue, overworld movement, and sword use work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "8DB8AD90505D9A2B4485E903B9F5D67BB9C0C149",
       "status": "unplayable",
       "notes": "Freezes during the opening sequence; screen updates stop and input is ignored.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "90979BAA1D0E24B41B5C304C5DDAF77450692D5A",
+      "status": "playable",
+      "notes": "Boots; Stage 1 Green Greens, movement, jumping, enemy encounters, and scoring work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -189,9 +217,44 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CC7D03262EBFAF2F06772C1A480C7D9D5F4A38E1",
+      "status": "playable",
+      "notes": "Boots; intro, name/rival entry, room movement, TV dialogue, and Start menu/trainer card work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "CD7088D13F5B80F32C0FAE95A57969F6F33A9A02",
       "status": "major-issues",
       "notes": "Starting the default selection with A/Start crashes with an illegal opcode; selecting the other entry with Up/Down starts a playable game.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "D11D94FA3C36B9F72E925070B66BB4F16D31001E",
+      "status": "playable",
+      "notes": "Boots; file select, opening level movement, jumping, enemies, coins, timer, and scoring work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "D31D67D0682515C7C85DEAA1752B02231150E5BF",
+      "status": "playable",
+      "notes": "Boots; settings screen, falling-pill gameplay, movement/rotation, stacking, and game-over sequence work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "D7037C83E1AE5B39BDE3C30787637BA1D4C48CE2",
+      "status": "playable",
+      "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "D8B8A3600A465308C9953DFA04F0081C05BDCB94",
+      "status": "playable",
+      "notes": "Boots; intro, name entry, room movement, menu, saving, and reloading SRAM/RTC work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -213,6 +276,13 @@
       "sha1": "EA432C3F2B0D92B4CF03D762E273ABC68F45F072",
       "status": "unplayable",
       "notes": "Starting from the title screen hangs on the intro cutscene; the idle title screen also crashes with an illegal opcode.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "EA9BCAE617FDF159B045185467AE58B2E4A48B9A",
+      "status": "playable",
+      "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
