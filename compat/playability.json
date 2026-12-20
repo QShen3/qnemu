@@ -93,6 +93,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "1DC3E1C62E62F77AC633408B544AC1D02B3761EB",
+      "status": "playable",
+      "notes": "Boots; title, Area 1 side-scrolling movement, jumping, shooting, enemies, HUD, and game-over/continue screen work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "2266499CFA10351B23FEFD2216308867D1F1558B",
       "status": "playable",
       "notes": "Boots; intro codec, title/menu, stage select, mission briefing, top-down movement/actions, and Start menu work.",
@@ -114,9 +121,30 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "37085973519D61E17797693B23016493DA56A462",
+      "status": "playable",
+      "notes": "Boots; title/Quest Mode menu, New Game, stage movement, object interactions, and Jinbe dialogue work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "3864AFA48A97DB826FFDA1D31A7FF9C6C315D5C9",
       "status": "playable",
       "notes": "Boots; title/intro, four-character naming, and party battle/status menu gameplay work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "3B6ECF34043C0BCF2AC279EAF30B9D1B0D941E91",
+      "status": "playable",
+      "notes": "Boots; title/start, Ryu vs Balrog fight, movement/attacks, health bars, KO, and ranking screen work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "414BA58340A27FC27B127BC01455B32764151FF0",
+      "status": "playable",
+      "notes": "Boots; main menu, character/CPU difficulty/court select, and tennis match gameplay with movement, shots, and scoreboard work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -233,6 +261,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "728E458D4B13CDC8A0026DC28C5A14F1D72D9DA4",
+      "status": "playable",
+      "notes": "Boots; title/intro, room movement, object interaction/dialogue, and item-examine messages work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "74591CC9501AF93873F9A5D3EB12DA12C0723BBC",
       "status": "playable",
       "notes": "Boots; gameplay, options, line clearing, scoring, and game over/restart work.",
@@ -243,6 +278,13 @@
       "sha1": "74A2FAD86B9A4C013149B1E214BC4600EFB1066D",
       "status": "playable",
       "notes": "Boots; intro, movement, jumping, shooting, cliff traversal, and Morph Ball work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "7F2062E51B4FC87378C1D5E6B9578C9277B94E0B",
+      "status": "playable",
+      "notes": "Boots; title/new game, character/name setup, clubhouse dialogue, course select, and golf shot gameplay with HUD/club select work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
@@ -322,6 +364,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "93460364E33E8FB09A0659738044D0297CD4DF69",
+      "status": "playable",
+      "notes": "Boots; title/difficulty/level select, The Amazon stage, movement, cane attack/jump, enemies, and HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "9A7DA0E4D3F49E4A0B94E85CD64E28A687D81260",
       "status": "playable",
       "notes": "Boots; intro story, Mercury stage intro, and stage movement, jumping, and shooting work.",
@@ -343,10 +392,24 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "A0C9D9A95BF2CCECA7922F4375555B8EDEE9EA6B",
+      "status": "playable",
+      "notes": "Boots; title/new game, mission intro dialogue, top-down city movement, and mission/HUD display work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
       "sha1": "A14CF8C28E8BCC573B7ED6543CB40D6B1467FA6B",
       "status": "playable",
       "notes": "Boots; title sequence and options/begin-game menu work.",
       "testedWith": "0181cff",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "A302CDDC085D65CA778153E2A591BD648CE963C9",
+      "status": "playable",
+      "notes": "Boots; intro cutscene, top-down facility gameplay, movement, and item-alert tutorial dialogue work.",
+      "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
     {
@@ -458,6 +521,13 @@
       "sha1": "D8B8A3600A465308C9953DFA04F0081C05BDCB94",
       "status": "playable",
       "notes": "Boots; intro, name entry, room movement, menu, saving, and reloading SRAM/RTC work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "DA745AA63684F53FB3EE6C19463ED4C132441CCB",
+      "status": "playable",
+      "notes": "Boots; name/birthday setup, confirmation, village story dialogue, and farm/outdoor movement work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
     },
