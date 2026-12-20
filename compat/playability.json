@@ -9,6 +9,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "01C4E2145365A12560D162116378F1991807EF95",
+      "status": "playable",
+      "notes": "Boots; new game, name entry, intro, opening castle gameplay, movement, and field interaction messages work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "065851358F6720D4926FAA42B015DA68CAFA6C28",
       "status": "playable",
       "notes": "Boots; title menu and opening cutscene play without freezing.",
@@ -56,6 +63,13 @@
       "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "1952D343BDFB5625BD23A8569CDE6FD61A911502",
+      "status": "playable",
+      "notes": "Boots; name entry/confirmation, intro dialogue, mode select, and deck/menu screens work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "19E6FB8B61EC20025061B2703079DB926BE93C96",
@@ -107,6 +121,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "277EDB3C844E812BA4B3EB9A96C9C30414541858",
+      "status": "playable",
+      "notes": "Boots; title/start, Robot Master select, Cut Man stage movement, jumping, shooting, and health/weapon HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "279FB0223E362DB553B739B1B8F9C18B81D92413",
       "status": "playable",
       "notes": "Boots; player select, Round 1-1 gameplay, movement, bomb placement/explosions, timer, enemy counter, and game-over sequence work.",
@@ -156,6 +177,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "4436F6EE03F7A8B2F235B64E26400C0E951D8A3A",
+      "status": "playable",
+      "notes": "Boots; intro, overworld exploration, movement, monsters, and AP HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "49B163F7E57702BC939D642A18F591DE55D92DAE",
       "status": "playable",
       "notes": "Boots; intro, name entry, room movement, menu, saving, and reloading SRAM/RTC work.",
@@ -203,6 +231,13 @@
       "notes": "Boots; name entry, opening gameplay, movement, and field interaction messages work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "5AB63DEF958728933571C3B4F6AF54DB14F3F8B2",
+      "status": "playable",
+      "notes": "Boots; intro, file/name entry, wake-up, Shield acquisition, dialogue, and Mabe Village overworld movement work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "5B85D2ACCD3877E80D73A7AD19D9F55C288F43CC",
@@ -357,6 +392,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "85D9CFAAE2AE4995D834CC9B95EC3126707A6332",
+      "status": "playable",
+      "notes": "Boots; intro, title, name entry, and opening cave gameplay with movement, dialogue, and FORCE/HP/MP HUD work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "880374FB978B18AF4AA529E2E32F7FFB4D7DD2F4",
       "status": "playable",
       "notes": "Boots; intro, file select, name entry, save slot creation, dialogue, overworld movement, and sword use work.",
@@ -390,6 +432,13 @@
       "notes": "Boots; title, intro sequence and name entry work on DMG.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "901DFC83C72E172D35A376835807FC788444A9BB",
+      "status": "playable",
+      "notes": "Boots; intro, name entry, and opening gameplay movement work; text and tiles render correctly.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "90979BAA1D0E24B41B5C304C5DDAF77450692D5A",
@@ -432,6 +481,13 @@
       "notes": "Boots; logos and Lake Select screen with input work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "9EB52C525620E7BDA619F2161961071E8996C0DB",
+      "status": "playable",
+      "notes": "Boots; title/new game, world map, town exploration, movement, and NPC dialogue work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "A05A530B3272634C8D3FEDB6FD6EAF8B00B5CF9C",
@@ -616,6 +672,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "E8184E1AE44D744AA54A082BD9979A46E144E6FB",
+      "status": "playable",
+      "notes": "Boots; intro, world map movement, and story dialogue work.",
+      "testedWith": "e61ff85",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "EA432C3F2B0D92B4CF03D762E273ABC68F45F072",
       "status": "playable",
       "notes": "Boots; publisher/logo sequence, idle title/attract, and intro cutscene after Start work.",
@@ -677,6 +740,13 @@
       "notes": "Boots; title, name entry and confirmation screens work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "FD9116EFCD8EB9698F483CC5745F83B3674D7D13",
+      "status": "playable",
+      "notes": "Boots; title, Stage 01 movement, jumping, whip attacks, enemies, timer, score, and life HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
     }
   ]
 }
