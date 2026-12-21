@@ -93,6 +93,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "167770BEFB087C0F95CFE3C3EFA3540C5F55A799",
+      "status": "playable",
+      "notes": "Boots; title, character/opponent select, and versus fight gameplay with movement, attacks, health bars, rounds, and HUD work.",
+      "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "18C3E0A015FA79C8694B8554E3C46FD67F034C71",
       "status": "playable",
       "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
@@ -254,6 +261,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "3532462BE3AB1A569890261D20A1A37BFE79E1EA",
+      "status": "playable",
+      "notes": "Boots; title and street brawler gameplay with movement, attacks, enemies, and 1P/2P score HUD work.",
+      "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "369CE985157C55BBAD6C24F49A0AD4009DEC5F56",
       "status": "playable",
       "notes": "Boots; intro, area 1-01 gameplay with movement, bombs/enemies, rescue objective, game-over/continue, and recognition screen work.",
@@ -352,6 +366,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "4A8C1DD74B1279C0DC85AC2BEBB5DB2795CB67B0",
+      "status": "playable",
+      "notes": "Boots; title/intro and side-scrolling action gameplay with movement, attacks, enemies, and LIFE/HUD work.",
+      "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "4E4DA0ED89C2BAAED64600F7EACA90AEEADC084E",
       "status": "playable",
       "notes": "Boots; game select, Manhole gameplay, controls, score/lives, and game-over sequence work.",
@@ -392,6 +413,13 @@
       "notes": "Boots; title/file select, name entry, and outfit color setup work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "569881BEA21CF5FD542FF3DFC40E1626C6748CEB",
+      "status": "playable",
+      "notes": "Boots; title/start, Round 01 platform gameplay with movement, jumping, bubble/enemy actions, score HUD, and Game Over/Continue flow work.",
+      "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "57347305AB297DAA4332564623C4A098E6DBB1A3",
@@ -562,6 +590,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "7A50FDF0B8AD15556C933DF0657FAE0A2CD8BC92",
+      "status": "playable",
+      "notes": "Boots; title/menu and side-scrolling shooter gameplay with Vic Viper movement, shooting, asteroids/enemies, score/shield HUD, and Ship Lost/Game Over flow work.",
+      "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "7BAA81C93EA86A5DDB9B26545A446FE9B8979590",
       "status": "playable",
       "notes": "Boots; title, opening dialogue, and platforming gameplay with movement, jumps, carrots, enemies, and lives/score HUD work.",
@@ -623,6 +658,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "8710CEECBE3E7ADE67C0362CC3B455ACEB67A90D",
+      "status": "playable",
+      "notes": "Boots; title/intro and mansion platforming with movement, jumping, enemies, hearts/score HUD, and stairs/rooms work.",
+      "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "880374FB978B18AF4AA529E2E32F7FFB4D7DD2F4",
       "status": "playable",
       "notes": "Boots; intro, file select, name entry, save slot creation, dialogue, overworld movement, and sword use work.",
@@ -670,6 +712,13 @@
       "notes": "Boots; title, intro sequence and name entry work on DMG.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "8E9EFBE195BCECFEC4B233921B22B2E7FCE38D3A",
+      "status": "playable",
+      "notes": "Boots; title/character select and top-down racing gameplay with vehicle movement, tracks, obstacles, and race flow work.",
+      "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "901DFC83C72E172D35A376835807FC788444A9BB",
@@ -732,6 +781,13 @@
       "status": "playable",
       "notes": "Boots; initials prompt/entry, team/player select, match-up intro, and 2-on-2 basketball gameplay with movement, shots, and score/timer HUD work.",
       "testedWith": "6d696df",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "98A2D90717D8C9F7FEB2D7653AAAB6FAA0F3EE64",
+      "status": "playable",
+      "notes": "Boots; title/intro and beanstalk/cloud platforming with movement, jumps, enemies, and HUD work.",
+      "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
     },
     {
@@ -851,6 +907,13 @@
       "status": "playable",
       "notes": "Boots; intro, title, and city action gameplay with movement, jumping, attacks, enemies, timer, lives/score HUD, and respawn flow work.",
       "testedWith": "418e909",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B76AA64CC4123B7900569FF9DB680935198DB73F",
+      "status": "playable",
+      "notes": "Boots; title and western stage platforming with movement, jumps, enemies, and LIFE/TIME/SCORE HUD work.",
+      "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
     },
     {
@@ -1160,6 +1223,13 @@
       "notes": "Boots; title and Start into the first stage work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "EE9A375A16CA77883B7E30C92FC6BEB8F772DF5F",
+      "status": "playable",
+      "notes": "Boots; title/main menu, biographies, ring select, and wrestling gameplay with wrestler movement/attacks, health bars, and match HUD work.",
+      "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "F0DD388373E863F91A05CF6F2DF00A56E26D3B18",
