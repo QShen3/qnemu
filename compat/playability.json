@@ -72,6 +72,20 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "14DE1E47820B8AEF8475D1BA94EA3D49CC45D06C",
+      "status": "playable",
+      "notes": "Boots; 1P selection, stage select, and falling block puzzle gameplay with movement/placement, bomb blocks, and score/stage HUD work.",
+      "testedWith": "6d696df",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "155EB5458C971A9A84E3BE19711994CA2A4C24D8",
+      "status": "playable",
+      "notes": "Boots; title, intro, and side-scrolling flight gameplay with plane movement, pickups/blocks, and score/money/life HUD work.",
+      "testedWith": "6d696df",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "162B0AB1FCFCF9B7AC888F137FEDC41264219CF9",
       "status": "playable",
       "notes": "Boots; title menu, new-game confirmation, street intro and house dialogue work.",
@@ -209,6 +223,13 @@
       "status": "playable",
       "notes": "Boots; intro, title/start game, run-and-gun stage gameplay with movement, jumping, shooting, enemies, platforms, score, and continue flow work.",
       "testedWith": "3b4fd29",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "300FE89F98711853BEE86CCD81481D55B5097B2D",
+      "status": "playable",
+      "notes": "Boots; skate shop/skater/board menus, course checklist, and skate-street gameplay with movement, ollies, grinds, collectibles, and timer/score HUD work.",
+      "testedWith": "6d696df",
       "testedOn": "2026-12-21"
     },
     {
@@ -464,6 +485,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "6D568438AA3B9B67C55ADED582CEC136B15C46D7",
+      "status": "playable",
+      "notes": "Boots; language select, title, and top-down action-adventure gameplay with movement, jumping, inventory grid, and hearts/ammo HUD work.",
+      "testedWith": "6d696df",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "6E8A43BC0C18129D74FF3322658A2CE8C24D201E",
       "status": "playable",
       "notes": "Boots; title/configuration, player select, and Stage 1 side-scrolling movement, attacks/jumps, enemies, and life HUD work.",
@@ -679,10 +707,31 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "95D60B87862FCCD914446E0581146142D19C76BD",
+      "status": "playable",
+      "notes": "Boots; title, intro, event briefing, and checkerboard mini-game gameplay with Bart movement and balls/timer HUD work.",
+      "testedWith": "6d696df",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "9712F37171B8A0CDC99A60170EA7B2AED161195E",
       "status": "playable",
       "notes": "Boots; Game Select, Picross course/problem select, puzzle grid with clue numbers, cell carving and X marks, timer, and tutorial work.",
       "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "97D96F8EC66ACBA996C7BEC0A713C84075F22680",
+      "status": "playable",
+      "notes": "Boots; title, intro, and canyon platforming with movement, jumping, obstacles, and score/lives/time HUD work.",
+      "testedWith": "6d696df",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "981DE2C70A2DFB5AE829D39CC5F302815780E771",
+      "status": "playable",
+      "notes": "Boots; initials prompt/entry, team/player select, match-up intro, and 2-on-2 basketball gameplay with movement, shots, and score/timer HUD work.",
+      "testedWith": "6d696df",
       "testedOn": "2026-12-21"
     },
     {
@@ -844,6 +893,13 @@
       "status": "playable",
       "notes": "Boots; title, stage select, Marathon mode, and block-board gameplay with cursor movement/swaps, timer, and pause menu work.",
       "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "BD210707DF413D97EAA1D5B050F3A1B859C30C5E",
+      "status": "playable",
+      "notes": "Boots; skater/level select, goals checklist, and Foundry gameplay with movement, jumps/grinds, collectibles, and timer/best-score HUD work.",
+      "testedWith": "6d696df",
       "testedOn": "2026-12-21"
     },
     {
@@ -1029,6 +1085,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "DFB5C960336ECBE074B36FDCD8C7A8F1B194DF32",
+      "status": "playable",
+      "notes": "Boots; difficulty select, map, and bubble-shooting puzzle gameplay with aim/shoot, bubble drop, and Game Over/Continue flow work.",
+      "testedWith": "6d696df",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "E0EF47568A017CCDD3DBE0DB5D7654822B4E5CE1",
       "status": "playable",
       "notes": "Boots; intro/mission briefing, map/weapon menu, and Area 1 stage gameplay with movement/shooting and weapon HUD work.",
@@ -1097,6 +1160,13 @@
       "notes": "Boots; title and Start into the first stage work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "F0DD388373E863F91A05CF6F2DF00A56E26D3B18",
+      "status": "playable",
+      "notes": "Boots; title/new game, and top-down exploration gameplay with movement, interactions, power-coupling inventory menu, and HUD work.",
+      "testedWith": "6d696df",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "F2F52230B536214EF7C9924F483392993E226CFB",
