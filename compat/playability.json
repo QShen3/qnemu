@@ -79,6 +79,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "1155F2D5CC56C8275855B02A8B3826648CC5E904",
+      "status": "playable",
+      "notes": "Boots; title/menu, name entry, and opening village story dialogue with character introduction work.",
+      "testedWith": "25af9e0",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "14DE1E47820B8AEF8475D1BA94EA3D49CC45D06C",
       "status": "playable",
       "notes": "Boots; 1P selection, stage select, and falling block puzzle gameplay with movement/placement, bomb blocks, and score/stage HUD work.",
@@ -174,6 +181,13 @@
       "status": "playable",
       "notes": "Boots; intro, title, opening room gameplay, movement, and TALK/USE/LVL/CHK menu work.",
       "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "1DBB3EB39E0A2D695136880E6DD0557EB48EBF21",
+      "status": "playable",
+      "notes": "Boots; title/intro, and miniature golf gameplay with movement, club/putt actions, hole map, and strokes/hole HUD work.",
+      "testedWith": "25af9e0",
       "testedOn": "2026-12-21"
     },
     {
@@ -492,6 +506,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "649FEC320D3BAFD7A03670EE435A419D2A86C12B",
+      "status": "playable",
+      "notes": "Boots; title/New Game, opening story dialogue, Yes/No choices, and guest book sign flow work.",
+      "testedWith": "25af9e0",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "64CCB3B41715080A9AA13970678AA9047FC7A9FD",
       "status": "playable",
       "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
@@ -541,6 +562,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "6B0942C231890D3E2F6C18E7804040EB4C66DCB3",
+      "status": "playable",
+      "notes": "Boots; title, map/level select, and bubble puzzle gameplay with aiming/shooting, bubbles, next/score HUD, and pause work.",
+      "testedWith": "25af9e0",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "6D568438AA3B9B67C55ADED582CEC136B15C46D7",
       "status": "playable",
       "notes": "Boots; language select, title, and top-down action-adventure gameplay with movement, jumping, inventory grid, and hearts/ammo HUD work.",
@@ -560,6 +588,13 @@
       "notes": "Boots; file select, new file, opening stage movement, jumping, hazards, timer, and scoring work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "6EF48E912A47C774048456AA870C7E810FD45685",
+      "status": "playable",
+      "notes": "Boots; title, skill/level select, and block-pushing maze puzzle gameplay with movement, timer/steps HUD, and redo/end menu work.",
+      "testedWith": "25af9e0",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "6F0901DB2B5DCAACE0215C0ABDC21A914FA21B65",
@@ -616,6 +651,13 @@
       "notes": "Boots; title/intro, name entry/confirmation, and opening ship cabin movement and dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "78F9BD7F8C40274CF7282892A45E814103944060",
+      "status": "playable",
+      "notes": "Boots; title/start, and city street gameplay with movement, actions, and HUD work.",
+      "testedWith": "25af9e0",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "7A50FDF0B8AD15556C933DF0657FAE0A2CD8BC92",
@@ -875,6 +917,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "A3953E9ADE5367558F7D430D2DFB83D06C361170",
+      "status": "playable",
+      "notes": "Boots; title/comic intro, and room platforming with Buster movement, jumps, collectibles, enemies, and score/lives HUD work.",
+      "testedWith": "25af9e0",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "A68451E7D3ACCD81B240C4B60A1F552E39211EDE",
       "status": "playable",
       "notes": "Boots; title/intro, name entry/confirmation, and opening ship cabin movement and dialogue work.",
@@ -1127,6 +1176,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "D36D731BD2644EE84C7CF77A2C1D319851E4D6BB",
+      "status": "playable",
+      "notes": "Boots; title/intro, and island platforming with Taz movement, jumps, gems/collectibles, and score/stars/lives HUD work.",
+      "testedWith": "25af9e0",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "D407B9C20C5381F46EC460858539A5B6F559E04F",
       "status": "playable",
       "notes": "Boots; name/gender/pet setup, intro, and farm/farmhouse/barn/bedroom exploration with dialogue work.",
@@ -1274,10 +1330,24 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "EDD7F3FECFEF81BCD5445B6B5DF89CA2BE897D2F",
+      "status": "playable",
+      "notes": "Boots; title/language select, racer menus, and kart racing with driving, laps/time/speed/position HUD, and quit-race prompt work.",
+      "testedWith": "25af9e0",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "EE9A375A16CA77883B7E30C92FC6BEB8F772DF5F",
       "status": "playable",
       "notes": "Boots; title/main menu, biographies, ring select, and wrestling gameplay with wrestler movement/attacks, health bars, and match HUD work.",
       "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "EF2F6402E8EF367273200E3B07F310EBD80CCDC2",
+      "status": "playable",
+      "notes": "Boots; title/language select, and dungeon platforming with movement, jumping, traps, timer/health HUD, and pause work.",
+      "testedWith": "25af9e0",
       "testedOn": "2026-12-21"
     },
     {
