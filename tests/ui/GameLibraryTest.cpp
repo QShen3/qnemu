@@ -297,6 +297,51 @@ TEST_F(GameLibraryTest, FiltersByTitleAndTerms)
     EXPECT_EQ(library.gbCount(), 2);
 }
 
+TEST_F(GameLibraryTest, PlatformModelTracksCollections)
+{
+    QTemporaryDir roms;
+    ASSERT_TRUE(roms.isValid());
+    ASSERT_FALSE(writeRom(roms, QStringLiteral("dmg.gb"),
+        QByteArray("DMG!"), 0x00).isEmpty());
+    ASSERT_FALSE(writeRom(roms, QStringLiteral("cgb.gbc"),
+        QByteArray("CGB!"), 0xC0).isEmpty());
+
+    qnemu::GameLibrary library(nullptr, QString());
+    QAbstractItemModel* platforms = library.platforms();
+    ASSERT_EQ(platforms->rowCount(), 2);
+    const QModelIndex gbIndex = platforms->index(0, 0);
+    const QModelIndex gbcIndex = platforms->index(1, 0);
+    EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::IdRole).toString(),
+        QStringLiteral("gb"));
+    EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::NameRole).toString(),
+        QStringLiteral("GB"));
+    EXPECT_EQ(platforms->data(gbcIndex,
+                  qnemu::PlatformListModel::DisplayNameRole).toString(),
+        QStringLiteral("Game Boy Color"));
+    EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::CountRole).toInt(), 0);
+
+    library.setPaths(roms.path(), roms.path());
+    library.waitForScan();
+    EXPECT_EQ(library.totalCount(), 2);
+    EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::CountRole).toInt(), 1);
+    EXPECT_EQ(platforms->data(gbcIndex, qnemu::PlatformListModel::CountRole).toInt(), 1);
+    EXPECT_EQ(platforms->data(gbcIndex,
+                  qnemu::PlatformListModel::LibraryPathRole).toString(),
+        QDir::cleanPath(roms.path()));
+    EXPECT_NE(platforms->data(gbIndex,
+                  qnemu::PlatformListModel::GamesRole).value<QObject*>(),
+        nullptr);
+    EXPECT_EQ(library.platformLibraryPath(QStringLiteral("gbc")),
+        QDir::cleanPath(roms.path()));
+    EXPECT_EQ(library.platformIds(),
+        QStringList({QStringLiteral("gb"), QStringLiteral("gbc")}));
+
+    library.setFilterText(QStringLiteral("CGB!"));
+    EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::CountRole).toInt(), 0);
+    EXPECT_EQ(platforms->data(gbcIndex, qnemu::PlatformListModel::CountRole).toInt(), 1);
+    EXPECT_EQ(library.totalCount(), 1);
+}
+
 TEST(GameFilterProxyModelTest, FiltersByRegionLanguageAndStatus)
 {
     qnemu::GameListModel model;

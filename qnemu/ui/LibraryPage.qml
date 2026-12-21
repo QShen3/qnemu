@@ -107,7 +107,7 @@ Item {
         if (appController.library.loading) {
             return qsTr("Scanning game library...");
         }
-        const count = appController.library.gbCount + appController.library.gbcCount;
+        const count = appController.library.totalCount;
         if (appController.library.filtering) {
             return count === 1 ? qsTr("1 matching game") : qsTr("%1 matching games").arg(count);
         }
@@ -401,64 +401,43 @@ Item {
                 anchors.margins: 2
                 spacing: 2
 
-                Rectangle {
-                    id: gbTab
+                Repeater {
+                    model: appController.library.platforms
 
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    radius: 6
-                    color: segmented.currentIndex === 0 ? page.theme.accent : gbMouse.containsMouse ? page.theme.withAlpha(page.theme.windowText, 0.06) : "transparent"
+                    Rectangle {
+                        id: platformTab
 
-                    Label {
-                        anchors.centerIn: parent
-                        text: qsTr("GB") + "  " + appController.library.gbCount
-                        color: segmented.currentIndex === 0 ? page.theme.accentText : page.theme.mutedText
-                        font.pixelSize: 12
-                        font.weight: segmented.currentIndex === 0 ? Font.DemiBold : Font.Normal
+                        required property int index
+                        required property string platformId
+                        required property string name
+                        required property int count
+
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        radius: 6
+                        color: segmented.currentIndex === platformTab.index ? page.theme.accent : platformMouse.containsMouse ? page.theme.withAlpha(page.theme.windowText, 0.06) : "transparent"
+
+                        Label {
+                            anchors.centerIn: parent
+                            text: platformTab.name + "  " + platformTab.count
+                            color: segmented.currentIndex === platformTab.index ? page.theme.accentText : page.theme.mutedText
+                            font.pixelSize: 12
+                            font.weight: segmented.currentIndex === platformTab.index ? Font.DemiBold : Font.Normal
+                        }
+
+                        MouseArea {
+                            id: platformMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: segmented.currentIndex = platformTab.index
+                        }
+
+                        Accessible.role: Accessible.RadioButton
+                        Accessible.name: qsTr("%1 games").arg(platformTab.name)
+                        Accessible.checked: segmented.currentIndex === platformTab.index
+                        Accessible.onPressAction: segmented.currentIndex = platformTab.index
                     }
-
-                    MouseArea {
-                        id: gbMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: segmented.currentIndex = 0
-                    }
-
-                    Accessible.role: Accessible.RadioButton
-                    Accessible.name: qsTr("GB games")
-                    Accessible.checked: segmented.currentIndex === 0
-                    Accessible.onPressAction: segmented.currentIndex = 0
-                }
-
-                Rectangle {
-                    id: gbcTab
-
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    radius: 6
-                    color: segmented.currentIndex === 1 ? page.theme.accent : gbcMouse.containsMouse ? page.theme.withAlpha(page.theme.windowText, 0.06) : "transparent"
-
-                    Label {
-                        anchors.centerIn: parent
-                        text: qsTr("GBC") + "  " + appController.library.gbcCount
-                        color: segmented.currentIndex === 1 ? page.theme.accentText : page.theme.mutedText
-                        font.pixelSize: 12
-                        font.weight: segmented.currentIndex === 1 ? Font.DemiBold : Font.Normal
-                    }
-
-                    MouseArea {
-                        id: gbcMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: segmented.currentIndex = 1
-                    }
-
-                    Accessible.role: Accessible.RadioButton
-                    Accessible.name: qsTr("GBC games")
-                    Accessible.checked: segmented.currentIndex === 1
-                    Accessible.onPressAction: segmented.currentIndex = 1
                 }
             }
         }
@@ -471,55 +450,39 @@ Item {
                 anchors.fill: parent
                 currentIndex: segmented.currentIndex
 
-                Item {
-                    ListView {
-                        id: gbList
-                        anchors.fill: parent
-                        clip: true
-                        spacing: 8
-                        topMargin: 2
-                        bottomMargin: 2
-                        model: appController.library.gbGames
-                        delegate: gameDelegate
-                        ScrollBar.vertical: ScrollBar {}
-                    }
+                Repeater {
+                    model: appController.library.platforms
 
-                    EmptyLibrary {
-                        anchors.centerIn: parent
-                        width: Math.min(parent.width, 300)
-                        height: implicitHeight
-                        visible: !appController.library.loading && gbList.count === 0
-                        filtering: appController.library.filtering
-                        theme: page.theme
-                        platformName: "GB"
-                        onAddRequested: page.addGameRequested()
-                        onSettingsRequested: page.settingsRequested("GB")
-                    }
-                }
+                    Item {
+                        id: platformPage
 
-                Item {
-                    ListView {
-                        id: gbcList
-                        anchors.fill: parent
-                        clip: true
-                        spacing: 8
-                        topMargin: 2
-                        bottomMargin: 2
-                        model: appController.library.gbcGames
-                        delegate: gameDelegate
-                        ScrollBar.vertical: ScrollBar {}
-                    }
+                        required property string platformId
+                        required property string name
+                        required property var games
 
-                    EmptyLibrary {
-                        anchors.centerIn: parent
-                        width: Math.min(parent.width, 300)
-                        height: implicitHeight
-                        visible: !appController.library.loading && gbcList.count === 0
-                        filtering: appController.library.filtering
-                        theme: page.theme
-                        platformName: "GBC"
-                        onAddRequested: page.addGameRequested()
-                        onSettingsRequested: page.settingsRequested("GBC")
+                        ListView {
+                            id: platformList
+                            anchors.fill: parent
+                            clip: true
+                            spacing: 8
+                            topMargin: 2
+                            bottomMargin: 2
+                            model: platformPage.games
+                            delegate: gameDelegate
+                            ScrollBar.vertical: ScrollBar {}
+                        }
+
+                        EmptyLibrary {
+                            anchors.centerIn: parent
+                            width: Math.min(parent.width, 300)
+                            height: implicitHeight
+                            visible: !appController.library.loading && platformList.count === 0
+                            filtering: appController.library.filtering
+                            theme: page.theme
+                            platformName: platformPage.name
+                            onAddRequested: page.addGameRequested()
+                            onSettingsRequested: page.settingsRequested(platformPage.platformId)
+                        }
                     }
                 }
             }
@@ -604,12 +567,12 @@ Item {
                     Layout.preferredWidth: 40
                     Layout.preferredHeight: 22
                     radius: 5
-                    color: model.platform === "GBC" ? page.theme.gbc : page.theme.gb
+                    color: model.platformId === "gbc" ? page.theme.gbc : page.theme.gb
 
                     Label {
                         anchors.centerIn: parent
                         text: model.platform
-                        color: model.platform === "GBC" ? page.theme.gbcText : page.theme.gbText
+                        color: model.platformId === "gbc" ? page.theme.gbcText : page.theme.gbText
                         font.pixelSize: 10
                         font.bold: true
                         font.letterSpacing: 0.5

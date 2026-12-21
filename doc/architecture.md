@@ -105,9 +105,9 @@ game window or returning to the library pauses the emulator; the paused frame
 stays visible behind a **Paused** overlay. The settings window is positioned
 once when it opens and stays put when the game window is resized.
 
-`GameLibrary` scans the configured GB/GBC folders and reads cartridge headers
-for title, publisher, region and platform. Metadata parsing is behind the
-platform-neutral `RomInspector` interface (`RomMetadata`/`PlatformId` in
+`GameLibrary` scans the configured platform folders and reads cartridge
+headers for title, publisher, region and platform. Metadata parsing is behind
+the platform-neutral `RomInspector` interface (`RomMetadata`/`PlatformId` in
 `qnemu/core/`); the default `GbRomInspector` maps CGB-only cartridges (`0xC0`)
 to the GBC library, while DMG and dual-mode (`0x80`) cartridges stay in the GB
 library so they can be launched as DMG, SGB or CGB. Archives are filtered with
@@ -115,6 +115,17 @@ the inspector's extension list, and tests can inject a custom inspector to
 prove the library models and scanner are not tied to GB headers. ROMs opened
 from other folders are stored as references, so the original collection is
 never copied or reorganized.
+
+Platform collections are dynamic: `GameLibrary` builds one model/proxy pair per
+`PlatformId` and exposes them through the `platforms` list model (roles
+`platformId`, `name`, `displayName`, `games`, `count`, `libraryPath`). The
+library segmented tabs, the list stacks and the Settings platform pages are
+generated from that model, and `AppSettings::libraryPath(id)` /
+`setLibraryPath(id, path)` provide the generic per-platform folder storage
+(migrating the historical `paths/gbLibrary` and `paths/gbcLibrary` keys). The
+`gbGames`/`gbcGames`/`gbCount`/`gbcCount` properties remain as compatibility
+accessors. Adding a platform descriptor/collection extends the tabs, settings
+pages and storage without editing the existing page layout.
 
 `AppController` keeps QML compatibility while `SaveSlotService` owns the save
 slot paths, validation, slot names, backups, restore, import/export and
@@ -400,11 +411,13 @@ host code used by the app.
 ## Remaining host work for other consoles
 
 The core/host contracts (emulation loop, display frame view, input buttons,
-save target, sound sink), ROM metadata inspection and archive extension
-filtering are console-neutral. The game library still exposes the fixed GB/GBC
-collections and the settings/QML tabs still assume those two paths, while
-`AppController::loadGame` still constructs `Gb` and reads the GB cartridge
-header for launch selection. Supporting another console will need a platform
-collection registry above `GameLibrary`/`AppSettings`/QML and a console-neutral
-session loader above `AppController`; the console core itself can plug into
+save target, sound sink), ROM metadata inspection, archive extension filtering
+and dynamic platform collections are console-neutral. Remaining Game Boy
+assumptions live in the launch/session layer: `AppController::loadGame` still
+constructs `Gb` and reads the GB cartridge header for launch selection, the
+General settings page still edits GB launch-platform preferences, and some
+platform-specific settings notes/menus still mention Game Boy hardware.
+Supporting another console needs a console-neutral session loader (and
+GB-specific launch policy behind a platform implementation), plus
+platform-specific input/feature metadata; the console core itself can plug into
 `EmulationLoop` without changing the GUI threading model.

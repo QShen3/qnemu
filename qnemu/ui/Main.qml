@@ -157,7 +157,7 @@ ApplicationWindow {
         theme: uiTheme
         onAddGameRequested: addGameDialog.open()
         onSettingsRequested: function (platform) {
-            settingsDialog.showPage(platform === "GBC" ? 2 : 1, window);
+            settingsDialog.showPlatformPage(platform, window);
         }
         onLinkPlayRequested: function (paths, titles, infrared) {
             linkPlayDialog.openForGames(paths, titles, infrared);

@@ -16,7 +16,9 @@
 #include <QStringList>
 #include <QVector>
 #include <memory>
+#include <vector>
 
+#include "qnemu/core/PlatformId.h"
 #include "qnemu/core/RomInspector.h"
 #include "qnemu/ui/RomDatabase.h"
 
@@ -38,6 +40,7 @@ struct GameEntry
     QString sha1;
     QString path;
     QString platform;
+    QString platformId;
     QString status;
     int year = 0;
     bool languagesInferred = false;
@@ -73,6 +76,7 @@ public:
         SerialRole,
         PathRole,
         PlatformRole,
+        PlatformIdRole,
         StatusRole,
         OfficialRole,
         VerifiedRole,
@@ -137,6 +141,48 @@ private:
     QString statusFilterValue;
 };
 
+struct PlatformEntry
+{
+    QString id;
+    QString name;
+    QString displayName;
+    QAbstractItemModel* games = nullptr;
+    int count = 0;
+    QString libraryPath;
+};
+
+/// QML-facing list of configured platform collections (GB, GBC, ...).
+class PlatformListModel : public QAbstractListModel
+{
+    Q_OBJECT
+
+public:
+    enum Role
+    {
+        IdRole = Qt::UserRole + 1,
+        NameRole,
+        DisplayNameRole,
+        GamesRole,
+        CountRole,
+        LibraryPathRole,
+    };
+
+    explicit PlatformListModel(QObject* parent = nullptr);
+
+    int rowCount(const QModelIndex& parent = QModelIndex()) const override;
+    QVariant data(const QModelIndex& index, int role) const override;
+    QHash<int, QByteArray> roleNames() const override;
+
+    void setEntries(QVector<PlatformEntry> newEntries);
+    void setEntryCount(const QString& id, int count);
+    void setEntryLibraryPath(const QString& id, const QString& path);
+
+private:
+    int indexOf(const QString& id) const;
+
+    QVector<PlatformEntry> platformEntries;
+};
+
 /**
  * Per-platform ROM library.
  *
@@ -150,8 +196,11 @@ private:
 class GameLibrary : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QAbstractItemModel* platforms READ platforms CONSTANT)
+    Q_PROPERTY(QVariantList platformSummaries READ platformSummaries CONSTANT)
     Q_PROPERTY(QAbstractItemModel* gbGames READ gbGames CONSTANT)
     Q_PROPERTY(QAbstractItemModel* gbcGames READ gbcGames CONSTANT)
+    Q_PROPERTY(int totalCount READ totalCount NOTIFY countsChanged)
     Q_PROPERTY(int gbCount READ gbCount NOTIFY countsChanged)
     Q_PROPERTY(int gbcCount READ gbcCount NOTIFY countsChanged)
     Q_PROPERTY(bool loading READ isLoading NOTIFY loadingChanged)
@@ -181,10 +230,14 @@ public:
         std::unique_ptr<RomInspector> romInspector = nullptr);
     ~GameLibrary() override;
 
-    QAbstractItemModel* gbGames() { return &gbProxy; }
-    QAbstractItemModel* gbcGames() { return &gbcProxy; }
-    int gbCount() const { return gbProxy.count(); }
-    int gbcCount() const { return gbcProxy.count(); }
+    QAbstractItemModel* platforms() { return &platformListModel; }
+    QVariantList platformSummaries() const;
+    QAbstractItemModel* gbGames();
+    QAbstractItemModel* gbcGames();
+    int gbCount() const;
+    int gbcCount() const;
+    int totalCount() const;
+    QStringList platformIds() const;
     bool isLoading() const { return loadingValue; }
     QString filterText() const { return filterTextValue; }
     void setFilterText(const QString& text);
@@ -204,7 +257,11 @@ public:
     QString databaseLicenseUrl() const { return database.sourceLicenseUrl(); }
     int databaseCount() const { return database.count(); }
 
+    /// Compatibility helper for the fixed GB/GBC tests and callers.
     void setPaths(const QString& gbPath, const QString& gbcPath);
+    /// Desktop/QML platform path map keyed by platform id ("gb", "gbc", ...).
+    void setPlatformPaths(const QHash<QString, QString>& paths);
+    QString platformLibraryPath(const QString& platformId) const;
 
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void addGame(const QString& path);
@@ -247,21 +304,29 @@ private:
     GameEntry makeEntry(const QString& path, const RomMetadata& metadata,
         const RomHash& hash, const QString& archiveEntry) const;
     GameEntry makeFallbackEntry(const QString& path) const;
-    QString platformForPath(const QString& path) const;
+    PlatformId platformForPath(const QString& path) const;
     void applyDatabase(GameEntry& entry, const RomHash& hash) const;
     static bool isUnder(const QString& path, const QString& directory);
 
-    GameListModel gbModel;
-    GameListModel gbcModel;
-    GameFilterProxyModel gbProxy;
-    GameFilterProxyModel gbcProxy;
+    struct PlatformCollection
+    {
+        PlatformId platform = PlatformId::gameBoy;
+        QString id;
+        QString name;
+        QString displayName;
+        GameListModel model;
+        GameFilterProxyModel proxy;
+        QString libraryPath;
+    };
+    PlatformCollection* collectionFor(const QString& id) const;
+
+    std::vector<std::unique_ptr<PlatformCollection>> platformCollections;
+    PlatformListModel platformListModel;
     RomDatabase database;
     std::unique_ptr<RomInspector> romInspector;
     QFutureWatcher<ScanResult> scanWatcher;
     QMap<QString, GameEntry> scanEntries;
     QHash<QString, HashCacheEntry> hashCache;
-    QString gbLibraryPath;
-    QString gbcLibraryPath;
     QStringList references;
     QStringList hiddenPaths;
     QString filterTextValue;

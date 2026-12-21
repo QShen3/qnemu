@@ -12,6 +12,7 @@
 #endif
 
 #include <QtCore/QCoreApplication>
+#include <QtCore/QDir>
 #include <QtCore/QSettings>
 #include <QtCore/QStandardPaths>
 #include <QtCore/QTemporaryDir>
@@ -174,6 +175,27 @@ TEST_F(AppSettingsTest, PersistsNamedSaveSlots)
     EXPECT_TRUE(settings.saveSlotName(QStringLiteral("Pokemon Red"), 2).isEmpty());
     EXPECT_EQ(settings.saveSlotName(QStringLiteral("Pokemon Red"), 0),
         QString());
+}
+
+TEST_F(AppSettingsTest, PersistsGenericPlatformLibraryPath)
+{
+    QTemporaryDir customDirectory;
+    ASSERT_TRUE(customDirectory.isValid());
+    const QString customPath = QDir::cleanPath(customDirectory.path());
+
+    qnemu::AppSettings settings(nullptr, false, false);
+    settings.setLibraryPath(QStringLiteral("gbc"), customPath);
+    EXPECT_EQ(settings.libraryPath(QStringLiteral("gbc")), customPath);
+    EXPECT_EQ(settings.gbcLibraryPath(), customPath);
+    EXPECT_EQ(settings.gbLibraryPath(), settings.libraryPath(QStringLiteral("gb")));
+    QSettings stored;
+    EXPECT_EQ(stored.value(QStringLiteral("paths/gbcLibrary")).toString(), customPath);
+
+    settings.setLibraryPath(QStringLiteral("unknown"), customPath);
+    EXPECT_TRUE(settings.libraryPath(QStringLiteral("unknown")).isEmpty());
+
+    qnemu::AppSettings restored(nullptr, false, false);
+    EXPECT_EQ(restored.libraryPath(QStringLiteral("gbc")), customPath);
 }
 
 }  // namespace qnemuTest

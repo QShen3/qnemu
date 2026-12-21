@@ -11,24 +11,27 @@ ApplicationWindow {
     property int currentPage: 0
     property string capturingButton: ""
 
-    readonly property var navItems: [
-        {
+    readonly property var navItems: {
+        const items = [{
             title: qsTr("General"),
-            subtitle: qsTr("Display, audio, startup and storage")
-        },
-        {
-            title: qsTr("Game Boy"),
-            subtitle: qsTr("ROM library")
-        },
-        {
-            title: qsTr("Game Boy Color"),
-            subtitle: qsTr("Game Boy Color library")
-        },
-        {
-            title: qsTr("Controls"),
-            subtitle: qsTr("Profiles and key bindings")
+            subtitle: qsTr("Display, audio, startup and storage"),
+            platformId: ""
+        }];
+        const summaries = appController.library.platformSummaries;
+        for (let i = 0; i < summaries.length; ++i) {
+            items.push({
+                title: summaries[i].displayName,
+                subtitle: qsTr("%1 library").arg(summaries[i].displayName),
+                platformId: summaries[i].id
+            });
         }
-    ]
+        items.push({
+            title: qsTr("Controls"),
+            subtitle: qsTr("Profiles and key bindings"),
+            platformId: ""
+        });
+        return items;
+    }
     readonly property var launchPlatforms: [
         {
             value: "gb",
@@ -132,6 +135,16 @@ ApplicationWindow {
         show();
         raise();
         requestActivate();
+    }
+
+    function showPlatformPage(platformId, anchor) {
+        for (let i = 0; i < navItems.length; ++i) {
+            if (navItems[i].platformId === platformId) {
+                showPage(i, anchor);
+                return;
+            }
+        }
+        showPage(0, anchor);
     }
 
     function launchPlatformIndex(value) {
@@ -719,164 +732,112 @@ ApplicationWindow {
                     }
                 }
 
-                ScrollView {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    contentWidth: availableWidth
-                    clip: true
+                Repeater {
+                    model: appController.library.platforms
 
-                    ColumnLayout {
-                        width: parent.width
-                        spacing: 14
+                    ScrollView {
+                        id: platformSettingsPage
 
-                        SettingsCard {
-                            theme: uiTheme
-                            title: qsTr("Library folder")
+                        required property string platformId
+                        required property string displayName
+                        required property int count
+                        required property string libraryPath
 
-                            Label {
-                                Layout.fillWidth: true
-                                text: qsTr("ROMs are scanned recursively from this folder and classified by cartridge header, not file extension. Dual-mode cartridges stay in the GB library.")
-                                color: uiTheme.mutedText
-                                font.pixelSize: 11
-                                wrapMode: Text.WordWrap
-                            }
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        contentWidth: availableWidth
+                        clip: true
 
-                            RowLayout {
-                                Layout.fillWidth: true
-                                spacing: 10
+                        ColumnLayout {
+                            width: parent.width
+                            spacing: 14
 
-                                TextField {
+                            SettingsCard {
+                                theme: uiTheme
+                                title: qsTr("Library folder")
+
+                                Label {
                                     Layout.fillWidth: true
-                                    text: settings.gbLibraryPath
-                                    onEditingFinished: settings.gbLibraryPath = text
+                                    text: platformSettingsPage.platformId === "gbc"
+                                        ? qsTr("ROMs are scanned recursively from this folder and classified by cartridge header. Only CGB-only cartridges appear in this library.")
+                                        : qsTr("ROMs are scanned recursively from this folder and classified by cartridge header, not file extension. Dual-mode cartridges stay in the GB library.")
+                                    color: uiTheme.mutedText
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
                                 }
 
-                                Button {
-                                    text: qsTr("Browse…")
-                                    onClicked: {
-                                        folderDialog.target = "gb";
-                                        folderDialog.open();
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 10
+
+                                    TextField {
+                                        Layout.fillWidth: true
+                                        text: platformSettingsPage.libraryPath
+                                        onEditingFinished: settings.setLibraryPath(platformSettingsPage.platformId, text)
+                                    }
+
+                                    Button {
+                                        text: qsTr("Browse…")
+                                        onClicked: {
+                                            folderDialog.target = "platform";
+                                            folderDialog.targetPlatform = platformSettingsPage.platformId;
+                                            folderDialog.open();
+                                        }
+                                    }
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+
+                                    Label {
+                                        text: settingsWindow.foundText(platformSettingsPage.count)
+                                        color: uiTheme.mutedText
+                                        font.pixelSize: 11
+                                    }
+
+                                    Item {
+                                        Layout.fillWidth: true
+                                    }
+
+                                    Button {
+                                        text: qsTr("Rescan")
+                                        onClicked: appController.refreshLibrary()
                                     }
                                 }
                             }
 
-                            RowLayout {
-                                Layout.fillWidth: true
+                            SettingsCard {
+                                theme: uiTheme
+                                title: qsTr("Emulation")
+                                visible: platformSettingsPage.platformId === "gbc"
 
                                 Label {
-                                    text: settingsWindow.foundText(appController.library.gbCount)
-                                    color: uiTheme.mutedText
-                                    font.pixelSize: 11
-                                }
-
-                                Item {
                                     Layout.fillWidth: true
+                                    text: qsTr("Hardware: Game Boy Color (CGB)")
+                                    color: uiTheme.windowText
+                                    font.pixelSize: 12
                                 }
-
-                                Button {
-                                    text: qsTr("Rescan")
-                                    onClicked: appController.refreshLibrary()
-                                }
-                            }
-                        }
-
-                        Item {
-                            Layout.fillHeight: true
-                        }
-                    }
-                }
-
-                ScrollView {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    contentWidth: availableWidth
-                    clip: true
-
-                    ColumnLayout {
-                        width: parent.width
-                        spacing: 14
-
-                        SettingsCard {
-                            theme: uiTheme
-                            title: qsTr("Emulation")
-
-                            Label {
-                                Layout.fillWidth: true
-                                text: qsTr("Hardware: Game Boy Color (CGB)")
-                                color: uiTheme.windowText
-                                font.pixelSize: 12
-                            }
-
-                            Label {
-                                Layout.fillWidth: true
-                                text: qsTr("GBC-only cartridges always launch in CGB mode and cannot run as DMG or SGB. Launch platform preferences for grey and dual-mode cartridges live on the General page.")
-                                color: uiTheme.mutedText
-                                font.pixelSize: 11
-                                wrapMode: Text.WordWrap
-                            }
-
-                            Label {
-                                Layout.fillWidth: true
-                                text: qsTr("The CGB boot ROM runs at startup and picks the per-game compatibility palette for DMG-only cartridges. Hold a direction, optionally with A/B, while the logo is shown to choose one of the 16 manual combinations.")
-                                color: uiTheme.mutedText
-                                font.pixelSize: 11
-                                wrapMode: Text.WordWrap
-                            }
-                        }
-
-                        SettingsCard {
-                            theme: uiTheme
-                            title: qsTr("Library folder")
-
-                            Label {
-                                Layout.fillWidth: true
-                                text: qsTr("ROMs are scanned recursively from this folder and classified by cartridge header. Only CGB-only cartridges appear in this library.")
-                                color: uiTheme.mutedText
-                                font.pixelSize: 11
-                                wrapMode: Text.WordWrap
-                            }
-
-                            RowLayout {
-                                Layout.fillWidth: true
-                                spacing: 10
-
-                                TextField {
-                                    Layout.fillWidth: true
-                                    text: settings.gbcLibraryPath
-                                    onEditingFinished: settings.gbcLibraryPath = text
-                                }
-
-                                Button {
-                                    text: qsTr("Browse…")
-                                    onClicked: {
-                                        folderDialog.target = "gbc";
-                                        folderDialog.open();
-                                    }
-                                }
-                            }
-
-                            RowLayout {
-                                Layout.fillWidth: true
 
                                 Label {
-                                    text: settingsWindow.foundText(appController.library.gbcCount)
+                                    Layout.fillWidth: true
+                                    text: qsTr("GBC-only cartridges always launch in CGB mode and cannot run as DMG or SGB. Launch platform preferences for grey and dual-mode cartridges live on the General page.")
                                     color: uiTheme.mutedText
                                     font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
                                 }
 
-                                Item {
+                                Label {
                                     Layout.fillWidth: true
-                                }
-
-                                Button {
-                                    text: qsTr("Rescan")
-                                    onClicked: appController.refreshLibrary()
+                                    text: qsTr("The CGB boot ROM runs at startup and picks the per-game compatibility palette for DMG-only cartridges. Hold a direction, optionally with A/B, while the logo is shown to choose one of the 16 manual combinations.")
+                                    color: uiTheme.mutedText
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
                                 }
                             }
-                        }
 
-                        Item {
-                            Layout.fillHeight: true
+                            Item {
+                                Layout.fillHeight: true
+                            }
                         }
                     }
                 }
@@ -1024,15 +985,14 @@ ApplicationWindow {
         id: folderDialog
 
         property string target
+        property string targetPlatform: ""
 
         title: qsTr("Choose folder")
 
         onAccepted: {
             const path = appController.localPath(selectedFolder);
-            if (target === "gb") {
-                settings.gbLibraryPath = path;
-            } else if (target === "gbc") {
-                settings.gbcLibraryPath = path;
+            if (target === "platform") {
+                settings.setLibraryPath(targetPlatform, path);
             } else if (target === "saves") {
                 settings.savePath = path;
             } else if (target === "screenshots") {

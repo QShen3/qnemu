@@ -15,6 +15,7 @@
 #include <QtCore/QDir>
 #include <QtCore/QFile>
 #include <QtCore/QFileInfo>
+#include <QtCore/QHash>
 #include <QtCore/QSet>
 #include <QtCore/QVariantMap>
 #include <QtGui/QImage>
@@ -63,7 +64,6 @@ AppController::AppController(std::optional<GbPlatform> cliPlatformOverride, QObj
 {
     settingsValue = new AppSettings(this);
     libraryValue = new GameLibrary(this);
-    libraryValue->setPaths(settingsValue->gbLibraryPath(), settingsValue->gbcLibraryPath());
     saveSlotService = std::make_unique<SaveSlotService>(*settingsValue);
     saveSlotService->setBlockedReasonProvider([this](const QString& romPath) {
         if (linkActiveValue) {
@@ -74,13 +74,16 @@ AppController::AppController(std::optional<GbPlatform> cliPlatformOverride, QObj
         }
         return QString();
     });
-
-    connect(settingsValue, &AppSettings::gbLibraryPathChanged, this, [this]() {
-        libraryValue->setPaths(settingsValue->gbLibraryPath(), settingsValue->gbcLibraryPath());
-    });
-    connect(settingsValue, &AppSettings::gbcLibraryPathChanged, this, [this]() {
-        libraryValue->setPaths(settingsValue->gbLibraryPath(), settingsValue->gbcLibraryPath());
-    });
+    const auto syncLibraryPaths = [this]() {
+        QHash<QString, QString> paths;
+        for (const QString& id : libraryValue->platformIds()) {
+            paths.insert(id, settingsValue->libraryPath(id));
+        }
+        libraryValue->setPlatformPaths(paths);
+    };
+    syncLibraryPaths();
+    connect(settingsValue, &AppSettings::libraryPathsChanged,
+        this, syncLibraryPaths);
     connect(settingsValue, &AppSettings::scalePercentChanged, this, &AppController::scaleFactorChanged);
     connect(settingsValue, &AppSettings::soundEnabledChanged, this, [this]() {
         if (gb) {

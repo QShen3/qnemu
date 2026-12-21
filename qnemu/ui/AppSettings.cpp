@@ -13,6 +13,7 @@
 #include <QtGui/QKeySequence>
 
 #include "qnemu/ui/AppSettings.h"
+#include "qnemu/core/PlatformId.h"
 #include "qnemu/ui/SystemAccelerometer.h"
 
 namespace qnemu
@@ -50,6 +51,19 @@ QString saveSlotKey(int slot)
     }
 }
 
+QString librarySettingsKey(const QString& platformId)
+{
+    // Keep the historical keys for GB/GBC so existing settings files migrate
+    // without any conversion; new platforms use paths/<id>Library.
+    if (platformId == QStringLiteral("gb")) {
+        return QStringLiteral("paths/gbLibrary");
+    }
+    if (platformId == QStringLiteral("gbc")) {
+        return QStringLiteral("paths/gbcLibrary");
+    }
+    return QStringLiteral("paths/%1Library").arg(platformId);
+}
+
 }  // namespace
 
 AppSettings::AppSettings(QObject* parent, bool systemAccelerometerAvailable,
@@ -65,22 +79,23 @@ AppSettings::AppSettings(QObject* parent, bool systemAccelerometerAvailable,
     screenshotFormatList.sort();
 
     settings.beginGroup(QStringLiteral("paths"));
-    gbLibraryPathValue = settings.value(QStringLiteral("gbLibrary")).toString();
-    gbcLibraryPathValue = settings.value(QStringLiteral("gbcLibrary")).toString();
+    for (const PlatformId platform : allPlatformIds()) {
+        const QString id = QString::fromLatin1(platformKey(platform));
+        QString path = settings.value(librarySettingsKey(id).mid(6)).toString();
+        if (path.isEmpty()) {
+            path = defaultLibraryPath(QString::fromLatin1(platformDisplayName(platform)));
+        }
+        libraryPathsValue.insert(id, path);
+    }
     savePathValue = settings.value(QStringLiteral("save")).toString();
     settings.endGroup();
 
-    if (gbLibraryPathValue.isEmpty()) {
-        gbLibraryPathValue = defaultLibraryPath(QStringLiteral("GB"));
-    }
-    if (gbcLibraryPathValue.isEmpty()) {
-        gbcLibraryPathValue = defaultLibraryPath(QStringLiteral("GBC"));
+    for (const QString& path : std::as_const(libraryPathsValue)) {
+        makeDirectory(path);
     }
     if (savePathValue.isEmpty()) {
         savePathValue = defaultSavePath();
     }
-    makeDirectory(gbLibraryPathValue);
-    makeDirectory(gbcLibraryPathValue);
     makeDirectory(savePathValue);
 
     settings.beginGroup(QStringLiteral("screenshot"));
@@ -177,26 +192,50 @@ QVariantMap AppSettings::defaultBindings()
     };
 }
 
-void AppSettings::setGbLibraryPath(const QString& value)
+QString AppSettings::gbLibraryPath() const
 {
-    const QString path = makeDirectory(QDir::cleanPath(value));
-    if (path.isEmpty() || path == gbLibraryPathValue) {
+    return libraryPath(QStringLiteral("gb"));
+}
+
+QString AppSettings::gbcLibraryPath() const
+{
+    return libraryPath(QStringLiteral("gbc"));
+}
+
+QString AppSettings::libraryPath(const QString& platformId) const
+{
+    return libraryPathsValue.value(platformId);
+}
+
+void AppSettings::setLibraryPath(const QString& platformId, const QString& value)
+{
+    const auto platform = platformFromKey(platformId.toStdString());
+    if (!platform) {
         return;
     }
-    gbLibraryPathValue = path;
-    settings.setValue(QStringLiteral("paths/gbLibrary"), path);
-    emit gbLibraryPathChanged();
+    const QString id = QString::fromLatin1(platformKey(*platform));
+    const QString path = makeDirectory(QDir::cleanPath(value));
+    if (path.isEmpty() || path == libraryPathsValue.value(id)) {
+        return;
+    }
+    libraryPathsValue.insert(id, path);
+    settings.setValue(librarySettingsKey(id), path);
+    if (*platform == PlatformId::gameBoy) {
+        emit gbLibraryPathChanged();
+    } else if (*platform == PlatformId::gameBoyColor) {
+        emit gbcLibraryPathChanged();
+    }
+    emit libraryPathsChanged();
+}
+
+void AppSettings::setGbLibraryPath(const QString& value)
+{
+    setLibraryPath(QStringLiteral("gb"), value);
 }
 
 void AppSettings::setGbcLibraryPath(const QString& value)
 {
-    const QString path = makeDirectory(QDir::cleanPath(value));
-    if (path.isEmpty() || path == gbcLibraryPathValue) {
-        return;
-    }
-    gbcLibraryPathValue = path;
-    settings.setValue(QStringLiteral("paths/gbcLibrary"), path);
-    emit gbcLibraryPathChanged();
+    setLibraryPath(QStringLiteral("gbc"), value);
 }
 
 void AppSettings::setSavePath(const QString& value)

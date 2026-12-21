@@ -501,8 +501,8 @@ Dialog {
 
         contentItem: Label {
             text: qsTr("Overwrite %1 with %2?\nThe target save will be replaced.")
-                .arg(dialog.labelAt(dialog.pendingCopyTo),
-                    dialog.labelAt(dialog.pendingCopyFrom))
+                .arg(String(dialog.pendingCopyTo >= 0 ? dialog.labelAt(dialog.pendingCopyTo) : ""))
+                .arg(String(dialog.pendingCopyFrom >= 0 ? dialog.labelAt(dialog.pendingCopyFrom) : ""))
             color: dialog.textColor
             wrapMode: Text.Wrap
         }

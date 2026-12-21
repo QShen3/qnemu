@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <QHash>
 #include <QObject>
 #include <QSettings>
 #include <QString>
@@ -54,8 +55,8 @@ public:
         bool systemAccelerometerAvailable = SystemAccelerometer::available(),
         bool systemCameraAvailable = SystemCamera::available());
 
-    QString gbLibraryPath() const { return gbLibraryPathValue; }
-    QString gbcLibraryPath() const { return gbcLibraryPathValue; }
+    QString gbLibraryPath() const;
+    QString gbcLibraryPath() const;
     QString savePath() const { return savePathValue; }
     QString screenshotDirectory() const { return screenshotDirectoryValue; }
     QString screenshotFormat() const { return screenshotFormatValue; }
@@ -77,6 +78,9 @@ public:
 
     void setGbLibraryPath(const QString& value);
     void setGbcLibraryPath(const QString& value);
+    /// Generic platform library path API used by the dynamic platform pages.
+    Q_INVOKABLE QString libraryPath(const QString& platformId) const;
+    Q_INVOKABLE void setLibraryPath(const QString& platformId, const QString& value);
     void setSavePath(const QString& value);
     void setScreenshotDirectory(const QString& value);
     void setScreenshotFormat(const QString& value);
@@ -101,6 +105,7 @@ public:
 signals:
     void gbLibraryPathChanged();
     void gbcLibraryPathChanged();
+    void libraryPathsChanged();
     void savePathChanged();
     void screenshotDirectoryChanged();
     void screenshotFormatChanged();
@@ -129,8 +134,7 @@ private:
     void ensureKeyProfile();
 
     QSettings settings;
-    QString gbLibraryPathValue;
-    QString gbcLibraryPathValue;
+    QHash<QString, QString> libraryPathsValue;
     QString savePathValue;
     QString screenshotDirectoryValue;
     QString screenshotFormatValue;

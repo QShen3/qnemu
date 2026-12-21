@@ -16,6 +16,7 @@
 #include <QtCore/QMap>
 #include <QtCore/QSet>
 #include <QtCore/QVariant>
+#include <QtCore/QVariantMap>
 
 #include "qnemu/ui/GameLibrary.h"
 #include "qnemu/ui/RomArchive.h"
@@ -77,6 +78,7 @@ void applyMetadata(GameEntry& entry, const RomMetadata& metadata)
     entry.publisher = QString::fromStdString(metadata.publisher);
     entry.region = QString::fromStdString(metadata.region);
     entry.platform = QString::fromLatin1(platformDisplayName(metadata.platform));
+    entry.platformId = QString::fromLatin1(platformKey(metadata.platform));
 }
 
 void applyHash(GameEntry& entry, const RomHash& hash)
@@ -205,6 +207,8 @@ QVariant GameListModel::data(const QModelIndex& index, int role) const
         return game.path;
     case PlatformRole:
         return game.platform;
+    case PlatformIdRole:
+        return game.platformId;
     case StatusRole:
         return game.status;
     case OfficialRole:
@@ -242,6 +246,7 @@ QHash<int, QByteArray> GameListModel::roleNames() const
         {SerialRole, QByteArrayLiteral("serial")},
         {PathRole, QByteArrayLiteral("path")},
         {PlatformRole, QByteArrayLiteral("platform")},
+        {PlatformIdRole, QByteArrayLiteral("platformId")},
         {StatusRole, QByteArrayLiteral("status")},
         {OfficialRole, QByteArrayLiteral("official")},
         {VerifiedRole, QByteArrayLiteral("verified")},
@@ -386,17 +391,118 @@ bool GameFilterProxyModel::filterAcceptsRow(int sourceRow,
     return true;
 }
 
+PlatformListModel::PlatformListModel(QObject* parent) : QAbstractListModel(parent)
+{
+}
+
+int PlatformListModel::rowCount(const QModelIndex& parent) const
+{
+    return parent.isValid() ? 0 : platformEntries.size();
+}
+
+QVariant PlatformListModel::data(const QModelIndex& index, int role) const
+{
+    if (!index.isValid() || index.row() < 0 || index.row() >= platformEntries.size()) {
+        return {};
+    }
+    const PlatformEntry& entry = platformEntries.at(index.row());
+    switch (role) {
+    case Qt::DisplayRole:
+    case DisplayNameRole:
+        return entry.displayName;
+    case IdRole:
+        return entry.id;
+    case NameRole:
+        return entry.name;
+    case GamesRole:
+        return QVariant::fromValue(static_cast<QObject*>(entry.games));
+    case CountRole:
+        return entry.count;
+    case LibraryPathRole:
+        return entry.libraryPath;
+    default:
+        return {};
+    }
+}
+
+QHash<int, QByteArray> PlatformListModel::roleNames() const
+{
+    return {
+        {IdRole, QByteArrayLiteral("platformId")},
+        {NameRole, QByteArrayLiteral("name")},
+        {DisplayNameRole, QByteArrayLiteral("displayName")},
+        {GamesRole, QByteArrayLiteral("games")},
+        {CountRole, QByteArrayLiteral("count")},
+        {LibraryPathRole, QByteArrayLiteral("libraryPath")},
+    };
+}
+
+void PlatformListModel::setEntries(QVector<PlatformEntry> newEntries)
+{
+    beginResetModel();
+    platformEntries = std::move(newEntries);
+    endResetModel();
+}
+
+int PlatformListModel::indexOf(const QString& id) const
+{
+    for (int row = 0; row < platformEntries.size(); ++row) {
+        if (platformEntries.at(row).id == id) {
+            return row;
+        }
+    }
+    return -1;
+}
+
+void PlatformListModel::setEntryCount(const QString& id, int count)
+{
+    const int row = indexOf(id);
+    if (row < 0 || platformEntries.at(row).count == count) {
+        return;
+    }
+    platformEntries[row].count = count;
+    const QModelIndex changed = index(row, 0);
+    emit dataChanged(changed, changed, {CountRole});
+}
+
+void PlatformListModel::setEntryLibraryPath(const QString& id, const QString& path)
+{
+    const int row = indexOf(id);
+    if (row < 0 || platformEntries.at(row).libraryPath == path) {
+        return;
+    }
+    platformEntries[row].libraryPath = path;
+    const QModelIndex changed = index(row, 0);
+    emit dataChanged(changed, changed, {LibraryPathRole});
+}
+
 GameLibrary::GameLibrary(QObject* parent, const QString& databasePath,
     std::unique_ptr<RomInspector> inspector) :
     QObject(parent),
     romInspector(inspector ? std::move(inspector) : createGbRomInspector())
 {
-    gbProxy.setSourceModel(&gbModel);
-    gbcProxy.setSourceModel(&gbcModel);
-    connect(&gbProxy, &GameFilterProxyModel::countChanged,
-        this, &GameLibrary::countsChanged);
-    connect(&gbcProxy, &GameFilterProxyModel::countChanged,
-        this, &GameLibrary::countsChanged);
+    for (const PlatformId platform : allPlatformIds()) {
+        auto collection = std::make_unique<PlatformCollection>();
+        collection->platform = platform;
+        collection->id = QString::fromLatin1(platformKey(platform));
+        collection->name = QString::fromLatin1(platformDisplayName(platform));
+        collection->displayName = QString::fromLatin1(platformLongName(platform));
+        collection->proxy.setSourceModel(&collection->model);
+        platformCollections.push_back(std::move(collection));
+    }
+
+    QVector<PlatformEntry> entries;
+    for (const auto& collection : platformCollections) {
+        entries.append({collection->id, collection->name, collection->displayName,
+            &collection->proxy, 0, collection->libraryPath});
+        PlatformCollection* pointer = collection.get();
+        connect(&pointer->proxy, &GameFilterProxyModel::countChanged, this,
+            [this, pointer]() {
+                platformListModel.setEntryCount(pointer->id, pointer->proxy.count());
+                emit countsChanged();
+            });
+    }
+    platformListModel.setEntries(entries);
     connect(&scanWatcher, &QFutureWatcher<ScanResult>::finished,
         this, &GameLibrary::finishScan);
 
@@ -417,11 +523,110 @@ GameLibrary::~GameLibrary()
     }
 }
 
+GameLibrary::PlatformCollection* GameLibrary::collectionFor(const QString& id) const
+{
+    for (const auto& collection : platformCollections) {
+        if (collection->id == id) {
+            return collection.get();
+        }
+    }
+    return nullptr;
+}
+
+QVariantList GameLibrary::platformSummaries() const
+{
+    QVariantList summaries;
+    for (const auto& collection : platformCollections) {
+        QVariantMap summary;
+        summary.insert(QStringLiteral("id"), collection->id);
+        summary.insert(QStringLiteral("name"), collection->name);
+        summary.insert(QStringLiteral("displayName"), collection->displayName);
+        summaries.append(summary);
+    }
+    return summaries;
+}
+
+QAbstractItemModel* GameLibrary::gbGames()
+{
+    PlatformCollection* collection = collectionFor(QStringLiteral("gb"));
+    return collection ? &collection->proxy : nullptr;
+}
+
+QAbstractItemModel* GameLibrary::gbcGames()
+{
+    PlatformCollection* collection = collectionFor(QStringLiteral("gbc"));
+    return collection ? &collection->proxy : nullptr;
+}
+
+int GameLibrary::gbCount() const
+{
+    const PlatformCollection* collection = collectionFor(QStringLiteral("gb"));
+    return collection ? collection->proxy.count() : 0;
+}
+
+int GameLibrary::gbcCount() const
+{
+    const PlatformCollection* collection = collectionFor(QStringLiteral("gbc"));
+    return collection ? collection->proxy.count() : 0;
+}
+
+int GameLibrary::totalCount() const
+{
+    int total = 0;
+    for (const auto& collection : platformCollections) {
+        total += collection->proxy.count();
+    }
+    return total;
+}
+
+QStringList GameLibrary::platformIds() const
+{
+    QStringList ids;
+    for (const auto& collection : platformCollections) {
+        ids.append(collection->id);
+    }
+    return ids;
+}
+
 void GameLibrary::setPaths(const QString& gbPath, const QString& gbcPath)
 {
-    gbLibraryPath = QDir::cleanPath(gbPath);
-    gbcLibraryPath = QDir::cleanPath(gbcPath);
+    QHash<QString, QString> paths;
+    paths.insert(QStringLiteral("gb"), QDir::cleanPath(gbPath));
+    paths.insert(QStringLiteral("gbc"), QDir::cleanPath(gbcPath));
+    for (const auto& collection : platformCollections) {
+        if (!paths.contains(collection->id)) {
+            continue;
+        }
+        collection->libraryPath = paths.value(collection->id);
+        platformListModel.setEntryLibraryPath(collection->id, collection->libraryPath);
+    }
     scan();
+}
+
+void GameLibrary::setPlatformPaths(const QHash<QString, QString>& paths)
+{
+    bool changed = false;
+    for (const auto& collection : platformCollections) {
+        if (!paths.contains(collection->id)) {
+            continue;
+        }
+        const QString path = QDir::cleanPath(paths.value(collection->id));
+        if (collection->libraryPath == path) {
+            continue;
+        }
+        collection->libraryPath = path;
+        platformListModel.setEntryLibraryPath(collection->id, path);
+        changed = true;
+    }
+    if (changed) {
+        scan();
+    }
+}
+
+QString GameLibrary::platformLibraryPath(const QString& platformId) const
+{
+    const PlatformCollection* collection = collectionFor(platformId);
+    return collection ? collection->libraryPath : QString();
 }
 
 void GameLibrary::setFilterText(const QString& text)
@@ -430,8 +635,9 @@ void GameLibrary::setFilterText(const QString& text)
         return;
     }
     filterTextValue = text;
-    gbProxy.setFilterText(text);
-    gbcProxy.setFilterText(text);
+    for (const auto& collection : platformCollections) {
+        collection->proxy.setFilterText(text);
+    }
     emit filterTextChanged();
     emit filtersChanged();
 }
@@ -442,8 +648,9 @@ void GameLibrary::setRegionFilter(const QString& region)
         return;
     }
     regionFilterValue = region;
-    gbProxy.setRegionFilter(region);
-    gbcProxy.setRegionFilter(region);
+    for (const auto& collection : platformCollections) {
+        collection->proxy.setRegionFilter(region);
+    }
     emit regionFilterChanged();
     emit filtersChanged();
 }
@@ -454,8 +661,9 @@ void GameLibrary::setLanguageFilter(const QString& language)
         return;
     }
     languageFilterValue = language;
-    gbProxy.setLanguageFilter(language);
-    gbcProxy.setLanguageFilter(language);
+    for (const auto& collection : platformCollections) {
+        collection->proxy.setLanguageFilter(language);
+    }
     emit languageFilterChanged();
     emit filtersChanged();
 }
@@ -466,8 +674,9 @@ void GameLibrary::setStatusFilter(const QString& status)
         return;
     }
     statusFilterValue = status;
-    gbProxy.setStatusFilter(status);
-    gbcProxy.setStatusFilter(status);
+    for (const auto& collection : platformCollections) {
+        collection->proxy.setStatusFilter(status);
+    }
     emit statusFilterChanged();
     emit filtersChanged();
 }
@@ -502,8 +711,11 @@ void GameLibrary::addGame(const QString& path)
     }
 
     hiddenPaths.removeAll(absolute);
-    if (!isUnder(absolute, gbLibraryPath) && !isUnder(absolute, gbcLibraryPath)
-        && !references.contains(absolute)) {
+    bool inLibraryFolder = false;
+    for (const auto& collection : platformCollections) {
+        inLibraryFolder = inLibraryFolder || isUnder(absolute, collection->libraryPath);
+    }
+    if (!inLibraryFolder && !references.contains(absolute)) {
         references.append(absolute);
     }
     saveLists();
@@ -530,7 +742,11 @@ void GameLibrary::removeGame(const QString& path)
     }
 
     references.removeAll(absolute);
-    if (isUnder(absolute, gbLibraryPath) || isUnder(absolute, gbcLibraryPath)) {
+    bool inLibraryFolder = false;
+    for (const auto& collection : platformCollections) {
+        inLibraryFolder = inLibraryFolder || isUnder(absolute, collection->libraryPath);
+    }
+    if (inLibraryFolder) {
         if (!hiddenPaths.contains(absolute)) {
             hiddenPaths.append(absolute);
         }
@@ -549,9 +765,10 @@ bool GameLibrary::contains(const QString& path) const
         return false;
     }
 
-    for (const GameListModel* model : {&gbModel, &gbcModel}) {
-        for (int row = 0; row < model->count(); ++row) {
-            if (model->data(model->index(row), GameListModel::PathRole).toString() == absolute) {
+    for (const auto& collection : platformCollections) {
+        const GameListModel& model = collection->model;
+        for (int row = 0; row < model.count(); ++row) {
+            if (model.data(model.index(row), GameListModel::PathRole).toString() == absolute) {
                 return true;
             }
         }
@@ -626,8 +843,9 @@ void GameLibrary::startScan()
         }
     };
 
-    scanDirectory(gbLibraryPath);
-    scanDirectory(gbcLibraryPath);
+    for (const auto& collection : platformCollections) {
+        scanDirectory(collection->libraryPath);
+    }
     for (const QString& path : std::as_const(references)) {
         addPath(path);
     }
@@ -682,13 +900,10 @@ void GameLibrary::finishScan()
     }
     scanHasFuture = false;
 
-    QVector<GameEntry> gbGames;
-    QVector<GameEntry> gbcGames;
+    QHash<QString, QVector<GameEntry>> gamesByPlatform;
     for (const GameEntry& game : std::as_const(scanEntries)) {
-        if (game.platform == QStringLiteral("GBC")) {
-            gbcGames.append(game);
-        } else {
-            gbGames.append(game);
+        if (collectionFor(game.platformId) != nullptr) {
+            gamesByPlatform[game.platformId].append(game);
         }
     }
 
@@ -703,11 +918,12 @@ void GameLibrary::finishScan()
         }
         return left.databaseName.localeAwareCompare(right.databaseName) < 0;
     };
-    std::sort(gbGames.begin(), gbGames.end(), byTitle);
-    std::sort(gbcGames.begin(), gbcGames.end(), byTitle);
 
-    gbModel.setGames(std::move(gbGames));
-    gbcModel.setGames(std::move(gbcGames));
+    for (const auto& collection : platformCollections) {
+        QVector<GameEntry> games = gamesByPlatform.value(collection->id);
+        std::sort(games.begin(), games.end(), byTitle);
+        collection->model.setGames(std::move(games));
+    }
     rebuildFilterOptions();
     emit countsChanged();
 
@@ -778,24 +994,27 @@ void GameLibrary::rebuildFilterOptions()
     if (!regionFilterValue.isEmpty()
         && !regionOptionsValue.contains(regionFilterValue)) {
         regionFilterValue.clear();
-        gbProxy.setRegionFilter(QString());
-        gbcProxy.setRegionFilter(QString());
+        for (const auto& collection : platformCollections) {
+            collection->proxy.setRegionFilter(QString());
+        }
         emit regionFilterChanged();
         reset = true;
     }
     if (!languageFilterValue.isEmpty()
         && !languageOptionsValue.contains(languageFilterValue)) {
         languageFilterValue.clear();
-        gbProxy.setLanguageFilter(QString());
-        gbcProxy.setLanguageFilter(QString());
+        for (const auto& collection : platformCollections) {
+            collection->proxy.setLanguageFilter(QString());
+        }
         emit languageFilterChanged();
         reset = true;
     }
     if (!statusFilterValue.isEmpty()
         && !statusOptionsValue.contains(statusFilterValue)) {
         statusFilterValue.clear();
-        gbProxy.setStatusFilter(QString());
-        gbcProxy.setStatusFilter(QString());
+        for (const auto& collection : platformCollections) {
+            collection->proxy.setStatusFilter(QString());
+        }
         emit statusFilterChanged();
         reset = true;
     }
@@ -822,7 +1041,9 @@ GameEntry GameLibrary::makeEntry(const QString& path,
     const QFileInfo info(path);
     GameEntry entry;
     entry.path = info.absoluteFilePath();
-    entry.platform = platformForPath(path);
+    const PlatformId platform = platformForPath(path);
+    entry.platform = QString::fromLatin1(platformDisplayName(platform));
+    entry.platformId = QString::fromLatin1(platformKey(platform));
     entry.title = info.completeBaseName();
     entry.missing = !info.exists();
 
@@ -847,7 +1068,9 @@ GameEntry GameLibrary::makeFallbackEntry(const QString& path) const
     const QFileInfo info(path);
     GameEntry entry;
     entry.path = info.absoluteFilePath();
-    entry.platform = platformForPath(path);
+    const PlatformId platform = platformForPath(path);
+    entry.platform = QString::fromLatin1(platformDisplayName(platform));
+    entry.platformId = QString::fromLatin1(platformKey(platform));
     entry.title = info.completeBaseName();
     entry.publisher = QStringLiteral("Unknown");
     entry.region = QStringLiteral("Unknown");
@@ -856,11 +1079,10 @@ GameEntry GameLibrary::makeFallbackEntry(const QString& path) const
     return entry;
 }
 
-QString GameLibrary::platformForPath(const QString& path) const
+PlatformId GameLibrary::platformForPath(const QString& path) const
 {
     const std::string suffix = QFileInfo(path).suffix().toLower().toStdString();
-    return QString::fromLatin1(
-        platformDisplayName(romInspector->platformForExtension(suffix)));
+    return romInspector->platformForExtension(suffix);
 }
 
 void GameLibrary::applyDatabase(GameEntry& entry, const RomHash& hash) const
