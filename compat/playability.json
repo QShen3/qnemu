@@ -170,6 +170,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "22C63FA198DF68EDB9CBE22E35CBD307174C9EB9",
+      "status": "playable",
+      "notes": "Boots; title/intro, and street beat-'em-up gameplay with movement, jumping, attacks, enemies, health/lives HUD, and pause/options menu work.",
+      "testedWith": "3b4fd29",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "277EDB3C844E812BA4B3EB9A96C9C30414541858",
       "status": "playable",
       "notes": "Boots; title/start, Robot Master select, Cut Man stage movement, jumping, shooting, and health/weapon HUD work.",
@@ -188,6 +195,13 @@
       "status": "playable",
       "notes": "Boots; title/new game, story intro, and opening side-scrolling stage with movement, attacks, enemies, and HUD work.",
       "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "2E23477EB8738D7FB45E13B02F054422222C9C4F",
+      "status": "playable",
+      "notes": "Boots; intro, title/start game, run-and-gun stage gameplay with movement, jumping, shooting, enemies, platforms, score, and continue flow work.",
+      "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
     },
     {
@@ -331,6 +345,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "59752879EFAF2F271CE4B8A9D4A455056A2985D0",
+      "status": "playable",
+      "notes": "Boots; intro, fighter select, versus fight gameplay with movement, attacks, health bars, and round flow work.",
+      "testedWith": "3b4fd29",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "5AB63DEF958728933571C3B4F6AF54DB14F3F8B2",
       "status": "playable",
       "notes": "Boots; intro, file/name entry, wake-up, Shield acquisition, dialogue, and Mabe Village overworld movement work.",
@@ -350,6 +371,13 @@
       "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "6565A3D89827717D8E5D2E041C743266BA14B412",
+      "status": "playable",
+      "notes": "Boots; title, mode select, and street brawler gameplay with movement, jumping kicks, enemies, health icons, and score work.",
+      "testedWith": "3b4fd29",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "66273F0B52F9FF2BE875B1428ADD267A5F01ADB0",
@@ -518,6 +546,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "8AADD7DFB4ADD75D5AC5351658762E5F56E78C66",
+      "status": "playable",
+      "notes": "Boots; title, and city stage action gameplay with movement, jumping, attacks, enemies, LIFE/magic HUD, and pause work.",
+      "testedWith": "3b4fd29",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "8B93C55EE2660C60CF86DD70058F96ACE98782C8",
       "status": "playable",
       "notes": "Boots; title/new game, Boy/Girl naming, and dungeon exploration with movement and HP/MP/WILL HUD work.",
@@ -665,10 +700,24 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "B0AE803600E06CD1CC9A0D801F2511C9ECC50584",
+      "status": "playable",
+      "notes": "Boots; title, Normal Game select, world select, and side-scrolling platforming with movement, bombs, enemies, timer/lives HUD, and pause work.",
+      "testedWith": "3b4fd29",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "B43626E2F20FA865783892AB8A012AA86E1DCEE2",
       "status": "playable",
       "notes": "Boots; title, fighter select, and versus fight gameplay with movement, attacks, health bars, and stages work.",
       "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B8D400EE3D78A38F721F97E5222108D3586D2E63",
+      "status": "playable",
+      "notes": "Boots; title, fighter select, versus fight gameplay with movement, attacks, health bars, round win, and match flow work.",
+      "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
     },
     {
@@ -711,6 +760,13 @@
       "status": "playable",
       "notes": "Boots; multi-character name entry, intro, and opening shrine gameplay with movement, dialogue, and item acquisition work.",
       "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "C0613D654A4382F0C50FD4D389D3A6AEEF4D5207",
+      "status": "minor-issues",
+      "notes": "Title/profile setup, Ando Prime race start, podracer steering/boost, lap/time HUD, and race gameplay work; rumble output is not implemented.",
+      "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
     },
     {
@@ -840,6 +896,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "DE2D6A53316011B60FBC9A946F510EFFE42EDE5E",
+      "status": "playable",
+      "notes": "Boots; intro, title/main menu, new-game story, and street beat-'em-up gameplay with movement, attacks, enemies, and HUD work.",
+      "testedWith": "3b4fd29",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "DFAB75AB6BDC0765BA9A5D33A93FFDB114A49CBF",
       "status": "playable",
       "notes": "Boots; title, mode/level select, Classic falling-piece gameplay with movement, rotation, drops, stacking, scoring, and pause work.",
@@ -872,6 +935,13 @@
       "status": "playable",
       "notes": "Boots; title/start menus, new-game time/date setup, egg and name entry, room gameplay, room menu, saving, and continue work with RTC persistence.",
       "testedWith": "c22952a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "E6A5C632B616E520B10B8B7589207C87C0092047",
+      "status": "playable",
+      "notes": "Boots; title/game selection and side-scrolling shooter gameplay with ship movement, shooting, enemies, score HUD, and pause work.",
+      "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
     },
     {
