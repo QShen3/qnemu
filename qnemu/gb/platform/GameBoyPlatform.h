@@ -40,8 +40,8 @@ public:
     double frameRate() const override { return 59.7275; }
 
     virtual const FrameBuffer& frameBuffer() const = 0;
-    virtual uint64_t frameCount() const = 0;
-    virtual bool isCpuStopped() const = 0;
+    uint64_t frameCount() const override = 0;
+    bool isCpuStopped() const override = 0;
     virtual bool isCgbMode() const = 0;
     virtual bool isSgb() const = 0;
     virtual std::pair<int, int> frameSize() const = 0;
