@@ -51,6 +51,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "0C8506DE2349ECF5241692DA2AFF239A0C40D862",
+      "status": "playable",
+      "notes": "Boots; title/Scene One and indoor platforming gameplay with movement, jumping, attacks, coins/collectibles, and score/lives HUD work.",
+      "testedWith": "643d544",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "0E3D3821710B07F68628EDDA071B928DF0C6A2F2",
       "status": "playable",
       "notes": "Boots; title/new game, name entry, intro, and island beach gameplay with movement, searching, item Take/Eat/Leave menu, and stats HUD work.",
@@ -219,6 +226,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "28531A4EB668477DF98CAF0E87CEDC0E5FDFE53B",
+      "status": "playable",
+      "notes": "Boots; title and side-scrolling shooter gameplay with ship movement, shooting, beam/enemies, score/life HUD, and pause work.",
+      "testedWith": "643d544",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "29F5DE9E4C0F21BF8BFFC721DACF1790446A5923",
       "status": "playable",
       "notes": "Boots; title/new game, story intro, and opening side-scrolling stage with movement, attacks, enemies, and HUD work.",
@@ -310,6 +324,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "3DF1384E699B91689F015D7ABA65AB42410E24F5",
+      "status": "playable",
+      "notes": "Boots; title/intro and side-scrolling beat-'em-up gameplay with movement, attacks, enemies, and score/lives HUD work.",
+      "testedWith": "643d544",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "414BA58340A27FC27B127BC01455B32764151FF0",
       "status": "playable",
       "notes": "Boots; main menu, character/CPU difficulty/court select, and tennis match gameplay with movement, shots, and scoreboard work.",
@@ -370,6 +391,13 @@
       "status": "playable",
       "notes": "Boots; title/intro and side-scrolling action gameplay with movement, attacks, enemies, and LIFE/HUD work.",
       "testedWith": "2ee62ed",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "4C689CE3B99A5B585A452B095D72A688391EA0EB",
+      "status": "playable",
+      "notes": "Boots; title/menu and bug jungle platforming with movement, jumping, items/berries, and score/lives HUD work.",
+      "testedWith": "643d544",
       "testedOn": "2026-12-21"
     },
     {
@@ -987,6 +1015,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "C596D069D9FBD6372757E5D669A5144E2EB9D8FF",
+      "status": "playable",
+      "notes": "Boots; title and side-scrolling street brawl with movement, attacks, enemies, and score/lives HUD work.",
+      "testedWith": "643d544",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "C65820B2E52D00E6CE60E0A432FAB002FEC4386F",
       "status": "playable",
       "notes": "Boots; New Game opening/story scenes, movement, jumping, and enemy encounters work.",
@@ -1057,6 +1092,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CE23EAA9AEF5909883252D1340CF94E3483652B3",
+      "status": "playable",
+      "notes": "Boots; title/intro and jungle platforming with movement, jumping, bananas/collectibles, enemies, and lives HUD work.",
+      "testedWith": "643d544",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "CE81D3260E8C5E1DD241CAF6DE315EB3E63DBC15",
       "status": "playable",
       "notes": "Boots; game select, Donkey Kong gameplay, controls, score/lives, and game-over sequence work.",
@@ -1118,6 +1160,13 @@
       "notes": "Boots; name/birthday setup, confirmation, village story dialogue, and farm/outdoor movement work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "DAC6DE548743C6B51A3DAA5903C28B7FCCDB6CB2",
+      "status": "playable",
+      "notes": "Boots; title and 2D platforming gameplay with movement, jumps, enemies, collectibles, and lives/crystal HUD work.",
+      "testedWith": "643d544",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "DC37DF322B54A5DF5D04BC637E26B011B84598BF",
@@ -1232,6 +1281,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "EF7D6684A0F737C01A1F2CC2C6609E0F3AC1310E",
+      "status": "playable",
+      "notes": "Boots; title and Stage 1-1 action platforming with movement, jumps/attacks, enemies, and score/weapon/lives HUD work.",
+      "testedWith": "643d544",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "F0DD388373E863F91A05CF6F2DF00A56E26D3B18",
       "status": "playable",
       "notes": "Boots; title/new game, and top-down exploration gameplay with movement, interactions, power-coupling inventory menu, and HUD work.",
@@ -1274,10 +1330,24 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "F9020E3D104CB5C5347E28F45ED9E24E6C0EBDDD",
+      "status": "playable",
+      "notes": "Boots; title/start game and spooky mansion platforming with movement, jumping, items, enemies, and lives/score HUD work.",
+      "testedWith": "643d544",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "FB15A0AE700A11F0925113E5F5C9CB5C655ACDB5",
       "status": "playable",
       "notes": "Boots; logos/story intro, title, and Level 1 Trade Federation Ship gameplay with movement, actions, and HUD work.",
       "testedWith": "418e909",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "FB3770E2DA5C668D23E5F96A4806A6D3DB24EAEB",
+      "status": "playable",
+      "notes": "Boots; intro and Spider-Man wall-crawling/action stage with movement, attacks, enemies, score/lives HUD, and Get Ready respawn flow work.",
+      "testedWith": "643d544",
       "testedOn": "2026-12-21"
     },
     {
