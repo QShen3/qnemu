@@ -30,6 +30,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "08AABD7BE3D4B78A8B124A58AFAE4FEC758B225F",
+      "status": "playable",
+      "notes": "Boots; title/player select, Stage 1 sewer gameplay, movement, jumps/attacks, enemies, and score HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "0E3D3821710B07F68628EDDA071B928DF0C6A2F2",
       "status": "playable",
       "notes": "Boots; title/new game, name entry, intro, and island beach gameplay with movement, searching, item Take/Eat/Leave menu, and stats HUD work.",
@@ -72,6 +79,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "1964FD5708150AA9F71C0A79D552466FD5BF5BF8",
+      "status": "playable",
+      "notes": "Boots; title, opening island stage, movement, jumping, enemies, and score/lives HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "19E6FB8B61EC20025061B2703079DB926BE93C96",
       "status": "playable",
       "notes": "Boots; license screens and title menu work.",
@@ -107,11 +121,25 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "1DA5834CD7CEA711195CD8581614C5022DA768B7",
+      "status": "playable",
+      "notes": "Boots; intro, title, opening room gameplay, movement, and TALK/USE/LVL/CHK menu work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "1DC3E1C62E62F77AC633408B544AC1D02B3761EB",
       "status": "playable",
       "notes": "Boots; title, Area 1 side-scrolling movement, jumping, shooting, enemies, HUD, and game-over/continue screen work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "208B054CA63C43F32BEFA989C75E8DE96847F4FE",
+      "status": "playable",
+      "notes": "Boots; title, story intro, and opening jungle gameplay with movement, enemies, and HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "2266499CFA10351B23FEFD2216308867D1F1558B",
@@ -184,6 +212,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "465614BB236C507A5709ECAB95827A8BE4E2E6B8",
+      "status": "playable",
+      "notes": "Boots; intro, title/new game, and opening stage gameplay with movement, enemies, and health HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "49B163F7E57702BC939D642A18F591DE55D92DAE",
       "status": "playable",
       "notes": "Boots; intro, name entry, room movement, menu, saving, and reloading SRAM/RTC work.",
@@ -203,6 +238,13 @@
       "notes": "Boots; title/file select, intro, opening jungle stage gameplay, movement, and jumping work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "4E6F676EC15E0E6238CB81853B5A74BBB20657A1",
+      "status": "playable",
+      "notes": "Boots; language select, title/menu, file select, and Diagon Alley/Hogwarts gameplay with movement and dialogue work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "520E48C50F6E997FCD841CA368FC9ABC1DBDDEC1",
@@ -560,6 +602,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "BA839BEA8F76BF955E3EDF7083D2CBE780244ADD",
+      "status": "playable",
+      "notes": "Boots; intro, Stage 1 gameplay, movement, attacks, enemies, and lives/score HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "C0639D6C993690022200F2FA4B3094249B9335C0",
       "status": "playable",
       "notes": "Boots; MMM01 menu appears and Bubble Bobble and Elevator Action start.",
@@ -658,6 +707,20 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "E0EF47568A017CCDD3DBE0DB5D7654822B4E5CE1",
+      "status": "playable",
+      "notes": "Boots; intro/mission briefing, map/weapon menu, and Area 1 stage gameplay with movement/shooting and weapon HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "E3B9B22E3E528EFC41E5B57FC9B3DCFA75DCD443",
+      "status": "playable",
+      "notes": "Boots; language select, title/menu, file select, and opening Hogwarts bedroom gameplay with movement and dialogue work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "E413B0AB506CB12B68439CCC0A72E4664C112378",
       "status": "playable",
       "notes": "Boots; copyright and cloud intro reach the title menu.",
@@ -684,6 +747,13 @@
       "notes": "Boots; publisher/logo sequence, idle title/attract, and intro cutscene after Start work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "EA54FB35CD8C4D4CEA234423A81F8F953B1D33E4",
+      "status": "playable",
+      "notes": "Boots; title, fight intro, and versus gameplay with movement, attacks, health bars, and stages work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "EA9BCAE617FDF159B045185467AE58B2E4A48B9A",
