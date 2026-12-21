@@ -109,8 +109,8 @@ management.
 ```text
 qnemu/
 ├── main.cpp     QGuiApplication + QML engine setup
-├── core/        EmulationCore contract and shared EmulationLoop
-├── ui/          Qt/QML host layer (library, settings, game view)
+├── core/        EmulationCore/EmulationLoop, PlatformId and RomInspector
+├── ui/          Qt/QML host layer (library, settings, saves, game view)
 ├── display/     DisplayInterface, FrameView and FrameBuffer headers
 ├── input/       InputInterface and platform-neutral InputButton
 ├── sound/       Qt Multimedia audio output

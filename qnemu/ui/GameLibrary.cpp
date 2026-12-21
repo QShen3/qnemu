@@ -19,7 +19,7 @@
 
 #include "qnemu/ui/GameLibrary.h"
 #include "qnemu/ui/RomArchive.h"
-#include "qnemu/gb/cartridge/GbCartridge.h"
+#include "qnemu/gb/cartridge/GbRomInspector.h"
 
 namespace qnemu
 {
@@ -71,15 +71,12 @@ QString inferredLanguages(const QString& region)
     return {};
 }
 
-void applyHeader(GameEntry& entry, const GbCartridgeHeader& header)
+void applyMetadata(GameEntry& entry, const RomMetadata& metadata)
 {
-    entry.title = QString::fromStdString(header.title);
-    entry.publisher = QString::fromStdString(header.publisher);
-    entry.region = QString::fromStdString(header.region);
-    // The cartridge header is authoritative: only CGB-only carts belong to
-    // the GBC library.  Dual-mode (0x80) carts stay in the GB library so they
-    // can be launched as DMG, SGB or CGB.
-    entry.platform = header.cgbOnly ? QStringLiteral("GBC") : QStringLiteral("GB");
+    entry.title = QString::fromStdString(metadata.title);
+    entry.publisher = QString::fromStdString(metadata.publisher);
+    entry.region = QString::fromStdString(metadata.region);
+    entry.platform = QString::fromLatin1(platformDisplayName(metadata.platform));
 }
 
 void applyHash(GameEntry& entry, const RomHash& hash)
@@ -104,14 +101,26 @@ void finishEntry(GameEntry& entry, const QFileInfo& info)
     }
 }
 
-bool isSupportedRomPath(const QString& path)
+bool isSupportedRomPath(const QString& path, const RomInspector& inspector)
 {
-    const QString suffix = QFileInfo(path).suffix().toLower();
-    return suffix == QStringLiteral("gb") || suffix == QStringLiteral("gbc")
-        || suffix == QStringLiteral("sgb") || RomArchive::isArchivePath(path);
+    if (RomArchive::isArchivePath(path)) {
+        return true;
+    }
+    const std::string suffix = QFileInfo(path).suffix().toLower().toStdString();
+    return inspector.supportsExtension(suffix);
 }
 
-ScanResult scanPath(const QString& path, const RomDatabase& database)
+QStringList inspectorExtensions(const RomInspector& inspector)
+{
+    QStringList extensions;
+    for (const std::string& extension : inspector.extensions()) {
+        extensions.append(QString::fromStdString(extension));
+    }
+    return extensions;
+}
+
+ScanResult scanPath(const QString& path, const RomInspector& inspector,
+    const RomDatabase& database)
 {
     ScanResult result;
     result.path = path;
@@ -125,16 +134,27 @@ ScanResult scanPath(const QString& path, const RomDatabase& database)
         if (RomArchive::isArchivePath(path)) {
             RomArchiveEntry archive;
             QString error;
-            if (!RomArchive::read(path, &archive, &error)) {
+            if (!RomArchive::read(path, &archive, &error,
+                    inspectorExtensions(inspector))) {
                 result.error = error;
                 return result;
             }
             result.archiveEntry = archive.name;
             const std::vector<uint8_t> romData(archive.data.begin(), archive.data.end());
-            result.header = GbCartridge::readHeader(romData);
+            const RomProbeResult probe = inspector.inspectBuffer(romData);
+            if (!probe.valid) {
+                result.error = QString::fromStdString(probe.error);
+                return result;
+            }
+            result.metadata = probe.metadata;
             result.hash = RomDatabase::hashData(archive.data);
         } else {
-            result.header = GbCartridge::readHeader(path.toStdString());
+            const RomProbeResult probe = inspector.inspectFile(path.toStdString());
+            if (!probe.valid) {
+                result.error = QString::fromStdString(probe.error);
+                return result;
+            }
+            result.metadata = probe.metadata;
             const quint32 fileSize = static_cast<quint32>(info.size());
             if (database.hasSize(fileSize)) {
                 result.hash = RomDatabase::hashFile(path);
@@ -366,7 +386,10 @@ bool GameFilterProxyModel::filterAcceptsRow(int sourceRow,
     return true;
 }
 
-GameLibrary::GameLibrary(QObject* parent, const QString& databasePath) : QObject(parent)
+GameLibrary::GameLibrary(QObject* parent, const QString& databasePath,
+    std::unique_ptr<RomInspector> inspector) :
+    QObject(parent),
+    romInspector(inspector ? std::move(inspector) : createGbRomInspector())
 {
     gbProxy.setSourceModel(&gbModel);
     gbcProxy.setSourceModel(&gbcModel);
@@ -583,21 +606,21 @@ void GameLibrary::startScan()
         if (cached != hashCache.constEnd() && cached->size == info.size()
             && cached->modified == modified && cached->valid) {
             scanEntries.insert(absolute,
-                makeEntry(absolute, cached->header, cached->hash,
+                makeEntry(absolute, cached->metadata, cached->hash,
                     cached->archiveEntry));
             return;
         }
         pending.append(absolute);
     };
 
-    const auto scanDirectory = [&addPath](const QString& root) {
+    const auto scanDirectory = [this, &addPath](const QString& root) {
         if (root.isEmpty() || !QDir(root).exists()) {
             return;
         }
         QDirIterator iterator(root, QDir::Files, QDirIterator::Subdirectories);
         while (iterator.hasNext()) {
             const QString path = iterator.next();
-            if (isSupportedRomPath(path)) {
+            if (isSupportedRomPath(path, *romInspector)) {
                 addPath(path);
             }
         }
@@ -615,10 +638,11 @@ void GameLibrary::startScan()
     }
 
     const RomDatabase* databasePtr = &database;
+    const RomInspector* inspectorPtr = romInspector.get();
     scanHasFuture = true;
     scanWatcher.setFuture(QtConcurrent::mapped(pending,
-        [databasePtr](const QString& path) {
-            return scanPath(path, *databasePtr);
+        [databasePtr, inspectorPtr](const QString& path) {
+            return scanPath(path, *inspectorPtr, *databasePtr);
         }));
 }
 
@@ -642,7 +666,7 @@ void GameLibrary::finishScan()
             }
 
             scanEntries.insert(result.path,
-                makeEntry(result.path, result.header, result.hash,
+                makeEntry(result.path, result.metadata, result.hash,
                     result.archiveEntry));
 
             const QFileInfo info(result.path);
@@ -650,7 +674,7 @@ void GameLibrary::finishScan()
             cache.size = info.size();
             cache.modified = info.lastModified().toMSecsSinceEpoch();
             cache.hash = result.hash;
-            cache.header = result.header;
+            cache.metadata = result.metadata;
             cache.archiveEntry = result.archiveEntry;
             cache.valid = true;
             hashCache.insert(result.path, cache);
@@ -792,16 +816,13 @@ void GameLibrary::waitForScan()
 }
 
 GameEntry GameLibrary::makeEntry(const QString& path,
-    const GbCartridgeHeader& header, const RomHash& hash,
+    const RomMetadata& metadata, const RomHash& hash,
     const QString& archiveEntry) const
 {
     const QFileInfo info(path);
     GameEntry entry;
     entry.path = info.absoluteFilePath();
-    entry.platform = info.suffix().compare(QStringLiteral("gbc"),
-                         Qt::CaseInsensitive) == 0
-        ? QStringLiteral("GBC")
-        : QStringLiteral("GB");
+    entry.platform = platformForPath(path);
     entry.title = info.completeBaseName();
     entry.missing = !info.exists();
 
@@ -811,7 +832,7 @@ GameEntry GameLibrary::makeEntry(const QString& path,
         return entry;
     }
 
-    applyHeader(entry, header);
+    applyMetadata(entry, metadata);
     entry.archiveEntry = archiveEntry;
     if (hash.valid) {
         applyHash(entry, hash);
@@ -826,16 +847,20 @@ GameEntry GameLibrary::makeFallbackEntry(const QString& path) const
     const QFileInfo info(path);
     GameEntry entry;
     entry.path = info.absoluteFilePath();
-    entry.platform = info.suffix().compare(QStringLiteral("gbc"),
-                         Qt::CaseInsensitive) == 0
-        ? QStringLiteral("GBC")
-        : QStringLiteral("GB");
+    entry.platform = platformForPath(path);
     entry.title = info.completeBaseName();
     entry.publisher = QStringLiteral("Unknown");
     entry.region = QStringLiteral("Unknown");
     entry.status = QStringLiteral("unknown");
     entry.missing = !info.exists();
     return entry;
+}
+
+QString GameLibrary::platformForPath(const QString& path) const
+{
+    const std::string suffix = QFileInfo(path).suffix().toLower().toStdString();
+    return QString::fromLatin1(
+        platformDisplayName(romInspector->platformForExtension(suffix)));
 }
 
 void GameLibrary::applyDatabase(GameEntry& entry, const RomHash& hash) const

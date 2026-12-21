@@ -175,4 +175,25 @@ TEST(RomArchiveTest, RejectsOversizedEntry)
     EXPECT_TRUE(error.contains(QStringLiteral("too large")));
 }
 
+TEST(RomArchiveTest, ReadsCustomPlatformExtensions)
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+    const QString path = directory.filePath(QStringLiteral("platform.zip"));
+    ASSERT_TRUE(writeTestArchive(path.toStdString(), {
+        {"readme.txt", {}},
+        {"roms/game.bin", makeRom()},
+    }));
+
+    qnemu::RomArchiveEntry entry;
+    QString error;
+    EXPECT_FALSE(qnemu::RomArchive::read(path, &entry, &error));
+    EXPECT_TRUE(error.contains(QStringLiteral("no .gb")));
+
+    ASSERT_TRUE(qnemu::RomArchive::read(path, &entry, &error,
+        QStringList {QStringLiteral("bin")})) << error.toStdString();
+    EXPECT_EQ(entry.name, QStringLiteral("roms/game.bin"));
+    EXPECT_EQ(entry.data.size(), 0x150);
+}
+
 }  // namespace qnemuTest

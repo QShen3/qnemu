@@ -5,15 +5,16 @@ The host layer and the console implementation are deliberately separate:
 ```text
 qnemu/
 ├── main.cpp            QGuiApplication + QML engine setup
-├── core/               platform-neutral EmulationCore contract and
-│                       EmulationLoop (thread, pause, frame pacing)
+├── core/               console-neutral contracts: EmulationCore/EmulationLoop,
+│                       PlatformId, RomMetadata/RomInspector
 ├── ui/                 Qt/QML host layer
 │   ├── *.qml           library, game window, settings and shared components
-│   ├── AppController.* QML-facing C++ controller
+│   ├── AppController.* QML-facing C++ controller (sessions, link play, input)
 │   ├── AppSettings.*   persistent global/platform settings
 │   ├── GameLibrary.*   ROM scan, metadata and library models
 │   ├── RomDatabase.*   built-in No-Intro metadata index
 │   ├── RomArchive.*    libarchive-backed zip/7z/rar reader
+│   ├── SaveSlotService.* save-slot paths, validation, backups and import/export
 │   └── EmulatorItem.*  QQuickPaintedItem frame view and key mapping
 ├── display/            DisplayInterface, FrameView and FrameBuffer headers
 ├── input/              InputInterface and platform-neutral InputButton
@@ -105,12 +106,20 @@ stays visible behind a **Paused** overlay. The settings window is positioned
 once when it opens and stays put when the game window is resized.
 
 `GameLibrary` scans the configured GB/GBC folders and reads cartridge headers
-for title, publisher, region and platform. Platform classification uses the
-CGB flag, not the file extension: CGB-only cartridges (`0xC0`) go to the GBC
-library, while DMG and dual-mode (`0x80`) cartridges stay in the GB library so
-they can be launched as DMG, SGB or CGB. ROMs opened from other folders are
-stored as references, so the original collection is never copied or
-reorganized.
+for title, publisher, region and platform. Metadata parsing is behind the
+platform-neutral `RomInspector` interface (`RomMetadata`/`PlatformId` in
+`qnemu/core/`); the default `GbRomInspector` maps CGB-only cartridges (`0xC0`)
+to the GBC library, while DMG and dual-mode (`0x80`) cartridges stay in the GB
+library so they can be launched as DMG, SGB or CGB. Archives are filtered with
+the inspector's extension list, and tests can inject a custom inspector to
+prove the library models and scanner are not tied to GB headers. ROMs opened
+from other folders are stored as references, so the original collection is
+never copied or reorganized.
+
+`AppController` keeps QML compatibility while `SaveSlotService` owns the save
+slot paths, validation, slot names, backups, restore, import/export and
+"game/link is running" edit blockers. The controller supplies the running
+session state through a callback and only forwards QML calls plus status text.
 
 When a DMG-only cartridge is launched on the GBC platform, the PPU keeps the
 DMG tile/attribute path but maps the four shades through the CGB compatibility
@@ -384,14 +393,18 @@ Boot ROM binaries are embedded into generated C++ sources by the
 source lists are explicit (no `aux_source_directory` globbing), so adding a
 file is a visible build change and CMake IDEs can index it. Game Boy mapper
 implementations share the raw RAM-bank persistence helpers in
-`qnemu/gb/cartridge/mbc/GbRamBanks.h`.
+`qnemu/gb/cartridge/mbc/GbRamBanks.h`. `qnemu_test` links the same `qnemu_ui`
+static library as the application, so UI tests exercise the exact compiled
+host code used by the app.
 
 ## Remaining host work for other consoles
 
 The core/host contracts (emulation loop, display frame view, input buttons,
-save target, sound sink) are console-neutral, but the game library, settings
-and `AppController` still assume Game Boy ROM headers and GB/GBC collections.
-Supporting another console will need a platform descriptor/ROM inspector layer
-above `GameLibrary` and a session loader above `AppController`; the console
-core itself can plug into `EmulationLoop` without changing the GUI threading
-model.
+save target, sound sink), ROM metadata inspection and archive extension
+filtering are console-neutral. The game library still exposes the fixed GB/GBC
+collections and the settings/QML tabs still assume those two paths, while
+`AppController::loadGame` still constructs `Gb` and reads the GB cartridge
+header for launch selection. Supporting another console will need a platform
+collection registry above `GameLibrary`/`AppSettings`/QML and a console-neutral
+session loader above `AppController`; the console core itself can plug into
+`EmulationLoop` without changing the GUI threading model.

@@ -105,6 +105,7 @@ set(CARTRIDGE_MBC_SRCS
     ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbTama5.cpp)
 qnemu_add_gb_library(gb_cartridge
     ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/GbCartridge.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/GbRomInspector.cpp
     ${CARTRIDGE_MBC_SRCS})
 
 # Internal RAM.

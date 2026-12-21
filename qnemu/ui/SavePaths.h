@@ -11,6 +11,9 @@
 namespace qnemu
 {
 
+/// Number of per-ROM save slots (game save + three link play saves).
+inline constexpr int saveSlotCount = 4;
+
 struct SaveBackup
 {
     int slot = 0;

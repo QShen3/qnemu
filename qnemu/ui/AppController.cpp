@@ -24,6 +24,7 @@
 #include "qnemu/ui/LaunchPolicy.h"
 #include "qnemu/ui/RomArchive.h"
 #include "qnemu/ui/SavePaths.h"
+#include "qnemu/ui/SaveSlotService.h"
 #include "qnemu/gb/cartridge/GbCartridge.h"
 #include "qnemu/gb/infrared/GbLocalInfraredLink.h"
 #include "qnemu/gb/serial/GbFourPlayerAdapter.h"
@@ -63,6 +64,16 @@ AppController::AppController(std::optional<GbPlatform> cliPlatformOverride, QObj
     settingsValue = new AppSettings(this);
     libraryValue = new GameLibrary(this);
     libraryValue->setPaths(settingsValue->gbLibraryPath(), settingsValue->gbcLibraryPath());
+    saveSlotService = std::make_unique<SaveSlotService>(*settingsValue);
+    saveSlotService->setBlockedReasonProvider([this](const QString& romPath) {
+        if (linkActiveValue) {
+            return QStringLiteral("link");
+        }
+        if (gb && sameFile(romPath, currentRomPath)) {
+            return QStringLiteral("game");
+        }
+        return QString();
+    });
 
     connect(settingsValue, &AppSettings::gbLibraryPathChanged, this, [this]() {
         libraryValue->setPaths(settingsValue->gbLibraryPath(), settingsValue->gbcLibraryPath());
@@ -238,17 +249,10 @@ void AppController::closeGame()
 
 void AppController::renameSaveSlot(const QString& romPath, int slot, const QString& name)
 {
-    if (romPath.isEmpty() || slot < 0 || slot >= saveSlotCount) {
-        return;
-    }
-    const QString trimmed = name.trimmed();
-    settingsValue->setSaveSlotName(saveFileStem(romPath), slot, trimmed);
-    if (trimmed.isEmpty()) {
-        setStatusText(tr("Reset save name to %1")
-            .arg(defaultSaveSlotLabel(slot)));
-    } else {
-        setStatusText(tr("Renamed %1 to %2")
-            .arg(defaultSaveSlotLabel(slot), trimmed));
+    const SaveSlotResult result =
+        saveSlotService->renameSaveSlot(romPath, slot, name);
+    if (!result.message.isEmpty()) {
+        setStatusText(result.message);
     }
 }
 
@@ -410,304 +414,97 @@ void AppController::startInfraredGame(const QStringList& paths,
 
 QVariantList AppController::saveSlots(const QString& romPath) const
 {
-    QVariantList options;
-    for (int slot = 0; slot < saveSlotCount; ++slot) {
-        const QString path = linkSavePath(romPath, slot);
-        const QString rtcPath = rtcFilePathForSlot(romPath, slot);
-        const QFileInfo info(path);
-        const QFileInfo rtcInfo(rtcPath);
-        QVariantMap option;
-        option.insert(QStringLiteral("slot"), slot);
-        option.insert(QStringLiteral("label"), saveSlotLabel(romPath, slot));
-        option.insert(QStringLiteral("path"), path);
-        option.insert(QStringLiteral("exists"), info.exists());
-        option.insert(QStringLiteral("size"), info.exists() ? info.size() : 0);
-        option.insert(QStringLiteral("modified"),
-            info.exists() ? info.lastModified().toString(Qt::ISODate) : QString());
-        option.insert(QStringLiteral("rtcPath"), rtcPath);
-        option.insert(QStringLiteral("rtcExists"), rtcInfo.exists());
-        options.append(option);
-    }
-    return options;
+    return saveSlotService->saveSlots(romPath);
 }
 
 QString AppController::saveDataBlockedReason(const QString& romPath) const
 {
-    if (linkActiveValue) {
-        return QStringLiteral("link");
-    }
-    if (gb && sameFile(romPath, currentRomPath)) {
-        return QStringLiteral("game");
-    }
-    return {};
-}
-
-bool AppController::saveDataEditable(const QString& romPath) const
-{
-    return saveDataBlockedReason(romPath).isEmpty();
-}
-
-QString AppController::rtcFilePathForSlot(const QString& romPath, int slot) const
-{
-    if (slot < 0 || slot >= saveSlotCount) {
-        return {};
-    }
-    return rtcPathForRom(saveDirectoryForSlot(slot), romPath);
+    return saveSlotService->saveDataBlockedReason(romPath);
 }
 
 bool AppController::copySave(const QString& romPath, int fromSlot, int toSlot)
 {
-    if (!saveDataEditable(romPath)) {
-        setStatusText(tr("Close the running game or link play before changing saves"));
-        return false;
+    const SaveSlotResult result =
+        saveSlotService->copySave(romPath, fromSlot, toSlot);
+    if (!result.message.isEmpty()) {
+        setStatusText(result.message);
     }
-    if (fromSlot < 0 || fromSlot >= saveSlotCount || toSlot < 0
-        || toSlot >= saveSlotCount || fromSlot == toSlot) {
-        return false;
-    }
-
-    QString error;
-    if (!copySaveFiles(linkSavePath(romPath, fromSlot),
-            rtcFilePathForSlot(romPath, fromSlot),
-            linkSavePath(romPath, toSlot),
-            rtcFilePathForSlot(romPath, toSlot), error)) {
-        setStatusText(tr("Copy failed: %1").arg(error));
-        return false;
-    }
-    setStatusText(tr("Copied %1 to %2")
-        .arg(saveSlotLabel(romPath, fromSlot), saveSlotLabel(romPath, toSlot)));
-    return true;
+    return result.ok;
 }
 
 bool AppController::deleteSave(const QString& romPath, int slot)
 {
-    if (!saveDataEditable(romPath)) {
-        setStatusText(tr("Close the running game or link play before changing saves"));
-        return false;
+    const SaveSlotResult result = saveSlotService->deleteSave(romPath, slot);
+    if (!result.message.isEmpty()) {
+        setStatusText(result.message);
     }
-    if (slot < 0 || slot >= saveSlotCount) {
-        return false;
-    }
-
-    bool removed = false;
-    for (const QString& path : {linkSavePath(romPath, slot),
-             rtcFilePathForSlot(romPath, slot)}) {
-        if (!QFileInfo::exists(path)) {
-            continue;
-        }
-        QFile file(path);
-        if (!file.remove()) {
-            setStatusText(tr("Delete failed: %1").arg(file.errorString()));
-            return false;
-        }
-        removed = true;
-    }
-    if (!removed) {
-        setStatusText(tr("No save data to delete"));
-        return false;
-    }
-    setStatusText(tr("Deleted %1").arg(saveSlotLabel(romPath, slot)));
-    return true;
+    return result.ok;
 }
 
 bool AppController::backupSave(const QString& romPath, int slot)
 {
-    if (!saveDataEditable(romPath)) {
-        setStatusText(tr("Close the running game or link play before changing saves"));
-        return false;
+    const SaveSlotResult result = saveSlotService->backupSave(romPath, slot);
+    if (!result.message.isEmpty()) {
+        setStatusText(result.message);
     }
-    if (slot < 0 || slot >= saveSlotCount) {
-        return false;
-    }
-
-    const QString sourceSav = linkSavePath(romPath, slot);
-    if (!QFileInfo::exists(sourceSav)) {
-        setStatusText(tr("No save data to back up"));
-        return false;
-    }
-
-    const QString backupSav = backupPathForSlot(
-        settingsValue->savePath(), romPath, slot, QDateTime::currentDateTime());
-    const QFileInfo backupInfo(backupSav);
-    const QString backupRtc = backupInfo.absolutePath() + QLatin1Char('/')
-        + backupInfo.completeBaseName() + QStringLiteral(".rtc");
-
-    QString error;
-    if (!copySaveFiles(sourceSav, rtcFilePathForSlot(romPath, slot),
-            backupSav, backupRtc, error)) {
-        setStatusText(tr("Backup failed: %1").arg(error));
-        return false;
-    }
-    setStatusText(tr("Backup saved: %1").arg(backupSav));
-    return true;
+    return result.ok;
 }
 
 bool AppController::importSave(const QString& romPath, int slot, const QUrl& source)
 {
-    if (!saveDataEditable(romPath)) {
-        setStatusText(tr("Close the running game or link play before changing saves"));
+    if (!source.isLocalFile()) {
         return false;
     }
-    if (slot < 0 || slot >= saveSlotCount || !source.isLocalFile()) {
-        return false;
+    const SaveSlotResult result =
+        saveSlotService->importSave(romPath, slot, source.toLocalFile());
+    if (!result.message.isEmpty()) {
+        setStatusText(result.message);
     }
-
-    const QString sourceSav = source.toLocalFile();
-    if (!QFileInfo::exists(sourceSav)) {
-        setStatusText(tr("Import failed: the selected file does not exist"));
-        return false;
-    }
-    const QFileInfo sourceInfo(sourceSav);
-    const QString sourceRtc = sourceInfo.absolutePath() + QLatin1Char('/')
-        + sourceInfo.completeBaseName() + QStringLiteral(".rtc");
-
-    QString error;
-    if (!copySaveFiles(sourceSav, sourceRtc, linkSavePath(romPath, slot),
-            rtcFilePathForSlot(romPath, slot), error)) {
-        setStatusText(tr("Import failed: %1").arg(error));
-        return false;
-    }
-    setStatusText(tr("Imported %1 into %2")
-        .arg(sourceInfo.fileName(), saveSlotLabel(romPath, slot)));
-    return true;
+    return result.ok;
 }
 
 bool AppController::exportSave(const QString& romPath, int slot, const QUrl& target)
 {
-    if (!saveDataEditable(romPath)) {
-        setStatusText(tr("Close the running game or link play before changing saves"));
+    if (!target.isLocalFile()) {
         return false;
     }
-    if (slot < 0 || slot >= saveSlotCount || !target.isLocalFile()) {
-        return false;
+    const SaveSlotResult result =
+        saveSlotService->exportSave(romPath, slot, target.toLocalFile());
+    if (!result.message.isEmpty()) {
+        setStatusText(result.message);
     }
-
-    QString targetSav = target.toLocalFile();
-    if (targetSav.isEmpty()) {
-        return false;
-    }
-    if (QFileInfo(targetSav).suffix().isEmpty()) {
-        targetSav += QStringLiteral(".sav");
-    }
-    const QFileInfo targetInfo(targetSav);
-    const QString targetRtc = targetInfo.absolutePath() + QLatin1Char('/')
-        + targetInfo.completeBaseName() + QStringLiteral(".rtc");
-
-    const QString sourceSav = linkSavePath(romPath, slot);
-    if (!QFileInfo::exists(sourceSav)) {
-        setStatusText(tr("No save data to export"));
-        return false;
-    }
-
-    QString error;
-    if (!copySaveFiles(sourceSav, rtcFilePathForSlot(romPath, slot),
-            targetSav, targetRtc, error)) {
-        setStatusText(tr("Export failed: %1").arg(error));
-        return false;
-    }
-    setStatusText(tr("Exported %1 to %2")
-        .arg(saveSlotLabel(romPath, slot), targetSav));
-    return true;
+    return result.ok;
 }
 
 QVariantList AppController::saveBackups(const QString& romPath) const
 {
-    QVariantList list;
-    const QVector<SaveBackup> backups =
-        findSaveBackups(settingsValue->savePath(), romPath);
-    for (const SaveBackup& backup : backups) {
-        const QFileInfo info(backup.path);
-        QVariantMap entry;
-        entry.insert(QStringLiteral("slot"), backup.slot);
-        entry.insert(QStringLiteral("slotLabel"),
-            saveSlotLabel(romPath, backup.slot));
-        entry.insert(QStringLiteral("path"), backup.path);
-        entry.insert(QStringLiteral("rtcPath"), backup.rtcPath);
-        entry.insert(QStringLiteral("fileName"), info.fileName());
-        entry.insert(QStringLiteral("size"), info.size());
-        entry.insert(QStringLiteral("timestamp"),
-            backup.timestamp.toString(Qt::ISODate));
-        list.append(entry);
-    }
-    return list;
+    return saveSlotService->saveBackups(romPath);
 }
 
 bool AppController::restoreBackup(const QString& romPath, const QString& backupPath,
     int targetSlot)
 {
-    if (!saveDataEditable(romPath)) {
-        setStatusText(tr("Close the running game or link play before changing saves"));
-        return false;
+    const SaveSlotResult result =
+        saveSlotService->restoreBackup(romPath, backupPath, targetSlot);
+    if (!result.message.isEmpty()) {
+        setStatusText(result.message);
     }
-    if (targetSlot < 0 || targetSlot >= saveSlotCount || !isBackupPath(backupPath)
-        || !QFileInfo::exists(backupPath)) {
-        setStatusText(tr("Restore failed: backup not found"));
-        return false;
-    }
-
-    const QFileInfo backupInfo(backupPath);
-    const QString backupRtc = backupInfo.absolutePath() + QLatin1Char('/')
-        + backupInfo.completeBaseName() + QStringLiteral(".rtc");
-    QString error;
-    if (!copySaveFiles(backupPath, backupRtc,
-            linkSavePath(romPath, targetSlot),
-            rtcFilePathForSlot(romPath, targetSlot), error)) {
-        setStatusText(tr("Restore failed: %1").arg(error));
-        return false;
-    }
-    setStatusText(tr("Restored backup into %1")
-        .arg(saveSlotLabel(romPath, targetSlot)));
-    return true;
+    return result.ok;
 }
 
 bool AppController::deleteBackup(const QString& romPath, const QString& backupPath)
 {
-    if (!saveDataEditable(romPath)) {
-        setStatusText(tr("Close the running game or link play before changing saves"));
-        return false;
+    const SaveSlotResult result =
+        saveSlotService->deleteBackup(romPath, backupPath);
+    if (!result.message.isEmpty()) {
+        setStatusText(result.message);
     }
-    if (!isBackupPath(backupPath)) {
-        setStatusText(tr("Could not delete backup"));
-        return false;
-    }
-
-    const QFileInfo backupInfo(backupPath);
-    const QString backupRtc = backupInfo.absolutePath() + QLatin1Char('/')
-        + backupInfo.completeBaseName() + QStringLiteral(".rtc");
-    bool removed = false;
-    for (const QString& path : {backupPath, backupRtc}) {
-        if (!QFileInfo::exists(path)) {
-            continue;
-        }
-        QFile file(path);
-        if (!file.remove()) {
-            setStatusText(tr("Delete backup failed: %1").arg(file.errorString()));
-            return false;
-        }
-        removed = true;
-    }
-    if (!removed) {
-        setStatusText(tr("Backup not found"));
-        return false;
-    }
-    setStatusText(tr("Deleted backup %1").arg(backupInfo.fileName()));
-    return true;
-}
-
-bool AppController::isBackupPath(const QString& path) const
-{
-    const QString root = QDir::cleanPath(
-        QDir(settingsValue->savePath()).filePath(QStringLiteral("backups")));
-    const QString clean = QDir::cleanPath(QFileInfo(path).absoluteFilePath());
-    return clean.startsWith(root + QLatin1Char('/'));
+    return result.ok;
 }
 
 QString AppController::linkSavePath(const QString& romPath, int slot) const
 {
-    if (slot < 0 || slot >= saveSlotCount) {
-        return {};
-    }
-    return savePathForRom(saveDirectoryForSlot(slot), romPath);
+    return saveSlotService->linkSavePath(romPath, slot);
 }
 
 void AppController::stopLink()
@@ -851,32 +648,12 @@ void AppController::closeCurrentGame()
 
 QString AppController::saveDirectoryForSlot(int slot) const
 {
-    if (slot <= 0) {
-        return settingsValue->savePath();
-    }
-    return QDir(settingsValue->savePath()).filePath(
-        QStringLiteral("link%1").arg(slot));
+    return saveSlotService->saveDirectoryForSlot(slot);
 }
 
 QString AppController::saveSlotLabel(const QString& romPath, int slot) const
 {
-    const QString customName =
-        settingsValue->saveSlotName(saveFileStem(romPath), slot);
-    return customName.isEmpty() ? defaultSaveSlotLabel(slot) : customName;
-}
-
-QString AppController::defaultSaveSlotLabel(int slot) const
-{
-    switch (slot) {
-    case 0:
-        return tr("Game save");
-    case 1:
-        return tr("Link save 1");
-    case 2:
-        return tr("Link save 2");
-    default:
-        return tr("Link save 3");
-    }
+    return saveSlotService->saveSlotLabel(romPath, slot);
 }
 
 void AppController::openGame(const QString& path)

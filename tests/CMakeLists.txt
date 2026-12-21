@@ -53,7 +53,9 @@ set(HOST_TEST_SRCS
     ui/LaunchPolicyTest.cpp
     ui/RomArchiveTest.cpp
     ui/RomDatabaseTest.cpp
+    ui/RomInspectorTest.cpp
     ui/SavePathsTest.cpp
+    ui/SaveSlotServiceTest.cpp
     ui/SystemCameraTest.cpp)
 
 add_executable(

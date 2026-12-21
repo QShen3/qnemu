@@ -59,7 +59,7 @@ int closeArchive(archive*, void* data)
     return ARCHIVE_OK;
 }
 
-bool isRomEntry(const QString& name)
+bool isRomEntry(const QString& name, const QStringList& extensions)
 {
     if (name.startsWith(QStringLiteral("__MACOSX/"))) {
         return false;
@@ -69,9 +69,29 @@ bool isRomEntry(const QString& name)
         return false;
     }
     const QString lower = fileName.toLower();
-    return lower.endsWith(QStringLiteral(".gb"))
-        || lower.endsWith(QStringLiteral(".gbc"))
-        || lower.endsWith(QStringLiteral(".sgb"));
+    for (const QString& extension : extensions) {
+        if (lower.endsWith(QLatin1Char('.') + extension.toLower())) {
+            return true;
+        }
+    }
+    return false;
+}
+
+QString describeExtensions(const QStringList& extensions)
+{
+    QStringList dotted;
+    dotted.reserve(extensions.size());
+    for (const QString& extension : extensions) {
+        dotted.append(QLatin1Char('.') + extension);
+    }
+    if (dotted.empty()) {
+        return {};
+    }
+    if (dotted.size() == 1) {
+        return dotted.constFirst();
+    }
+    const QString last = dotted.takeLast();
+    return dotted.join(QStringLiteral(", ")) + QStringLiteral(" or ") + last;
 }
 
 QString archiveError(archive* handle)
@@ -91,6 +111,13 @@ bool RomArchive::isArchivePath(const QString& path)
 }
 
 bool RomArchive::read(const QString& path, RomArchiveEntry* entry, QString* error)
+{
+    return read(path, entry, error,
+        {QStringLiteral("gb"), QStringLiteral("gbc"), QStringLiteral("sgb")});
+}
+
+bool RomArchive::read(const QString& path, RomArchiveEntry* entry, QString* error,
+    const QStringList& extensions)
 {
     if (entry != nullptr) {
         entry->name.clear();
@@ -147,14 +174,14 @@ bool RomArchive::read(const QString& path, RomArchiveEntry* entry, QString* erro
             rawName = archive_entry_pathname(rawEntry);
         }
         const QString name = rawName != nullptr ? QString::fromUtf8(rawName) : QString();
-        if (!isRomEntry(name)) {
+        if (!isRomEntry(name, extensions)) {
             archive_read_data_skip(handle.get());
             continue;
         }
 
         if (found) {
             if (error != nullptr) {
-                *error = QStringLiteral("Archive contains more than one Game Boy ROM");
+                *error = QStringLiteral("Archive contains more than one ROM");
             }
             return false;
         }
@@ -217,7 +244,8 @@ bool RomArchive::read(const QString& path, RomArchiveEntry* entry, QString* erro
     }
     if (!found) {
         if (error != nullptr) {
-            *error = QStringLiteral("Archive contains no .gb, .gbc or .sgb file");
+            *error = QStringLiteral("Archive contains no %1 file")
+                .arg(describeExtensions(extensions));
         }
         return false;
     }

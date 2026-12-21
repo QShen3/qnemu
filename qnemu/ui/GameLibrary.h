@@ -15,8 +15,9 @@
 #include <QString>
 #include <QStringList>
 #include <QVector>
+#include <memory>
 
-#include "qnemu/gb/cartridge/GbCartridgeHeader.h"
+#include "qnemu/core/RomInspector.h"
 #include "qnemu/ui/RomDatabase.h"
 
 namespace qnemu
@@ -48,7 +49,7 @@ struct GameEntry
 struct ScanResult
 {
     QString path;
-    GbCartridgeHeader header;
+    RomMetadata metadata;
     RomHash hash;
     QString archiveEntry;
     QString error;
@@ -176,7 +177,8 @@ class GameLibrary : public QObject
 
 public:
     explicit GameLibrary(QObject* parent = nullptr,
-        const QString& databasePath = QStringLiteral(":/data/romdb.json"));
+        const QString& databasePath = QStringLiteral(":/data/romdb.json"),
+        std::unique_ptr<RomInspector> romInspector = nullptr);
     ~GameLibrary() override;
 
     QAbstractItemModel* gbGames() { return &gbProxy; }
@@ -230,7 +232,7 @@ private:
         qint64 size = 0;
         qint64 modified = 0;
         RomHash hash;
-        GbCartridgeHeader header;
+        RomMetadata metadata;
         QString archiveEntry;
         bool valid = false;
     };
@@ -242,9 +244,10 @@ private:
     void finishScan();
     void setLoading(bool value);
     void rebuildFilterOptions();
-    GameEntry makeEntry(const QString& path, const GbCartridgeHeader& header,
+    GameEntry makeEntry(const QString& path, const RomMetadata& metadata,
         const RomHash& hash, const QString& archiveEntry) const;
     GameEntry makeFallbackEntry(const QString& path) const;
+    QString platformForPath(const QString& path) const;
     void applyDatabase(GameEntry& entry, const RomHash& hash) const;
     static bool isUnder(const QString& path, const QString& directory);
 
@@ -253,6 +256,7 @@ private:
     GameFilterProxyModel gbProxy;
     GameFilterProxyModel gbcProxy;
     RomDatabase database;
+    std::unique_ptr<RomInspector> romInspector;
     QFutureWatcher<ScanResult> scanWatcher;
     QMap<QString, GameEntry> scanEntries;
     QHash<QString, HashCacheEntry> hashCache;

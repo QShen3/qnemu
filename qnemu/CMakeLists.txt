@@ -14,6 +14,7 @@ add_library(qnemu_ui STATIC
     ui/RomArchive.cpp
     ui/RomDatabase.cpp
     ui/SavePaths.cpp
+    ui/SaveSlotService.cpp
     ui/SystemAccelerometer.cpp
     ui/SystemCamera.cpp)
 set_target_properties(qnemu_ui PROPERTIES

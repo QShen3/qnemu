@@ -25,6 +25,7 @@ namespace qnemu
 {
 
 class EmulatorItem;
+class SaveSlotService;
 
 /**
  * C++ side of the QML shell.
@@ -164,17 +165,13 @@ private:
         int firstSaveSlot, int secondSaveSlot);
     QString saveDirectoryForSlot(int slot) const;
     QString saveSlotLabel(const QString& romPath, int slot) const;
-    QString defaultSaveSlotLabel(int slot) const;
-    QString rtcFilePathForSlot(const QString& romPath, int slot) const;
-    bool saveDataEditable(const QString& romPath) const;
-    bool isBackupPath(const QString& path) const;
 
     std::optional<GbPlatform> platformOverride;
     AppSettings* settingsValue = nullptr;
     GameLibrary* libraryValue = nullptr;
     EmulatorItem* displayItem = nullptr;
     std::unique_ptr<Gb> gb;
-    static constexpr int saveSlotCount = 4;
+    std::unique_ptr<SaveSlotService> saveSlotService;
     static constexpr int linkPlayerLimit = 4;
     std::array<EmulatorItem*, linkPlayerLimit> linkDisplayItems {};
     std::array<std::unique_ptr<Gb>, linkPlayerLimit> linkSystems;
