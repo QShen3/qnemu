@@ -39,6 +39,7 @@ set(GB_TEST_SRCS
     gb/serial/GbLinkTest.cpp
     gb/serial/GbSerialTest.cpp
     gb/sgb/GbSgbTest.cpp
+    gb/system/GbSessionHostTest.cpp
     gb/system/GbTest.cpp
     gb/timer/GbTimerTest.cpp)
 

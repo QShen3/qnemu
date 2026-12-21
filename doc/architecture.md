@@ -6,7 +6,8 @@ The host layer and the console implementation are deliberately separate:
 qnemu/
 ├── main.cpp            QGuiApplication + QML engine setup
 ├── core/               console-neutral contracts: EmulationCore/EmulationLoop,
-│                       PlatformId, RomMetadata/RomInspector
+│                       EmulatorSession/SessionHost, PlatformId,
+│                       RomMetadata/RomInspector
 ├── ui/                 Qt/QML host layer
 │   ├── *.qml           library, game window, settings and shared components
 │   ├── AppController.* QML-facing C++ controller (sessions, link play, input)
@@ -32,6 +33,8 @@ qnemu/
     ├── mmu/            DMG/CGB address decoding and CPU bus adapters
     ├── platform/       DMG/SGB/CGB platform assemblies
     ├── sgb/            SGB command receiver, colorizer and frame sink
+    ├── GbSessionHost.* GB SessionHost implementation (load/link/launch policy)
+    ├── LaunchPolicy.*  GB hardware model selection policy
     └── Gb.cpp          Game Boy system facade
 ```
 
@@ -88,8 +91,8 @@ timing-sensitive code is not duplicated.
 
 The application shell is QML and uses two top-level windows. `Main.qml` is the
 library/home window; `GameWindow.qml` hosts the `EmulatorItem` and opens only
-when a ROM is running. `AppController` owns the `Gb` instance and exposes only
-a small property/action surface, while `EmulatorItem` implements
+when a ROM is running. `AppController` owns the active `EmulatorSession` and
+exposes only a small property/action surface, while `EmulatorItem` implements
 `DisplayInterface` and `InputInterface` and paints the frame (160×144, or
 256×224 with an SGB border) through a `QQuickPaintedItem`. The Quick Controls
 style is platform-selected: `macOS` on macOS, `FluentWinUI3` on Windows, `iOS`
@@ -131,6 +134,27 @@ pages and storage without editing the existing page layout.
 slot paths, validation, slot names, backups, restore, import/export and
 "game/link is running" edit blockers. The controller supplies the running
 session state through a callback and only forwards QML calls plus status text.
+
+### Session loading boundary
+
+`AppController` talks to an abstract `SessionHost` (`qnemu/core/SessionHost.h`)
+and an `EmulatorSession` handle (`qnemu/core/EmulatorSession.h`), not to `Gb`
+or GB cartridge headers. A `SessionLoadRequest` carries the ROM path or
+archive bytes, save identity/directory, display/input/sound backends and a
+host-provided display name; `SessionLoadContext` carries the normalized launch
+override and host-defined preference keys. `LoadedSession` returns the session
+plus host-facing capability flags (fixed launch platform, camera active,
+infrared capable).
+
+The GB implementation is `GbSessionHost` (in `qnemu/gb/`): it parses GB
+headers, applies `LaunchPolicy` with the `dmgOnly`/`dualMode` preferences,
+builds local serial or infrared link endpoints, wires HuC1/HuC3 cartridge IR
+and reports Game Boy Camera activation. `main.cpp` is the composition root
+that creates `GbSessionHost` and passes a normalized CLI launch override;
+`AppController` only stores the opaque override string and asks the host for
+its preference keys, so another console can plug in a different `SessionHost`
+without changing the controller. `LaunchPolicy.*` now lives under `qnemu/gb/`
+with the rest of the GB launch policy.
 
 When a DMG-only cartridge is launched on the GBC platform, the PPU keeps the
 DMG tile/attribute path but maps the four shades through the CGB compatibility
@@ -411,13 +435,14 @@ host code used by the app.
 ## Remaining host work for other consoles
 
 The core/host contracts (emulation loop, display frame view, input buttons,
-save target, sound sink), ROM metadata inspection, archive extension filtering
-and dynamic platform collections are console-neutral. Remaining Game Boy
-assumptions live in the launch/session layer: `AppController::loadGame` still
-constructs `Gb` and reads the GB cartridge header for launch selection, the
-General settings page still edits GB launch-platform preferences, and some
-platform-specific settings notes/menus still mention Game Boy hardware.
-Supporting another console needs a console-neutral session loader (and
-GB-specific launch policy behind a platform implementation), plus
-platform-specific input/feature metadata; the console core itself can plug into
-`EmulationLoop` without changing the GUI threading model.
+save target, sound sink), ROM metadata inspection, archive extension filtering,
+dynamic platform collections and session loading (`SessionHost` /
+`EmulatorSession`) are console-neutral. Remaining Game Boy assumptions are in
+the composition root and UI preferences: `main.cpp` currently creates
+`GbSessionHost` directly, the General settings page still describes and edits
+GB launch-platform preferences (`dmgOnly`/`dualMode`), and some platform
+settings notes/open-dialog filter labels still mention Game Boy hardware.
+Adding another console means implementing its `SessionHost`/`RomInspector`,
+extending `PlatformId`/descriptors and QML settings flavour, and adding its
+host modules to the composition root; the controller and library models stay
+unchanged.

@@ -109,14 +109,15 @@ management.
 ```text
 qnemu/
 ├── main.cpp     QGuiApplication + QML engine setup
-├── core/        EmulationCore/EmulationLoop, PlatformId and RomInspector
+├── core/        EmulationCore/EmulationLoop, EmulationSession/SessionHost,
+│                 PlatformId and RomInspector
 ├── ui/          Qt/QML host layer (library, settings, saves, game view)
 ├── display/     DisplayInterface, FrameView and FrameBuffer headers
 ├── input/       InputInterface and platform-neutral InputButton
 ├── sound/       Qt Multimedia audio output
 ├── save/        battery-save and RTC persistence
 └── gb/          Game Boy implementation (cpu, ppu, apu, timer, cartridge,
-                 memory, joypad, mmu, interrupt, sgb, platform)
+                 memory, joypad, mmu, interrupt, sgb, platform, session host)
 ```
 
 Each hardware block is a Qt-free static library; the `gb` system library links

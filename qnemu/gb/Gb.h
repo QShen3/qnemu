@@ -11,6 +11,7 @@
 #include <vector>
 
 
+#include "qnemu/core/EmulatorSession.h"
 #include "qnemu/display/DisplayInterface.h"
 #include "qnemu/display/FrameBuffer.h"
 #include "qnemu/gb/GbPlatform.h"
@@ -38,7 +39,7 @@ class SaveManager;
  * shared because the GUI keeps ownership of the window while the emulation
  * thread renders into it.
  */
-class Gb
+class Gb : public EmulatorSession
 {
 public:
     Gb(GbPlatform platformKind,
@@ -47,7 +48,7 @@ public:
         std::shared_ptr<InputInterface> input = nullptr,
         std::shared_ptr<GbSerialLink> serialLink = nullptr,
         std::shared_ptr<GbInfraredLink> infraredLink = nullptr);
-    ~Gb();
+    ~Gb() override;
 
     Gb(const Gb&) = delete;
     Gb& operator=(const Gb&) = delete;
@@ -57,20 +58,20 @@ public:
     /// save-file stem; for archives this is the archive path.
     void loadCartridge(const std::vector<uint8_t>& buffer,
         const std::string& saveIdentity);
-    void stop();
+    void stop() override;
 
     /// True when the loaded cartridge is running through the CGB hardware path.
     bool isCgbMode() const;
-    void setPaused(bool paused);
-    bool isPaused() const;
+    void setPaused(bool paused) override;
+    bool isPaused() const override;
 
     void setSaveDirectory(std::string directory) { saveDirectory = std::move(directory); }
-    void setSoundEnabled(bool enabled);
+    void setSoundEnabled(bool enabled) override;
 
     const FrameBuffer& frameBuffer() const;
 
     /// Native output size: 160x144 for GB/GBC, 256x224 for SGB.
-    std::pair<int, int> frameSize() const;
+    std::pair<int, int> frameSize() const override;
 
 private:
     void prepareCartridgeLoad();

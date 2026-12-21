@@ -349,6 +349,36 @@ void AppSettings::setVirtualCameraImage(const QString& value)
     emit virtualCameraImageChanged();
 }
 
+QString AppSettings::launchPreference(const QString& key) const
+{
+    if (key == QStringLiteral("dmgOnly")) {
+        return dmgOnlyLaunchPlatformValue;
+    }
+    if (key == QStringLiteral("dualMode")) {
+        return dualModeLaunchPlatformValue;
+    }
+    return settings.value(QStringLiteral("platforms/launch/%1").arg(key)).toString();
+}
+
+void AppSettings::setLaunchPreference(const QString& key, const QString& value)
+{
+    if (key == QStringLiteral("dmgOnly")) {
+        setDmgOnlyLaunchPlatform(value);
+        return;
+    }
+    if (key == QStringLiteral("dualMode")) {
+        setDualModeLaunchPlatform(value);
+        return;
+    }
+    const QString trimmed = value.trimmed();
+    if (key.isEmpty() || trimmed.isEmpty()
+        || settings.value(QStringLiteral("platforms/launch/%1").arg(key)).toString() == trimmed) {
+        return;
+    }
+    settings.setValue(QStringLiteral("platforms/launch/%1").arg(key), trimmed);
+    emit launchPreferencesChanged();
+}
+
 void AppSettings::setDmgOnlyLaunchPlatform(const QString& value)
 {
     const QString platform = value.toLower();
@@ -358,6 +388,7 @@ void AppSettings::setDmgOnlyLaunchPlatform(const QString& value)
     dmgOnlyLaunchPlatformValue = platform;
     settings.setValue(QStringLiteral("platforms/launch/dmgOnly"), platform);
     emit dmgOnlyLaunchPlatformChanged();
+    emit launchPreferencesChanged();
 }
 
 void AppSettings::setDualModeLaunchPlatform(const QString& value)
@@ -369,6 +400,7 @@ void AppSettings::setDualModeLaunchPlatform(const QString& value)
     dualModeLaunchPlatformValue = platform;
     settings.setValue(QStringLiteral("platforms/launch/dualMode"), platform);
     emit dualModeLaunchPlatformChanged();
+    emit launchPreferencesChanged();
 }
 
 QString AppSettings::keyName(int key) const

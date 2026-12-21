@@ -10,7 +10,6 @@ add_library(qnemu_ui STATIC
     ui/CameraImage.cpp
     ui/EmulatorItem.cpp
     ui/GameLibrary.cpp
-    ui/LaunchPolicy.cpp
     ui/RomArchive.cpp
     ui/RomDatabase.cpp
     ui/SavePaths.cpp

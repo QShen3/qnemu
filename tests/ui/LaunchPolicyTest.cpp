@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 
 #include "qnemu/gb/cartridge/GbCartridgeHeader.h"
-#include "qnemu/ui/LaunchPolicy.h"
+#include "qnemu/gb/LaunchPolicy.h"
 
 namespace qnemuTest
 {

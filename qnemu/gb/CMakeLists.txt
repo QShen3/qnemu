@@ -151,6 +151,8 @@ target_link_libraries(gb_mmu
 # service pulls in Qt Core).
 qnemu_add_gb_library(gb
     ${CMAKE_CURRENT_SOURCE_DIR}/Gb.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GbSessionHost.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/LaunchPolicy.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/platform/CgbPlatform.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/platform/DmgPlatform.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/platform/PlatformFactory.cpp

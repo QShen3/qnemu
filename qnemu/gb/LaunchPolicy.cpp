@@ -2,7 +2,7 @@
  *  Copyright [2026] <qazxdrcssc2006@163.com>
  */
 
-#include "qnemu/ui/LaunchPolicy.h"
+#include "qnemu/gb/LaunchPolicy.h"
 
 namespace qnemu
 {

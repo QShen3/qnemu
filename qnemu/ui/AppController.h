@@ -7,6 +7,7 @@
 #include <array>
 #include <memory>
 #include <optional>
+#include <string>
 
 #include <QtCore/QObject>
 #include <QtCore/QString>
@@ -14,12 +15,9 @@
 #include <QtCore/QUrl>
 #include <QtCore/QVariantList>
 
+#include "qnemu/core/SessionHost.h"
 #include "qnemu/ui/AppSettings.h"
 #include "qnemu/ui/GameLibrary.h"
-#include "qnemu/gb/Gb.h"
-#include "qnemu/gb/cartridge/GbCartridgeHeader.h"
-#include "qnemu/gb/infrared/GbInfraredLink.h"
-#include "qnemu/gb/serial/GbSerialLink.h"
 
 namespace qnemu
 {
@@ -30,8 +28,10 @@ class SaveSlotService;
 /**
  * C++ side of the QML shell.
  *
- * It owns the Gb system, settings and game library, and exposes only small
- * properties and invokable actions to QML.
+ * It owns the abstract emulator session, settings and game library, and
+ * exposes only small properties and invokable actions to QML.  Platform
+ * specifics (ROM headers, launch policy, link wiring, peripherals) live behind
+ * the injected SessionHost implementation.
  */
 class AppController : public QObject
 {
@@ -58,11 +58,13 @@ class AppController : public QObject
     Q_PROPERTY(GameLibrary* library READ library CONSTANT)
 
 public:
-    explicit AppController(std::optional<GbPlatform> cliPlatformOverride, QObject* parent = nullptr);
+    explicit AppController(std::unique_ptr<SessionHost> sessionHost,
+        std::optional<std::string> cliPlatformOverride,
+        QObject* parent = nullptr);
     ~AppController() override;
 
     QString windowTitle() const { return title; }
-    bool hasGame() const { return gb != nullptr; }
+    bool hasGame() const { return game != nullptr; }
     bool showingGame() const { return showingGameValue; }
     QString statusText() const { return status; }
     double scaleFactor() const;
@@ -139,11 +141,9 @@ signals:
 private:
     struct LoadedGame
     {
-        std::unique_ptr<Gb> system;
+        std::unique_ptr<EmulatorSession> session;
         QString displayName;
-        bool cgbOnly = false;
-        bool cgbCapable = false;
-        bool cartridgeInfrared = false;
+        bool fixedLaunchPlatform = false;
     };
 
     void setWindowTitle(const QString& newTitle);
@@ -153,12 +153,11 @@ private:
     void setFrameSize(int width, int height);
     void applyKeyBindings();
     void applyCameraSettings();
-    GbPlatform launchPlatform(const GbCartridgeHeader& header) const;
+    SessionLoadContext sessionContext() const;
+    SessionLoadRequest makeLoadRequest(const QString& path, EmulatorItem* item,
+        const QString& saveDirectory) const;
     LoadedGame loadGame(const QString& path, EmulatorItem* item,
-        const QString& saveDirectory,
-        std::shared_ptr<GbSerialLink> serialLink = nullptr,
-        std::shared_ptr<GbInfraredLink> infraredLink = nullptr,
-        std::optional<GbPlatform> platformOverride = std::nullopt);
+        const QString& saveDirectory);
     void openGamePath(const QString& path, int slot);
     void closeCurrentGame();
     void startLinkGamePair(const QString& firstPath, const QString& secondPath,
@@ -166,15 +165,16 @@ private:
     QString saveDirectoryForSlot(int slot) const;
     QString saveSlotLabel(const QString& romPath, int slot) const;
 
-    std::optional<GbPlatform> platformOverride;
+    std::unique_ptr<SessionHost> sessionHost;
+    std::optional<std::string> platformOverride;
     AppSettings* settingsValue = nullptr;
     GameLibrary* libraryValue = nullptr;
     EmulatorItem* displayItem = nullptr;
-    std::unique_ptr<Gb> gb;
+    std::unique_ptr<EmulatorSession> game;
     std::unique_ptr<SaveSlotService> saveSlotService;
     static constexpr int linkPlayerLimit = 4;
     std::array<EmulatorItem*, linkPlayerLimit> linkDisplayItems {};
-    std::array<std::unique_ptr<Gb>, linkPlayerLimit> linkSystems;
+    std::array<std::unique_ptr<EmulatorSession>, linkPlayerLimit> linkSystems;
     std::array<QString, linkPlayerLimit> linkTitles;
     bool linkActiveValue = false;
     bool linkPausedValue = false;
@@ -184,7 +184,7 @@ private:
     QString status;
     QString currentRomPath;
     int currentSaveSlotValue = 0;
-    bool currentRomCgbOnly = false;
+    bool currentFixedLaunchPlatform = false;
     int frameWidthValue = 160;
     int frameHeightValue = 144;
     bool showingGameValue = false;

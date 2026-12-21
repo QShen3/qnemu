@@ -81,6 +81,9 @@ public:
     /// Generic platform library path API used by the dynamic platform pages.
     Q_INVOKABLE QString libraryPath(const QString& platformId) const;
     Q_INVOKABLE void setLibraryPath(const QString& platformId, const QString& value);
+    /// Host-defined launch preference accessors (GB uses "dmgOnly"/"dualMode").
+    Q_INVOKABLE QString launchPreference(const QString& key) const;
+    Q_INVOKABLE void setLaunchPreference(const QString& key, const QString& value);
     void setSavePath(const QString& value);
     void setScreenshotDirectory(const QString& value);
     void setScreenshotFormat(const QString& value);
@@ -116,6 +119,7 @@ signals:
     void virtualCameraImageChanged();
     void dmgOnlyLaunchPlatformChanged();
     void dualModeLaunchPlatformChanged();
+    void launchPreferencesChanged();
     void activeKeyProfileChanged();
     void keyProfilesChanged();
     void activeKeyBindingsChanged();

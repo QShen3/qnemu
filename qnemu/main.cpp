@@ -3,6 +3,7 @@
  */
 
 #include <optional>
+#include <string>
 
 #include <QtCore/QCommandLineOption>
 #include <QtCore/QCommandLineParser>
@@ -17,6 +18,7 @@
 #include <QtQml/qqml.h>
 #include <QtQuickControls2/QQuickStyle>
 
+#include "qnemu/gb/GbSessionHost.h"
 #include "qnemu/ui/AppController.h"
 #include "qnemu/ui/EmulatorItem.h"
 
@@ -62,33 +64,33 @@ int main(int argc, char* argv[])
     parser.addOption(irRomOption);
     parser.process(app);
 
-    std::optional<qnemu::GbPlatform> platformOverride;
+    auto sessionHost = qnemu::createGbSessionHost();
+    std::optional<std::string> platformOverride;
     if (parser.isSet(platformOption)) {
         const QString platformName = parser.value(platformOption).toLower();
-        if (platformName == "gb") {
-            platformOverride = qnemu::GbPlatform::gb;
-        } else if (platformName == "sgb") {
-            platformOverride = qnemu::GbPlatform::sgb;
-        } else if (platformName == "gbc") {
-            platformOverride = qnemu::GbPlatform::gbc;
-        } else {
+        const auto normalized =
+            sessionHost->normalizeLaunchOverride(platformName.toStdString());
+        if (!normalized) {
             qCritical().noquote() << "Unknown platform:" << platformName
                                   << "(expected gb, sgb or gbc)";
             return 1;
         }
+        platformOverride = *normalized;
     } else if (parser.isSet(modelOption)) {
         const QString modelName = parser.value(modelOption).toLower();
+        std::string requested;
         if (modelName == "cgb" || modelName == "gbc") {
-            platformOverride = qnemu::GbPlatform::gbc;
+            requested = "gbc";
         } else if (modelName == "dmg" || modelName == "gb") {
-            platformOverride = qnemu::GbPlatform::gb;
+            requested = "gb";
         } else if (modelName == "sgb") {
-            platformOverride = qnemu::GbPlatform::sgb;
+            requested = "sgb";
         } else {
             qCritical().noquote() << "Unknown model:" << modelName
                                   << "(expected dmg, sgb or cgb)";
             return 1;
         }
+        platformOverride = sessionHost->normalizeLaunchOverride(requested);
     }
 
     // Prefer the platform-native Quick Controls style.  The fallback keeps
@@ -110,7 +112,7 @@ int main(int argc, char* argv[])
     qmlRegisterUncreatableType<qnemu::GameLibrary>("QNEmu", 1, 0, "GameLibrary",
         QStringLiteral("GameLibrary is owned by AppController"));
 
-    qnemu::AppController controller(platformOverride);
+    qnemu::AppController controller(std::move(sessionHost), platformOverride);
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty(QStringLiteral("appController"), &controller);
 

@@ -22,14 +22,9 @@
 
 #include "qnemu/ui/AppController.h"
 #include "qnemu/ui/EmulatorItem.h"
-#include "qnemu/ui/LaunchPolicy.h"
 #include "qnemu/ui/RomArchive.h"
 #include "qnemu/ui/SavePaths.h"
 #include "qnemu/ui/SaveSlotService.h"
-#include "qnemu/gb/cartridge/GbCartridge.h"
-#include "qnemu/gb/infrared/GbLocalInfraredLink.h"
-#include "qnemu/gb/serial/GbFourPlayerAdapter.h"
-#include "qnemu/gb/serial/GbLocalSerialLink.h"
 #include "qnemu/display/DisplayInterface.h"
 #include "qnemu/input/InputInterface.h"
 #include "qnemu/sound/DefaultSound.h"
@@ -58,10 +53,15 @@ bool sameFile(const QString& left, const QString& right)
 
 }  // namespace
 
-AppController::AppController(std::optional<GbPlatform> cliPlatformOverride, QObject* parent) :
+AppController::AppController(std::unique_ptr<SessionHost> host,
+    std::optional<std::string> cliPlatformOverride, QObject* parent) :
     QObject(parent),
-    platformOverride(cliPlatformOverride)
+    sessionHost(std::move(host)),
+    platformOverride(std::move(cliPlatformOverride))
 {
+    if (!sessionHost) {
+        throw std::invalid_argument("SessionHost is required");
+    }
     settingsValue = new AppSettings(this);
     libraryValue = new GameLibrary(this);
     saveSlotService = std::make_unique<SaveSlotService>(*settingsValue);
@@ -69,7 +69,7 @@ AppController::AppController(std::optional<GbPlatform> cliPlatformOverride, QObj
         if (linkActiveValue) {
             return QStringLiteral("link");
         }
-        if (gb && sameFile(romPath, currentRomPath)) {
+        if (game && sameFile(romPath, currentRomPath)) {
             return QStringLiteral("game");
         }
         return QString();
@@ -86,18 +86,16 @@ AppController::AppController(std::optional<GbPlatform> cliPlatformOverride, QObj
         this, syncLibraryPaths);
     connect(settingsValue, &AppSettings::scalePercentChanged, this, &AppController::scaleFactorChanged);
     connect(settingsValue, &AppSettings::soundEnabledChanged, this, [this]() {
-        if (gb) {
-            gb->setSoundEnabled(settingsValue->soundEnabled());
+        if (game) {
+            game->setSoundEnabled(settingsValue->soundEnabled());
         }
     });
     const auto launchPlatformChanged = [this]() {
-        if (gb && !currentRomCgbOnly) {
+        if (game && !currentFixedLaunchPlatform) {
             setStatusText(QStringLiteral("Launch platform changed; reopen the game to apply."));
         }
     };
-    connect(settingsValue, &AppSettings::dmgOnlyLaunchPlatformChanged,
-        this, launchPlatformChanged);
-    connect(settingsValue, &AppSettings::dualModeLaunchPlatformChanged,
+    connect(settingsValue, &AppSettings::launchPreferencesChanged,
         this, launchPlatformChanged);
     connect(settingsValue, &AppSettings::activeKeyBindingsChanged, this, &AppController::applyKeyBindings);
     connect(settingsValue, &AppSettings::activeKeyProfileChanged, this, &AppController::applyKeyBindings);
@@ -117,12 +115,12 @@ void AppController::shutdown()
     if (displayItem) {
         displayItem->setCameraActive(false);
     }
-    gb.reset();
+    game.reset();
     displayItem = nullptr;
     linkDisplayItems = {};
     currentSaveSlotValue = 0;
     setCurrentRomPath(QString());
-    currentRomCgbOnly = false;
+    currentFixedLaunchPlatform = false;
     setFrameSize(160, 144);
     pausedValue = false;
     if (showingGameValue) {
@@ -163,17 +161,6 @@ void AppController::attachLinkDisplay(int slot, QObject* item)
     applyCameraSettings();
 }
 
-GbPlatform AppController::launchPlatform(const GbCartridgeHeader& header) const
-{
-    const GbPlatform dmgOnly = launchPlatformFromString(
-        settingsValue->dmgOnlyLaunchPlatform().toStdString())
-                                   .value_or(GbPlatform::gb);
-    const GbPlatform dualMode = launchPlatformFromString(
-        settingsValue->dualModeLaunchPlatform().toStdString())
-                                     .value_or(GbPlatform::gbc);
-    return selectLaunchPlatform(header, dmgOnly, dualMode, platformOverride);
-}
-
 void AppController::openRom(const QUrl& url)
 {
     if (!displayItem || !url.isLocalFile()) {
@@ -187,7 +174,7 @@ void AppController::openGameWithSave(const QString& path, int slot)
     if (!displayItem || path.isEmpty() || slot < 0 || slot >= saveSlotCount) {
         return;
     }
-    if (gb && sameFile(path, currentRomPath) && currentSaveSlotValue == slot) {
+    if (game && sameFile(path, currentRomPath) && currentSaveSlotValue == slot) {
         resume();
         showGame();
         return;
@@ -206,10 +193,10 @@ void AppController::openGamePath(const QString& path, int slot)
 
     try {
         auto loaded = loadGame(path, displayItem, saveDirectoryForSlot(slot));
-        gb = std::move(loaded.system);
+        game = std::move(loaded.session);
         currentSaveSlotValue = slot;
-        currentRomCgbOnly = loaded.cgbOnly;
-        const auto [frameWidth, frameHeight] = gb->frameSize();
+        currentFixedLaunchPlatform = loaded.fixedLaunchPlatform;
+        const auto [frameWidth, frameHeight] = game->frameSize();
         setFrameSize(frameWidth, frameHeight);
         setCurrentRomPath(path);
         libraryValue->addOpenedGame(path);
@@ -229,7 +216,7 @@ void AppController::openGamePath(const QString& path, int slot)
         }
         qWarning().noquote() << "Failed to load ROM:" << error.what();
         currentSaveSlotValue = 0;
-        currentRomCgbOnly = false;
+        currentFixedLaunchPlatform = false;
         setCurrentRomPath(QString());
         setFrameSize(160, 144);
         setWindowTitle(QStringLiteral("QNEmu"));
@@ -243,7 +230,7 @@ void AppController::openGamePath(const QString& path, int slot)
 
 void AppController::closeGame()
 {
-    if (!gb) {
+    if (!game) {
         return;
     }
     closeCurrentGame();
@@ -313,26 +300,34 @@ void AppController::startLinkGame(const QStringList& paths,
     closeCurrentGame();
 
     try {
-        std::vector<std::shared_ptr<GbSerialLink>> endpoints;
-        if (paths.size() == 2) {
-            const auto pair = createLocalSerialLinkPair();
-            endpoints = {pair.first, pair.second};
-        } else {
-            endpoints = createFourPlayerAdapter(paths.size());
-        }
-
-        std::array<std::unique_ptr<Gb>, linkPlayerLimit> systems;
         std::array<QString, linkPlayerLimit> titles;
+        std::vector<SessionLoadRequest> requests;
+        requests.reserve(static_cast<std::size_t>(paths.size()));
         for (int player = 0; player < paths.size(); ++player) {
-            auto loaded = loadGame(paths.at(player), linkDisplayItems.at(player),
-                saveDirectoryForSlot(saveSlots.at(player).toInt()),
-                endpoints.at(player));
-            systems.at(player) = std::move(loaded.system);
-            titles.at(player) = loaded.displayName;
+            SessionLoadRequest request = makeLoadRequest(paths.at(player),
+                linkDisplayItems.at(player),
+                saveDirectoryForSlot(saveSlots.at(player).toInt()));
+            titles.at(player) = QString::fromStdString(request.displayName);
+            requests.push_back(std::move(request));
+        }
+
+        SessionLinkRequest linkRequest;
+        linkRequest.players = std::move(requests);
+        linkRequest.infrared = false;
+        linkRequest.context = sessionContext();
+        std::vector<LoadedSession> loadedSessions =
+            sessionHost->loadLink(std::move(linkRequest));
+        if (loadedSessions.size() != static_cast<std::size_t>(paths.size())) {
+            throw std::runtime_error("Link session count mismatch");
         }
 
         for (int player = 0; player < paths.size(); ++player) {
-            linkSystems.at(player) = std::move(systems.at(player));
+            if (!loadedSessions[player].session) {
+                throw std::runtime_error("No emulation session created");
+            }
+            linkDisplayItems.at(player)->setCameraActive(
+                loadedSessions[player].cameraActive);
+            linkSystems.at(player) = std::move(loadedSessions[player].session);
             linkTitles.at(player) = titles.at(player);
             libraryValue->addOpenedGame(paths.at(player));
         }
@@ -376,24 +371,34 @@ void AppController::startInfraredGame(const QStringList& paths,
     closeCurrentGame();
 
     try {
-        const auto [firstIr, secondIr] = createLocalInfraredLinkPair();
-        auto firstGame = loadGame(paths.at(0), linkDisplayItems.at(0),
-            saveDirectoryForSlot(saveSlots.at(0).toInt()), nullptr, firstIr);
-        auto secondGame = loadGame(paths.at(1), linkDisplayItems.at(1),
-            saveDirectoryForSlot(saveSlots.at(1).toInt()), nullptr, secondIr);
-
-        const auto supportsInfrared = [](const LoadedGame& game) {
-            return game.cgbCapable || game.cartridgeInfrared;
-        };
-        if (!supportsInfrared(firstGame) || !supportsInfrared(secondGame)) {
-            setStatusText(tr("Infrared link requires CGB-capable or HuC1/HuC3 games"));
-            return;
+        std::array<QString, 2> titles;
+        std::vector<SessionLoadRequest> requests;
+        for (int player = 0; player < 2; ++player) {
+            SessionLoadRequest request = makeLoadRequest(paths.at(player),
+                linkDisplayItems.at(player),
+                saveDirectoryForSlot(saveSlots.at(player).toInt()));
+            titles.at(player) = QString::fromStdString(request.displayName);
+            requests.push_back(std::move(request));
         }
 
-        linkSystems.at(0) = std::move(firstGame.system);
-        linkSystems.at(1) = std::move(secondGame.system);
-        linkTitles.at(0) = firstGame.displayName;
-        linkTitles.at(1) = secondGame.displayName;
+        SessionLinkRequest linkRequest;
+        linkRequest.players = std::move(requests);
+        linkRequest.infrared = true;
+        linkRequest.context = sessionContext();
+        std::vector<LoadedSession> loadedSessions =
+            sessionHost->loadLink(std::move(linkRequest));
+        if (loadedSessions.size() != 2) {
+            throw std::runtime_error("Infrared link needs two players");
+        }
+        for (int player = 0; player < 2; ++player) {
+            if (!loadedSessions[player].session) {
+                throw std::runtime_error("No emulation session created");
+            }
+            linkDisplayItems.at(player)->setCameraActive(
+                loadedSessions[player].cameraActive);
+            linkSystems.at(player) = std::move(loadedSessions[player].session);
+            linkTitles.at(player) = titles.at(player);
+        }
         linkPlayerCountValue = 2;
         linkInfraredValue = true;
         linkActiveValue = true;
@@ -410,8 +415,11 @@ void AppController::startInfraredGame(const QStringList& paths,
     } catch (const std::exception& error) {
         stopLink();
         qWarning().noquote() << "Failed to start infrared link:" << error.what();
-        setStatusText(QStringLiteral("Failed to start infrared link: ")
-            + error.what());
+        const QString message = QString::fromUtf8(error.what());
+        setStatusText(message
+                == QStringLiteral("Infrared link requires CGB-capable or HuC1/HuC3 games")
+            ? message
+            : QStringLiteral("Failed to start infrared link: ") + message);
     }
 }
 
@@ -566,78 +574,82 @@ void AppController::toggleLinkPause()
     emit linkPausedChanged();
 }
 
-AppController::LoadedGame AppController::loadGame(const QString& path, EmulatorItem* item,
-    const QString& saveDirectory, std::shared_ptr<GbSerialLink> serialLink,
-    std::shared_ptr<GbInfraredLink> infraredLink,
-    std::optional<GbPlatform> platformOverride)
+SessionLoadContext AppController::sessionContext() const
+{
+    SessionLoadContext context;
+    context.launchOverride = platformOverride;
+    for (const std::string& key : sessionHost->launchPreferenceKeys()) {
+        context.preferences.emplace(key,
+            settingsValue->launchPreference(QString::fromStdString(key)).toStdString());
+    }
+    return context;
+}
+
+SessionLoadRequest AppController::makeLoadRequest(const QString& path,
+    EmulatorItem* item, const QString& saveDirectory) const
 {
     if (!item) {
         throw std::runtime_error("No display attached");
     }
 
-    const auto display = std::shared_ptr<DisplayInterface>(item,
+    SessionLoadRequest request;
+    request.romPath = path.toStdString();
+    request.saveIdentity = path.toStdString();
+    request.saveDirectory = saveDirectory.toStdString();
+    request.display = std::shared_ptr<DisplayInterface>(item,
         [](DisplayInterface*) {});
-    const auto input = std::shared_ptr<InputInterface>(item,
+    request.input = std::shared_ptr<InputInterface>(item,
         [](InputInterface*) {});
-
-    const bool archived = RomArchive::isArchivePath(path);
-    GbCartridgeHeader header;
-    std::vector<uint8_t> romData;
-    QString displayName = QFileInfo(path).fileName();
-    if (archived) {
+    request.sound = std::make_unique<DefaultSound>();
+    request.soundEnabled = settingsValue->soundEnabled();
+    request.displayName = QFileInfo(path).fileName().toStdString();
+    if (RomArchive::isArchivePath(path)) {
+        QStringList extensions;
+        for (const std::string& extension : sessionHost->romExtensions()) {
+            extensions.append(QString::fromStdString(extension));
+        }
         RomArchiveEntry archive;
         QString error;
-        if (!RomArchive::read(path, &archive, &error)) {
+        if (!RomArchive::read(path, &archive, &error, extensions)) {
             throw std::runtime_error(error.toStdString());
         }
-        romData.assign(archive.data.begin(), archive.data.end());
-        header = GbCartridge::readHeader(romData);
-        displayName += QStringLiteral(" / ") + archive.name;
-    } else {
-        header = GbCartridge::readHeader(path.toStdString());
+        request.fromMemory = true;
+        request.romData.assign(archive.data.begin(), archive.data.end());
+        request.displayName += " / " + archive.name.toStdString();
     }
+    return request;
+}
 
-    const bool cartridgeInfrared = header.type == 0xFE || header.type == 0xFF;
-    GbPlatform targetPlatform = platformOverride.value_or(launchPlatform(header));
-    if (infraredLink && !cartridgeInfrared) {
-        // Console IR (FF56) only exists on the CGB platform; HuC1/HuC3
-        // cartridge IR works on whichever platform the game normally uses.
-        targetPlatform = GbPlatform::gbc;
-    }
-
-    auto sound = std::make_unique<DefaultSound>();
-    auto system = std::make_unique<Gb>(targetPlatform, display,
-        std::move(sound), input, std::move(serialLink), std::move(infraredLink));
-    item->setCameraActive(header.type == 0xFC);
+AppController::LoadedGame AppController::loadGame(const QString& path,
+    EmulatorItem* item, const QString& saveDirectory)
+{
+    SessionLoadRequest request = makeLoadRequest(path, item, saveDirectory);
+    const QString displayName = QString::fromStdString(request.displayName);
     try {
-        system->setSaveDirectory(saveDirectory.toStdString());
-        system->setSoundEnabled(settingsValue->soundEnabled());
-        if (archived) {
-            system->loadCartridge(romData, path.toStdString());
-        } else {
-            system->loadCartridge(path.toStdString().c_str());
+        LoadedSession loaded = sessionHost->load(std::move(request), sessionContext());
+        if (!loaded.session) {
+            throw std::runtime_error("No emulation session created");
         }
+        item->setCameraActive(loaded.cameraActive);
+        return {std::move(loaded.session), displayName, loaded.fixedLaunchPlatform};
     } catch (...) {
         item->setCameraActive(false);
         throw;
     }
-
-    return {std::move(system), displayName, header.cgbOnly, header.cgb,
-        cartridgeInfrared};
 }
 
 void AppController::closeCurrentGame()
 {
-    if (!gb) {
+    if (!game) {
         return;
     }
 
-    gb.reset();
+    game.reset();
     if (displayItem) {
         displayItem->setCameraActive(false);
     }
     currentSaveSlotValue = 0;
-    currentRomCgbOnly = false;
+    currentFixedLaunchPlatform = false;
     setCurrentRomPath(QString());
     setFrameSize(160, 144);
     pausedValue = false;
@@ -661,7 +673,7 @@ QString AppController::saveSlotLabel(const QString& romPath, int slot) const
 
 void AppController::openGame(const QString& path)
 {
-    if (gb && sameFile(path, currentRomPath)) {
+    if (game && sameFile(path, currentRomPath)) {
         const bool wasPaused = pausedValue;
         if (wasPaused) {
             resume();
@@ -704,7 +716,7 @@ void AppController::showLibrary()
         return;
     }
     showingGameValue = false;
-    const bool hadGame = gb != nullptr;
+    const bool hadGame = game != nullptr;
     setPaused(true);
     if (hadGame) {
         setStatusText(QStringLiteral("Paused"));
@@ -714,7 +726,7 @@ void AppController::showLibrary()
 
 void AppController::showGame()
 {
-    if (!gb) {
+    if (!game) {
         return;
     }
     showingGameValue = true;
@@ -738,11 +750,11 @@ void AppController::resume()
 
 void AppController::setPaused(bool value)
 {
-    if (!gb || value == pausedValue) {
+    if (!game || value == pausedValue) {
         return;
     }
     pausedValue = value;
-    gb->setPaused(value);
+    game->setPaused(value);
     emit pausedChanged();
 }
 
@@ -769,7 +781,7 @@ QString AppController::localPath(const QUrl& url) const
 
 bool AppController::takeScreenshot()
 {
-    if (!gb) {
+    if (!game) {
         return false;
     }
 

@@ -198,4 +198,19 @@ TEST_F(AppSettingsTest, PersistsGenericPlatformLibraryPath)
     EXPECT_EQ(restored.libraryPath(QStringLiteral("gbc")), customPath);
 }
 
+TEST_F(AppSettingsTest, ExposesGenericLaunchPreferences)
+{
+    qnemu::AppSettings settings(nullptr, false, false);
+    settings.setLaunchPreference(QStringLiteral("dmgOnly"), QStringLiteral("sgb"));
+    EXPECT_EQ(settings.launchPreference(QStringLiteral("dmgOnly")),
+        QStringLiteral("sgb"));
+    EXPECT_EQ(settings.dmgOnlyLaunchPlatform(), QStringLiteral("sgb"));
+    settings.setLaunchPreference(QStringLiteral("dualMode"), QStringLiteral("gb"));
+    EXPECT_EQ(settings.launchPreference(QStringLiteral("dualMode")),
+        QStringLiteral("gb"));
+    settings.setLaunchPreference(QStringLiteral("custom"), QStringLiteral("value"));
+    EXPECT_EQ(settings.launchPreference(QStringLiteral("custom")),
+        QStringLiteral("value"));
+}
+
 }  // namespace qnemuTest
