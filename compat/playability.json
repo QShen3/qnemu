@@ -44,6 +44,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "0ADAEEF76DB5A6DF2786A45231E0934840F6EB44",
+      "status": "playable",
+      "notes": "Boots; intro briefing, and side-scrolling action gameplay with hero movement, jumps, attacks, enemies, and HP/XP HUD work.",
+      "testedWith": "60fed03",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "0E3D3821710B07F68628EDDA071B928DF0C6A2F2",
       "status": "playable",
       "notes": "Boots; title/new game, name entry, intro, and island beach gameplay with movement, searching, item Take/Eat/Leave menu, and stats HUD work.",
@@ -219,6 +226,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "33C28A2183F8B95CC2D8E0B6A0B005BFC230F1FC",
+      "status": "playable",
+      "notes": "Boots; intro, title/new game, name entry, mission map/briefing, item select, and side-scrolling action gameplay with movement, grappling/swinging, attacks, enemies, and HUD work.",
+      "testedWith": "60fed03",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "369CE985157C55BBAD6C24F49A0AD4009DEC5F56",
       "status": "playable",
       "notes": "Boots; intro, area 1-01 gameplay with movement, bombs/enemies, rescue objective, game-over/continue, and recognition screen work.",
@@ -296,6 +310,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "4A61945C1E3A37301748314777835C0E122A67E6",
+      "status": "playable",
+      "notes": "Boots; title/Fern Island intro, and side-scrolling platforming with movement, jumps, enemies, and score/lives HUD work.",
+      "testedWith": "60fed03",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "4E4DA0ED89C2BAAED64600F7EACA90AEEADC084E",
       "status": "playable",
       "notes": "Boots; game select, Manhole gameplay, controls, score/lives, and game-over sequence work.",
@@ -314,6 +335,13 @@
       "status": "playable",
       "notes": "Boots; language select, title/menu, file select, and Diagon Alley/Hogwarts gameplay with movement and dialogue work.",
       "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "51BDCEED8FC384B593444A5306B6A46A4672C96B",
+      "status": "playable",
+      "notes": "Boots; 1P speed/round/music setup, falling-piece puzzle gameplay with movement, rotation, stacking, scoring, and pause work.",
+      "testedWith": "60fed03",
       "testedOn": "2026-12-21"
     },
     {
@@ -349,6 +377,13 @@
       "status": "playable",
       "notes": "Boots; intro, fighter select, versus fight gameplay with movement, attacks, health bars, and round flow work.",
       "testedWith": "3b4fd29",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "5A6999C0CA4BE80A6259664FDFFBC79FD4BB1ED6",
+      "status": "playable",
+      "notes": "Boots; title/intro, pause menu, jungle platforming with movement, jumps, attacks, collectibles, HUD, and level-complete/title flow work.",
+      "testedWith": "60fed03",
       "testedOn": "2026-12-21"
     },
     {
@@ -476,6 +511,13 @@
       "notes": "Boots; title/intro, name entry/confirmation, and opening ship cabin movement and dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "7CDB0BF463AD87EC8A68A564C3F03DBC890EDD7E",
+      "status": "playable",
+      "notes": "Boots; name entry, mode/game/character/level select, and Tetris board gameplay with piece movement/rotation, score/lines/time HUD, and pause work.",
+      "testedWith": "60fed03",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "7F2062E51B4FC87378C1D5E6B9578C9277B94E0B",
@@ -819,6 +861,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CC1F12F3EC3852657A14D11C13D1EF91FBDDA5BB",
+      "status": "playable",
+      "notes": "Boots; intro, and city stage platforming with movement, jumps, attacks, enemies, and health/score HUD work.",
+      "testedWith": "60fed03",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "CC7D03262EBFAF2F06772C1A480C7D9D5F4A38E1",
       "status": "playable",
       "notes": "Boots; intro, name/rival entry, room movement, TV dialogue, and Start menu/trainer card work.",
@@ -873,6 +922,13 @@
       "notes": "Boots; intro, name entry, room movement, menu, saving, and reloading SRAM/RTC work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "D984DEAF66933571404EB5BE754972D73EC7FBD5",
+      "status": "playable",
+      "notes": "Boots; title/menu, file select, intro story, and platforming stages with movement, jumps, HUD, Game Over, and return to title work.",
+      "testedWith": "60fed03",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "DA745AA63684F53FB3EE6C19463ED4C132441CCB",
@@ -992,6 +1048,20 @@
       "notes": "Boots; title and mode/sound select menus work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "F5D3085DE17A5181C07739E49BE7637FAA5FF932",
+      "status": "playable",
+      "notes": "Boots; title, New Junk City intro, and platforming gameplay with movement, jumps, shooting, enemies, and health/ammo/score HUD work.",
+      "testedWith": "60fed03",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "F6563F526FC786C8666D75DFBA9E6D42D787EA89",
+      "status": "playable",
+      "notes": "Boots; intro, and side-scrolling platforming gameplay with movement, jumping, blaster fire, platforms, and HUD work.",
+      "testedWith": "60fed03",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "F7058F31DDAEC63F3B9C45EE9CAF3C8E2CAE1CA8",
