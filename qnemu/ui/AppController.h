@@ -151,6 +151,7 @@ private:
     void setCurrentRomPath(const QString& path);
     void setFrameSize(int width, int height);
     void applyKeyBindings();
+    void applyCameraSettings();
     GbPlatform launchPlatform(const GbCartridgeHeader& header) const;
     LoadedGame loadGame(const QString& path, EmulatorItem* item,
         const QString& saveDirectory,

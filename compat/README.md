@@ -103,9 +103,9 @@ same cartridge data; those entries are marked **inferred**. Conflicting
 groups and titles with no matched release remain unknown (143 entries in the
 current snapshot) and the site says so instead of guessing.
 
-Unsupported cartridge types currently found among official releases:
-Camera (`0xFC`, 3 entries). They are marked **Unsupported mapper**
-automatically with a derived note.
+All cartridge types currently found among official releases are implemented as
+mappers; Game Boy Camera (`0xFC`, 3 entries) is supported and appears as
+**Untested** until play-test records are added.
 
 Regenerate the snapshot after adding more ROMs to the local set; the script
 only records official entries matched by SHA-1.

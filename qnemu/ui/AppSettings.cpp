@@ -52,7 +52,8 @@ QString saveSlotKey(int slot)
 
 }  // namespace
 
-AppSettings::AppSettings(QObject* parent, bool systemAccelerometerAvailable) : QObject(parent)
+AppSettings::AppSettings(QObject* parent, bool systemAccelerometerAvailable,
+    bool systemCameraAvailable) : QObject(parent)
 {
     const QList<QByteArray> formats = QImageWriter::supportedImageFormats();
     for (const QByteArray& format : formats) {
@@ -102,6 +103,10 @@ AppSettings::AppSettings(QObject* parent, bool systemAccelerometerAvailable) : Q
     systemAccelerometerAvailableValue = systemAccelerometerAvailable;
     useSystemAccelerometerValue = systemAccelerometerAvailableValue
         && settings.value(QStringLiteral("accelerometer/useSystem"), true).toBool();
+    systemCameraAvailableValue = systemCameraAvailable;
+    useSystemCameraValue = systemCameraAvailableValue
+        && settings.value(QStringLiteral("camera/useSystem"), true).toBool();
+    virtualCameraImageValue = settings.value(QStringLiteral("camera/virtualImage")).toString();
     dmgOnlyLaunchPlatformValue = settings.value(QStringLiteral("platforms/launch/dmgOnly"))
                                      .toString()
                                      .toLower();
@@ -282,6 +287,27 @@ void AppSettings::setUseSystemAccelerometer(bool value)
     useSystemAccelerometerValue = value;
     settings.setValue(QStringLiteral("accelerometer/useSystem"), value);
     emit useSystemAccelerometerChanged();
+}
+
+void AppSettings::setUseSystemCamera(bool value)
+{
+    if (!systemCameraAvailableValue || value == useSystemCameraValue) {
+        return;
+    }
+    useSystemCameraValue = value;
+    settings.setValue(QStringLiteral("camera/useSystem"), value);
+    emit useSystemCameraChanged();
+}
+
+void AppSettings::setVirtualCameraImage(const QString& value)
+{
+    const QString path = value.trimmed();
+    if (path == virtualCameraImageValue) {
+        return;
+    }
+    virtualCameraImageValue = path;
+    settings.setValue(QStringLiteral("camera/virtualImage"), path);
+    emit virtualCameraImageChanged();
 }
 
 void AppSettings::setDmgOnlyLaunchPlatform(const QString& value)

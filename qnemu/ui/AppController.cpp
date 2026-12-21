@@ -88,6 +88,8 @@ AppController::AppController(std::optional<GbPlatform> cliPlatformOverride, QObj
     connect(settingsValue, &AppSettings::activeKeyBindingsChanged, this, &AppController::applyKeyBindings);
     connect(settingsValue, &AppSettings::activeKeyProfileChanged, this, &AppController::applyKeyBindings);
     connect(settingsValue, &AppSettings::useSystemAccelerometerChanged, this, &AppController::applyKeyBindings);
+    connect(settingsValue, &AppSettings::useSystemCameraChanged, this, &AppController::applyCameraSettings);
+    connect(settingsValue, &AppSettings::virtualCameraImageChanged, this, &AppController::applyCameraSettings);
 }
 
 AppController::~AppController()
@@ -98,6 +100,9 @@ AppController::~AppController()
 void AppController::shutdown()
 {
     stopLink();
+    if (displayItem) {
+        displayItem->setCameraActive(false);
+    }
     gb.reset();
     displayItem = nullptr;
     linkDisplayItems = {};
@@ -131,6 +136,7 @@ void AppController::attachDisplay(QObject* item)
 {
     displayItem = qobject_cast<EmulatorItem*>(item);
     applyKeyBindings();
+    applyCameraSettings();
 }
 
 void AppController::attachLinkDisplay(int slot, QObject* item)
@@ -140,6 +146,7 @@ void AppController::attachLinkDisplay(int slot, QObject* item)
     }
     linkDisplayItems.at(slot) = qobject_cast<EmulatorItem*>(item);
     applyKeyBindings();
+    applyCameraSettings();
 }
 
 GbPlatform AppController::launchPlatform(const GbCartridgeHeader& header) const
@@ -203,6 +210,9 @@ void AppController::openGamePath(const QString& path, int slot)
         showGame();
         emit hasGameChanged();
     } catch (const std::exception& error) {
+        if (displayItem) {
+            displayItem->setCameraActive(false);
+        }
         qWarning().noquote() << "Failed to load ROM:" << error.what();
         currentSaveSlotValue = 0;
         currentRomCgbOnly = false;
@@ -711,6 +721,11 @@ void AppController::stopLink()
     for (auto& system : linkSystems) {
         system.reset();
     }
+    for (EmulatorItem* item : linkDisplayItems) {
+        if (item) {
+            item->setCameraActive(false);
+        }
+    }
     for (QString& title : linkTitles) {
         title.clear();
     }
@@ -793,12 +808,18 @@ AppController::LoadedGame AppController::loadGame(const QString& path, EmulatorI
     auto sound = std::make_unique<DefaultSound>();
     auto system = std::make_unique<Gb>(targetPlatform, display,
         std::move(sound), input, std::move(serialLink), std::move(infraredLink));
-    system->setSaveDirectory(saveDirectory.toStdString());
-    system->setSoundEnabled(settingsValue->soundEnabled());
-    if (archived) {
-        system->loadCartridge(romData, path.toStdString());
-    } else {
-        system->loadCartridge(path.toStdString().c_str());
+    item->setCameraActive(header.type == 0xFC);
+    try {
+        system->setSaveDirectory(saveDirectory.toStdString());
+        system->setSoundEnabled(settingsValue->soundEnabled());
+        if (archived) {
+            system->loadCartridge(romData, path.toStdString());
+        } else {
+            system->loadCartridge(path.toStdString().c_str());
+        }
+    } catch (...) {
+        item->setCameraActive(false);
+        throw;
     }
 
     return {std::move(system), displayName, header.cgbOnly, header.cgb,
@@ -812,6 +833,9 @@ void AppController::closeCurrentGame()
     }
 
     gb.reset();
+    if (displayItem) {
+        displayItem->setCameraActive(false);
+    }
     currentSaveSlotValue = 0;
     currentRomCgbOnly = false;
     setCurrentRomPath(QString());
@@ -1003,6 +1027,20 @@ void AppController::applyKeyBindings()
         if (item) {
             item->setKeyBindings(settingsValue->activeKeyBindings());
             item->setSystemAccelerometerEnabled(settingsValue->useSystemAccelerometer());
+        }
+    }
+}
+
+void AppController::applyCameraSettings()
+{
+    const bool useSystemCamera = settingsValue->useSystemCamera();
+    const QString imagePath = settingsValue->virtualCameraImage();
+    if (displayItem) {
+        displayItem->setCameraSettings(useSystemCamera, imagePath);
+    }
+    for (EmulatorItem* item : linkDisplayItems) {
+        if (item) {
+            item->setCameraSettings(useSystemCamera, imagePath);
         }
     }
 }

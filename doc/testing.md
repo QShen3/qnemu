@@ -291,9 +291,10 @@ and `boot_regs-sgb` / `boot_hwio-S` on SGB.
 The curated CTest set registers only passing ROMs. The following ROMs are
 deliberately not registered and fail when run directly:
 
-- Camera cartridges are not implemented (see the README's cartridge table).
-  HuC3 is implemented at the mapper/RTC/speaker level (built-in tone waveforms
-  are approximated). HuC1/HuC3 cartridge IR is wired to the local IR link for
+- Game Boy Camera is covered by unit tests (`GbCameraTest`) and was manually
+  verified with the retail ROM; no camera ROM is registered in CTest. HuC3 is
+  implemented at the mapper/RTC/speaker level (built-in tone waveforms are
+  approximated). HuC1/HuC3 cartridge IR is wired to the local IR link for
   two-game play; external IR devices are not emulated.
 - The Mobile Adapter GB serial device / HTTP server is not emulated. MBC6
   SRAM and main flash persistence are implemented; the hidden service region

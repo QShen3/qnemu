@@ -7,13 +7,15 @@ add_executable(
     main.cpp
     ui/AppController.cpp
     ui/AppSettings.cpp
+    ui/CameraImage.cpp
     ui/EmulatorItem.cpp
     ui/GameLibrary.cpp
     ui/LaunchPolicy.cpp
     ui/RomArchive.cpp
     ui/RomDatabase.cpp
     ui/SavePaths.cpp
-    ui/SystemAccelerometer.cpp)
+    ui/SystemAccelerometer.cpp
+    ui/SystemCamera.cpp)
 qt_add_resources(qnemu "qml"
     PREFIX "/qml"
     BASE ui

@@ -19,6 +19,7 @@
 #include "qnemu/gb/cpu/GbCpu.h"
 #include "qnemu/gb/cpu/Registers.h"
 #include "qnemu/display/FrameBuffer.h"
+#include "qnemu/ui/CameraImage.h"
 #include "tests/rom/GbTestSystem.h"
 
 namespace
@@ -127,6 +128,7 @@ void printUsage(const char* program)
               << "  --press A-B:BUTTONS hold buttons for frames [A, B) (repeatable)\n"
               << "                      buttons: right,left,up,down,a,b,select,start\n"
               << "  --save-dir DIR      load and save .sav/.rtc files in DIR\n"
+              << "  --camera-image P    image shown to Game Boy Camera cartridges\n"
               << "  --boot-model M      post-boot model: dmg0, dmgabc, mgb, sgb, sgb2\n"
               << "  --boot-rom          execute the model's bundled boot ROM\n"
               << "  --verbose           stream serial output as it is produced\n";
@@ -199,6 +201,7 @@ int main(int argc, char** argv)
     std::string compareImage;
     std::string dumpFrame;
     std::string saveDirectory;
+    std::string cameraImagePath;
     bool enablePpu = false;
     bool enableApu = false;
     bool enableBootRom = false;
@@ -262,6 +265,8 @@ int main(int argc, char** argv)
             buttonPresses.push_back(press);
         } else if (argument == "--save-dir" && index + 1 < argc) {
             saveDirectory = argv[++index];
+        } else if (argument == "--camera-image" && index + 1 < argc) {
+            cameraImagePath = argv[++index];
         } else if (argument == "--boot-model" && index + 1 < argc) {
             bootModel = argv[++index];
         } else if (argument == "--boot-rom") {
@@ -328,6 +333,14 @@ int main(int argc, char** argv)
     }
 
     qnemuTest::GbTestSystem system;
+    if (!cameraImagePath.empty()) {
+        const QImage cameraImage(QString::fromStdString(cameraImagePath));
+        if (cameraImage.isNull()) {
+            std::cerr << "Failed to load camera image: " << cameraImagePath << '\n';
+            return 2;
+        }
+        system.setCameraImage(qnemu::cameraPixelsFromImage(cameraImage));
+    }
     if (enableBootRom) {
         system.enableBootRom(model == "cgb", model == "sgb");
     }

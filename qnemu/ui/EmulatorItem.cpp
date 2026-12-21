@@ -111,6 +111,16 @@ void EmulatorItem::setAccelerometerCallback(std::function<void(float, float)> ca
     accelerometerCallback = std::move(callback);
 }
 
+void EmulatorItem::setCameraCallback(std::function<void(const std::vector<uint8_t>&)> callback)
+{
+    cameraCallback = std::move(callback);
+    systemCamera_.setCallback([this](const std::vector<uint8_t>& pixels) {
+        if (cameraCallback) {
+            cameraCallback(pixels);
+        }
+    });
+}
+
 void EmulatorItem::setSystemAccelerometerEnabled(bool enabled)
 {
     if (systemAccelerometerEnabled_ == enabled) {
@@ -123,6 +133,22 @@ void EmulatorItem::setSystemAccelerometerEnabled(bool enabled)
     } else {
         emitAccelerometer(0.0F, 0.0F);
     }
+}
+
+void EmulatorItem::setCameraSettings(bool useSystemCamera, const QString& virtualImagePath)
+{
+    useSystemCamera_ = useSystemCamera;
+    systemCamera_.setImagePath(virtualImagePath);
+    systemCamera_.setEnabled(cameraActive_ && useSystemCamera_);
+}
+
+void EmulatorItem::setCameraActive(bool active)
+{
+    if (cameraActive_ == active) {
+        return;
+    }
+    cameraActive_ = active;
+    systemCamera_.setEnabled(cameraActive_ && useSystemCamera_);
 }
 
 QImage EmulatorItem::snapshot() const

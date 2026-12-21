@@ -317,4 +317,58 @@ TEST(GbCartridgeTest, LoadsHuc3Cartridge)
     EXPECT_EQ(cartridge.read(0xA000), 0xE1);
 }
 
+TEST(GbCartridgeTest, LoadsGameBoyCameraCartridge)
+{
+    constexpr std::size_t bankCount = 64;
+    std::vector<uint8_t> data(bankCount * qnemu::RomBankSize, 0);
+    for (std::size_t bank = 0; bank < bankCount; ++bank) {
+        data.at(bank * qnemu::RomBankSize + 0x200) = static_cast<uint8_t>(bank);
+    }
+    std::copy(nintendoLogo.begin(), nintendoLogo.end(), data.begin() + 0x104);
+    const std::string title = "POCKET CAMERA";
+    std::copy(title.begin(), title.end(), data.begin() + 0x134);
+    data.at(0x143) = 0x00;
+    data.at(0x147) = 0xFC;
+    data.at(0x148) = 0x05;  // 1 MiB
+    data.at(0x149) = 0x04;  // 128 KiB
+    data.at(0x14A) = 0x01;
+    data.at(0x14B) = 0x33;
+    data.at(0x14C) = 0x00;
+    uint8_t checksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        checksum = static_cast<uint8_t>(checksum - data.at(i) - 1);
+    }
+    data.at(0x14D) = checksum;
+
+    const qnemu::GbCartridgeHeader bufferHeader = qnemu::GbCartridge::readHeader(data);
+    EXPECT_EQ(bufferHeader.title, "POCKET CAMERA");
+    EXPECT_EQ(bufferHeader.type, 0xFC);
+
+    const qnemu::GbMbcFactory factory;
+    qnemu::GbCartridge cartridge(factory);
+    ASSERT_NO_THROW(cartridge.load(data));
+    const qnemu::GbCartridgeHeader header = cartridge.cartridgeHeader();
+    EXPECT_EQ(header.title, "POCKET CAMERA");
+    EXPECT_EQ(header.type, 0xFC);
+    EXPECT_TRUE(cartridge.hasBattery());
+    EXPECT_FALSE(cartridge.hasRtc());
+    EXPECT_EQ(cartridge.ramSize(), 0x20000);
+
+    EXPECT_EQ(cartridge.read(0x4200), 1);
+    cartridge.write(0x2000, 0x3F);
+    EXPECT_EQ(cartridge.read(0x4200), 0x3F);
+    cartridge.write(0x2000, 0x00);
+    EXPECT_EQ(cartridge.read(0x4200), 0x00);
+
+    cartridge.write(0x4000, 0x10);
+    EXPECT_EQ(cartridge.read(0xA000), 0x00);
+    cartridge.write(0xA001, 0x00);
+    cartridge.write(0xA002, 0x00);
+    cartridge.write(0xA003, 0x00);
+    cartridge.write(0xA000, 0x03);
+    EXPECT_EQ(cartridge.read(0xA000), 0x03);
+    cartridge.write(0xA000, 0x02);
+    EXPECT_EQ(cartridge.read(0xA000), 0x02);
+}
+
 }  // namespace qnemuTest

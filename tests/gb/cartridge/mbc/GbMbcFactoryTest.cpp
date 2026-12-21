@@ -20,6 +20,7 @@
 #pragma warning( pop )
 #endif
 
+#include "qnemu/gb/cartridge/mbc/GbCamera.h"
 #include "qnemu/gb/cartridge/mbc/GbCircuitMbc.h"
 #include "qnemu/gb/cartridge/mbc/GbHuc1.h"
 #include "qnemu/gb/cartridge/mbc/GbHuc3.h"
@@ -67,6 +68,7 @@ const std::tuple<uint8_t, size_t> typesOfMbc[] = {
     {0x1E, typeid(qnemu::GbMbc5).hash_code()},
     {0x20, typeid(qnemu::GbMbc6).hash_code()},
     {0x22, typeid(qnemu::GbMbc7).hash_code()},
+    {0xFC, typeid(qnemu::GbCamera).hash_code()},
     {0xFD, typeid(qnemu::GbTama5).hash_code()},
     {0xFE, typeid(qnemu::GbHuc3).hash_code()},
     {0xFF, typeid(qnemu::GbHuc1).hash_code()},

@@ -12,6 +12,7 @@
 #include <QVariantMap>
 
 #include "qnemu/ui/SystemAccelerometer.h"
+#include "qnemu/ui/SystemCamera.h"
 
 namespace qnemu
 {
@@ -37,6 +38,9 @@ class AppSettings : public QObject
     Q_PROPERTY(bool soundEnabled READ soundEnabled WRITE setSoundEnabled NOTIFY soundEnabledChanged)
     Q_PROPERTY(bool systemAccelerometerAvailable READ systemAccelerometerAvailable CONSTANT)
     Q_PROPERTY(bool useSystemAccelerometer READ useSystemAccelerometer WRITE setUseSystemAccelerometer NOTIFY useSystemAccelerometerChanged)
+    Q_PROPERTY(bool systemCameraAvailable READ systemCameraAvailable CONSTANT)
+    Q_PROPERTY(bool useSystemCamera READ useSystemCamera WRITE setUseSystemCamera NOTIFY useSystemCameraChanged)
+    Q_PROPERTY(QString virtualCameraImage READ virtualCameraImage WRITE setVirtualCameraImage NOTIFY virtualCameraImageChanged)
     Q_PROPERTY(QString dmgOnlyLaunchPlatform READ dmgOnlyLaunchPlatform WRITE setDmgOnlyLaunchPlatform NOTIFY dmgOnlyLaunchPlatformChanged)
     Q_PROPERTY(QString dualModeLaunchPlatform READ dualModeLaunchPlatform WRITE setDualModeLaunchPlatform NOTIFY dualModeLaunchPlatformChanged)
 
@@ -47,7 +51,8 @@ class AppSettings : public QObject
 
 public:
     explicit AppSettings(QObject* parent = nullptr,
-        bool systemAccelerometerAvailable = SystemAccelerometer::available());
+        bool systemAccelerometerAvailable = SystemAccelerometer::available(),
+        bool systemCameraAvailable = SystemCamera::available());
 
     QString gbLibraryPath() const { return gbLibraryPathValue; }
     QString gbcLibraryPath() const { return gbcLibraryPathValue; }
@@ -59,6 +64,9 @@ public:
     bool soundEnabled() const { return soundEnabledValue; }
     bool systemAccelerometerAvailable() const { return systemAccelerometerAvailableValue; }
     bool useSystemAccelerometer() const { return useSystemAccelerometerValue; }
+    bool systemCameraAvailable() const { return systemCameraAvailableValue; }
+    bool useSystemCamera() const { return useSystemCameraValue; }
+    QString virtualCameraImage() const { return virtualCameraImageValue; }
     QString dmgOnlyLaunchPlatform() const { return dmgOnlyLaunchPlatformValue; }
     QString dualModeLaunchPlatform() const { return dualModeLaunchPlatformValue; }
 
@@ -75,6 +83,8 @@ public:
     void setScalePercent(int value);
     void setSoundEnabled(bool value);
     void setUseSystemAccelerometer(bool value);
+    void setUseSystemCamera(bool value);
+    void setVirtualCameraImage(const QString& value);
     void setDmgOnlyLaunchPlatform(const QString& value);
     void setDualModeLaunchPlatform(const QString& value);
     void setActiveKeyProfile(const QString& value);
@@ -97,6 +107,8 @@ signals:
     void scalePercentChanged();
     void soundEnabledChanged();
     void useSystemAccelerometerChanged();
+    void useSystemCameraChanged();
+    void virtualCameraImageChanged();
     void dmgOnlyLaunchPlatformChanged();
     void dualModeLaunchPlatformChanged();
     void activeKeyProfileChanged();
@@ -127,6 +139,9 @@ private:
     bool soundEnabledValue = true;
     bool systemAccelerometerAvailableValue = false;
     bool useSystemAccelerometerValue = false;
+    bool systemCameraAvailableValue = false;
+    bool useSystemCameraValue = false;
+    QString virtualCameraImageValue;
     QString dmgOnlyLaunchPlatformValue = QStringLiteral("gb");
     QString dualModeLaunchPlatformValue = QStringLiteral("gbc");
 

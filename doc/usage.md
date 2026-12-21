@@ -90,9 +90,10 @@ add a game or open the settings.
 The settings window is a sidebar layout with grouped cards:
 
 - **General**: game-window scale (100/150/200%), audio enable, the startup
-  platform for grey and dual-mode cartridges, system accelerometer, save
-  folder, screenshot folder and format (the format list comes from Qt's image
-  writers). The library window is not affected by the scale setting.
+  platform for grey and dual-mode cartridges, system accelerometer, Game Boy
+  Camera source, save folder, screenshot folder and format (the format list
+  comes from Qt's image writers). The library window is not affected by the
+  scale setting.
 - **Game Boy**: the ROM folder scanned for the GB library (grey and dual-mode
   cartridges), with a live count and a rescan button.
 - **Game Boy Color**: the GBC-only ROM folder, with a live count and a rescan
@@ -106,9 +107,19 @@ detects a system motion sensor. It defaults on in that case; without a sensor it
 is forced off and disabled. Turning it off (or having no sensor) selects the
 keyboard tilt bindings for MBC7 games.
 
-All paths, scale, audio, screenshot settings and key profiles persist through
-`QSettings`; key bindings apply to the game view immediately. Library paths are
-per platform; the save path and key profiles are global for now.
+The **Game Boy Camera** card chooses the image source for camera cartridges.
+When Qt Multimedia detects a system camera the **Use system camera** switch is
+enabled and defaults on; turn it off to use the virtual camera instead. Without
+a system camera the switch is disabled and the virtual camera is always used.
+The **Virtual camera image** field selects an image file (PNG/JPG/BMP/WebP
+etc.); it is center-cropped to 8:7, scaled smoothly to 128×112 and converted to
+grayscale. Leaving the field empty uses the built-in camera test card. The
+system camera only runs while a Game Boy Camera cartridge is loaded.
+
+All paths, scale, audio, screenshot settings, camera source and key profiles
+persist through `QSettings`; key bindings and camera changes apply to the game
+view immediately. Library paths are per platform; the save path and key
+profiles are global for now.
 
 ### Default key bindings
 

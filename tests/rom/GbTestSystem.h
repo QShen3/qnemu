@@ -14,6 +14,7 @@
 #include "qnemu/display/FrameBuffer.h"
 #include "qnemu/gb/apu/GbApu.h"
 #include "qnemu/gb/cartridge/GbCartridge.h"
+#include "qnemu/gb/cartridge/mbc/GbCameraState.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcFactory.h"
 #include "qnemu/gb/cpu/CpuBus.h"
 #include "qnemu/gb/gpu/GbPpu.h"
@@ -46,6 +47,8 @@ enum class BootModel
 class GbTestSystem : public qnemu::CpuBus
 {
 public:
+    GbTestSystem();
+
     bool loadRom(const std::string& path, bool cgb, bool enablePpu = false,
         bool enableApu = false, bool sgb = false);
 
@@ -98,6 +101,9 @@ public:
     /// right/left/up/down and bits 4-7 are A/B/Select/Start.
     void setButtons(uint8_t buttons) { buttons_ = buttons; }
 
+    /// Supplies the image seen by Game Boy Camera cartridges.
+    void setCameraImage(const std::vector<uint8_t>& pixels) { cameraState->setImage(pixels); }
+
 private:
     bool finishLoad(bool cgb, bool enablePpu, bool enableApu, bool sgb);
     void reset();
@@ -110,6 +116,7 @@ private:
     std::span<const uint8_t> bootRom_;
     bool bootRomEnabled_ = false;
     bool bootRomActive_ = false;
+    std::shared_ptr<qnemu::CameraState> cameraState;
     const qnemu::GbMbcFactory mbcFactory;
     std::unique_ptr<qnemu::GbCartridge> cartridge;
 

@@ -72,9 +72,9 @@ No-Intro snapshot plus play-test records and cartridge-header metadata.
      links and hash searches.
 
 The current snapshot has 2,453 exact header matches, 553 inferred headers and
-143 entries whose mapper is unknown. Camera (`0xFC`, 3 entries) is the only
-unsupported cartridge type among official releases; it is automatically marked
-`unsupported`.
+143 entries whose mapper is unknown. All known cartridge types among official
+releases are supported now; Game Boy Camera (`0xFC`, 3 entries) appears as
+`untested` rather than `unsupported`.
 
 ### Statuses
 

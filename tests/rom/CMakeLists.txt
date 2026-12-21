@@ -1,7 +1,8 @@
 add_executable(
     gb_test_runner
     main.cpp
-    GbTestSystem.cpp)
+    GbTestSystem.cpp
+    ${PROJECT_SOURCE_DIR}/qnemu/ui/CameraImage.cpp)
 set_target_properties(gb_test_runner PROPERTIES
     AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
 target_include_directories(gb_test_runner PRIVATE ${PROJECT_SOURCE_DIR})

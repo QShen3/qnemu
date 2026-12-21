@@ -4,7 +4,9 @@
 
 #pragma once
 
+#include <cstdint>
 #include <functional>
+#include <vector>
 
 #include "qnemu/gb/joypad/GbButton.h"
 
@@ -27,6 +29,9 @@ public:
 
     /// Normalized accelerometer input in g units (X left, Y up).
     virtual void setAccelerometerCallback(std::function<void(float, float)> /*callback*/) {}
+
+    /// 128x112 grayscale camera frame for the Game Boy Camera cartridge.
+    virtual void setCameraCallback(std::function<void(const std::vector<uint8_t>&)> /*callback*/) {}
 };
 
 }  // namespace qnemu

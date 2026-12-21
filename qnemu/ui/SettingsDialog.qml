@@ -413,6 +413,92 @@ ApplicationWindow {
 
                         SettingsCard {
                             theme: uiTheme
+                            title: qsTr("Game Boy Camera")
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 16
+
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 2
+
+                                    Label {
+                                        text: qsTr("Use system camera")
+                                        color: uiTheme.windowText
+                                        font.pixelSize: 12
+                                    }
+
+                                    Label {
+                                        Layout.fillWidth: true
+                                        text: settings.systemCameraAvailable
+                                            ? qsTr("A system camera was detected. Disable this to use the virtual camera image below.")
+                                            : qsTr("No system camera was detected. The virtual camera image below is used.")
+                                        color: uiTheme.mutedText
+                                        font.pixelSize: 11
+                                        wrapMode: Text.WordWrap
+                                    }
+                                }
+
+                                Switch {
+                                    enabled: settings.systemCameraAvailable
+                                    checked: settings.useSystemCamera
+                                    onToggled: settings.useSystemCamera = checked
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 1
+                                color: uiTheme.separator
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 2
+
+                                Label {
+                                    text: qsTr("Virtual camera image")
+                                    color: uiTheme.windowText
+                                    font.pixelSize: 12
+                                }
+
+                                Label {
+                                    Layout.fillWidth: true
+                                    text: qsTr("Used when the system camera is unavailable or disabled. The image is center-cropped and scaled to 128×112; leave it empty for the built-in test card.")
+                                    color: uiTheme.mutedText
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    Layout.topMargin: 4
+                                    spacing: 8
+
+                                    TextField {
+                                        Layout.fillWidth: true
+                                        text: settings.virtualCameraImage
+                                        placeholderText: qsTr("Built-in test card")
+                                        onEditingFinished: settings.virtualCameraImage = text
+                                    }
+
+                                    Button {
+                                        text: qsTr("Browse…")
+                                        onClicked: cameraImageDialog.open()
+                                    }
+
+                                    Button {
+                                        text: qsTr("Clear")
+                                        enabled: settings.virtualCameraImage !== ""
+                                        onClicked: settings.virtualCameraImage = ""
+                                    }
+                                }
+                            }
+                        }
+
+                        SettingsCard {
+                            theme: uiTheme
                             title: qsTr("Startup platform")
 
                             RowLayout {
@@ -923,6 +1009,15 @@ ApplicationWindow {
                 }
             }
         }
+    }
+
+    FileDialog {
+        id: cameraImageDialog
+
+        title: qsTr("Choose virtual camera image")
+        nameFilters: [qsTr("Images (*.png *.jpg *.jpeg *.bmp *.webp *.gif *.tif *.tiff)"), qsTr("All files (*)")]
+
+        onAccepted: settings.virtualCameraImage = appController.localPath(selectedFile)
     }
 
     FolderDialog {

@@ -48,7 +48,7 @@ Per-game compatibility against the official No-Intro set is tracked at
 | HuC1 | ✅ | ROM/RAM banking + cartridge IR link |
 | HuC3 | ✅ | ROM/RAM banking, RTC protocol/event time, cart speaker tones, cartridge IR link |
 | TAMA5 | ✅ | Bandai custom mapper; ROM banking, 32-byte battery RAM, TAMA6 commands, RTC calendar |
-| Camera | ❌ | not implemented |
+| Camera | ✅ | Game Boy Camera (Pocket Camera); M64282FP sensor pipeline, 128 KiB photo SRAM, system camera or virtual image |
 
 ## Build
 
@@ -62,7 +62,9 @@ The executable is written to `build/qnemu/qnemu`. Requires a C++20 compiler,
 CMake >= 3.16, Qt >= 6.3 and libarchive; Google Test is needed for the test
 build. Qt Sensors is required for system accelerometer input; MBC7 games use
 keyboard tilt controls when no motion sensor is detected or the system sensor
-is disabled.
+is disabled. Game Boy Camera cartridges use a system camera through Qt
+Multimedia when one is detected; without a camera (or with the system camera
+disabled) a built-in test card or a user-selected virtual image is used.
 CMake presets (`debug`, `release`, `coverage`, `analyze`), dependency
 install commands and packaging notes are in [`doc/building.md`](doc/building.md).
 
@@ -77,10 +79,13 @@ install commands and packaging notes are in [`doc/building.md`](doc/building.md)
 The GUI opens a library window with the GB and GBC collections; clicking a row
 starts the game in a separate game window at the configured scale. Settings
 cover the startup platform, library folders, save and screenshot folders, audio,
-system accelerometer, game scale and named key profiles. MBC7 games default to
-the system motion sensor when one is detected; otherwise the option is locked
-off and the configurable arrow-key tilt bindings are used. Screenshots save the
-current frame at 160×144, or 256×224 with the SGB border.
+system accelerometer, Game Boy Camera source (system camera or virtual image),
+game scale and named key profiles. MBC7 games default to the system motion
+sensor when one is detected; otherwise the option is locked off and the
+configurable arrow-key tilt bindings are used. Game Boy Camera cartridges
+default to the system camera when available; the virtual image is
+center-cropped and scaled to the sensor's 128×112 visible area. Screenshots
+save the current frame at 160×144, or 256×224 with the SGB border.
 
 See [`doc/usage.md`](doc/usage.md) for the full tour: launch platform
 semantics, the library, ROM archives, the game database, searching and save
@@ -120,12 +125,14 @@ shared between them.
 
 ## Known limitations
 
-- Camera cartridges are not implemented. TAMA5 supports Bandai's custom
-  cartridge (Game de Hakken!! Tamagotchi - Osutchi to Mesutchi): ROM banking,
-  32-byte battery RAM, TAMA6 timer commands and the TC8521AM-compatible RTC.
-  HuC3's on-cartridge speaker plays the four built-in tones mixed into the APU
-  output; HuC1 and HuC3 cartridge IR can link two games, while PC/peripheral IR
-  devices are not emulated yet.
+- Game Boy Camera emulation models the M64282FP sensor's exposure, gain,
+  offset, edge modes and comparator/dither matrix rather than the analog
+  sensor; photos and albums persist in the cartridge's 128 KiB battery SRAM.
+  TAMA5 supports Bandai's custom cartridge (Game de Hakken!! Tamagotchi -
+  Osutchi to Mesutchi): ROM banking, 32-byte battery RAM, TAMA6 timer commands
+  and the TC8521AM-compatible RTC. HuC3's on-cartridge speaker plays the four
+  built-in tones mixed into the APU output; HuC1 and HuC3 cartridge IR can
+  link two games, while PC/peripheral IR devices are not emulated yet.
 - The Mobile Adapter GB serial device / HTTP server is not emulated, so
   Net de Get's download path remains unavailable even though downloaded flash
   contents now persist in its `.sav` file.
@@ -152,7 +159,7 @@ shared between them.
 | OAM DMA / HDMA | ✅ unit + Mooneye |
 | Serial link (2/4 players) | ✅ unit + ROM tests |
 | Infrared link | ✅ CGB port + HuC1/HuC3 cartridge IR (unit + two-instance ROM test) |
-| MBC1–MBC7, HuC1, HuC3, MBC30 | ✅ (see cartridge table) |
+| MBC1–MBC7, HuC1, HuC3, MBC30, Camera | ✅ (see cartridge table) |
 | Boot ROMs (DMG/CGB/SGB) | ✅ Mooneye boot tests + acid2 |
 | CGB DMG colorization | ✅ unit + manual |
 | Battery saves / save manager / MBC3 + HuC3 RTC | ✅ unit |
@@ -172,5 +179,7 @@ shared between them.
   [Mooneye Test Suite](https://github.com/Gekkio/mooneye-test-suite),
   [dmg-acid2](https://github.com/mattcurrie/dmg-acid2) and
   [cgb-acid2](https://github.com/mattcurrie/cgb-acid2)
+- [Game Boy Camera disassembly](https://github.com/Raphael-Boichot/Game-Boy-Camera-disassembly)
+  (sensor behavior and calibration notes)
 - [mGBA](https://github.com/mgba-emu/mgba) and
   [Coffee GB](https://github.com/trekawek/coffee-gb)

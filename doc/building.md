@@ -83,6 +83,10 @@ Qt Sensors is a required build dependency. System accelerometer availability
 still depends on the host having a motion sensor; without one, the setting is
 locked off and MBC7 games use the keyboard tilt bindings instead.
 
+Qt Multimedia supplies audio output and system camera input for Game Boy
+Camera. Camera availability depends on the host having a camera; otherwise the
+emulator falls back to the configurable virtual image (or built-in test card).
+
 ## Packaging notes
 
 When packaging a macOS `.app` or a Windows build, bundle libarchive (or link it
@@ -90,6 +94,9 @@ statically), since Homebrew/vcpkg library paths are machine-specific. libarchive
 covers the common ZIP methods (store/deflate/bzip2/lzma/xz/zstd); Deflate64 and
 some AES variants are not supported.
 
-When Qt Sensors is linked, also deploy the Sensors library and sensor plugins.
+When Qt Sensors is linked, also deploy the Sensors library and sensor plugins;
+Qt Multimedia needs its audio and camera backend plugins deployed as well.
 macOS/iOS app bundles need a motion-usage description
-(`NSMotionUsageDescription`) for system accelerometer access.
+(`NSMotionUsageDescription`) for system accelerometer access and a camera-usage
+description (`NSCameraUsageDescription`) for Game Boy Camera system-camera
+access.

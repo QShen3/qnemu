@@ -29,8 +29,9 @@ Gb::Gb(GbPlatform platformKind,
     display(std::move(displayInterface)),
     input(std::move(inputInterface)),
     accelerometer(std::make_shared<AccelerometerState>()),
+    camera(std::make_shared<CameraState>()),
     huc3Speaker(std::make_shared<GbHuc3Speaker>()),
-    mbcFactory(accelerometer, huc3Speaker, infraredLink)
+    mbcFactory(accelerometer, huc3Speaker, infraredLink, camera)
 {
     sound = soundInterface.get();
     cartridge = std::make_shared<GbCartridge>(mbcFactory);
@@ -39,6 +40,8 @@ Gb::Gb(GbPlatform platformKind,
     if (input) {
         input->setAccelerometerCallback(
             [state = accelerometer](float x, float y) { state->set(x, y); });
+        input->setCameraCallback(
+            [state = camera](const std::vector<uint8_t>& pixels) { state->setImage(pixels); });
     }
 }
 
@@ -57,6 +60,7 @@ Gb::~Gb()
         input->setButtonPressCallback({});
         input->setButtonReleaseCallback({});
         input->setAccelerometerCallback({});
+        input->setCameraCallback({});
     }
 }
 

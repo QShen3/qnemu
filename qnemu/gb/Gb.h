@@ -20,6 +20,7 @@
 #include "qnemu/gb/GbPlatform.h"
 #include "qnemu/gb/cartridge/GbCartridgeInterface.h"
 #include "qnemu/gb/cartridge/mbc/GbAccelerometerState.h"
+#include "qnemu/gb/cartridge/mbc/GbCameraState.h"
 #include "qnemu/gb/cartridge/mbc/GbMbcFactory.h"
 #include "qnemu/gb/infrared/GbInfraredLink.h"
 #include "qnemu/gb/serial/GbSerialLink.h"
@@ -86,6 +87,7 @@ private:
     std::shared_ptr<DisplayInterface> display;
     std::shared_ptr<InputInterface> input;
     std::shared_ptr<AccelerometerState> accelerometer;
+    std::shared_ptr<CameraState> camera;
     std::shared_ptr<GbHuc3Speaker> huc3Speaker;
     const GbMbcFactory mbcFactory;
     std::unique_ptr<SaveManager> saveManager;

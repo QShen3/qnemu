@@ -242,7 +242,7 @@ The MMU and memory blocks have their own tests in `tests/gb/mmu/` and
 | M161   | ✅ | Mani 4 in 1; one-shot 32 KiB bankswitch across 0000-7FFF |
 | HuC3   | ✅ | ROM/RAM banking, RTC mailbox/register file, event time, on-cartridge speaker tones, cartridge IR link |
 | TAMA5  | ✅ | Bandai custom mapper; 16 KiB ROM banking, 32-byte RAM, TAMA6 commands, TC8521AM-compatible RTC |
-| Camera | ❌ | not implemented |
+| Camera | ✅ | Game Boy Camera (Pocket Camera); 6-bit ROM banking, 16 RAM banks, M64282FP registers/capture timing and image pipeline |
 
 MBC3's RTC protocol and persistence via a timestamped `.rtc` file are
 implemented. MBC30 is selected for MBC3 headers with 64 KiB SRAM (or a 4 MiB
@@ -309,6 +309,22 @@ at 1 Hz while its timer-enable bit is set. The 32-byte RAM is persisted in
 variable-length `.rtc` blob. TAMA6 commands seen only during start-up/clock
 initialization (`$02`, `$03`, `$12`) are accepted without additional state.
 
+The Game Boy Camera (POCKET CAMERA, type `$FC`) uses an MBC3-like mapper with
+6-bit ROM banking (bank 0 is selectable, initial bank 1) and 16 banks of
+battery-backed 8 KiB SRAM. Bit 4 of the `$4000` bank register selects the
+camera register window in `$A000-$BFFF`; registers mirror every `$80` bytes.
+`GbCamera` implements the `$A000` trigger/status register, sensor registers
+`$A001-$A005`, the 4×4×3 comparator/dither matrix at `$A006-$A035`, the capture
+busy timing (`4 × (32446 + 512·!N + 16·exposure)` T-cycles), pause/resume with
+latched parameters, and the RAM lockout while a capture is running. On
+completion it renders a 128×128 frame into SRAM bank 0 (the visible photo is
+lines 8-119) from the host's thread-safe 128×112 grayscale `CameraState`,
+applying exposure, gain, offset, zero-point, edge enhancement/extraction and
+the 3-threshold comparator matrix. The SRAM contains photos, album data and the
+calibration vector, and is persisted in the standard 128 KiB `.sav` layout.
+`SystemCamera` converts system-camera frames or a user-configured virtual image
+to the 128×112 grayscale sensor input.
+
 ## Saves
 
 Battery-backed cartridges are saved as raw cartridge state, without interpreting
@@ -320,7 +336,7 @@ the game's save format:
 ```
 
 `.sav` files are written for battery-backed MBC1/MBC2/MBC3/MBC5/MBC6/MBC7,
-MBC30, MMM01, HuC1, HuC3, TAMA5 and no-MBC carts. MBC3, HuC3 and TAMA5 RTC
+MBC30, MMM01, HuC1, HuC3, TAMA5, Camera and no-MBC carts. MBC3, HuC3 and TAMA5 RTC
 carts additionally get an `.rtc` file; when the ROM is loaded again, elapsed
 wall-clock time is applied unless the RTC was halted (MBC3) or its timer is
 disabled (TAMA5). MBC3 uses the 5-byte version-1 payload; HuC3 writes a
@@ -334,7 +350,11 @@ a ROM is switched or the emulator closes. The save folder is configured in
 Host input is separate from rendering. `EmulatorItem` implements
 `InputInterface` and maps Qt keys to `GbButton` values; `GbJoypad` only models
 the `FF00/P1` matrix and its edge-triggered interrupt. The same input interface
-also carries normalized accelerometer samples. `SystemAccelerometer` uses the
-Qt Sensors backend, while configurable arrow keys provide a fallback.
-The joypad and accelerometer state remain Qt-free, so future gamepad, replay or
+also carries normalized accelerometer samples and 128×112 grayscale camera
+frames. `SystemAccelerometer` uses the Qt Sensors backend, while configurable
+arrow keys provide a fallback. `SystemCamera` uses Qt Multimedia for a system
+camera when one is available and enabled, otherwise it loads the configured
+virtual image (or the built-in test card) through `CameraImage`. The camera is
+only started while a Game Boy Camera cartridge is active. The joypad,
+accelerometer and camera state remain Qt-free, so future gamepad, replay or
 network backends can feed them without touching the renderer.

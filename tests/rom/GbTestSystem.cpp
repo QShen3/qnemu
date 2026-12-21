@@ -42,6 +42,12 @@ constexpr uint16_t key0Address = 0xFF4C;
 constexpr uint16_t interruptEnableAddress = 0xFFFF;
 }  // namespace
 
+GbTestSystem::GbTestSystem() :
+    cameraState(std::make_shared<qnemu::CameraState>()),
+    mbcFactory(nullptr, nullptr, nullptr, cameraState)
+{
+}
+
 bool GbTestSystem::loadRom(const std::string& path, bool cgb, bool enablePpu,
     bool enableApu, bool sgb)
 {

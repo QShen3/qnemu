@@ -93,6 +93,42 @@ TEST_F(AppSettingsTest, SystemAccelerometerDefaultsOnOnlyWhenAvailable)
     EXPECT_FALSE(restored.useSystemAccelerometer());
 }
 
+TEST_F(AppSettingsTest, SystemCameraDefaultsOnOnlyWhenAvailable)
+{
+    qnemu::AppSettings unavailable(nullptr, false, false);
+    EXPECT_FALSE(unavailable.systemCameraAvailable());
+    EXPECT_FALSE(unavailable.useSystemCamera());
+    unavailable.setUseSystemCamera(true);
+    EXPECT_FALSE(unavailable.useSystemCamera());
+
+    qnemu::AppSettings available(nullptr, false, true);
+    EXPECT_TRUE(available.systemCameraAvailable());
+    EXPECT_TRUE(available.useSystemCamera());
+    available.setUseSystemCamera(false);
+    EXPECT_FALSE(available.useSystemCamera());
+
+    qnemu::AppSettings restored(nullptr, false, true);
+    EXPECT_FALSE(restored.useSystemCamera());
+}
+
+TEST_F(AppSettingsTest, PersistsVirtualCameraImage)
+{
+    qnemu::AppSettings settings(nullptr, false, false);
+    EXPECT_TRUE(settings.virtualCameraImage().isEmpty());
+
+    settings.setVirtualCameraImage(QStringLiteral("  /tmp/camera.png  "));
+    EXPECT_EQ(settings.virtualCameraImage(), QStringLiteral("/tmp/camera.png"));
+
+    QSettings stored;
+    EXPECT_EQ(stored.value(QStringLiteral("camera/virtualImage")).toString(),
+        QStringLiteral("/tmp/camera.png"));
+
+    qnemu::AppSettings other(nullptr, false, false);
+    EXPECT_EQ(other.virtualCameraImage(), QStringLiteral("/tmp/camera.png"));
+    other.setVirtualCameraImage(QString());
+    EXPECT_TRUE(other.virtualCameraImage().isEmpty());
+}
+
 TEST_F(AppSettingsTest, ExistingKeyProfilesGainTiltDefaults)
 {
     QSettings stored;

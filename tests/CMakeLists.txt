@@ -42,6 +42,8 @@ add_executable(
     ${PROJECT_SOURCE_DIR}/qnemu/ui/RomDatabase.cpp
     ${PROJECT_SOURCE_DIR}/qnemu/ui/SavePaths.cpp
     ${PROJECT_SOURCE_DIR}/qnemu/ui/SystemAccelerometer.cpp
+    ${PROJECT_SOURCE_DIR}/qnemu/ui/SystemCamera.cpp
+    ${PROJECT_SOURCE_DIR}/qnemu/ui/CameraImage.cpp
 )
 set_target_properties(qnemu_test PROPERTIES
     AUTOMOC ON AUTOUIC OFF AUTORCC OFF)
@@ -62,6 +64,7 @@ target_link_libraries(
     Qt6::Concurrent
     Qt6::Core
     Qt6::Gui
+    Qt6::Multimedia
     Qt6::Sensors)
 
 include(GoogleTest)

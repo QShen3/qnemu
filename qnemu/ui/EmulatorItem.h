@@ -8,10 +8,12 @@
 #include <functional>
 #include <mutex>
 #include <optional>
+#include <vector>
 
 #include <QtCore/QHash>
 #include <QtCore/QObject>
 #include <QtCore/QSet>
+#include <QtCore/QString>
 #include <QtCore/QVariantMap>
 #include <QtGui/QFocusEvent>
 #include <QtGui/QImage>
@@ -21,6 +23,7 @@
 #include "qnemu/display/DisplayInterface.h"
 #include "qnemu/input/InputInterface.h"
 #include "qnemu/ui/SystemAccelerometer.h"
+#include "qnemu/ui/SystemCamera.h"
 
 namespace qnemu
 {
@@ -50,12 +53,18 @@ public:
     void setButtonPressCallback(std::function<void(GbButton)> callback) override;
     void setButtonReleaseCallback(std::function<void(GbButton)> callback) override;
     void setAccelerometerCallback(std::function<void(float, float)> callback) override;
+    void setCameraCallback(std::function<void(const std::vector<uint8_t>&)> callback) override;
 
     /// Replaces the host-key to Game Boy button mapping.
     void setKeyBindings(const QVariantMap& bindings);
 
     /// Uses the host sensor when available; keyboard tilt is the fallback.
     void setSystemAccelerometerEnabled(bool enabled);
+
+    /// Applies camera source settings; the camera only runs while a Game Boy
+    /// Camera cartridge is active.
+    void setCameraSettings(bool useSystemCamera, const QString& virtualImagePath);
+    void setCameraActive(bool active);
 
     /// Releases every key currently held in this view (window deactivation).
     Q_INVOKABLE void releaseAllButtons();
@@ -94,10 +103,14 @@ private:
     QSet<int> pressedTiltKeys;
     bool systemAccelerometerEnabled_ = false;
     SystemAccelerometer systemAccelerometer_;
+    SystemCamera systemCamera_;
+    bool cameraActive_ = false;
+    bool useSystemCamera_ = false;
 
     std::function<void(GbButton)> buttonPressCallback;
     std::function<void(GbButton)> buttonReleaseCallback;
     std::function<void(float, float)> accelerometerCallback;
+    std::function<void(const std::vector<uint8_t>&)> cameraCallback;
 };
 
 }  // namespace qnemu
