@@ -131,6 +131,13 @@ uint8_t GbJoypad::maskForButton(GbButton button)
     case GbButton::down:
     case GbButton::start:
         return 0x08;
+    case GbButton::l:
+    case GbButton::r:
+    case GbButton::x:
+    case GbButton::y:
+        // Game Boy has no shoulder or face buttons; host input still emits
+        // them for other platforms, so they map to no P1 line.
+        return 0x00;
     }
     return 0x00;
 }

@@ -139,6 +139,20 @@ TEST_F(GbJoypadTest, InterruptsAreEdgeTriggered)
     gbJoypad->setButtonState(qnemu::GbButton::a, false);     // release: no edge
 }
 
+TEST_F(GbJoypadTest, UnsupportedButtonsAreIgnored)
+{
+    EXPECT_CALL(*mockInterruptHandler, requestJoypadInterrupt()).Times(0);
+    gbJoypad->write(0xFF00, 0xC0);  // select both groups
+
+    for (const auto button : {qnemu::GbButton::l, qnemu::GbButton::r,
+                              qnemu::GbButton::x, qnemu::GbButton::y}) {
+        gbJoypad->setButtonState(button, true);
+        EXPECT_EQ(gbJoypad->read(0xFF00) & 0x0F, 0x0F);
+        gbJoypad->setButtonState(button, false);
+        EXPECT_EQ(gbJoypad->read(0xFF00) & 0x0F, 0x0F);
+    }
+}
+
 TEST_F(GbJoypadTest, ReadWriteError)
 {
 #ifdef NDEBUG
