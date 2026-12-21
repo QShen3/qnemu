@@ -144,13 +144,7 @@ const std::map<std::string, std::string> newLicenseCodeMap {
 };
 
 GbCartridge::GbCartridge(const GbMbcFactoryInterface& gbMbcFactory) :
-    gbMbcFactory(gbMbcFactory),
-    gbcCartridge(false),
-    japanCartridge(false),
-    loaded(false),
-    ramSizeBytes(0),
-    romSize(0),
-    type(0)
+    gbMbcFactory(gbMbcFactory)
 {
 }
 
@@ -158,12 +152,14 @@ GbCartridge::~GbCartridge() = default;
 
 uint8_t GbCartridge::read(uint16_t address) const
 {
-    return mbc->read(address);
+    return mbc ? mbc->read(address) : 0xFF;
 }
 
 void GbCartridge::write(uint16_t address, const uint8_t& value)
 {
-    mbc->write(address, value);
+    if (mbc) {
+        mbc->write(address, value);
+    }
 }
 
 void GbCartridge::step()
@@ -179,7 +175,6 @@ void GbCartridge::reset()
         mbc->reset();
     }
     gbcCartridge = false;
-    loaded = false;
 }
 
 void GbCartridge::load(const char* filePath)
@@ -203,7 +198,7 @@ void GbCartridge::load(const char* filePath)
 
 void GbCartridge::load(const std::vector<uint8_t>& buffer)
 {
-    romSize = buffer.size();
+    const std::size_t romSize = buffer.size();
     if (romSize < 0x150) {
         throw std::runtime_error("Cartridge file is not correct!");
     }
@@ -222,45 +217,42 @@ void GbCartridge::load(const std::vector<uint8_t>& buffer)
         throw std::runtime_error("Cartridge file is not correct!");
     }
     const size_t romBankCounts = romSize / RomBankSize;
+    const bool isGbc = romData.at(headerOffset + 0x143) == 0xC0;
 
-    if (romData.at(headerOffset + 0x143) == 0xC0) {
-        gbcCartridge = true;
-    } else {
-        gbcCartridge = false;
-    }
-
-    if (!validate(romData, headerOffset)) {
+    if (!validate(romData, headerOffset, romSize, isGbc)) {
         throw std::runtime_error("Cartridge file is not correct!");
     }
 
+    // Parse into locals and create the mapper before touching any member, so
+    // a rejected ROM or a failed factory call leaves the previous cartridge
+    // intact (strong exception guarantee).
+    GbCartridgeHeader parsedHeader;
     std::copy_n(romData.begin() + static_cast<std::ptrdiff_t>(headerOffset + 0x134), 16,
-        header.titleBytes.begin());
-    title.assign(reinterpret_cast<const char*>(header.titleBytes.data()), 15);
+        parsedHeader.titleBytes.begin());
+    std::string title(reinterpret_cast<const char*>(parsedHeader.titleBytes.data()), 15);
     const std::size_t titleEnd = title.find('\0');
     if (titleEnd != std::string::npos) {
         title.resize(titleEnd);
     }
-    publisher = getPublisherFromHeader(romData.data() + headerOffset);
-    header.title = title;
-    header.publisher = publisher;
-    header.region = romData.at(headerOffset + 0x14A) == 0 ? "Japan" : "World";
-    header.oldLicensee = romData.at(headerOffset + 0x14B);
-    header.newLicensee = {romData.at(headerOffset + 0x144), romData.at(headerOffset + 0x145)};
+    parsedHeader.title = title;
+    parsedHeader.publisher = getPublisherFromHeader(romData.data() + headerOffset);
+    parsedHeader.region = romData.at(headerOffset + 0x14A) == 0 ? "Japan" : "World";
+    parsedHeader.oldLicensee = romData.at(headerOffset + 0x14B);
+    parsedHeader.newLicensee = {romData.at(headerOffset + 0x144), romData.at(headerOffset + 0x145)};
 
-    ramSizeBytes = getRamSizeFromCartridge(romData.at(headerOffset + 0x149));
+    const std::size_t ramSizeBytes = getRamSizeFromCartridge(romData.at(headerOffset + 0x149));
     const size_t ramBankCounts = ramSizeBytes == 0x800 ? 1 : ramSizeBytes / RamBankSize;
 
-    type = romData.at(headerOffset + 0x147);
+    uint8_t type = romData.at(headerOffset + 0x147);
     if (headerOffset != 0 && type == 0x11
         && isManiMmm01Header(romData.data() + headerOffset, type)) {
         // The Mani MMM01 menus keep an MBC3 type byte in their footer
         // header; the board itself is an MMM01 without RAM.
         type = 0x0B;
     }
-    japanCartridge = romData.at(headerOffset + 0x14A) == 0 ? true : false;
-    header.cgb = (romData.at(headerOffset + 0x143) & 0x80) != 0;
-    header.cgbOnly = gbcCartridge;
-    header.type = type;
+    parsedHeader.cgb = (romData.at(headerOffset + 0x143) & 0x80) != 0;
+    parsedHeader.cgbOnly = isGbc;
+    parsedHeader.type = type;
 
     std::vector<std::array<uint8_t, RomBankSize>> romBanks(romBankCounts);
     std::vector<std::array<uint8_t, RamBankSize>> ramBanks(ramBankCounts);
@@ -268,9 +260,11 @@ void GbCartridge::load(const std::vector<uint8_t>& buffer)
         const auto begin = romData.begin() + static_cast<std::ptrdiff_t>(bank * RomBankSize);
         std::copy_n(begin, RomBankSize, romBanks[bank].begin());
     }
-    mbc = gbMbcFactory.create(std::move(romBanks), std::move(ramBanks), type);
+    auto newMbc = gbMbcFactory.create(std::move(romBanks), std::move(ramBanks), type);
 
-    loaded = true;
+    gbcCartridge = isGbc;
+    header = std::move(parsedHeader);
+    mbc = std::move(newMbc);
 }
 
 bool GbCartridge::isGbcCartridge() const
@@ -471,7 +465,8 @@ size_t GbCartridge::getRomSizeFromCartridge(uint8_t flag)
     throw std::runtime_error("Cartridge file is not correct!");
 }
 
-bool GbCartridge::validate(const std::vector<uint8_t>& buffer, const std::size_t headerOffset) const
+bool GbCartridge::validate(const std::vector<uint8_t>& buffer, const std::size_t headerOffset,
+    const std::size_t romSize, const bool gbcCartridge) const
 {
     for (size_t i = 0x104; i < 0x134; i++) {
         if (buffer.at(headerOffset + i) != nintendoLogoData[i - 0x104]) {

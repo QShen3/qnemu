@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cstdint>
@@ -11,6 +12,7 @@
 
 #include "qnemu/display/DisplayInterface.h"
 #include "qnemu/display/FrameBuffer.h"
+#include "qnemu/display/SgbFrameBuffer.h"
 
 namespace qnemuTest
 {
@@ -18,16 +20,21 @@ namespace qnemuTest
 class MemoryDisplay : public qnemu::DisplayInterface
 {
 public:
-    void presentFrame(const qnemu::FrameBuffer& frame) override
+    void presentFrame(const qnemu::FrameView& frame) override
     {
-        lastFrame = frame;
-        frameCount.fetch_add(1, std::memory_order_relaxed);
-    }
-
-    void presentSgbFrame(const qnemu::SgbFrameBuffer& frame) override
-    {
-        lastSgbFrame = frame;
-        sgbFrameCount.fetch_add(1, std::memory_order_relaxed);
+        if (frame.width == qnemu::FrameBuffer::width
+            && frame.height == qnemu::FrameBuffer::height) {
+            std::copy_n(frame.pixels, qnemu::FrameBuffer::pixelCount,
+                lastFrame.pixels.begin());
+            frameCount.fetch_add(1, std::memory_order_relaxed);
+            return;
+        }
+        if (frame.width == qnemu::SgbFrameBuffer::width
+            && frame.height == qnemu::SgbFrameBuffer::height) {
+            std::copy_n(frame.pixels, qnemu::SgbFrameBuffer::pixelCount,
+                lastSgbFrame.pixels.begin());
+            sgbFrameCount.fetch_add(1, std::memory_order_relaxed);
+        }
     }
 
     /// Waits until at least `count` frames have been presented.

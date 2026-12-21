@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "qnemu/gb/cartridge/mbc/GbMbc1.h"
+#include "qnemu/gb/cartridge/mbc/GbRamBanks.h"
 #include "qnemu/gb/const.h"
 
 namespace qnemu
@@ -83,27 +84,17 @@ bool GbMbc1::hasBattery() const
 
 std::size_t GbMbc1::ramSize() const
 {
-    return ramBanks.size() * RamBankSize;
+    return ramBanksSize(ramBanks);
 }
 
 std::vector<uint8_t> GbMbc1::dumpRam() const
 {
-    std::vector<uint8_t> data;
-    data.reserve(ramSize());
-    for (const auto& bank : ramBanks) {
-        data.insert(data.end(), bank.begin(), bank.end());
-    }
-    return data;
+    return dumpRamBanks(ramBanks);
 }
 
 void GbMbc1::loadRam(const std::vector<uint8_t>& data)
 {
-    std::size_t offset = 0;
-    for (auto& bank : ramBanks) {
-        for (auto& byte : bank) {
-            byte = offset < data.size() ? data.at(offset++) : 0xFF;
-        }
-    }
+    loadRamBanks(ramBanks, data);
 }
 
 uint8_t GbMbc1::getRomBankNumberForAddress(uint16_t address) const

@@ -4,6 +4,7 @@
 
 #include "qnemu/gb/platform/PlatformFactory.h"
 
+#include <stdexcept>
 #include <utility>
 
 #include "qnemu/gb/platform/CgbPlatform.h"
@@ -37,7 +38,7 @@ std::unique_ptr<GameBoyPlatform> createPlatform(GbPlatform platform,
                 std::move(sound), std::move(input), std::move(serialLink),
                 std::move(infraredLink), std::move(externalSound));
     }
-    return nullptr;
+    throw std::invalid_argument("Unknown Game Boy platform");
 }
 
 }  // namespace qnemu

@@ -2,12 +2,11 @@
  *  Copyright [2022] <qazxdrcssc2006@163.com>
  */
 
-#include <chrono>
 #include <cstdint>
 #include <memory>
-#include <thread>
 #include <utility>
 
+#include "qnemu/core/EmulationLoop.h"
 #include "qnemu/display/DisplayInterface.h"
 #include "qnemu/gb/Gb.h"
 #include "qnemu/gb/cartridge/GbCartridge.h"
@@ -37,6 +36,7 @@ Gb::Gb(GbPlatform platformKind,
     cartridge = std::make_shared<GbCartridge>(mbcFactory);
     platform = createPlatform(platformKind, cartridge, display, std::move(soundInterface),
         input, std::move(serialLink), std::move(infraredLink), huc3Speaker);
+    loop = std::make_unique<EmulationLoop>(*platform, display);
     if (input) {
         input->setAccelerometerCallback(
             [state = accelerometer](float x, float y) { state->set(x, y); });
@@ -51,6 +51,7 @@ Gb::~Gb()
     if (saveManager && cartridge) {
         saveManager->save(*cartridge);
     }
+    loop.reset();
     saveManager.reset();
 
     // The platform wires the host input callbacks to its joypad.  Tear it
@@ -109,32 +110,32 @@ void Gb::finishCartridgeLoad(const std::string& saveIdentity)
 
 void Gb::start()
 {
-    if (!running.exchange(true)) {
-        work = std::thread(&Gb::run, this);
+    if (loop) {
+        loop->start();
     }
 }
 
 void Gb::stop()
 {
-    running.store(false);
-    pauseCondition.notify_all();
-    if (work.joinable()) {
-        work.join();
+    if (loop) {
+        loop->stop();
     }
 }
 
 void Gb::setPaused(bool value)
 {
-    if (paused.exchange(value) == value) {
+    if (!loop || loop->isPaused() == value) {
         return;
     }
-    if (value) {
-        if (sound) {
-            sound->flush();
-        }
-    } else {
-        pauseCondition.notify_all();
+    if (value && sound) {
+        sound->flush();
     }
+    loop->setPaused(value);
+}
+
+bool Gb::isPaused() const
+{
+    return loop && loop->isPaused();
 }
 
 void Gb::setSoundEnabled(bool enabled)
@@ -162,54 +163,6 @@ const FrameBuffer& Gb::frameBuffer() const
 std::pair<int, int> Gb::frameSize() const
 {
     return platform ? platform->frameSize() : std::pair {160, 144};
-}
-
-void Gb::run()
-{
-    using Clock = std::chrono::steady_clock;
-    constexpr auto frameInterval = std::chrono::microseconds(16743);
-
-    bool displayEnabled = true;
-    uint64_t lastFrameCount = platform ? platform->frameCount() : 0;
-    auto nextFrame = Clock::now();
-
-    while (running.load()) {
-        if (paused.load()) {
-            std::unique_lock lock(pauseMutex);
-            pauseCondition.wait(lock, [this] {
-                return !paused.load() || !running.load();
-            });
-        }
-        if (!running.load()) {
-            break;
-        }
-
-        platform->step();
-
-        const bool stopped = platform->isCpuStopped();
-        if (display) {
-            if (stopped && displayEnabled) {
-                display->disable();
-                displayEnabled = false;
-            } else if (!stopped && !displayEnabled) {
-                display->enable();
-                displayEnabled = true;
-            }
-        }
-
-        const uint64_t frameCount = platform ? platform->frameCount() : 0;
-        if (frameCount != lastFrameCount) {
-            lastFrameCount = frameCount;
-            nextFrame += frameInterval;
-            const auto now = Clock::now();
-            if (nextFrame < now) {
-                // Do not accumulate a large debt after a slow frame.
-                nextFrame = now;
-            } else {
-                std::this_thread::sleep_until(nextFrame);
-            }
-        }
-    }
 }
 
 }  // namespace qnemu

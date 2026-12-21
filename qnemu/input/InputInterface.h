@@ -8,7 +8,7 @@
 #include <functional>
 #include <vector>
 
-#include "qnemu/gb/joypad/GbButton.h"
+#include "qnemu/input/InputButton.h"
 
 namespace qnemu
 {
@@ -16,16 +16,17 @@ namespace qnemu
 /**
  * Host input source.  Keeping this separate from DisplayInterface means the
  * joypad no longer needs to know about the window system (or Qt key codes),
- * and a future input backend (keyboard, gamepad, replay) only has to emit
- * GbButton transitions and normalized accelerometer samples.
+ * and any input backend (keyboard, gamepad, replay) only has to emit
+ * platform-neutral InputButton transitions plus the optional device channels
+ * below.  Cores ignore buttons they do not have.
  */
 class InputInterface
 {
 public:
     virtual ~InputInterface() = default;
 
-    virtual void setButtonPressCallback(std::function<void(GbButton)> callback) = 0;
-    virtual void setButtonReleaseCallback(std::function<void(GbButton)> callback) = 0;
+    virtual void setButtonPressCallback(std::function<void(InputButton)> callback) = 0;
+    virtual void setButtonReleaseCallback(std::function<void(InputButton)> callback) = 0;
 
     /// Normalized accelerometer input in g units (X left, Y up).
     virtual void setAccelerometerCallback(std::function<void(float, float)> /*callback*/) {}

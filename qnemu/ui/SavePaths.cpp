@@ -92,7 +92,8 @@ bool copySaveFiles(const QString& sourceSav, const QString& sourceRtc,
 
 QVector<SaveBackup> findSaveBackups(const QString& saveDirectory,
     const QString& romPath)
-{    const QDir backupDirectory(QDir(saveDirectory).filePath(QStringLiteral("backups")));
+{
+    const QDir backupDirectory(QDir(saveDirectory).filePath(QStringLiteral("backups")));
     if (!backupDirectory.exists()) {
         return {};
     }

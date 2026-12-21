@@ -170,7 +170,7 @@ void AppController::openRom(const QUrl& url)
 
 void AppController::openGameWithSave(const QString& path, int slot)
 {
-    if (!displayItem || path.isEmpty() || slot < 0 || slot > 3) {
+    if (!displayItem || path.isEmpty() || slot < 0 || slot >= saveSlotCount) {
         return;
     }
     if (gb && sameFile(path, currentRomPath) && currentSaveSlotValue == slot) {
@@ -183,7 +183,7 @@ void AppController::openGameWithSave(const QString& path, int slot)
 
 void AppController::openGamePath(const QString& path, int slot)
 {
-    if (!displayItem || path.isEmpty() || slot < 0 || slot > 3) {
+    if (!displayItem || path.isEmpty() || slot < 0 || slot >= saveSlotCount) {
         return;
     }
 
@@ -238,7 +238,7 @@ void AppController::closeGame()
 
 void AppController::renameSaveSlot(const QString& romPath, int slot, const QString& name)
 {
-    if (romPath.isEmpty() || slot < 0 || slot > 3) {
+    if (romPath.isEmpty() || slot < 0 || slot >= saveSlotCount) {
         return;
     }
     const QString trimmed = name.trimmed();
@@ -286,7 +286,7 @@ void AppController::startLinkGame(const QStringList& paths,
     for (int player = 0; player < paths.size(); ++player) {
         const int slot = saveSlots.at(player).toInt();
         if (!linkDisplayItems.at(player) || paths.at(player).isEmpty()
-            || slot < 0 || slot > 3) {
+            || slot < 0 || slot >= saveSlotCount) {
             return;
         }
     }
@@ -354,7 +354,7 @@ void AppController::startInfraredGame(const QStringList& paths,
     for (int player = 0; player < 2; ++player) {
         const int slot = saveSlots.at(player).toInt();
         if (!linkDisplayItems.at(player) || paths.at(player).isEmpty()
-            || slot < 0 || slot > 3) {
+            || slot < 0 || slot >= saveSlotCount) {
             return;
         }
     }
@@ -411,7 +411,7 @@ void AppController::startInfraredGame(const QStringList& paths,
 QVariantList AppController::saveSlots(const QString& romPath) const
 {
     QVariantList options;
-    for (int slot = 0; slot < 4; ++slot) {
+    for (int slot = 0; slot < saveSlotCount; ++slot) {
         const QString path = linkSavePath(romPath, slot);
         const QString rtcPath = rtcFilePathForSlot(romPath, slot);
         const QFileInfo info(path);
@@ -449,7 +449,7 @@ bool AppController::saveDataEditable(const QString& romPath) const
 
 QString AppController::rtcFilePathForSlot(const QString& romPath, int slot) const
 {
-    if (slot < 0 || slot > 3) {
+    if (slot < 0 || slot >= saveSlotCount) {
         return {};
     }
     return rtcPathForRom(saveDirectoryForSlot(slot), romPath);
@@ -461,8 +461,8 @@ bool AppController::copySave(const QString& romPath, int fromSlot, int toSlot)
         setStatusText(tr("Close the running game or link play before changing saves"));
         return false;
     }
-    if (fromSlot < 0 || fromSlot > 2 || toSlot < 0 || toSlot > 2
-        || fromSlot == toSlot) {
+    if (fromSlot < 0 || fromSlot >= saveSlotCount || toSlot < 0
+        || toSlot >= saveSlotCount || fromSlot == toSlot) {
         return false;
     }
 
@@ -485,7 +485,7 @@ bool AppController::deleteSave(const QString& romPath, int slot)
         setStatusText(tr("Close the running game or link play before changing saves"));
         return false;
     }
-    if (slot < 0 || slot > 3) {
+    if (slot < 0 || slot >= saveSlotCount) {
         return false;
     }
 
@@ -516,7 +516,7 @@ bool AppController::backupSave(const QString& romPath, int slot)
         setStatusText(tr("Close the running game or link play before changing saves"));
         return false;
     }
-    if (slot < 0 || slot > 3) {
+    if (slot < 0 || slot >= saveSlotCount) {
         return false;
     }
 
@@ -548,7 +548,7 @@ bool AppController::importSave(const QString& romPath, int slot, const QUrl& sou
         setStatusText(tr("Close the running game or link play before changing saves"));
         return false;
     }
-    if (slot < 0 || slot > 3 || !source.isLocalFile()) {
+    if (slot < 0 || slot >= saveSlotCount || !source.isLocalFile()) {
         return false;
     }
 
@@ -578,7 +578,7 @@ bool AppController::exportSave(const QString& romPath, int slot, const QUrl& tar
         setStatusText(tr("Close the running game or link play before changing saves"));
         return false;
     }
-    if (slot < 0 || slot > 3 || !target.isLocalFile()) {
+    if (slot < 0 || slot >= saveSlotCount || !target.isLocalFile()) {
         return false;
     }
 
@@ -639,7 +639,7 @@ bool AppController::restoreBackup(const QString& romPath, const QString& backupP
         setStatusText(tr("Close the running game or link play before changing saves"));
         return false;
     }
-    if (targetSlot < 0 || targetSlot > 2 || !isBackupPath(backupPath)
+    if (targetSlot < 0 || targetSlot >= saveSlotCount || !isBackupPath(backupPath)
         || !QFileInfo::exists(backupPath)) {
         setStatusText(tr("Restore failed: backup not found"));
         return false;
@@ -704,7 +704,7 @@ bool AppController::isBackupPath(const QString& path) const
 
 QString AppController::linkSavePath(const QString& romPath, int slot) const
 {
-    if (slot < 0 || slot > 3) {
+    if (slot < 0 || slot >= saveSlotCount) {
         return {};
     }
     return savePathForRom(saveDirectoryForSlot(slot), romPath);
@@ -988,7 +988,8 @@ QString AppController::localPath(const QUrl& url) const
 }
 
 bool AppController::takeScreenshot()
-{    if (!gb) {
+{
+    if (!gb) {
         return false;
     }
 

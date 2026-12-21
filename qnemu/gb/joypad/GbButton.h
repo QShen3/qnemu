@@ -4,22 +4,12 @@
 
 #pragma once
 
-#include <cstdint>
+#include "qnemu/input/InputButton.h"
 
 namespace qnemu
 {
 
-/// Game Boy's eight joypad buttons, independent of any host key mapping.
-enum class GbButton : uint8_t
-{
-    right,
-    left,
-    up,
-    down,
-    a,
-    b,
-    select,
-    start,
-};
+/// Game Boy name for the shared input button enum, kept for the GB core.
+using GbButton = InputButton;
 
 }  // namespace qnemu

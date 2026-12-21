@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "qnemu/display/FrameView.h"
+
 namespace qnemu
 {
 
@@ -30,6 +32,11 @@ public:
     const uint32_t& at(int x, int y) const
     {
         return pixels.at(static_cast<std::size_t>(y * width + x));
+    }
+
+    FrameView view() const
+    {
+        return {pixels.data(), width, height};
     }
 
     std::array<uint32_t, pixelCount> pixels {};

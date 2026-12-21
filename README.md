@@ -109,8 +109,10 @@ management.
 ```text
 qnemu/
 ├── main.cpp     QGuiApplication + QML engine setup
+├── core/        EmulationCore contract and shared EmulationLoop
 ├── ui/          Qt/QML host layer (library, settings, game view)
-├── display/     DisplayInterface and FrameBuffer headers
+├── display/     DisplayInterface, FrameView and FrameBuffer headers
+├── input/       InputInterface and platform-neutral InputButton
 ├── sound/       Qt Multimedia audio output
 ├── save/        battery-save and RTC persistence
 └── gb/          Game Boy implementation (cpu, ppu, apu, timer, cartridge,
@@ -118,10 +120,12 @@ qnemu/
 ```
 
 Each hardware block is a Qt-free static library; the `gb` system library links
-them together, and the QML executable injects the display, audio and input
-backends. See [`doc/architecture.md`](doc/architecture.md) for how the
-DMG/SGB/CGB platform assemblies are built and how the timing-sensitive code is
-shared between them.
+them together with the shared `qnemu_core` loop, and the QML executable injects
+the display, audio and input backends. The `qnemu_ui`
+static library is shared by the app and the UI tests. See
+[`doc/architecture.md`](doc/architecture.md) for how the DMG/SGB/CGB platform
+assemblies are built, how the host contracts keep future consoles decoupled,
+and how the timing-sensitive code is shared between them.
 
 ## Known limitations
 

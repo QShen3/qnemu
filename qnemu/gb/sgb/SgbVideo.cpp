@@ -26,7 +26,7 @@ void SgbFrameSink::present(const FrameBuffer& frame, std::span<const uint8_t> vr
     }
     SgbFrameBuffer sgbFrame;
     sgb_.renderBorder(frame, sgbFrame);
-    display_.presentSgbFrame(sgbFrame);
+    display_.presentFrame(sgbFrame.view());
 }
 
 }  // namespace qnemu

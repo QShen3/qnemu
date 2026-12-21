@@ -510,7 +510,7 @@ void GbPpu::stepTiming()
             }
             frameSink_->present(frame_, vram);
         } else if (display_) {
-            display_->presentFrame(frame_);
+            display_->presentFrame(frame_.view());
         }
     }
 

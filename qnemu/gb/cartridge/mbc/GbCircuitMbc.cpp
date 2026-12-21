@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "qnemu/gb/cartridge/mbc/GbCircuitMbc.h"
+#include "qnemu/gb/cartridge/mbc/GbRamBanks.h"
 #include "qnemu/gb/const.h"
 
 namespace qnemu
@@ -59,27 +60,17 @@ bool GbCircuitMbc::hasBattery() const
 
 std::size_t GbCircuitMbc::ramSize() const
 {
-    return ramBanks.size() * RamBankSize;
+    return ramBanksSize(ramBanks);
 }
 
 std::vector<uint8_t> GbCircuitMbc::dumpRam() const
 {
-    std::vector<uint8_t> data;
-    data.reserve(ramSize());
-    for (const auto& bank : ramBanks) {
-        data.insert(data.end(), bank.begin(), bank.end());
-    }
-    return data;
+    return dumpRamBanks(ramBanks);
 }
 
 void GbCircuitMbc::loadRam(const std::vector<uint8_t>& data)
 {
-    std::size_t offset = 0;
-    for (auto& bank : ramBanks) {
-        for (auto& byte : bank) {
-            byte = offset < data.size() ? data.at(offset++) : 0xFF;
-        }
-    }
+    loadRamBanks(ramBanks, data);
 }
 
 }  // namespace qnemu

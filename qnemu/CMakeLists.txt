@@ -1,10 +1,10 @@
+add_subdirectory(core)
 add_subdirectory(sound)
 add_subdirectory(save)
 add_subdirectory(gb)
 
-add_executable(
-    qnemu
-    main.cpp
+# Qt/QML host layer shared by the application and the UI tests.
+add_library(qnemu_ui STATIC
     ui/AppController.cpp
     ui/AppSettings.cpp
     ui/CameraImage.cpp
@@ -16,6 +16,28 @@ add_executable(
     ui/SavePaths.cpp
     ui/SystemAccelerometer.cpp
     ui/SystemCamera.cpp)
+set_target_properties(qnemu_ui PROPERTIES
+    AUTOMOC ON AUTOUIC OFF AUTORCC OFF)
+target_include_directories(qnemu_ui PUBLIC ${PROJECT_SOURCE_DIR})
+target_link_libraries(
+    qnemu_ui
+    PUBLIC
+        gb
+        sound
+        ${QNEMU_LIBARCHIVE_TARGET}
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Multimedia
+        Qt6::Concurrent
+        Qt6::Sensors
+        Qt6::Qml
+        Qt6::Quick
+        Qt6::QuickControls2
+        Qt6::QuickDialogs2
+    PRIVATE
+        qnemu_warnings)
+
+add_executable(qnemu main.cpp)
 qt_add_resources(qnemu "qml"
     PREFIX "/qml"
     BASE ui
@@ -37,17 +59,8 @@ qt_add_resources(qnemu "romdb"
     BASE data
     FILES
         data/romdb.json)
-target_include_directories(qnemu PRIVATE ${PROJECT_SOURCE_DIR})
 target_link_libraries(
     qnemu
     PRIVATE
-    qnemu_warnings
-    gb
-    sound
-    ${QNEMU_LIBARCHIVE_TARGET}
-    Qt6::Concurrent
-    Qt6::Qml
-    Qt6::Quick
-    Qt6::QuickControls2
-    Qt6::QuickDialogs2
-    Qt6::Sensors)
+        qnemu_warnings
+        qnemu_ui)

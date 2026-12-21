@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "qnemu/display/FrameView.h"
+
 namespace qnemu
 {
 
@@ -45,6 +47,11 @@ public:
     void fill(uint32_t color)
     {
         pixels.fill(color);
+    }
+
+    FrameView view() const
+    {
+        return {pixels.data(), width, height};
     }
 
     // NOLINTNEXTLINE(misc-non-private-member-variables-in-classes)

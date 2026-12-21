@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <utility>
 
+#include "qnemu/core/EmulationCore.h"
 #include "qnemu/display/FrameBuffer.h"
 #include "qnemu/gb/cartridge/GbCartridgeHeader.h"
 
@@ -16,11 +17,11 @@ namespace qnemu
 /**
  * One assembled Game Boy hardware platform.
  *
- * `Gb` owns the emulation thread, save service and host interfaces.  A
+ * `Gb` owns the emulation loop, save service and host interfaces.  A
  * platform owns the device graph and the platform-specific boot/reset
  * sequence, so the host never has to branch on DMG/SGB/CGB.
  */
-class GameBoyPlatform
+class GameBoyPlatform : public EmulationCore
 {
 public:
     virtual ~GameBoyPlatform() = default;
@@ -33,7 +34,10 @@ public:
     virtual void reset(const GbCartridgeHeader& header) = 0;
 
     /// Executes one CPU instruction and advances all peripherals.
-    virtual void step() = 0;
+    void step() override = 0;
+
+    /// Every DMG/SGB/CGB model runs at the Game Boy's 4.194304 MHz dot clock.
+    double frameRate() const override { return 59.7275; }
 
     virtual const FrameBuffer& frameBuffer() const = 0;
     virtual uint64_t frameCount() const = 0;

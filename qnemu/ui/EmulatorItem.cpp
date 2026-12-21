@@ -51,14 +51,12 @@ EmulatorItem::EmulatorItem(QQuickItem* parent) : QQuickPaintedItem(parent),
     });
 }
 
-void EmulatorItem::presentFrame(const FrameBuffer& frame)
+void EmulatorItem::presentFrame(const FrameView& frame)
 {
-    presentPixels(frame.pixels.data(), FrameBuffer::width, FrameBuffer::height);
-}
-
-void EmulatorItem::presentSgbFrame(const SgbFrameBuffer& frame)
-{
-    presentPixels(frame.pixels.data(), SgbFrameBuffer::width, SgbFrameBuffer::height);
+    if (!frame.valid()) {
+        return;
+    }
+    presentPixels(frame.pixels, frame.width, frame.height);
 }
 
 void EmulatorItem::presentPixels(const uint32_t* pixels, int width, int height)
@@ -96,12 +94,12 @@ void EmulatorItem::disable()
     enabled.store(false);
 }
 
-void EmulatorItem::setButtonPressCallback(std::function<void(GbButton)> callback)
+void EmulatorItem::setButtonPressCallback(std::function<void(InputButton)> callback)
 {
     buttonPressCallback = std::move(callback);
 }
 
-void EmulatorItem::setButtonReleaseCallback(std::function<void(GbButton)> callback)
+void EmulatorItem::setButtonReleaseCallback(std::function<void(InputButton)> callback)
 {
     buttonReleaseCallback = std::move(callback);
 }
@@ -173,20 +171,20 @@ void EmulatorItem::setKeyBindings(const QVariantMap& bindings)
 {
     releaseAllButtons();
     keyBindings.clear();
-    const auto add = [this, &bindings](const QString& name, GbButton button) {
+    const auto add = [this, &bindings](const QString& name, InputButton button) {
         const int key = bindings.value(name).toInt();
         if (key != 0) {
             keyBindings.insert(key, button);
         }
     };
-    add(QStringLiteral("up"), GbButton::up);
-    add(QStringLiteral("down"), GbButton::down);
-    add(QStringLiteral("left"), GbButton::left);
-    add(QStringLiteral("right"), GbButton::right);
-    add(QStringLiteral("a"), GbButton::a);
-    add(QStringLiteral("b"), GbButton::b);
-    add(QStringLiteral("select"), GbButton::select);
-    add(QStringLiteral("start"), GbButton::start);
+    add(QStringLiteral("up"), InputButton::up);
+    add(QStringLiteral("down"), InputButton::down);
+    add(QStringLiteral("left"), InputButton::left);
+    add(QStringLiteral("right"), InputButton::right);
+    add(QStringLiteral("a"), InputButton::a);
+    add(QStringLiteral("b"), InputButton::b);
+    add(QStringLiteral("select"), InputButton::select);
+    add(QStringLiteral("start"), InputButton::start);
 
     tiltBindings.clear();
     const auto addTilt = [this, &bindings](const QString& name, int axis) {
@@ -311,7 +309,7 @@ void EmulatorItem::emitAccelerometer(float x, float y)
     }
 }
 
-std::optional<GbButton> EmulatorItem::buttonForQtKey(int key) const
+std::optional<InputButton> EmulatorItem::buttonForQtKey(int key) const
 {
     const auto it = keyBindings.constFind(key);
     if (it == keyBindings.constEnd()) {

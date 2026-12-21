@@ -174,6 +174,7 @@ private:
     GameLibrary* libraryValue = nullptr;
     EmulatorItem* displayItem = nullptr;
     std::unique_ptr<Gb> gb;
+    static constexpr int saveSlotCount = 4;
     static constexpr int linkPlayerLimit = 4;
     std::array<EmulatorItem*, linkPlayerLimit> linkDisplayItems {};
     std::array<std::unique_ptr<Gb>, linkPlayerLimit> linkSystems;

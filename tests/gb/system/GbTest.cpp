@@ -31,18 +31,18 @@ namespace
 class RecordingInput : public qnemu::InputInterface
 {
 public:
-    void setButtonPressCallback(std::function<void(qnemu::GbButton)> callback) override
+    void setButtonPressCallback(std::function<void(qnemu::InputButton)> callback) override
     {
         press = std::move(callback);
     }
 
-    void setButtonReleaseCallback(std::function<void(qnemu::GbButton)> callback) override
+    void setButtonReleaseCallback(std::function<void(qnemu::InputButton)> callback) override
     {
         release = std::move(callback);
     }
 
-    std::function<void(qnemu::GbButton)> press;
-    std::function<void(qnemu::GbButton)> release;
+    std::function<void(qnemu::InputButton)> press;
+    std::function<void(qnemu::InputButton)> release;
 };
 
 QString writeRom(const QTemporaryDir& directory, const QString& name, uint8_t cgbFlag)

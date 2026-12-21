@@ -5,6 +5,8 @@ The host layer and the console implementation are deliberately separate:
 ```text
 qnemu/
 ├── main.cpp            QGuiApplication + QML engine setup
+├── core/               platform-neutral EmulationCore contract and
+│                       EmulationLoop (thread, pause, frame pacing)
 ├── ui/                 Qt/QML host layer
 │   ├── *.qml           library, game window, settings and shared components
 │   ├── AppController.* QML-facing C++ controller
@@ -13,7 +15,8 @@ qnemu/
 │   ├── RomDatabase.*   built-in No-Intro metadata index
 │   ├── RomArchive.*    libarchive-backed zip/7z/rar reader
 │   └── EmulatorItem.*  QQuickPaintedItem frame view and key mapping
-├── display/            DisplayInterface and FrameBuffer headers
+├── display/            DisplayInterface, FrameView and FrameBuffer headers
+├── input/              InputInterface and platform-neutral InputButton
 ├── sound/              Qt Multimedia audio output (shared host service)
 ├── save/               battery-save and RTC persistence (shared service)
 └── gb/                 Game Boy implementation
@@ -28,11 +31,12 @@ qnemu/
     ├── mmu/            DMG/CGB address decoding and CPU bus adapters
     ├── platform/       DMG/SGB/CGB platform assemblies
     ├── sgb/            SGB command receiver, colorizer and frame sink
-    └── Gb.cpp          host-side system facade
+    └── Gb.cpp          Game Boy system facade
 ```
 
 Each hardware block is a separate Qt-free static library:
 
+- `qnemu_core` (shared host contracts, `EmulationCore`, `EmulationLoop`)
 - `gb_cpu`
 - `gb_interrupt`
 - `gb_ppu`
@@ -44,16 +48,26 @@ Each hardware block is a separate Qt-free static library:
 - `gb_joypad`
 - `gb_mmu`
 
-`gb` is the complete GB system library. It links the device libraries
-publicly and only the save service privately. The host display, audio sink and
-optional input backend are injected by the executable, so `gb` itself does not
-depend on Qt Quick, Qt Widgets or Multimedia. The QML executable links `gb`,
-`sound` and the Qt Quick modules; the headless ROM runner links the device
-libraries it needs without pulling in Qt Multimedia or the GUI.
+`gb` is the complete GB system library. It links the device libraries and
+`qnemu_core` publicly and only the save service privately. The host display,
+audio sink and optional input backend are injected by the executable, so `gb`
+itself does not depend on Qt Quick, Qt Widgets or Multimedia. The QML host
+code is built as the static library `qnemu_ui`, shared by the `qnemu`
+executable and the UI test binary, so both use the same compiled UI sources.
+The headless ROM runner links the device libraries it needs without pulling in
+Qt Multimedia or the GUI.
 
 Platform selection is separate from cartridge capability. `Gb` owns the
-emulation thread, pause/save service and host interfaces, while
-`GameBoyPlatform` owns an assembled device graph:
+platform and save service and wires the host interfaces, while
+`GameBoyPlatform` owns an assembled device graph. Every console core
+implements the small `EmulationCore` contract (`step`, `isCpuStopped`,
+`frameCount`, `frameRate`); the shared `EmulationLoop` owns the emulation
+thread, pause/resume and frame pacing, and blanks the display while the CPU is
+stopped. Future consoles can reuse the loop and host contracts without copying
+threading or pacing code.
+
+`Gb` uses an `EmulationLoop` instead of owning a thread directly. The DMG/SGB/
+CGB platforms provide the device graph:
 
 - `DmgPlatform` builds `DmgMmu`/`DmgCpuBus`/`DmgWorkRam` and the `DmgPpu`
   timing/video path.
@@ -166,9 +180,10 @@ share one alignment cost derived from `OAM X & 7`.
 
 The PPU never touches Qt or `GbCartridgeInterface`. External memory needed by
 OAM DMA/HDMA is supplied through a callback, and finished frames are pushed to
-`DisplayInterface` as a plain 160×144 `FrameBuffer` (or a 256×224
-`SgbFrameBuffer` when the SGB border is active). The QML `EmulatorItem`
-paints that buffer into the scene without blocking the emulation thread.
+`DisplayInterface` as a non-owning `FrameView` (160×144 for DMG/CGB, 256×224
+when the SGB border is active; the SGB `SgbFrameBuffer` remains a Game Boy
+implementation detail). The QML `EmulatorItem` paints that buffer into the
+scene without blocking the emulation thread and accepts any frame resolution.
 
 PPU tests live in `tests/gb/gpu/` and cover background/window addressing,
 signed tile indexes, DMG/CGB palettes, sprite priority, OAM DMA/HDMA, mode
@@ -348,13 +363,35 @@ a ROM is switched or the emulator closes. The save folder is configured in
 ## Input
 
 Host input is separate from rendering. `EmulatorItem` implements
-`InputInterface` and maps Qt keys to `GbButton` values; `GbJoypad` only models
-the `FF00/P1` matrix and its edge-triggered interrupt. The same input interface
-also carries normalized accelerometer samples and 128×112 grayscale camera
-frames. `SystemAccelerometer` uses the Qt Sensors backend, while configurable
-arrow keys provide a fallback. `SystemCamera` uses Qt Multimedia for a system
-camera when one is available and enabled, otherwise it loads the configured
-virtual image (or the built-in test card) through `CameraImage`. The camera is
-only started while a Game Boy Camera cartridge is active. The joypad,
-accelerometer and camera state remain Qt-free, so future gamepad, replay or
-network backends can feed them without touching the renderer.
+`InputInterface` and maps Qt keys to platform-neutral `InputButton` values
+(`GbButton` is a Game Boy alias, so the GB joypad only consumes the eight
+buttons it has and ignores future console buttons such as L/R/X/Y);
+`GbJoypad` only models the `FF00/P1` matrix and its edge-triggered interrupt.
+The same input interface also carries normalized accelerometer samples and
+128×112 grayscale camera frames. `SystemAccelerometer` uses the Qt Sensors
+backend, while configurable arrow keys provide a fallback. `SystemCamera` uses
+Qt Multimedia for a system camera when one is available and enabled, otherwise
+it loads the configured virtual image (or the built-in test card) through
+`CameraImage`. The camera is only started while a Game Boy Camera cartridge is
+active. The joypad, accelerometer and camera state remain Qt-free, so future
+gamepad, replay or network backends can feed them without touching the
+renderer.
+
+## CMake notes
+
+Boot ROM binaries are embedded into generated C++ sources by the
+`qnemu_embed_boot_rom` helper in `qnemu/gb/CMakeLists.txt`. Device and test
+source lists are explicit (no `aux_source_directory` globbing), so adding a
+file is a visible build change and CMake IDEs can index it. Game Boy mapper
+implementations share the raw RAM-bank persistence helpers in
+`qnemu/gb/cartridge/mbc/GbRamBanks.h`.
+
+## Remaining host work for other consoles
+
+The core/host contracts (emulation loop, display frame view, input buttons,
+save target, sound sink) are console-neutral, but the game library, settings
+and `AppController` still assume Game Boy ROM headers and GB/GBC collections.
+Supporting another console will need a platform descriptor/ROM inspector layer
+above `GameLibrary` and a session loader above `AppController`; the console
+core itself can plug into `EmulationLoop` without changing the GUI threading
+model.

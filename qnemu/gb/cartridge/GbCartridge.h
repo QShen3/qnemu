@@ -60,19 +60,13 @@ private:
     static std::string getPublisherFromHeader(const uint8_t* headerBytes);
     static size_t getRamSizeFromCartridge(uint8_t flag);
     static size_t getRomSizeFromCartridge(uint8_t flag);
-    bool validate(const std::vector<uint8_t>& buffer, std::size_t headerOffset) const;
+    bool validate(const std::vector<uint8_t>& buffer, std::size_t headerOffset,
+        std::size_t romSize, bool gbcCartridge) const;
 
     const GbMbcFactoryInterface& gbMbcFactory;
-    bool gbcCartridge;
-    bool japanCartridge;
-    bool loaded;
+    bool gbcCartridge = false;
     std::unique_ptr<GbMbcInterface> mbc;
     GbCartridgeHeader header;
-    std::string publisher;
-    size_t ramSizeBytes;
-    size_t romSize;
-    std::string title;
-    uint8_t type;
 };
 
 }  // namespace qnemu

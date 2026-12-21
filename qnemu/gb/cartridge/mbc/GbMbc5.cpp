@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "qnemu/gb/cartridge/mbc/GbMbc5.h"
+#include "qnemu/gb/cartridge/mbc/GbRamBanks.h"
 
 namespace qnemu
 {
@@ -89,27 +90,17 @@ bool GbMbc5::hasBattery() const
 
 std::size_t GbMbc5::ramSize() const
 {
-    return ramBanks.size() * RamBankSize;
+    return ramBanksSize(ramBanks);
 }
 
 std::vector<uint8_t> GbMbc5::dumpRam() const
 {
-    std::vector<uint8_t> data;
-    data.reserve(ramSize());
-    for (const auto& bank : ramBanks) {
-        data.insert(data.end(), bank.begin(), bank.end());
-    }
-    return data;
+    return dumpRamBanks(ramBanks);
 }
 
 void GbMbc5::loadRam(const std::vector<uint8_t>& data)
 {
-    std::size_t offset = 0;
-    for (auto& bank : ramBanks) {
-        for (auto& byte : bank) {
-            byte = offset < data.size() ? data.at(offset++) : 0xFF;
-        }
-    }
+    loadRamBanks(ramBanks, data);
 }
 
 bool GbMbc5::isRumble() const

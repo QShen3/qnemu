@@ -1,6 +1,6 @@
 # Testing QNEmu
 
-QNEmu has 381 unit tests plus 173 curated test ROMs (Blargg, Mooneye
+QNEmu has 400+ unit tests plus 173 curated test ROMs (Blargg, Mooneye
 and acid2) registered with CTest. The curated set registers only passing ROMs;
 every registered ROM test passes.
 

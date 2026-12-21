@@ -4,13 +4,9 @@
 
 #pragma once
 
-#include <atomic>
-#include <condition_variable>
 #include <cstdint>
 #include <memory>
-#include <mutex>
 #include <string>
-#include <thread>
 #include <utility>
 #include <vector>
 
@@ -30,6 +26,7 @@
 namespace qnemu
 {
 
+class EmulationLoop;
 class GameBoyPlatform;
 class SaveManager;
 
@@ -65,7 +62,7 @@ public:
     /// True when the loaded cartridge is running through the CGB hardware path.
     bool isCgbMode() const;
     void setPaused(bool paused);
-    bool isPaused() const { return paused.load(); }
+    bool isPaused() const;
 
     void setSaveDirectory(std::string directory) { saveDirectory = std::move(directory); }
     void setSoundEnabled(bool enabled);
@@ -79,10 +76,10 @@ private:
     void prepareCartridgeLoad();
     void finishCartridgeLoad(const std::string& saveIdentity);
     void start();
-    void run();
 
     std::shared_ptr<GbCartridgeInterface> cartridge;
     std::unique_ptr<GameBoyPlatform> platform;
+    std::unique_ptr<EmulationLoop> loop;
     SoundInterface* sound = nullptr;
     std::shared_ptr<DisplayInterface> display;
     std::shared_ptr<InputInterface> input;
@@ -92,11 +89,6 @@ private:
     const GbMbcFactory mbcFactory;
     std::unique_ptr<SaveManager> saveManager;
     std::string saveDirectory;
-    std::thread work;
-    std::atomic_bool running{false};
-    std::atomic_bool paused{false};
-    std::mutex pauseMutex;
-    std::condition_variable pauseCondition;
 };
 
 }  // namespace qnemu

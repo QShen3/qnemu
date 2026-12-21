@@ -15,6 +15,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -369,6 +370,61 @@ TEST(GbCartridgeTest, LoadsGameBoyCameraCartridge)
     EXPECT_EQ(cartridge.read(0xA000), 0x03);
     cartridge.write(0xA000, 0x02);
     EXPECT_EQ(cartridge.read(0xA000), 0x02);
+}
+
+TEST(GbCartridgeTest, FailedLoadKeepsPreviousCartridge)
+{
+    constexpr std::size_t bankCount = 2;
+    std::vector<uint8_t> data(bankCount * qnemu::RomBankSize, 0);
+    for (std::size_t bank = 0; bank < bankCount; ++bank) {
+        data.at(bank * qnemu::RomBankSize + 0x200) = static_cast<uint8_t>(bank);
+    }
+    std::copy(nintendoLogo.begin(), nintendoLogo.end(), data.begin() + 0x104);
+    const std::string title = "KEEPME";
+    std::copy(title.begin(), title.end(), data.begin() + 0x134);
+    data.at(0x143) = 0x80;
+    data.at(0x147) = 0x00;
+    data.at(0x148) = 0x00;  // 32 KiB
+    data.at(0x149) = 0x00;
+    data.at(0x14A) = 0x01;
+    data.at(0x14B) = 0x31;
+    uint8_t checksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        checksum = static_cast<uint8_t>(checksum - data.at(i) - 1);
+    }
+    data.at(0x14D) = checksum;
+
+    const qnemu::GbMbcFactory factory;
+    qnemu::GbCartridge cartridge(factory);
+    ASSERT_NO_THROW(cartridge.load(data));
+    ASSERT_EQ(cartridge.cartridgeHeader().title, "KEEPME");
+    ASSERT_EQ(cartridge.read(0x0200), 0);
+    ASSERT_EQ(cartridge.read(0x4200), 1);
+
+    const std::vector<uint8_t> truncated(data.begin(), data.begin() + 0x100);
+    EXPECT_THROW(cartridge.load(truncated), std::runtime_error);
+    EXPECT_EQ(cartridge.cartridgeHeader().title, "KEEPME");
+    EXPECT_EQ(cartridge.read(0x0200), 0);
+    EXPECT_EQ(cartridge.read(0x4200), 1);
+
+    std::vector<uint8_t> badChecksum = data;
+    badChecksum.at(0x14D) ^= 0xFF;
+    EXPECT_THROW(cartridge.load(badChecksum), std::runtime_error);
+    EXPECT_EQ(cartridge.cartridgeHeader().title, "KEEPME");
+    EXPECT_EQ(cartridge.read(0x4200), 1);
+
+    std::vector<uint8_t> unsupported = data;
+    unsupported.at(0x147) = 0x55;
+    uint8_t unsupportedChecksum = 0;
+    for (std::size_t i = 0x134; i <= 0x14C; ++i) {
+        unsupportedChecksum = static_cast<uint8_t>(
+            unsupportedChecksum - unsupported.at(i) - 1);
+    }
+    unsupported.at(0x14D) = unsupportedChecksum;
+    EXPECT_THROW(cartridge.load(unsupported), std::runtime_error);
+    EXPECT_EQ(cartridge.cartridgeHeader().title, "KEEPME");
+    EXPECT_EQ(cartridge.cartridgeHeader().type, 0x00);
+    EXPECT_EQ(cartridge.read(0x4200), 1);
 }
 
 }  // namespace qnemuTest

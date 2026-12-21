@@ -21,6 +21,7 @@
 #include <QtQuick/QQuickPaintedItem>
 
 #include "qnemu/display/DisplayInterface.h"
+#include "qnemu/input/InputButton.h"
 #include "qnemu/input/InputInterface.h"
 #include "qnemu/ui/SystemAccelerometer.h"
 #include "qnemu/ui/SystemCamera.h"
@@ -31,10 +32,11 @@ namespace qnemu
 /**
  * QML view of the emulator framebuffer.
  *
- * The PPU calls presentFrame() from the emulation thread.  The latest frame is
- * copied under a mutex and a queued signal asks the GUI thread to schedule a
- * repaint.  Input events are translated to GbButton transitions and forwarded
- * to the joypad through InputInterface.
+ * The console core calls presentFrame() from the emulation thread.  The
+ * latest frame is copied under a mutex and a queued signal asks the GUI
+ * thread to schedule a repaint.  Input events are translated to
+ * platform-neutral InputButton transitions and forwarded through
+ * InputInterface.
  */
 class EmulatorItem : public QQuickPaintedItem, public DisplayInterface, public InputInterface
 {
@@ -45,13 +47,12 @@ public:
     explicit EmulatorItem(QQuickItem* parent = nullptr);
     ~EmulatorItem() override = default;
 
-    void presentFrame(const FrameBuffer& frame) override;
-    void presentSgbFrame(const SgbFrameBuffer& frame) override;
+    void presentFrame(const FrameView& frame) override;
     void enable() override;
     void disable() override;
 
-    void setButtonPressCallback(std::function<void(GbButton)> callback) override;
-    void setButtonReleaseCallback(std::function<void(GbButton)> callback) override;
+    void setButtonPressCallback(std::function<void(InputButton)> callback) override;
+    void setButtonReleaseCallback(std::function<void(InputButton)> callback) override;
     void setAccelerometerCallback(std::function<void(float, float)> callback) override;
     void setCameraCallback(std::function<void(const std::vector<uint8_t>&)> callback) override;
 
@@ -87,7 +88,7 @@ protected:
 
 private:
     void presentPixels(const uint32_t* pixels, int width, int height);
-    std::optional<GbButton> buttonForQtKey(int key) const;
+    std::optional<InputButton> buttonForQtKey(int key) const;
     int tiltForQtKey(int key) const;
     void updateKeyboardTilt();
     void emitAccelerometer(float x, float y);
@@ -97,7 +98,7 @@ private:
     bool hasFrame = false;
     std::atomic_bool enabled {true};
     std::atomic_bool updatePending {false};
-    QHash<int, GbButton> keyBindings;
+    QHash<int, InputButton> keyBindings;
     QSet<int> pressedKeys;
     QHash<int, int> tiltBindings;
     QSet<int> pressedTiltKeys;
@@ -107,8 +108,8 @@ private:
     bool cameraActive_ = false;
     bool useSystemCamera_ = false;
 
-    std::function<void(GbButton)> buttonPressCallback;
-    std::function<void(GbButton)> buttonReleaseCallback;
+    std::function<void(InputButton)> buttonPressCallback;
+    std::function<void(InputButton)> buttonReleaseCallback;
     std::function<void(float, float)> accelerometerCallback;
     std::function<void(const std::vector<uint8_t>&)> cameraCallback;
 };

@@ -1,50 +1,66 @@
-# C++
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/cartridge/mbc GB_CARTRIDGE_MBCTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/cartridge GB_CARTRIDGETEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/cpu GB_CPUTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/interrupt GB_INTERRUPTTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/memory GB_MEMORYTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/mmu GB_MMUTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/apu GB_APUTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/joypad GB_JOYPADTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/infrared GB_INFRAREDTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/serial GB_SERIALTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/timer GB_TIMERTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/gpu GB_GPUTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/system GB_SYSTEMTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/gb/sgb GB_SGBTEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/save SAVE_TEST_SRCS)
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/ui UI_TEST_SRCS)
+# Explicit source lists keep the test target predictable when files are added
+# or removed (no configure-time globbing) and make CMake IDEs show the tests.
+set(GB_TEST_SRCS
+    gb/apu/GbApuTest.cpp
+    gb/apu/GbChannel1Test.cpp
+    gb/apu/GbChannel2Test.cpp
+    gb/apu/GbChannel3Test.cpp
+    gb/apu/GbChannel4Test.cpp
+    gb/cartridge/GbCartridgeTest.cpp
+    gb/cartridge/mbc/GbCameraTest.cpp
+    gb/cartridge/mbc/GbCircuitMbcTest.cpp
+    gb/cartridge/mbc/GbHuc1Test.cpp
+    gb/cartridge/mbc/GbHuc3SpeakerTest.cpp
+    gb/cartridge/mbc/GbHuc3Test.cpp
+    gb/cartridge/mbc/GbM161Test.cpp
+    gb/cartridge/mbc/GbMbc1Test.cpp
+    gb/cartridge/mbc/GbMbc2Test.cpp
+    gb/cartridge/mbc/GbMbc3Test.cpp
+    gb/cartridge/mbc/GbMbc5Test.cpp
+    gb/cartridge/mbc/GbMbc6Test.cpp
+    gb/cartridge/mbc/GbMbc7Test.cpp
+    gb/cartridge/mbc/GbMbcFactoryTest.cpp
+    gb/cartridge/mbc/GbMmm01Test.cpp
+    gb/cartridge/mbc/GbTama5Test.cpp
+    gb/cpu/GbCpuTest.cpp
+    gb/gpu/GbPpuTest.cpp
+    gb/gpu/PpuMemoryTest.cpp
+    gb/gpu/PpuRendererTest.cpp
+    gb/infrared/GbInfraredLinkTest.cpp
+    gb/infrared/GbInfraredTest.cpp
+    gb/interrupt/GbInterruptHandlerTest.cpp
+    gb/joypad/GbJoypadTest.cpp
+    gb/memory/GbHighRamTest.cpp
+    gb/memory/GbWorkRamTest.cpp
+    gb/mmu/GbCpuBusTest.cpp
+    gb/mmu/GbMmuTest.cpp
+    gb/serial/GbFourPlayerAdapterTest.cpp
+    gb/serial/GbFourPlayerLinkTest.cpp
+    gb/serial/GbLinkTest.cpp
+    gb/serial/GbSerialTest.cpp
+    gb/sgb/GbSgbTest.cpp
+    gb/system/GbTest.cpp
+    gb/timer/GbTimerTest.cpp)
 
-# Executable
+set(CORE_TEST_SRCS
+    core/EmulationLoopTest.cpp)
+
+set(HOST_TEST_SRCS
+    save/SaveManagerTest.cpp
+    ui/AppSettingsTest.cpp
+    ui/CameraImageTest.cpp
+    ui/GameLibraryTest.cpp
+    ui/LaunchPolicyTest.cpp
+    ui/RomArchiveTest.cpp
+    ui/RomDatabaseTest.cpp
+    ui/SavePathsTest.cpp
+    ui/SystemCameraTest.cpp)
+
 add_executable(
     qnemu_test
-    ${GB_CARTRIDGE_MBCTEST_SRCS}
-    ${GB_CARTRIDGETEST_SRCS}
-    ${GB_CPUTEST_SRCS}
-    ${GB_INTERRUPTTEST_SRCS}
-    ${GB_MEMORYTEST_SRCS}
-    ${GB_MMUTEST_SRCS}
-    ${GB_APUTEST_SRCS}
-    ${GB_JOYPADTEST_SRCS}
-    ${GB_INFRAREDTEST_SRCS}
-    ${GB_SERIALTEST_SRCS}
-    ${GB_TIMERTEST_SRCS}
-    ${GB_GPUTEST_SRCS}
-    ${GB_SYSTEMTEST_SRCS}
-    ${GB_SGBTEST_SRCS}
-    ${SAVE_TEST_SRCS}
-    ${UI_TEST_SRCS}
-    ${PROJECT_SOURCE_DIR}/qnemu/ui/GameLibrary.cpp
-    ${PROJECT_SOURCE_DIR}/qnemu/ui/AppSettings.cpp
-    ${PROJECT_SOURCE_DIR}/qnemu/ui/LaunchPolicy.cpp
-    ${PROJECT_SOURCE_DIR}/qnemu/ui/RomArchive.cpp
-    ${PROJECT_SOURCE_DIR}/qnemu/ui/RomDatabase.cpp
-    ${PROJECT_SOURCE_DIR}/qnemu/ui/SavePaths.cpp
-    ${PROJECT_SOURCE_DIR}/qnemu/ui/SystemAccelerometer.cpp
-    ${PROJECT_SOURCE_DIR}/qnemu/ui/SystemCamera.cpp
-    ${PROJECT_SOURCE_DIR}/qnemu/ui/CameraImage.cpp
-)
+    ${GB_TEST_SRCS}
+    ${CORE_TEST_SRCS}
+    ${HOST_TEST_SRCS})
 set_target_properties(qnemu_test PROPERTIES
     AUTOMOC ON AUTOUIC OFF AUTORCC OFF)
 target_include_directories(qnemu_test PRIVATE ${PROJECT_SOURCE_DIR})
@@ -56,16 +72,9 @@ target_compile_definitions(qnemu_test PRIVATE
 target_link_libraries(
     qnemu_test
     PRIVATE
-    qnemu_warnings
-    gb
-    save
-    ${QNEMU_LIBARCHIVE_TARGET}
-    GTest::gmock_main
-    Qt6::Concurrent
-    Qt6::Core
-    Qt6::Gui
-    Qt6::Multimedia
-    Qt6::Sensors)
+        qnemu_warnings
+        qnemu_ui
+        GTest::gmock_main)
 
 include(GoogleTest)
 gtest_discover_tests(qnemu_test DISCOVERY_TIMEOUT 30)

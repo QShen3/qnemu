@@ -9,54 +9,34 @@ function(qnemu_add_gb_library target)
     target_link_libraries(${target} PRIVATE qnemu_warnings)
 endfunction()
 
+# Embeds a boot ROM binary into a generated C++ source at configure time.
+function(qnemu_embed_boot_rom output_name bytes_variable binary template)
+    if(NOT EXISTS "${binary}")
+        message(FATAL_ERROR "Missing boot ROM: ${binary}")
+    endif()
+    file(READ "${binary}" _rom_hex HEX)
+    string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1, " _rom_bytes "${_rom_hex}")
+    set(${bytes_variable} "${_rom_bytes}")
+    configure_file("${template}"
+        "${CMAKE_CURRENT_BINARY_DIR}/${output_name}" @ONLY)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${binary}")
+endfunction()
+
 # Bundled QNEMU CGB boot ROM.  The binary is committed under third_party and
 # embedded here at configure time, so the normal build does not need RGBDS.
-set(QNEMU_CGB_BOOT_ROM_BIN
-    "${PROJECT_SOURCE_DIR}/third_party/sameboy/bootroms/cgb_boot.bin")
-if(NOT EXISTS "${QNEMU_CGB_BOOT_ROM_BIN}")
-    message(FATAL_ERROR "Missing CGB boot ROM: ${QNEMU_CGB_BOOT_ROM_BIN}")
-endif()
-file(READ "${QNEMU_CGB_BOOT_ROM_BIN}" QNEMU_CGB_BOOT_ROM_HEX HEX)
-string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1, "
-    QNEMU_CGB_BOOT_ROM_BYTES "${QNEMU_CGB_BOOT_ROM_HEX}")
-configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/boot/GbCgbBootRom.cpp.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/GbCgbBootRom.cpp"
-    @ONLY)
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    "${QNEMU_CGB_BOOT_ROM_BIN}")
+qnemu_embed_boot_rom(GbCgbBootRom.cpp QNEMU_CGB_BOOT_ROM_BYTES
+    "${PROJECT_SOURCE_DIR}/third_party/sameboy/bootroms/cgb_boot.bin"
+    "${CMAKE_CURRENT_SOURCE_DIR}/boot/GbCgbBootRom.cpp.in")
 
-# Bootix DMG boot ROM (CC0), also embedded at configure time.
-set(QNEMU_DMG_BOOT_ROM_BIN
-    "${PROJECT_SOURCE_DIR}/third_party/bootix/bootroms/dmg_boot.bin")
-if(NOT EXISTS "${QNEMU_DMG_BOOT_ROM_BIN}")
-    message(FATAL_ERROR "Missing DMG boot ROM: ${QNEMU_DMG_BOOT_ROM_BIN}")
-endif()
-file(READ "${QNEMU_DMG_BOOT_ROM_BIN}" QNEMU_DMG_BOOT_ROM_HEX HEX)
-string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1, "
-    QNEMU_DMG_BOOT_ROM_BYTES "${QNEMU_DMG_BOOT_ROM_HEX}")
-configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/boot/GbDmgBootRom.cpp.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/GbDmgBootRom.cpp"
-    @ONLY)
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    "${QNEMU_DMG_BOOT_ROM_BIN}")
+# Bootix DMG boot ROM (CC0).
+qnemu_embed_boot_rom(GbDmgBootRom.cpp QNEMU_DMG_BOOT_ROM_BYTES
+    "${PROJECT_SOURCE_DIR}/third_party/bootix/bootroms/dmg_boot.bin"
+    "${CMAKE_CURRENT_SOURCE_DIR}/boot/GbDmgBootRom.cpp.in")
 
 # Clean-room SGB boot ROM (MIT).
-set(QNEMU_SGB_BOOT_ROM_BIN
-    "${PROJECT_SOURCE_DIR}/third_party/sgb-boot/bootroms/sgb_boot.bin")
-if(NOT EXISTS "${QNEMU_SGB_BOOT_ROM_BIN}")
-    message(FATAL_ERROR "Missing SGB boot ROM: ${QNEMU_SGB_BOOT_ROM_BIN}")
-endif()
-file(READ "${QNEMU_SGB_BOOT_ROM_BIN}" QNEMU_SGB_BOOT_ROM_HEX HEX)
-string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1, "
-    QNEMU_SGB_BOOT_ROM_BYTES "${QNEMU_SGB_BOOT_ROM_HEX}")
-configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/boot/GbSgbBootRom.cpp.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/GbSgbBootRom.cpp"
-    @ONLY)
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    "${QNEMU_SGB_BOOT_ROM_BIN}")
+qnemu_embed_boot_rom(GbSgbBootRom.cpp QNEMU_SGB_BOOT_ROM_BYTES
+    "${PROJECT_SOURCE_DIR}/third_party/sgb-boot/bootroms/sgb_boot.bin"
+    "${CMAKE_CURRENT_SOURCE_DIR}/boot/GbSgbBootRom.cpp.in")
 
 qnemu_add_gb_library(gb_bootrom
     "${CMAKE_CURRENT_BINARY_DIR}/GbCgbBootRom.cpp"
@@ -103,7 +83,26 @@ qnemu_add_gb_library(gb_timer
     ${CMAKE_CURRENT_SOURCE_DIR}/timer/GbTimer.cpp)
 
 # Cartridge header parsing and the MBC implementations.
-aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc CARTRIDGE_MBC_SRCS)
+set(CARTRIDGE_MBC_SRCS
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbAccelerometerState.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbCamera.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbCameraState.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbCircuitMbc.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbHuc1.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbHuc3.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbHuc3Speaker.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbM161.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMbc1.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMbc1M.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMbc2.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMbc3.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMbc30.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMbc5.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMbc6.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMbc7.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMbcFactory.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbMmm01.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/mbc/GbTama5.cpp)
 qnemu_add_gb_library(gb_cartridge
     ${CMAKE_CURRENT_SOURCE_DIR}/cartridge/GbCartridge.cpp
     ${CARTRIDGE_MBC_SRCS})
@@ -157,6 +156,7 @@ qnemu_add_gb_library(gb
     ${CMAKE_CURRENT_SOURCE_DIR}/platform/SgbPlatform.cpp)
 target_link_libraries(gb
     PUBLIC
+        qnemu_core
         gb_bootrom
         gb_cpu
         gb_interrupt

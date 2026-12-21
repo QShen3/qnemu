@@ -60,10 +60,10 @@ CgbPlatform::CgbPlatform(std::shared_ptr<GbCartridgeInterface> cartridge,
     auto joypad = std::make_unique<GbJoypad>(interruptHandler_);
     joypad_ = joypad.get();
     if (input_) {
-        input_->setButtonPressCallback([joypadPointer = joypad_](GbButton button) {
+        input_->setButtonPressCallback([joypadPointer = joypad_](InputButton button) {
             joypadPointer->setButtonState(button, true);
         });
-        input_->setButtonReleaseCallback([joypadPointer = joypad_](GbButton button) {
+        input_->setButtonReleaseCallback([joypadPointer = joypad_](InputButton button) {
             joypadPointer->setButtonState(button, false);
         });
     }

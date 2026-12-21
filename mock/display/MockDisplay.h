@@ -14,7 +14,7 @@ namespace qnemuMock
 class MockDisplay : public qnemu::DisplayInterface
 {
 public:
-    MOCK_METHOD(void, presentFrame, (const qnemu::FrameBuffer&), (override));
+    MOCK_METHOD(void, presentFrame, (const qnemu::FrameView&), (override));
     MOCK_METHOD(void, enable, (), (override));
     MOCK_METHOD(void, disable, (), (override));
 };
