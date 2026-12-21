@@ -114,6 +114,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "1CCB07D705EF68E078440118C178B87646E9B724",
+      "status": "playable",
+      "notes": "Boots; title/name entry, intro, and opening overworld gameplay with movement, dialogue, and HP/SOL HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "1CDCF9810E98BA04378B2D6B555654722CB0ACF6",
       "status": "playable",
       "notes": "Boots; title, room intro, and gameplay board work.",
@@ -133,6 +140,13 @@
       "notes": "Boots; title, Area 1 side-scrolling movement, jumping, shooting, enemies, HUD, and game-over/continue screen work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "1EBC365058DBB4D4F7CCAD6185F4364D584BF250",
+      "status": "playable",
+      "notes": "Boots; title/new game, intro dialogue and choices, town/festival sequence, and town exploration with HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "208B054CA63C43F32BEFA989C75E8DE96847F4FE",
@@ -163,11 +177,25 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "29F5DE9E4C0F21BF8BFFC721DACF1790446A5923",
+      "status": "playable",
+      "notes": "Boots; title/new game, story intro, and opening side-scrolling stage with movement, attacks, enemies, and HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "334F1A93346D55E1BE2967F0AF952E37AA52FCA7",
       "status": "playable",
       "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "369CE985157C55BBAD6C24F49A0AD4009DEC5F56",
+      "status": "playable",
+      "notes": "Boots; intro, area 1-01 gameplay with movement, bombs/enemies, rescue objective, game-over/continue, and recognition screen work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "37085973519D61E17797693B23016493DA56A462",
@@ -595,6 +623,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "B43626E2F20FA865783892AB8A012AA86E1DCEE2",
+      "status": "playable",
+      "notes": "Boots; title, fighter select, and versus fight gameplay with movement, attacks, health bars, and stages work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "BA1268290FB2B1B70505D2D7B5825FC8A4816A4B",
       "status": "playable",
       "notes": "Boots; intro, file select, name entry, save slot creation, dialogue, overworld movement, and sword use work.",
@@ -605,6 +640,20 @@
       "sha1": "BA839BEA8F76BF955E3EDF7083D2CBE780244ADD",
       "status": "playable",
       "notes": "Boots; intro, Stage 1 gameplay, movement, attacks, enemies, and lives/score HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "BB1120B0116EDA3FC157C66766BEFFCC7A04F826",
+      "status": "playable",
+      "notes": "Boots; intro, area 1-01 gameplay with movement, bombs/enemies, rescue objective, game-over/continue, and recognition screen work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "BD684074944CCC02B5F997E7AB95D0B03327773D",
+      "status": "playable",
+      "notes": "Boots; multi-character name entry, intro, and opening shrine gameplay with movement, dialogue, and item acquisition work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
     },
@@ -623,11 +672,32 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "C84DB1EAF7403BA292BE020D410AB453342AB737",
+      "status": "playable",
+      "notes": "Boots; title, intro story/cutscenes, and opening side-scrolling stage gameplay with movement and platforming work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "C877449BA0889FDCACF23C49B0611D0CA57283C5",
       "status": "playable",
       "notes": "Boots; title menu, intro dialogue, and opening highway stage movement, jumping, and shooting work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "C9D5B7A71BADCC7B198897B4888482F663F03504",
+      "status": "playable",
+      "notes": "Boots; title, difficulty select, intro, Niagara stage gameplay, movement, cane actions, enemies, and HUD work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "CA26852EE2C0E691CD0FC30A44DE84FD1465B4DE",
+      "status": "playable",
+      "notes": "Boots; title, mode/character select, and versus fight gameplay with movement, attacks, health bars, and stages work.",
+      "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "CB1811AC8969F6B683DF954B57138DD28EBB40FF",
