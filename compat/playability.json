@@ -23,6 +23,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "06EFDB138FF56CD9522DECE44ADADD3FAE169C76",
+      "status": "playable",
+      "notes": "Boots; title/ranking, pinball table gameplay with ball launch, flippers, bumpers, scoring, bonus, and game-over/ranking flow work.",
+      "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "07295CD60AE44183EBECB013930727E0404169D5",
       "status": "playable",
       "notes": "Boots; mode/file select, World 1-1 movement, jumping, enemies, coins/score, death, and retry work.",
@@ -184,6 +191,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "32522DFCE902D564E69348541348AFC054307F65",
+      "status": "playable",
+      "notes": "Boots; title/intro, Adventure mode, Jungle Hijinxs platforming with movement, jumping, rolling, bananas, enemies, and map screens work.",
+      "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "334F1A93346D55E1BE2967F0AF952E37AA52FCA7",
       "status": "playable",
       "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
@@ -212,6 +226,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "3999993D31E457BB279EFAC3E4A65FE4967BA861",
+      "status": "playable",
+      "notes": "Boots; title, intro, block-stacking gameplay with movement and drops, round clear, and difficulty select work.",
+      "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "3B6ECF34043C0BCF2AC279EAF30B9D1B0D941E91",
       "status": "playable",
       "notes": "Boots; title/start, Ryu vs Balrog fight, movement/attacks, health bars, KO, and ranking screen work.",
@@ -231,6 +252,13 @@
       "notes": "Boots; World 1-1 movement, jumping, enemies, blocks, scoring, death/game over, and retry work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "44236627939371A6DB564852F0536F969B21595E",
+      "status": "playable",
+      "notes": "Boots; title, character select, and street skate gameplay with movement, ollies, falls, timer/score HUD, and session-end flow work.",
+      "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "4436F6EE03F7A8B2F235B64E26400C0E951D8A3A",
@@ -539,6 +567,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "9712F37171B8A0CDC99A60170EA7B2AED161195E",
+      "status": "playable",
+      "notes": "Boots; Game Select, Picross course/problem select, puzzle grid with clue numbers, cell carving and X marks, timer, and tutorial work.",
+      "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "9A7DA0E4D3F49E4A0B94E85CD64E28A687D81260",
       "status": "playable",
       "notes": "Boots; intro story, Mercury stage intro, and stage movement, jumping, and shooting work.",
@@ -602,6 +637,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "A790D96526972D7CEB026CA27AE41FF475CCB2C5",
+      "status": "playable",
+      "notes": "Boots; title, file select, bonus chance, and Stage 1-1 block-breaking gameplay with paddle movement, ball bounces, enemies, and score work.",
+      "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
+    },
+    {
       "sha1": "AE37915058035DF4CEEDD72D709F91EFB4878EFF",
       "status": "playable",
       "notes": "Boots; New Game opening/story scenes, movement, jumping, and enemy encounters work.",
@@ -648,6 +690,20 @@
       "status": "playable",
       "notes": "Boots; intro, area 1-01 gameplay with movement, bombs/enemies, rescue objective, game-over/continue, and recognition screen work.",
       "testedWith": "1d01c8a",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "BB7877309834441FD03ADB7FA65738E5D5B2D7BA",
+      "status": "playable",
+      "notes": "Boots; intro, language select, new game, and opening jungle/temple stages with movement, jumping, attacks, enemies, and HUD work.",
+      "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "BBF952412250AE511B3B862566E424CE6A672F99",
+      "status": "playable",
+      "notes": "Boots; title, stage select, Marathon mode, and block-board gameplay with cursor movement/swaps, timer, and pause menu work.",
+      "testedWith": "57a8879",
       "testedOn": "2026-12-21"
     },
     {
@@ -775,6 +831,20 @@
       "notes": "Boots; gameplay, movement, and B/A inputs work without screen corruption or lockup.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "DD6E952B730C4BD85F8734156D43A2616B68C053",
+      "status": "playable",
+      "notes": "Boots; publisher logos, title, main menu, Bilbao mission intro, and top-down stealth gameplay with movement, actions, and HUD work.",
+      "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "DFAB75AB6BDC0765BA9A5D33A93FFDB114A49CBF",
+      "status": "playable",
+      "notes": "Boots; title, mode/level select, Classic falling-piece gameplay with movement, rotation, drops, stacking, scoring, and pause work.",
+      "testedWith": "57a8879",
+      "testedOn": "2026-12-21"
     },
     {
       "sha1": "E0EF47568A017CCDD3DBE0DB5D7654822B4E5CE1",
