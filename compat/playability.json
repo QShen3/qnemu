@@ -114,6 +114,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "134C03F90B21FACF8720783C5DCEFB182E3839EC",
+      "status": "playable",
+      "notes": "Boots; title/intro and side-scrolling exploration/action gameplay with Zorro movement, sword/actions, enemies, and health HUD/pause work.",
+      "testedWith": "4d157f6",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "14DE1E47820B8AEF8475D1BA94EA3D49CC45D06C",
       "status": "playable",
       "notes": "Boots; 1P selection, stage select, and falling block puzzle gameplay with movement/placement, bomb blocks, and score/stage HUD work.",
@@ -146,6 +153,13 @@
       "status": "playable",
       "notes": "Boots; title and Round 1 puzzle-room gameplay with character movement, blocks/enemies, and Round/scroll menu work.",
       "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "1773C4719C3134845A91FEF3A897034D5A70825E",
+      "status": "playable",
+      "notes": "Boots; title, Fish/Raise/Erase menu, name entry, and opening story dialogue with character introduction work.",
+      "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
     },
     {
@@ -401,6 +415,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "405BC3736CFBEA3F2259AD3E53A9D64C6523DE4A",
+      "status": "playable",
+      "notes": "Boots; title/menu and Centipede/Millipede shooter gameplay with player movement, shooting, bugs/mushrooms, score/hi-score HUD, and pause work.",
+      "testedWith": "4d157f6",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "414BA58340A27FC27B127BC01455B32764151FF0",
       "status": "playable",
       "notes": "Boots; main menu, character/CPU difficulty/court select, and tennis match gameplay with movement, shots, and scoreboard work.",
@@ -653,6 +674,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "6B046CA1E15E6CECB29E086A5B23EB0019419936",
+      "status": "playable",
+      "notes": "Boots; title/menu and Defender/Joust arcade gameplay with ship/vehicle movement, attacks, enemies, and score HUD/pause work.",
+      "testedWith": "4d157f6",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "6B0942C231890D3E2F6C18E7804040EB4C66DCB3",
       "status": "playable",
       "notes": "Boots; title, map/level select, and bubble puzzle gameplay with aiming/shooting, bubbles, next/score HUD, and pause work.",
@@ -665,6 +693,13 @@
       "notes": "Boots; language select, title, and top-down action-adventure gameplay with movement, jumping, inventory grid, and hearts/ammo HUD work.",
       "testedWith": "6d696df",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "6E3739C0538467C220750F2E8D474433692BAC09",
+      "status": "playable",
+      "notes": "Boots; title/start, intro and Round 01 platform/arena gameplay with movement, jumps, bubble/enemy actions, score/round HUD, and Continue YES/NO flow work.",
+      "testedWith": "4d157f6",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "6E8A43BC0C18129D74FF3322658A2CE8C24D201E",
@@ -1043,6 +1078,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "9C337D3F56938AA46CFC8B85C0DB4631BCBE217C",
+      "status": "playable",
+      "notes": "Boots; title, player select, and versus fighting gameplay with movement, attacks, ring-out HUD, timer, and match flow work.",
+      "testedWith": "4d157f6",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "9EB52C525620E7BDA619F2161961071E8996C0DB",
       "status": "playable",
       "notes": "Boots; title/new game, world map, town exploration, movement, and NPC dialogue work.",
@@ -1104,6 +1146,20 @@
       "notes": "Boots; title/comic intro, and room platforming with Buster movement, jumps, collectibles, enemies, and score/lives HUD work.",
       "testedWith": "25af9e0",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "A468F7AD011C1B42EA3144E65607694493E7E4A7",
+      "status": "playable",
+      "notes": "Boots; title and maze gameplay with Ms. Pac-Man movement, ghosts, pellets, and score/high/1UP HUD work.",
+      "testedWith": "4d157f6",
+      "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "A4849175191C44D878AFF9EF1A86C3FE5E22E266",
+      "status": "playable",
+      "notes": "Boots; title/menu and Asteroids shooter gameplay with ship movement, shooting, asteroids, score/lives HUD, and pause work.",
+      "testedWith": "4d157f6",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "A68451E7D3ACCD81B240C4B60A1F552E39211EDE",
@@ -1657,6 +1713,20 @@
       "notes": "Boots; title and Stage 1-1 action platforming with movement, jumps/attacks, enemies, and score/weapon/lives HUD work.",
       "testedWith": "643d544",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "EF93E793067BBB3748AAC17D661C8C8B68CCEE9B",
+      "status": "playable",
+      "notes": "Boots; title/story intro, pause menu, and school/playground exploration/action gameplay with movement, doors/stairs, enemies, and hearts/stars HUD work.",
+      "testedWith": "4d157f6",
+      "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "F08BD36A0933AC56EEED2DD235D476D3B80A1F50",
+      "status": "playable",
+      "notes": "Boots; title/menu and side-scrolling platforming with Sylvester movement, jumps, collectibles, and score/lives HUD work.",
+      "testedWith": "4d157f6",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "F0DD388373E863F91A05CF6F2DF00A56E26D3B18",
