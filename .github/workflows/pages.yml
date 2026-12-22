@@ -8,6 +8,7 @@ on:
       - "compat/**"
       - "qnemu/data/romdb.json"
       - "tools/build_compat_site.py"
+      - "tools/build_original_titles.py"
       - "tools/compat_common.py"
       - "tools/compat.py"
       - "tools/scan_cartridge_headers.py"
@@ -36,7 +37,7 @@ jobs:
           python-version: "3.13"
 
       - name: Validate Python tools
-        run: python3 -m py_compile tools/compat_common.py tools/compat.py tools/build_compat_site.py tools/scan_cartridge_headers.py
+        run: python3 -m py_compile tools/compat_common.py tools/compat.py tools/build_compat_site.py tools/build_original_titles.py tools/scan_cartridge_headers.py
 
       - name: Build compatibility site
         run: python3 tools/build_compat_site.py --output _site

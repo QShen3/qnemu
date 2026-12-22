@@ -781,6 +781,15 @@ input[type="search"]::-webkit-search-cancel-button {
   text-underline-offset: 2px;
 }
 
+.game-original {
+  margin-top: 2px;
+  font-size: 0.86rem;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
 .game-sub {
   margin-top: 3px;
   font-size: 0.79rem;
@@ -1332,6 +1341,27 @@ input[type="search"]::-webkit-search-cancel-button {
   font-size: clamp(1.35rem, 3.2vw, 1.7rem);
   line-height: 1.2;
   letter-spacing: -0.025em;
+}
+
+.dialog-original {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.dialog-original-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
 .dialog-name {

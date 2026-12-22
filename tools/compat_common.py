@@ -19,6 +19,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_DATABASE = REPO_ROOT / "qnemu" / "data" / "romdb.json"
 DEFAULT_PLAYABILITY = REPO_ROOT / "compat" / "playability.json"
 DEFAULT_CARTRIDGES = REPO_ROOT / "compat" / "cartridge-types.json"
+DEFAULT_ORIGINAL_TITLES = REPO_ROOT / "compat" / "original-titles.json"
 DEFAULT_SITE = REPO_ROOT / "site"
 DEFAULT_OUTPUT = REPO_ROOT / "_site"
 
@@ -268,4 +269,33 @@ def load_cartridges(path: pathlib.Path = DEFAULT_CARTRIDGES) -> dict[str, dict[s
             "cgb": cgb,
             "sgb": sgb,
         }
+    return result
+
+
+def load_original_titles(
+    path: pathlib.Path = DEFAULT_ORIGINAL_TITLES, *, allow_missing: bool = False
+) -> dict[str, str]:
+    """Load compat/original-titles.json, keyed by uppercase SHA-1."""
+    path = pathlib.Path(path)
+    if allow_missing and not path.exists():
+        return {}
+    document = read_json(path, "original title data")
+    if not isinstance(document, dict):
+        raise CompatError("original title data: top-level value must be an object")
+    if document.get("schema") != 1:
+        raise CompatError("original title data: unsupported schema (expected 1)")
+    entries = document.get("entries")
+    if not isinstance(entries, dict):
+        raise CompatError("original title data: 'entries' must be an object")
+    result: dict[str, str] = {}
+    for raw_sha, raw_title in entries.items():
+        sha1 = normalize_sha1(raw_sha, "original title data key")
+        context = f"original title data entry {sha1}"
+        if not isinstance(raw_title, str) or not raw_title.strip():
+            raise CompatError(f"{context}: title must be a non-empty string")
+        if raw_title != raw_title.strip():
+            raise CompatError(f"{context}: title must not have leading or trailing whitespace")
+        if sha1 in result:
+            raise CompatError(f"{context}: duplicate SHA-1")
+        result[sha1] = raw_title
     return result

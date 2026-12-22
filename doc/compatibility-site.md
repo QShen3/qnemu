@@ -20,6 +20,10 @@ No-Intro snapshot plus play-test records and cartridge-header metadata.
   Camera), CGB mode and SGB flag, read from real cartridge headers.
 - A playability status, optional notes, the QNEmu version/commit tested and the
   test date.
+- The original release-region title when it differs from the No-Intro title
+  (for example `悪魔城ドラキュラ 漆黒たる前奏曲 ダークナイトプレリュード` or
+  `Glücksrad`), shown below the title in the list and in the detail dialog.
+  Search matches both titles.
 - Search, platform / status / cartridge / region filters, sorting, pagination,
   shareable URLs (`?q=`, `?platform=`, `?status=`, `?mapper=`, `?region=`,
   `?sort=`, `?page=`, `?lang=`) and per-game deep links (`#game=<sha1>`).
@@ -33,10 +37,12 @@ No-Intro snapshot plus play-test records and cartridge-header metadata.
 | `site/` | Static templates: `index.html`, `app.js`, `i18n.js`, `style.css`, `favicon.svg` |
 | `compat/playability.json` | Hand-authored play-test records keyed by SHA-1 |
 | `compat/cartridge-types.json` | Generated cartridge-header snapshot (metadata only) |
+| `compat/original-titles.json` | Generated release-region title snapshot from GameDataBase (CC BY 4.0) |
 | `compat/README.md` | Workflow for recording playability results |
 | `tools/compat_common.py` | Shared validation, loaders and atomic JSON writers |
 | `tools/compat.py` | CLI to find entries and add/update/remove records |
 | `tools/scan_cartridge_headers.py` | Reads ROM headers from a local set and writes `cartridge-types.json` |
+| `tools/build_original_titles.py` | Matches GameDataBase CSVs by SHA-1/region and writes `original-titles.json` |
 | `tools/build_compat_site.py` | Merges everything, copies `site/` and writes `_site/` |
 | `.github/workflows/pages.yml` | Builds and deploys `_site/` to GitHub Pages on `main` |
 | `_site/` | Generated output (ignored by git) |
@@ -56,12 +62,15 @@ No-Intro snapshot plus play-test records and cartridge-header metadata.
    same platform and No-Intro title share one cartridge signature (type, mapper,
    support, features, CGB, SGB), that value is cloned and marked `inferred`.
    Conflicting groups and titles with no matched release stay `null` (unknown).
-4. Resolves each entry's status with this priority:
+4. Loads `compat/original-titles.json` and attaches the release-region title
+   for each official SHA-1. Entries outside the official set fail the build;
+   missing titles stay as an empty `originalTitle`.
+5. Resolves each entry's status with this priority:
    1. a manual record in `playability.json` (including `untested` with notes);
    2. an unsupported cartridge mapper (`supported: false`) becomes
       `unsupported` with a derived note;
    3. otherwise `untested`.
-5. Copies `site/` to `_site/`, writes the data files plus `.nojekyll`, and
+6. Copies `site/` to `_site/`, writes the data files plus `.nojekyll`, and
    prints coverage counts:
    - `_site/data/qnemu-compat.json`: full readable dataset (linked as raw data
      and kept for external consumers);
@@ -74,7 +83,11 @@ No-Intro snapshot plus play-test records and cartridge-header metadata.
 The current snapshot has 2,453 exact header matches, 553 inferred headers and
 143 entries whose mapper is unknown. All known cartridge types among official
 releases are supported now; Game Boy Camera (`0xFC`, 3 entries) appears as
-`untested` rather than `unsupported`.
+`untested` rather than `unsupported`. `compat/original-titles.json` records
+release-region titles for 3,026 entries, 1,611 of which differ from the
+No-Intro title after ignoring punctuation and accents; the 123 unmatched
+entries are mostly modern World reissues plus a few special releases not
+present in GameDataBase.
 
 ### Statuses
 
@@ -107,8 +120,10 @@ Language selection order:
 
 Non-English choices are written to the URL as `?lang=...` together with the
 filter state, so shared links keep their language. `<html lang>` and the page
-title/meta description are updated on every switch. Game titles, No-Intro
-names and manual notes in `playability.json` are shown as authored.
+title/meta description are updated on every switch. Game titles, original
+release titles, No-Intro names and manual notes in `playability.json` are shown
+as authored; original titles carry a `lang` attribute when the release has one
+language.
 
 To add a language, add an entry to `languages` and a complete dictionary to
 `translations` in `site/i18n.js` (matching every key in the English block), then
@@ -138,6 +153,24 @@ ROM contents, file paths and header titles from the ROMs are never written to
 the snapshot. A curated local set that filtered duplicate regions covers the
 majority of entries directly; inference fills some gaps and leaves the rest
 unknown rather than guessing.
+
+## Original release titles
+
+`python3 tools/build_original_titles.py` downloads the pinned GameDataBase
+CSVs (`console_nintendo_gameboy.csv` and `console_nintendo_gameboycolor.csv`,
+repo commit `771e409849f4b47f06561b3891d9b4a7b8466fc7`) or reads them from
+`--csv-dir`, and writes `compat/original-titles.json`. Candidate rows are
+matched by platform and SHA-1; among rows sharing the SHA-1 the best regional
+match wins, with language overlap and title similarity to the No-Intro title as
+tie-breakers. `Title (exact)` is used as printed on the release, with `=` and
+empty values falling back to GameDataBase's `Title`.
+
+The page computes a loose title identity (NFKD, lower-cased, accents and
+punctuation removed, `&` normalized to `and`) and only shows the original title
+when it differs from the No-Intro title; `originalTitle` is still present in
+the data for every matched release. GameDataBase is licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the attribution is
+shown in the page's About section and in `compat/README.md`.
 
 ## Local preview
 
@@ -177,7 +210,9 @@ same hint. Both fetches use the default browser cache (honoring GitHub Pages'
    removed or renamed in the snapshot make existing SHA-1 records fail with an
    explicit message; fix those records before committing.
 3. If new official entries appear, optionally extend the local ROM set and
-   rerun `tools/scan_cartridge_headers.py`.
+   rerun `tools/scan_cartridge_headers.py`, and rerun
+   `tools/build_original_titles.py` (updating its pinned GameDataBase commit
+   when needed) to refresh original titles.
 4. Commit and push; the Pages workflow rebuilds and redeploys.
 
 ## Generated data schema
@@ -187,21 +222,21 @@ same hint. Both fetches use the default browser cache (honoring GitHub Pages'
 - `meta`: build timestamp, No-Intro source/version/license fields, status
   metadata, counts, mapper support summary.
 - `entries[]`: one object per official ROM with `sha1`, `name`, `title`,
-  `platform`, `region`, `languages`, `languagesInferred`, `developer`,
-  `publisher`, `genre`, `year`, `serial`, `size`, `crc32`, `md5`, `cartridge`
-  (`type`, `mapper`, `supported`, `features`, `cgb`, `sgb`, `source`:
-  `rom` / `inferred`, or `null`), `status`, `statusSource`
+  `originalTitle`, `platform`, `region`, `languages`, `languagesInferred`,
+  `developer`, `publisher`, `genre`, `year`, `serial`, `size`, `crc32`, `md5`,
+  `cartridge` (`type`, `mapper`, `supported`, `features`, `cgb`, `sgb`,
+  `source`: `rom` / `inferred`, or `null`), `status`, `statusSource`
   (`record` / `mapper` / `default`), `notes`, `testedWith`, `testedOn` and
-  `link`.
+  `link`. `originalTitle` is empty when no release-region title is recorded.
 
 `_site/data/qnemu-compat-index.json` (compact format used by `site/app.js`):
 
-- `version`: `2`.
+- `version`: `3`.
 - `meta`: same object as the full dataset.
 - `schema`: column order for each row in `entries[]` (`name`, `title`,
-  `platform`, `region`, `languages`, `languagesInferred`, `developer`,
-  `publisher`, `genre`, `year`, `serial`, `size`, `cartridge`, `status`,
-  `statusSource`, `notes`, `testedWith`, `testedOn`, `link`).
+  `originalTitle`, `platform`, `region`, `languages`, `languagesInferred`,
+  `developer`, `publisher`, `genre`, `year`, `serial`, `size`, `cartridge`,
+  `status`, `statusSource`, `notes`, `testedWith`, `testedOn`, `link`).
 - `dictionaries`: string/array/object tables (`platform`, `region`,
   `languages`, `developer`, `publisher`, `genre`, `serial`, `notes`,
   `testedWith`, `testedOn`, `link`, `cartridge`, `status`, `statusSource`);
@@ -220,5 +255,5 @@ same hint. Both fetches use the default browser cache (honoring GitHub Pages'
 Hashes are omitted from the index because they are random-looking data that
 barely compresses; the index is substantially smaller and renders before the
 hash file arrives. The data is derived from libretro-database / No-Intro
-(CC BY-SA 4.0) and shows the required credit in the page footer and About
-section.
+(CC BY-SA 4.0) and GameDataBase (CC BY 4.0) and shows the required credit in
+the page's About section.

@@ -5,6 +5,7 @@ Inputs:
   * qnemu/data/romdb.json       - built-in No-Intro snapshot
   * compat/playability.json    - hand-recorded play-test results
   * compat/cartridge-types.json - cartridge header metadata (optional)
+  * compat/original-titles.json - release-region titles (optional)
   * site/                      - static HTML/CSS/JS
 
 Output:
@@ -36,6 +37,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from compat_common import (  # noqa: E402
     DEFAULT_CARTRIDGES,
     DEFAULT_DATABASE,
+    DEFAULT_ORIGINAL_TITLES,
     DEFAULT_OUTPUT,
     DEFAULT_PLAYABILITY,
     DEFAULT_SITE,
@@ -46,6 +48,7 @@ from compat_common import (  # noqa: E402
     CompatError,
     load_cartridges,
     load_database,
+    load_original_titles,
     load_playability,
     official_entries,
     write_json_atomic,
@@ -53,7 +56,7 @@ from compat_common import (  # noqa: E402
 
 BUILD_MARKER = ".qnemu-compat-build"
 
-COMPACT_DATA_VERSION = 2
+COMPACT_DATA_VERSION = 3
 HASH_DATA_VERSION = 1
 
 # Column order for the compact index file consumed by site/app.js.  Repeated
@@ -64,6 +67,7 @@ HASH_DATA_VERSION = 1
 COMPACT_SCHEMA = [
     "name",
     "title",
+    "originalTitle",
     "platform",
     "region",
     "languages",
@@ -148,8 +152,10 @@ def build_site_data(
     database: dict,
     records: dict[str, dict[str, str]],
     cartridges: dict[str, dict],
+    original_titles: dict[str, str] | None = None,
 ) -> dict:
     entries = official_entries(database)
+    original_titles = original_titles or {}
     official_by_sha1 = {entry["sha1"].upper(): entry for entry in entries}
     all_by_sha1 = {
         entry["sha1"].upper(): entry for entry in database["entries"] if isinstance(entry, dict)
@@ -172,6 +178,12 @@ def build_site_data(
             raise CompatError(
                 f"cartridge snapshot entry {sha1} is not an official No-Intro entry; "
                 "regenerate compat/cartridge-types.json"
+            )
+    for sha1 in original_titles:
+        if sha1 not in official_by_sha1:
+            raise CompatError(
+                f"original title entry {sha1} is not an official No-Intro entry; "
+                "regenerate compat/original-titles.json"
             )
 
     built_entries = []
@@ -205,6 +217,7 @@ def build_site_data(
                 "sha1": sha1,
                 "name": entry.get("name", ""),
                 "title": entry.get("title", entry.get("name", "")),
+                "originalTitle": original_titles.get(sha1, ""),
                 "platform": entry.get("platform", ""),
                 "region": entry.get("region", ""),
                 "languages": entry.get("languages", []),
@@ -329,6 +342,7 @@ def build_compact_site_data(data: dict) -> tuple[dict, dict]:
             [
                 entry.get("name", ""),
                 entry.get("title", entry.get("name", "")),
+                entry.get("originalTitle", ""),
                 intern("platform", entry.get("platform", "")),
                 intern("region", entry.get("region", "")),
                 intern("languages", list(entry.get("languages") or [])),
@@ -411,6 +425,7 @@ def main() -> int:
     parser.add_argument("--database", type=pathlib.Path, default=DEFAULT_DATABASE)
     parser.add_argument("--playability", type=pathlib.Path, default=DEFAULT_PLAYABILITY)
     parser.add_argument("--cartridges", type=pathlib.Path, default=DEFAULT_CARTRIDGES)
+    parser.add_argument("--original-titles", type=pathlib.Path, default=DEFAULT_ORIGINAL_TITLES)
     parser.add_argument("--site", type=pathlib.Path, default=DEFAULT_SITE)
     parser.add_argument("--output", type=pathlib.Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
@@ -423,7 +438,15 @@ def main() -> int:
         else:
             print(f"warning: {args.cartridges} not found; mapper info will be unavailable", file=sys.stderr)
             cartridges = {}
-        data = build_site_data(database, records, cartridges)
+        if args.original_titles.exists():
+            original_titles = load_original_titles(args.original_titles)
+        else:
+            print(
+                f"warning: {args.original_titles} not found; original titles will be unavailable",
+                file=sys.stderr,
+            )
+            original_titles = {}
+        data = build_site_data(database, records, cartridges, original_titles)
         compact_data, hash_data = build_compact_site_data(data)
         prepare_output(args.output)
         copy_site_files(args.site, args.output)
@@ -453,7 +476,8 @@ def main() -> int:
         f"cartridge headers: {counts['mapperSources']['rom']} exact, "
         f"{counts['mapperSources']['inferred']} inferred, "
         f"{counts['mapperSources']['unknown']} unknown; "
-        f"unsupported mapper entries: {counts['mapperSupport']['unsupportedEntries']}",
+        f"unsupported mapper entries: {counts['mapperSupport']['unsupportedEntries']}; "
+        f"original titles: {len(original_titles)} recorded",
         file=sys.stderr,
     )
     for name in ("qnemu-compat.json", "qnemu-compat-index.json", "qnemu-compat-hashes.json"):

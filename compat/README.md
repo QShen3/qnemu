@@ -7,6 +7,7 @@ This folder feeds the QNEmu compatibility tracker on GitHub Pages
 | ---- | ---- |
 | `playability.json` | Hand-authored play-test records, keyed by No-Intro SHA-1 |
 | `cartridge-types.json` | Generated cartridge-header snapshot (mapper, hardware features, CGB/SGB flags); metadata only, never ROM contents |
+| `original-titles.json` | Generated release-region title snapshot keyed by No-Intro SHA-1 (GameDataBase, CC BY 4.0) |
 | `README.md` | This guide |
 
 The public page lists every **official** Game Boy / Game Boy Color entry from
@@ -110,6 +111,33 @@ mappers; Game Boy Camera (`0xFC`, 3 entries) is supported and appears as
 Regenerate the snapshot after adding more ROMs to the local set; the script
 only records official entries matched by SHA-1.
 
+## Original release titles
+
+`original-titles.json` maps official SHA-1s to the title printed on the release
+in its release region (for example
+`悪魔城ドラキュラ 漆黒たる前奏曲 ダークナイトプレリュード` for Japan, or
+`Glücksrad` for Germany), sourced from
+[GameDataBase](https://github.com/PigSaint/GameDataBase) (CC BY 4.0). It is a
+generated snapshot, pinned to a GameDataBase commit:
+
+```bash
+python3 tools/build_original_titles.py
+python3 tools/build_original_titles.py --csv-dir /path/to/GameDataBase
+```
+
+Entries are matched by platform, SHA-1 and region; ties prefer the title
+closest to the No-Intro title. The 2026-12-22 snapshot records titles for 3,026
+of the 3,149 official entries (1,611 differ from the No-Intro title after
+ignoring punctuation and accents). The 123 unmatched entries are mostly modern
+World reissues (Limited Run Games, Evercade, ModRetro, Early Days Collection)
+plus a few special releases (two Pokémon debug builds, a Retro-Bit reissue and
+two Japan-only entries) not present in GameDataBase.
+`tools/build_compat_site.py` attaches the value as `originalTitle` and fails if
+the snapshot references a non-official SHA-1. The page shows the original title
+under the No-Intro title and in the detail dialog only when it differs; search
+matches both titles. Edit the generated JSON only for manual corrections, or
+prefer updating the builder and regenerating.
+
 ## Building and previewing the site
 
 ```bash
@@ -135,6 +163,9 @@ architecture and deployment notes.
 `qnemu/data/romdb.json` and the metadata derived from it (including the
 generated `_site/data/qnemu-compat*.json` files) come from libretro-database /
 No-Intro and are licensed under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The scripts
-and `playability.json` follow QNEmu's MIT license. See
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original
+release titles in `compat/original-titles.json` come from
+[GameDataBase](https://github.com/PigSaint/GameDataBase) and are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The scripts and
+`playability.json` follow QNEmu's MIT license. See
 `doc/rom-database.md` for the original database attribution.

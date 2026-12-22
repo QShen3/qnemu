@@ -68,7 +68,7 @@
     Flash: 'feature.Flash',
     Camera: 'feature.Camera',
   };
-  const COMPACT_DATA_VERSION = 2;
+  const COMPACT_DATA_VERSION = 3;
   const HASH_DATA_VERSION = 1;
   const DICTIONARY_FIELDS = new Set([
     'platform',
@@ -270,6 +270,29 @@
     return text;
   }
 
+  function titleIdentity(value) {
+    let text = String(value || '');
+    if (typeof text.normalize === 'function') text = text.normalize('NFKD');
+    return text
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/&/g, 'and')
+      .replace(/[^0-9a-z\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g, '');
+  }
+
+  function entryOriginalTitle(entry) {
+    const value = String(entry.originalTitle || '').trim();
+    if (!value || titleIdentity(value) === titleIdentity(entry.title)) return '';
+    return value;
+  }
+
+  function originalTitleLang(entry) {
+    const languages = entry.languages || [];
+    if (languages.length !== 1) return '';
+    const bcp47 = LANGUAGE_BCP47[languages[0]];
+    return bcp47 || '';
+  }
+
   function regionLabel(raw) {
     if (!raw) return '—';
     const separator = t('list.separator');
@@ -318,6 +341,7 @@
     const cartridge = entry.cartridge;
     return [
       entry.title,
+      entry.originalTitle,
       entry.name,
       entry.publisher,
       entry.developer,
@@ -766,6 +790,11 @@
       entry.year || '',
       regionLabel(entry.region),
     ].filter(Boolean);
+    const original = entryOriginalTitle(entry);
+    const originalLang = original ? originalTitleLang(entry) : '';
+    const originalHtml = original
+      ? `<div class="game-original"${originalLang ? ` lang="${escapeHtml(originalLang)}"` : ''}>${escapeHtml(original)}</div>`
+      : '';
     const noteText = entryNote(entry);
     const note = noteText
       ? `<div class="status-note" title="${escapeHtml(noteText)}">${escapeHtml(noteText)}</div>`
@@ -778,6 +807,7 @@
     return `<tr data-id="${entry._id}">
       <td class="col-game">
         <button class="game-title-button" type="button" title="${escapeHtml(t('table.openDetails'))}">${escapeHtml(entry.title)}</button>
+        ${originalHtml}
         <div class="game-sub">${escapeHtml(subParts.join(' · '))}</div>
         <div class="mobile-meta"><span class="pill ${platformClass}">${escapeHtml(entry.platform)}</span>${mobileCart}</div>
       </td>
@@ -989,9 +1019,15 @@
       : '';
     const yearText = entry.year ? String(entry.year) : '—';
     const sizeText = formatSize(entry.size);
+    const original = entryOriginalTitle(entry);
+    const originalLang = original ? originalTitleLang(entry) : '';
+    const originalHtml = original
+      ? `<p class="dialog-original"${originalLang ? ` lang="${escapeHtml(originalLang)}"` : ''}><span class="dialog-original-label">${escapeHtml(t('dialog.originalTitle'))}</span>${escapeHtml(original)}</p>`
+      : '';
 
     el.dialogBody.innerHTML = `
       <h2 id="dialog-title">${escapeHtml(entry.title)}</h2>
+      ${originalHtml}
       <p class="dialog-name">${escapeHtml(entry.name)}</p>
       ${noteHtml}
       <div class="dialog-grid">

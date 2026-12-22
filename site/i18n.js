@@ -79,7 +79,7 @@
       'library.source.value': 'No-Intro {snapshot} · {total} official entries',
       'filters.aria': 'Filter games',
       'filters.search': 'Search',
-      'filters.search.placeholder': 'Title, publisher, serial…',
+      'filters.search.placeholder': 'Title, original title, publisher, serial…',
       'filters.platform': 'Platform',
       'filters.status': 'Status',
       'filters.cartridge': 'Cartridge',
@@ -159,7 +159,7 @@
         '<strong>Build and share.</strong> Run <code>python3 tools/build_compat_site.py</code>, check the result, then open a pull request. GitHub Actions deploys <code>main</code> to Pages automatically.',
       'about.sources.title': 'Sources & license',
       'about.sources.body1':
-        'ROM metadata comes from <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a> (No-Intro data), licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Cartridge facts are derived from ROM headers; only metadata such as mapper, memory features and CGB/SGB flags is stored, never ROM contents.',
+        'ROM metadata comes from <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a> (No-Intro data), licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Original release titles come from <a href="https://github.com/PigSaint/GameDataBase" rel="noopener">GameDataBase</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Cartridge facts are derived from ROM headers; only metadata such as mapper, memory features and CGB/SGB flags is stored, never ROM contents.',
       'about.sources.body2':
         "Play-test records are hand-authored notes from QNEmu contributors. QNEmu's source code is MIT-licensed. Game titles and trademarks belong to their respective owners.",
       'about.sources.raw': 'Raw site data (JSON)',
@@ -245,6 +245,7 @@
 
       'dialog.close': 'Close game details',
       'dialog.closeFor': 'Close details for {title}',
+      'dialog.originalTitle': 'Original release title',
       'dialog.notes': 'Notes',
       'dialog.release': 'Release',
       'dialog.cartridge': 'Cartridge',
@@ -327,7 +328,7 @@
       'library.source.value': 'No-Intro {snapshot} · {total} 个官方条目',
       'filters.aria': '筛选游戏',
       'filters.search': '搜索',
-      'filters.search.placeholder': '标题、发行商、序列号…',
+      'filters.search.placeholder': '标题、原名、发行商、序列号…',
       'filters.platform': '平台',
       'filters.status': '状态',
       'filters.cartridge': '卡带',
@@ -407,7 +408,7 @@
         '<strong>构建并分享。</strong>运行 <code>python3 tools/build_compat_site.py</code>，确认结果后提交 Pull Request。GitHub Actions 会自动将 <code>main</code> 部署到 Pages。',
       'about.sources.title': '数据来源与许可',
       'about.sources.body1':
-        'ROM 元数据来自 <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a>（No-Intro 数据），采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> 许可。卡带信息来自 ROM 头部，仅保存 Mapper、存储特性以及 CGB/SGB 标记等元数据，绝不保存 ROM 内容。',
+        'ROM 元数据来自 <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a>（No-Intro 数据），采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> 许可。发售地原名来自 <a href="https://github.com/PigSaint/GameDataBase" rel="noopener">GameDataBase</a>，采用 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> 许可。卡带信息来自 ROM 头部，仅保存 Mapper、存储特性以及 CGB/SGB 标记等元数据，绝不保存 ROM 内容。',
       'about.sources.body2':
         '游玩测试记录是由 QNEmu 贡献者手工撰写的备注。QNEmu 源代码采用 MIT 许可。游戏标题与商标归各自权利人所有。',
       'about.sources.raw': '站点原始数据（JSON）',
@@ -489,6 +490,7 @@
 
       'dialog.close': '关闭游戏详情',
       'dialog.closeFor': '关闭 {title} 的详情',
+      'dialog.originalTitle': '发售地原名',
       'dialog.notes': '备注',
       'dialog.release': '发行信息',
       'dialog.cartridge': '卡带',
@@ -570,7 +572,7 @@
       'library.source.value': 'No-Intro {snapshot} · {total} 個官方條目',
       'filters.aria': '篩選遊戲',
       'filters.search': '搜尋',
-      'filters.search.placeholder': '標題、發行商、序號…',
+      'filters.search.placeholder': '標題、原名、發行商、序號…',
       'filters.platform': '平台',
       'filters.status': '狀態',
       'filters.cartridge': '卡帶',
@@ -650,7 +652,7 @@
         '<strong>建置並分享。</strong>執行 <code>python3 tools/build_compat_site.py</code>，確認結果後提交 Pull Request。GitHub Actions 會自動將 <code>main</code> 部署至 Pages。',
       'about.sources.title': '資料來源與授權',
       'about.sources.body1':
-        'ROM 中繼資料來自 <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a>（No-Intro 資料），採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> 授權。卡帶資訊來自 ROM 標頭，僅儲存 Mapper、記憶體特性與 CGB/SGB 標記等中繼資料，絕不儲存 ROM 內容。',
+        'ROM 中繼資料來自 <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a>（No-Intro 資料），採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> 授權。發售地原名來自 <a href="https://github.com/PigSaint/GameDataBase" rel="noopener">GameDataBase</a>，採用 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> 授權。卡帶資訊來自 ROM 標頭，僅儲存 Mapper、記憶體特性與 CGB/SGB 標記等中繼資料，絕不儲存 ROM 內容。',
       'about.sources.body2':
         '遊玩測試記錄是由 QNEmu 貢獻者手工撰寫的備註。QNEmu 原始碼採用 MIT 授權。遊戲標題與商標歸各自權利人所有。',
       'about.sources.raw': '網站原始資料（JSON）',
@@ -732,6 +734,7 @@
 
       'dialog.close': '關閉遊戲詳情',
       'dialog.closeFor': '關閉 {title} 的詳細資訊',
+      'dialog.originalTitle': '發售地原名',
       'dialog.notes': '備註',
       'dialog.release': '發行資訊',
       'dialog.cartridge': '卡帶',
@@ -813,7 +816,7 @@
       'library.source.value': 'No-Intro {snapshot} · 公式 {total} 件',
       'filters.aria': 'ゲームを絞り込む',
       'filters.search': '検索',
-      'filters.search.placeholder': 'タイトル、パブリッシャー、シリアル…',
+      'filters.search.placeholder': 'タイトル、原題、パブリッシャー、シリアル…',
       'filters.platform': 'プラットフォーム',
       'filters.status': 'ステータス',
       'filters.cartridge': 'カートリッジ',
@@ -893,7 +896,7 @@
         '<strong>ビルドして共有する。</strong><code>python3 tools/build_compat_site.py</code> を実行して結果を確認し、Pull Request を作成します。GitHub Actions が <code>main</code> を Pages に自動デプロイします。',
       'about.sources.title': '出典とライセンス',
       'about.sources.body1':
-        'ROM メタデータは <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a>（No-Intro データ）に由来し、<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> ライセンスで提供されています。カートリッジ情報は ROM ヘッダーから取得し、マッパー、メモリ機能、CGB/SGB フラグなどのメタデータのみを保存します。ROM の内容は一切保存しません。',
+        'ROM メタデータは <a href="https://github.com/libretro/libretro-database" rel="noopener">libretro-database</a>（No-Intro データ）に由来し、<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> ライセンスで提供されています。発売地での原題は <a href="https://github.com/PigSaint/GameDataBase" rel="noopener">GameDataBase</a> に由来し、<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> ライセンスで提供されています。カートリッジ情報は ROM ヘッダーから取得し、マッパー、メモリ機能、CGB/SGB フラグなどのメタデータのみを保存します。ROM の内容は一切保存しません。',
       'about.sources.body2':
         'プレイテスト記録は QNEmu のコントリビューターによる手書きのメモです。QNEmu のソースコードは MIT ライセンスです。ゲームタイトルおよび商標は各権利者に帰属します。',
       'about.sources.raw': 'サイト生データ（JSON）',
@@ -979,6 +982,7 @@
 
       'dialog.close': 'ゲームの詳細を閉じる',
       'dialog.closeFor': '{title} の詳細を閉じる',
+      'dialog.originalTitle': '発売地での原題',
       'dialog.notes': 'メモ',
       'dialog.release': 'リリース情報',
       'dialog.cartridge': 'カートリッジ',
