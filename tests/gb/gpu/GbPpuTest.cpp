@@ -149,6 +149,25 @@ TEST_F(GbPpuTest, HdmaCopiesAWholeBlock)
     EXPECT_EQ(cgbPpu.read(0xFF55), 0xFF);
 }
 
+TEST_F(GbPpuTest, HdmaStartedWhileLcdOffCompletesImmediately)
+{
+    qnemu::CgbPpu cgbPpu(display, interruptHandler);
+    cgbPpu.write(0xFF40, 0x00);
+    cgbPpu.setExternalRead([](uint16_t address) {
+        return static_cast<uint8_t>(address & 0xFF);
+    });
+    cgbPpu.write(0xFF51, 0x02);
+    cgbPpu.write(0xFF52, 0x00);
+    cgbPpu.write(0xFF53, 0x00);
+    cgbPpu.write(0xFF54, 0x00);
+    cgbPpu.write(0xFF55, 0x81);
+
+    EXPECT_EQ(cgbPpu.read(0xFF55), 0xFF);
+    for (int i = 0; i < 32; ++i) {
+        EXPECT_EQ(cgbPpu.read(static_cast<uint16_t>(0x8000 + i)), i);
+    }
+}
+
 TEST_F(GbPpuTest, HdmaStartedDuringHblankCopiesFirstBlockToTheSelectedBank)
 {
     qnemu::CgbPpu cgbPpu(display, interruptHandler);

@@ -237,6 +237,14 @@ void CgbPpuVideo::writeHdma5(uint8_t value, PpuRegisters& registers, PpuMemory& 
     hdma5_ = static_cast<uint8_t>(value & 0x7F);
     hdmaActive_ = true;
     hdmaTicks_ = 0;
+    if (hdmaHblank_ && !registers.lcdEnabled()) {
+        // With the LCD off there are no HBlank events; the transfer completes
+        // immediately so the ROM can poll bit 7 of HDMA5.
+        while (hdmaActive_) {
+            transferHdmaBlock(memory);
+        }
+        return;
+    }
     if (hdmaHblank_ && registers.lcdEnabled() && registers.mode() == 0) {
         // An HBlank DMA started during HBlank moves its first block right
         // away, before the CPU can change VBK for the following block.
