@@ -16,6 +16,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "0256082F482AF57E0472F5713A432A22BFA4D2FC",
+      "status": "playable",
+      "notes": "Boots; title/menu, machine type select, and F1 racing gameplay with driving, speed/time/rank/last HUD, and pause work.",
+      "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "058C34BC2D86CC7D6A3F5263A21946661662F893",
       "status": "playable",
       "notes": "Boots; player count/name/token setup and board gameplay with token movement, cash/property display, and turn prompts work.",
@@ -133,6 +140,13 @@
       "notes": "Boots; title, character/opponent select, and versus fight gameplay with movement, attacks, health bars, rounds, and HUD work.",
       "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "171E4D54F22F8DC137D12828FCC2DA9874C56970",
+      "status": "playable",
+      "notes": "Boots; title and Round 1 puzzle-room gameplay with character movement, blocks/enemies, and Round/scroll menu work.",
+      "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "18C3E0A015FA79C8694B8554E3C46FD67F034C71",
@@ -371,6 +385,13 @@
       "notes": "Boots; title/start, Ryu vs Balrog fight, movement/attacks, health bars, KO, and ranking screen work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "3D8A6FCC644290C9D88FE2918BFA6007EE811DE8",
+      "status": "playable",
+      "notes": "Boots; title and flip-screen room action/puzzle gameplay with player movement, stage display, score HUD, and pause work.",
+      "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "3DF1384E699B91689F015D7ABA65AB42410E24F5",
@@ -819,6 +840,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "89448B17700A6016A3F81DE09A15E097C060D103",
+      "status": "playable",
+      "notes": "Boots; title/menu, player and stage select, and block-shooting gameplay with ship movement, shooting, stage/score/lives HUD, and pause work.",
+      "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "89CC4F01653A6105EE5C00E10FC65AA1437FD320",
       "status": "playable",
       "notes": "Boots; title, opening Gangplank Galleon stage, movement, jumping, bananas, and lives/KONG HUD work.",
@@ -1006,6 +1034,13 @@
       "notes": "Boots; title, intro cutscene, and tower/city platforming with movement, jumping, and HUD work.",
       "testedWith": "418e909",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "A07B8FE92B4FEE98586A09FDD5A8DD4C8345BF16",
+      "status": "playable",
+      "notes": "Boots; title/mode select and tennis match gameplay with court movement, serving/rallies, and score/statistics HUD work.",
+      "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "A0C9D9A95BF2CCECA7922F4375555B8EDEE9EA6B",
@@ -1358,6 +1393,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "D696BA3562BED549A144FFE0B97FBF4C528F325F",
+      "status": "playable",
+      "notes": "Boots; title, character select, and 1v1 fighting gameplay with movement, attacks, health bars, timer, and match HUD work.",
+      "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "D7037C83E1AE5B39BDE3C30787637BA1D4C48CE2",
       "status": "playable",
       "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
@@ -1575,6 +1617,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "F45B42E92E9A570658A2790854578D3766F8C14F",
+      "status": "playable",
+      "notes": "Boots; title/story intro and Jekyll Labs exterior exploration gameplay with Shaggy/Scooby movement, dialogue, and pause/prompts work.",
+      "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "F4CDC771299E9E6539443A9C9D62D3842877E618",
       "status": "playable",
       "notes": "Boots; title/intro, map overworld, and 2D platforming stage with character movement, collectibles, and score/lives/timer HUD work.",
@@ -1603,6 +1652,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "F875F5A637FB861A0845B1753B90FE053D0A5A95",
+      "status": "minor-issues",
+      "notes": "Title, car select, and OutRun-style racing gameplay with driving, lap/time/mph HUD, and continue/restart menu work; rumble output is not implemented.",
+      "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "F9020E3D104CB5C5347E28F45ED9E24E6C0EBDDD",
       "status": "playable",
       "notes": "Boots; title/start game and spooky mansion platforming with movement, jumping, items, enemies, and lives/score HUD work.",
@@ -1614,6 +1670,13 @@
       "status": "playable",
       "notes": "Boots; title/main menu, name entry/register confirm, and opening story dialogue/choices work.",
       "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "F9D5287BC9D6EDA9EC36E9B5A8DBC38CF2CFFECF",
+      "status": "playable",
+      "notes": "Boots; title menu and warehouse block-pushing puzzle gameplay with player/crate movement, stage display, and retry/select menu work.",
+      "testedWith": "42995cd",
       "testedOn": "2026-12-22"
     },
     {
@@ -1636,6 +1699,13 @@
       "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "FB9935CA821562966EAFA8F60EC2F489AD33940A",
+      "status": "playable",
+      "notes": "Boots; title and Qix area-claim/line gameplay with marker movement, enemy lines, score/life HUD, and pause work.",
+      "testedWith": "42995cd",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "FBBDB1D2073BAFA45943CB5F4D4AAE5648120089",
