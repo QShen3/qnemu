@@ -534,6 +534,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "680B38692F9CBD1E9E37CCFE45C5F65817164EC2",
+      "status": "playable",
+      "notes": "Boots; title/story intro and side-scrolling gameplay with character movement, collectibles/items, and score/lives/time HUD work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "68BF63BA6A6C9F3A71A933D6F00E5212C66DCD03",
       "status": "playable",
       "notes": "Boots; title/menu and jungle/treetop platforming with movement, climbing, jumping, and health/lives HUD work.",
@@ -784,6 +791,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "8E46D2920BCCC9A67FCFED404D0F8DD1BD9CB807",
+      "status": "playable",
+      "notes": "Boots; title/menus, track/racer selection, and kart racing gameplay with driving and laps/time/position HUD work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "8E9EFBE195BCECFEC4B233921B22B2E7FCE38D3A",
       "status": "playable",
       "notes": "Boots; title/character select and top-down racing gameplay with vehicle movement, tracks, obstacles, and race flow work.",
@@ -859,6 +873,13 @@
       "notes": "Boots; title/intro and beanstalk/cloud platforming with movement, jumps, enemies, and HUD work.",
       "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "98F46ABBD8792BF716928BF2E28AF94AF467EF51",
+      "status": "playable",
+      "notes": "Boots; title/story intro and Utonium Chateau exploration/gameplay with movement, doors, stairs, enemies, and hearts/stars HUD work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "9A7DA0E4D3F49E4A0B94E85CD64E28A687D81260",
@@ -945,6 +966,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "AB4D11EEE7FAEA42C637505469E0671C9D4A83F8",
+      "status": "playable",
+      "notes": "Boots; title and top-down facility exploration/action gameplay with Ripley movement, enemies, and ammo/lives HUD work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "AE37915058035DF4CEEDD72D709F91EFB4878EFF",
       "status": "playable",
       "notes": "Boots; New Game opening/story scenes, movement, jumping, and enemy encounters work.",
@@ -973,6 +1001,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "B23F3259FDEC43CE004E536D30255E1C2A642FFC",
+      "status": "playable",
+      "notes": "Boots; publisher/title screens and Shell Shock beach gameplay with movement, jumps, collectibles, and score/cool/time HUD work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "B43626E2F20FA865783892AB8A012AA86E1DCEE2",
       "status": "playable",
       "notes": "Boots; title, fighter select, and versus fight gameplay with movement, attacks, health bars, and stages work.",
@@ -992,6 +1027,13 @@
       "notes": "Boots; title and western stage platforming with movement, jumps, enemies, and LIFE/TIME/SCORE HUD work.",
       "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B858E5A7B5B87578FB14A60A2D9A330A6C8A10EB",
+      "status": "playable",
+      "notes": "Boots; title and street brawler/shooter gameplay with movement, attacks, enemies, and ammo/score/lives/time HUD work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "B8D400EE3D78A38F721F97E5222108D3586D2E63",
@@ -1113,6 +1155,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "CA69DDE7B176D4BEC9C51F92C37A5D68402AF616",
+      "status": "playable",
+      "notes": "Boots; title/Level 1 Jungle By Day, and platforming with Mowgli movement, jumping, collectibles, and lives/time HUD work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "CB1811AC8969F6B683DF954B57138DD28EBB40FF",
       "status": "playable",
       "notes": "Boots; mode select, intro dialogue, and opening highway stage movement, jumping, and shooting work.",
@@ -1132,6 +1181,13 @@
       "notes": "Boots; intro, name/rival entry, room movement, TV dialogue, and Start menu/trainer card work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "CD49BDE3C3641E34CFBC1D55FD08D54CCC5B099B",
+      "status": "playable",
+      "notes": "Boots; title/intro and LEGO city exploration/gameplay with character movement, dialogue, and interactions work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "CD7088D13F5B80F32C0FAE95A57969F6F33A9A02",
@@ -1302,6 +1358,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "E89DC67087205C4113A4D152347EBA38204E270B",
+      "status": "playable",
+      "notes": "Boots; title, character/stage select, and bubble puzzle gameplay with aiming/shooting, bubbles, and NEXT/score HUD work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "EA432C3F2B0D92B4CF03D762E273ABC68F45F072",
       "status": "playable",
       "notes": "Boots; publisher/logo sequence, idle title/attract, and intro cutscene after Start work.",
@@ -1321,6 +1384,13 @@
       "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "EC587A3660298F95BF85F4471A626727B5FE6D7C",
+      "status": "playable",
+      "notes": "Boots; language/options, party/team setup, battle loading, and battlefield gameplay with worm movement, weapon selection, terrain, and wind/timer/health HUD work.",
+      "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "ED5F1110A9DB4C48D26D53AF0973E8B46FE7E4E1",
