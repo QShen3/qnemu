@@ -275,6 +275,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "2C14B4C82072F2A55F9F699956F71071481808EC",
+      "status": "playable",
+      "notes": "Boots; title, story mode intro/dialogue, and bubble puzzle gameplay with aiming/shooting, colored bubbles, and win/round HUD work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "2E23477EB8738D7FB45E13B02F054422222C9C4F",
       "status": "playable",
       "notes": "Boots; intro, title/start game, run-and-gun stage gameplay with movement, jumping, shooting, enemies, platforms, score, and continue flow work.",
@@ -350,6 +357,13 @@
       "notes": "Boots; title, intro, block-stacking gameplay with movement and drops, round clear, and difficulty select work.",
       "testedWith": "57a8879",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "399C928A38A3901B7A1093BD61F5A4D8C05B9771",
+      "status": "playable",
+      "notes": "Boots; title/intro and top-down room exploration/dialogue with player movement, NPC interactions, and menu flow work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "3B6ECF34043C0BCF2AC279EAF30B9D1B0D941E91",
@@ -737,6 +751,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "80A0E66754CE81A01385941459B9EA15A450B2B6",
+      "status": "playable",
+      "notes": "Boots; title/intro and desert/canyon platforming with Taz movement, jumps, collectibles/enemies, and score/lives/time HUD work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "819EFDE3EBD0F52B080A8307979803914D029035",
       "status": "untested",
       "notes": "Mobile Adapter GB is not emulated, so the download path is unavailable."
@@ -833,6 +854,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "8D1B81E456B271AD8F49A2C6EFC9CA2504A24591",
+      "status": "playable",
+      "notes": "Boots; title and side-scrolling platforming with Bonk movement, jumps/headbutts, enemies, and hearts/score/lives HUD work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "8DB8AD90505D9A2B4485E903B9F5D67BB9C0C149",
       "status": "playable",
       "notes": "Boots; title, intro sequence and name entry work on DMG.",
@@ -852,6 +880,13 @@
       "notes": "Boots; title/character select and top-down racing gameplay with vehicle movement, tracks, obstacles, and race flow work.",
       "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "8F22B2CD9552EB1146F0A78A9C9242C031046E1C",
+      "status": "playable",
+      "notes": "Boots; title/story intro and Bonsai Gardens exploration/action gameplay with movement, collectibles, enemies, and hearts/stars HUD work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "901DFC83C72E172D35A376835807FC788444A9BB",
@@ -1274,6 +1309,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "CE68DF4DC2D604625164430266017B237B72303D",
+      "status": "playable",
+      "notes": "Boots; title/intro and side-scrolling beat-'em-up gameplay with character movement, attacks, enemies, and score/lives HUD work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "CE81D3260E8C5E1DD241CAF6DE315EB3E63DBC15",
       "status": "playable",
       "notes": "Boots; game select, Donkey Kong gameplay, controls, score/lives, and game-over sequence work.",
@@ -1384,6 +1426,13 @@
       "notes": "Boots; difficulty select, map, and bubble-shooting puzzle gameplay with aim/shoot, bubble drop, and Game Over/Continue flow work.",
       "testedWith": "6d696df",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "E09277358A7FD4F3A6206464DD9D39F3ABE66A53",
+      "status": "playable",
+      "notes": "Boots; title/intro/entry level select, and block-pushing puzzle room gameplay with Lolo movement, enemies, and HUD work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "E0EF47568A017CCDD3DBE0DB5D7654822B4E5CE1",
@@ -1519,6 +1568,20 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "F44ADC4A41331E31627D23305579BD4E493610DE",
+      "status": "playable",
+      "notes": "Boots; title/mode select, event intro, and baseball mini-game gameplay with pitching/batting, runners, and score/outs HUD work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "F4CDC771299E9E6539443A9C9D62D3842877E618",
+      "status": "playable",
+      "notes": "Boots; title/intro, map overworld, and 2D platforming stage with character movement, collectibles, and score/lives/timer HUD work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "F5D3085DE17A5181C07739E49BE7637FAA5FF932",
       "status": "playable",
       "notes": "Boots; title, New Junk City intro, and platforming gameplay with movement, jumps, shooting, enemies, and health/ammo/score HUD work.",
@@ -1545,6 +1608,13 @@
       "notes": "Boots; title/start game and spooky mansion platforming with movement, jumping, items, enemies, and lives/score HUD work.",
       "testedWith": "643d544",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "F94DC1DBDF25D9AB7F7ABD3D7878209D404B206D",
+      "status": "playable",
+      "notes": "Boots; title/main menu, name entry/register confirm, and opening story dialogue/choices work.",
+      "testedWith": "770ff3c",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "FB15A0AE700A11F0925113E5F5C9CB5C655ACDB5",
