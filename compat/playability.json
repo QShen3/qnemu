@@ -471,6 +471,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "4D8FA4D930F7F2BA7D674EED1C5A284F20C434CA",
+      "status": "playable",
+      "notes": "Boots; title/intro and side-scrolling platforming gameplay with Bugs movement, jumping, and environments/obstacles work.",
+      "testedWith": "6cc7e64",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "4E4DA0ED89C2BAAED64600F7EACA90AEEADC084E",
       "status": "playable",
       "notes": "Boots; game select, Manhole gameplay, controls, score/lives, and game-over sequence work.",
@@ -520,6 +527,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "56EC20CF1F2613BC2DCDF88D27E8AF7378F7D334",
+      "status": "playable",
+      "notes": "Boots; title/new game/options, and side-scrolling monster action gameplay with Godzilla movement, attacks, enemies/vehicles, and health HUD/pause work.",
+      "testedWith": "6cc7e64",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "57347305AB297DAA4332564623C4A098E6DBB1A3",
       "status": "playable",
       "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
@@ -567,6 +581,13 @@
       "notes": "Boots; name/gender/pet setup, intro, and farm/farmhouse/barn/shed exploration with movement and dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "638266C9D2D16486C2ED00510176112071B05E2C",
+      "status": "playable",
+      "notes": "Boots; title/track select and pseudo-3D rally racing with car driving, countdown, position/best/current/time HUD work.",
+      "testedWith": "6cc7e64",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "649FEC320D3BAFD7A03670EE435A419D2A86C12B",
@@ -658,6 +679,13 @@
       "notes": "Boots; file select, new file, opening stage movement, jumping, hazards, timer, and scoring work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "6EF34105A8944E5AA8E44F3AEBB68B9BB45E9105",
+      "status": "playable",
+      "notes": "Boots; title/menu, wrestler select, and ring wrestling gameplay with movement, attacks, health bars; loss/continue YES/NO and options flow work.",
+      "testedWith": "6cc7e64",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "6EF48E912A47C774048456AA870C7E810FD45685",
@@ -756,6 +784,13 @@
       "notes": "Boots; name entry, mode/game/character/level select, and Tetris board gameplay with piece movement/rotation, score/lines/time HUD, and pause work.",
       "testedWith": "60fed03",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "7E9E21DB84D1BFDAB3C604C9E3328F624F86A9B1",
+      "status": "playable",
+      "notes": "Boots; title/new game, name entry/difficulty, mission briefing/control/commander/intel/people tabs, and operative roster/reserve stats work.",
+      "testedWith": "6cc7e64",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "7F2062E51B4FC87378C1D5E6B9578C9277B94E0B",
@@ -1092,6 +1127,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "A987998CF57D2EB2275DE94CD0E81254B711CCAC",
+      "status": "playable",
+      "notes": "Boots; title/IMF equipment menu, Mission 1 briefing, and top-down stealth action gameplay with movement, items, and HUD work.",
+      "testedWith": "6cc7e64",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "AB4D11EEE7FAEA42C637505469E0671C9D4A83F8",
       "status": "playable",
       "notes": "Boots; title and top-down facility exploration/action gameplay with Ripley movement, enemies, and ammo/lives HUD work.",
@@ -1230,6 +1272,20 @@
       "notes": "Boots; multi-character name entry, intro, and opening shrine gameplay with movement, dialogue, and item acquisition work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "BDBB64D13C3C40992D923829A92D7A15A15AABEA",
+      "status": "playable",
+      "notes": "Boots; title, car/weather/track select, and OutRun-style racing with driving, lap/time/speed/shift HUD, and continue/retry menu work.",
+      "testedWith": "6cc7e64",
+      "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "BF007BF9C22633D67B7B46AEF656D136DD2D9B25",
+      "status": "playable",
+      "notes": "Boots; title/intro, game/team menus, and cockpit racing gameplay with driving, lap/time/speed HUD work.",
+      "testedWith": "6cc7e64",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "C0613D654A4382F0C50FD4D389D3A6AEEF4D5207",
@@ -1393,6 +1449,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "D5C37EABE3311666123B22F44A973C06D96BFCE0",
+      "status": "playable",
+      "notes": "Boots; title/menu, wrestler and match option select, and 1v1 wrestling gameplay with movement, attacks, health bars, and HUD/pause work.",
+      "testedWith": "6cc7e64",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "D696BA3562BED549A144FFE0B97FBF4C528F325F",
       "status": "playable",
       "notes": "Boots; title, character select, and 1v1 fighting gameplay with movement, attacks, health bars, timer, and match HUD work.",
@@ -1523,6 +1586,13 @@
       "status": "playable",
       "notes": "Boots; title, character/stage select, and bubble puzzle gameplay with aiming/shooting, bubbles, and NEXT/score HUD work.",
       "testedWith": "2ca4882",
+      "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "E98CEA1A113BA4774CE26AB16D61625F0870B6AD",
+      "status": "playable",
+      "notes": "Boots; title/menu, language/campaign/terrain select, and top-down action gameplay with soldier movement, shooting, enemies, and Sarge health/weapon HUD work.",
+      "testedWith": "6cc7e64",
       "testedOn": "2026-12-22"
     },
     {
