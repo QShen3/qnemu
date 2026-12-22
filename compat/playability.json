@@ -16,6 +16,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "058C34BC2D86CC7D6A3F5263A21946661662F893",
+      "status": "playable",
+      "notes": "Boots; player count/name/token setup and board gameplay with token movement, cash/property display, and turn prompts work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "065851358F6720D4926FAA42B015DA68CAFA6C28",
       "status": "playable",
       "notes": "Boots; title menu and opening cutscene play without freezing.",
@@ -56,6 +63,20 @@
       "notes": "Boots; title/Scene One and indoor platforming gameplay with movement, jumping, attacks, coins/collectibles, and score/lives HUD work.",
       "testedWith": "643d544",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "0CB5ADC9BDEF5320F3F156EFED0D47A618E2299F",
+      "status": "playable",
+      "notes": "Boots; title/menu and side-scrolling balloon platforming with Alice movement, flight, items/enemies, and score/lives HUD work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "0CF2B8D0428F389F5361F67A0CD1ACE05A1C75CC",
+      "status": "playable",
+      "notes": "Boots; title and breakout-style paddle/ball/bricks gameplay with movement, score/stage/lives HUD, and pause work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "0E3D3821710B07F68628EDDA071B928DF0C6A2F2",
@@ -492,6 +513,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "5AB5998A84EEBC769F75C482CB0A5586ED97E888",
+      "status": "playable",
+      "notes": "Boots; title/config menus and fleet arrangement plus radar battle gameplay with ship placement, targeting, turn/attack map, and enemy fleet HUD work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "5AB63DEF958728933571C3B4F6AF54DB14F3F8B2",
       "status": "playable",
       "notes": "Boots; intro, file/name entry, wake-up, Shield acquisition, dialogue, and Mabe Village overworld movement work.",
@@ -639,6 +667,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "739671D6CF151FA5527D68F78345197D278CDF19",
+      "status": "playable",
+      "notes": "Boots; title/menu and fixed shooter gameplay with ship movement, shooting, enemy waves, score/hi-score/1UP HUD, and pause work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "74591CC9501AF93873F9A5D3EB12DA12C0723BBC",
       "status": "playable",
       "notes": "Boots; gameplay, options, line clearing, scoring, and game over/restart work.",
@@ -695,6 +730,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "80575304CCEDBD26C0366D8F6F0F0FAAE09A4F13",
+      "status": "playable",
+      "notes": "Boots; title/menu, course record/qualifying screens, and side-scrolling motocross gameplay with bike movement, jumps, obstacles, and timer/best HUD work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "819EFDE3EBD0F52B080A8307979803914D029035",
       "status": "untested",
       "notes": "Mobile Adapter GB is not emulated, so the download path is unavailable."
@@ -733,6 +775,13 @@
       "notes": "Boots; intro, title, name entry, and opening cave gameplay with movement, dialogue, and FORCE/HP/MP HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "86D841E84C68E4D15F4BBF72F1AA0FDDC86DCD34",
+      "status": "playable",
+      "notes": "Boots; title/intro and Level 1 street platforming with Tom/Jerry movement, jumps, collectibles, and hearts/timer HUD work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "8710CEECBE3E7ADE67C0362CC3B455ACEB67A90D",
@@ -910,6 +959,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "A05F50D3571C0572EB0433474A99C966A67A2D1B",
+      "status": "playable",
+      "notes": "Boots; title and maze gameplay with Pac-Man movement, ghosts, pellets, score/high/1UP HUD, and ready/round flow work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "A0732F81E0C4F1BBA592563BDC0EAAE9D759EF28",
       "status": "playable",
       "notes": "Boots; title, intro cutscene, and tower/city platforming with movement, jumping, and HUD work.",
@@ -994,6 +1050,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "B08B8A9BF742F7CA4B355A866B4167741252DCF6",
+      "status": "playable",
+      "notes": "Boots; title/hall of fame and mansion puzzle gameplay with ghost movement, bubble blowing/guiding, spikes/obstacles, and hall/score/bonus HUD work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "B0AE803600E06CD1CC9A0D801F2511C9ECC50584",
       "status": "playable",
       "notes": "Boots; title, Normal Game select, world select, and side-scrolling platforming with movement, bombs, enemies, timer/lives HUD, and pause work.",
@@ -1041,6 +1104,13 @@
       "notes": "Boots; title, fighter select, versus fight gameplay with movement, attacks, health bars, round win, and match flow work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B9BD0CFE64A7F40C243BC65E0489B5187AD11560",
+      "status": "playable",
+      "notes": "Boots; intro/language select, difficulty select, and side-scrolling action gameplay with movement, jumps, shooting, enemies, and HUD/quit prompt work.",
+      "testedWith": "ea4be5d",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "BA1268290FB2B1B70505D2D7B5825FC8A4816A4B",
