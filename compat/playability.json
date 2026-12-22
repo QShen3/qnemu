@@ -86,6 +86,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "0DA71536A3E92DD537C7067EC1014A262DBC3837",
+      "status": "playable",
+      "notes": "Boots; title/New Game and 2.5D platforming gameplay with Gex movement, climbing/jumping, collectibles, enemies, and HUD work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "0E3D3821710B07F68628EDDA071B928DF0C6A2F2",
       "status": "playable",
       "notes": "Boots; title/new game, name entry, intro, and island beach gameplay with movement, searching, item Take/Eat/Leave menu, and stats HUD work.",
@@ -352,6 +359,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "36315DAB12915D2D2FAD7A37FCB5CE6809118C8A",
+      "status": "playable",
+      "notes": "Boots; title/intro story and warehouse block-pushing puzzle gameplay with player/crate movement, stage display, and Retry/Select/Passkey menu work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "369CE985157C55BBAD6C24F49A0AD4009DEC5F56",
       "status": "playable",
       "notes": "Boots; intro, area 1-01 gameplay with movement, bombs/enemies, rescue objective, game-over/continue, and recognition screen work.",
@@ -399,6 +413,13 @@
       "notes": "Boots; title/start, Ryu vs Balrog fight, movement/attacks, health bars, KO, and ranking screen work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "3C5F213104E1BF968A01E0CFFBE7B5B5120E0458",
+      "status": "playable",
+      "notes": "Boots; title and versus fighting gameplay with character movement, attacks, health bars, and round timer HUD work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "3D8A6FCC644290C9D88FE2918BFA6007EE811DE8",
@@ -541,6 +562,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "54C4F732A8C328A9331A8A500438B1B1E9472B39",
+      "status": "playable",
+      "notes": "Boots; title and instruction/prompt mini-game screens with player indicators, clue text, and button-press selection flow work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "569881BEA21CF5FD542FF3DFC40E1626C6748CEB",
       "status": "playable",
       "notes": "Boots; title/start, Round 01 platform gameplay with movement, jumping, bubble/enemy actions, score HUD, and Game Over/Continue flow work.",
@@ -630,6 +658,13 @@
       "notes": "Boots; title, mode select, and street brawler gameplay with movement, jumping kicks, enemies, health icons, and score work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "65AE38588ABC0E699B244B0854F698DDF72C7B46",
+      "status": "playable",
+      "notes": "Boots; title/menu, intro, and versus fighting gameplay with character movement, attacks, health bars, and round HUD work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "66273F0B52F9FF2BE875B1428ADD267A5F01ADB0",
@@ -875,6 +910,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "8561D62CD7DF59082D6B3C048CA3B85A30D769B7",
+      "status": "playable",
+      "notes": "Boots; title/menu, character select, and dinosaur fighting gameplay with movement, attacks, health bars, and round/first blood flow work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "85B4B0D5A5A0417E10FED853419FE65975A6071F",
       "status": "playable",
       "notes": "Boots; menu and stage select, Endless mode board, block stack, timer, scoring HUD, and player input work.",
@@ -1022,6 +1064,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "951753904389332412D4B0A80B48D7AC61A494FC",
+      "status": "playable",
+      "notes": "Boots; title and underground digging gameplay with player movement, pump/rock actions, enemies, and score/round HUD/pause work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "95D60B87862FCCD914446E0581146142D19C76BD",
       "status": "playable",
       "notes": "Boots; title, intro, event briefing, and checkerboard mini-game gameplay with Bart movement and balls/timer HUD work.",
@@ -1090,6 +1139,13 @@
       "notes": "Boots; title/new game, world map, town exploration, movement, and NPC dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "A04D86A384C5C417BF9F1219EB14829D0459F469",
+      "status": "playable",
+      "notes": "Boots; title/Tale of the Tape and boxing match gameplay with movement, punching, round timer, knockdowns/winner, and fight summary stats work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "A05A530B3272634C8D3FEDB6FD6EAF8B00B5CF9C",
@@ -1470,6 +1526,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CF4801C7F82519344A50A25E35B1F5C7EE45C9A6",
+      "status": "playable",
+      "notes": "Boots; title and road/river crossing gameplay with Frogger movement, traffic/logs, lives/level HUD, and pause work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
+    },
+    {
       "sha1": "D11D94FA3C36B9F72E925070B66BB4F16D31001E",
       "status": "playable",
       "notes": "Boots; file select, opening level movement, jumping, enemies, coins, timer, and scoring work.",
@@ -1671,6 +1734,13 @@
       "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "EC4E5AB0B78B3A72778700907CCCAB6306BFD0EA",
+      "status": "playable",
+      "notes": "Boots; title, wrestler select, arena intro, and wrestling gameplay with movement, attacks, health bars, and match HUD work.",
+      "testedWith": "8a7ceca",
+      "testedOn": "2026-12-22"
     },
     {
       "sha1": "EC587A3660298F95BF85F4471A626727B5FE6D7C",
