@@ -296,6 +296,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "26137CA97B840C63A462BCF85677A5F3DB67FADF",
+      "status": "playable",
+      "notes": "Boots; title/team overview, main menu, friendly team/league screens, generated-terrain match gameplay with active worm/team labels, weapon/turn HUD, and GAME PAUSED overlay/resume work.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "277EDB3C844E812BA4B3EB9A96C9C30414541858",
       "status": "playable",
       "notes": "Boots; title/start, Robot Master select, Cut Man stage movement, jumping, shooting, and health/weapon HUD work.",
@@ -345,6 +352,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "30EA96BA1F4FFBE2546EAC86F57827138C5D676E",
+      "status": "minor-issues",
+      "notes": "Boots; title/menu (RUMBLE ON option), boxer select, pre-fight intro, and boxing gameplay with movement, punches, health/stamina bars, timer, and YOU LOSE/continue countdown work; rumble output is not implemented.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "32522DFCE902D564E69348541348AFC054307F65",
       "status": "playable",
       "notes": "Boots; title/intro, Adventure mode, Jungle Hijinxs platforming with movement, jumping, rolling, bananas, enemies, and map screens work.",
@@ -378,6 +392,13 @@
       "notes": "Boots; title/intro story and warehouse block-pushing puzzle gameplay with player/crate movement, stage display, and Retry/Select/Passkey menu work.",
       "testedWith": "8a7ceca",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "363B284E18A303D1DD3C2AFFC967FCD6912594D8",
+      "status": "playable",
+      "notes": "Boots; Japanese tutorial/story intro, field gameplay with player/bunny movement, trail/line mechanics and item chests, percentage/score HUD, and pause menu (Continue/Item) plus item screen work.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "369CE985157C55BBAD6C24F49A0AD4009DEC5F56",
@@ -464,6 +485,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "4137C24412DEB560F2DAB36F55C89253CA750B26",
+      "status": "playable",
+      "notes": "Boots; title/menu, story dialogue, and side-scrolling kaiju action with Godzilla movement, attacks, enemies/vehicles, score/health HUD, and pause/resume work.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "414BA58340A27FC27B127BC01455B32764151FF0",
       "status": "playable",
       "notes": "Boots; main menu, character/CPU difficulty/court select, and tennis match gameplay with movement, shots, and scoreboard work.",
@@ -541,6 +569,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "4E1D964D31013E79ECAE4A49DCD3777CC7E06AF2",
+      "status": "playable",
+      "notes": "Boots; language select, title/menu, mission briefing, and isometric helicopter action with flight movement/actions, base/terrain objects, ENERGY HUD, and pause/RESUME flow work.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "4E4DA0ED89C2BAAED64600F7EACA90AEEADC084E",
       "status": "playable",
       "notes": "Boots; game select, Manhole gameplay, controls, score/lives, and game-over sequence work.",
@@ -609,6 +644,13 @@
       "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "57CD13938FB394752F1E070026DF716771561CC2",
+      "status": "playable",
+      "notes": "Boots; title/main menu, Exhibition mode/team select and matchup intro, and basketball gameplay with player movement, ball actions, score/quarter/clock HUD, and pause/CONTINUE menu work.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "581A12695AE42BECAA078AC2694A11767A96DC61",
@@ -758,6 +800,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "6E52DCACA1A97AE557C4C87E4281667A9D9B14C5",
+      "status": "playable",
+      "notes": "Boots; menu, Boot Camp instructions, and isometric action gameplay with soldier movement, shooting/projectiles, enemies/obstacles, and HEALTH/WEAPON HUD work.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "6E8A43BC0C18129D74FF3322658A2CE8C24D201E",
       "status": "playable",
       "notes": "Boots; title/configuration, player select, and Stage 1 side-scrolling movement, attacks/jumps, enemies, and life HUD work.",
@@ -798,6 +847,13 @@
       "notes": "Boots; title/new game, character select, mission intro, and Downtown top-down movement and HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "70384EB3474637B81BEC3018EBF0C2D6FA1D8A9D",
+      "status": "playable",
+      "notes": "Boots; title/Hi Scores screens, cellar instructions, and multi-room house escape gameplay with Tommy movement/actions, obstacles, score/items/time HUD, and room progression work.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "7183BCB54DD35F3A07D8FE63339B768F13B8168D",
@@ -1589,6 +1645,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "CF8948C148AF76C00E7B6B557C5451D9BE364F55",
+      "status": "playable",
+      "notes": "Boots; language select, title/difficulty/world-stage options, story cutscenes, and candy-factory gameplay with Dizzy movement/actions, enemies/items, score HUD, pause menu (Continue/Restart Stage/Quit), and GAME OVER/return-to-title flow work.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "D11D94FA3C36B9F72E925070B66BB4F16D31001E",
       "status": "playable",
       "notes": "Boots; file select, opening level movement, jumping, enemies, coins, timer, and scoring work.",
@@ -1622,6 +1685,13 @@
       "notes": "Boots; name/gender/pet setup, intro, and farm/farmhouse/barn/bedroom exploration with dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "D4396A974AEE16F74A5A80F4845C24DDE5A083D6",
+      "status": "playable",
+      "notes": "Boots; title and mall exploration/platforming gameplay with Angelica movement and actions, shops/doors, level/points/required HUD, and pause/resume work.",
+      "testedWith": "b573595",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "D5C37EABE3311666123B22F44A973C06D96BFCE0",
