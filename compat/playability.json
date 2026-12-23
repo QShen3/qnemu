@@ -303,6 +303,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "249759398FB9E484B00E0D5416DA2411C79D2D39",
+      "status": "playable",
+      "notes": "Boots; title/language select, Championship menu, Fun Cup story intro, Arizona Desert intro, and desert road racing with racer movement, race HUD, and pause/RETURN-RETRY-QUIT menu work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "26137CA97B840C63A462BCF85677A5F3DB67FADF",
       "status": "playable",
       "notes": "Boots; title/team overview, main menu, friendly team/league screens, generated-terrain match gameplay with active worm/team labels, weapon/turn HUD, and GAME PAUSED overlay/resume work.",
@@ -464,6 +471,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "3BFDA5EDB7D125EE99B9235434488876DC6D8245",
+      "status": "playable",
+      "notes": "Boots; intro story, title, mode select (2500ft Challenge), and vertical digging gameplay with Susumu movement/drilling, block clearing and scoring, DEPTH/SCORE/AIR/LEVEL/LIVES HUD, and pause/CANCEL menu work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "3C5F213104E1BF968A01E0CFFBE7B5B5120E0458",
       "status": "playable",
       "notes": "Boots; title and versus fighting gameplay with character movement, attacks, health bars, and round timer HUD work.",
@@ -518,6 +532,13 @@
       "notes": "Boots; World 1-1 movement, jumping, enemies, blocks, scoring, death/game over, and retry work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "43EA5758FC6747014F024B567F5768EF43D5C841",
+      "status": "playable",
+      "notes": "Boots; title, name entry, track select (Washington DC), and top-down street racing with car steering/acceleration, AI traffic, lap/position/time/speed HUD, and pause menu work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "44236627939371A6DB564852F0536F969B21595E",
@@ -728,6 +749,13 @@
       "notes": "Boots; intro, file/name entry, wake-up, Shield acquisition, dialogue, and Mabe Village overworld movement work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "5B48252BDE9F47D0FFD33F0E84CF30EC769946E7",
+      "status": "playable",
+      "notes": "Boots; title, Options (New Season/Password/Arcade), rider select, Championship/Stage Select, track intro (Slightly Loopy), and dirt-track supercross racing with rider movement/steering, competing riders, track scenery, and race HUD work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "5B85D2ACCD3877E80D73A7AD19D9F55C288F43CC",
@@ -973,6 +1001,13 @@
       "notes": "Boots; name entry, mode/game/character/level select, and Tetris board gameplay with piece movement/rotation, score/lines/time HUD, and pause work.",
       "testedWith": "60fed03",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "7D03BBC95A6D0E67186AB110266E8EEB0066D16B",
+      "status": "playable",
+      "notes": "Boots; title/main menu, career/training level select (Greenyville/Green Woods), and BMX park gameplay with rider movement/jumps/tricks, session timer/score HUD, and pause menu (Resume Play/View Goals/View Tricklist/Exit Run) work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "7E9E21DB84D1BFDAB3C604C9E3328F624F86A9B1",
@@ -1253,6 +1288,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "99C71A51921D802A0FCAEA1F67B54EF4EC653900",
+      "status": "playable",
+      "notes": "Boots; language select, title/player menu, Kitchen Capers intro, and top-down kitchen maze gameplay with mouse movement, collectibles/enemies, timer/score HUD, and PAUSE/resume work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "9A7DA0E4D3F49E4A0B94E85CD64E28A687D81260",
       "status": "playable",
       "notes": "Boots; intro story, Mercury stage intro, and stage movement, jumping, and shooting work.",
@@ -1344,11 +1386,25 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "A22B9765E901B2A23A48C44B0B829AB73B9C1A82",
+      "status": "playable",
+      "notes": "Boots; Kemco intro, comic story panels, 1-player start, and castle platforming with Bugs movement, ladders/doors, enemies/items, carrot/life HUD, and pause/resume work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "A302CDDC085D65CA778153E2A591BD648CE963C9",
       "status": "playable",
       "notes": "Boots; intro cutscene, top-down facility gameplay, movement, and item-alert tutorial dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "A35CCDF0789CE84DF3C12CFE7C4B9B98AF08CA9A",
+      "status": "playable",
+      "notes": "Boots; title menu, long story intro, and side-scrolling puzzle/action gameplay with Abe movement/actions, Mudokon followers, wheel/switch interactions, and tutorial prompts work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "A3953E9ADE5367558F7D430D2DFB83D06C361170",
@@ -1596,6 +1652,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "C64DDF11C12D34F13D86E4A468B1EEDACB698081",
+      "status": "playable",
+      "notes": "Boots; long credits sequence, title menu, House Cellar instructions, and multi-room house/cellar exploration with Tommy movement/jumps/actions, doors/obstacles, score/items/time HUD, and room transitions work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "C65820B2E52D00E6CE60E0A432FAB002FEC4386F",
       "status": "playable",
       "notes": "Boots; New Game opening/story scenes, movement, jumping, and enemy encounters work.",
@@ -1671,6 +1734,13 @@
       "notes": "Boots; title/intro and LEGO city exploration/gameplay with character movement, dialogue, and interactions work.",
       "testedWith": "2ca4882",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "CD6266E48DF816219FB38D223B0EC6760259616D",
+      "status": "playable",
+      "notes": "Boots; title/New Game and side-scrolling castle/indoor platforming with Wario movement/jumps/actions, enemies/obstacles, and room transitions work.",
+      "testedWith": "551ad68",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "CD7088D13F5B80F32C0FAE95A57969F6F33A9A02",
