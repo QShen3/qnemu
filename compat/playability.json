@@ -58,6 +58,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "0940A1A86127CF8228A6A015035D8189218F57DB",
+      "status": "minor-issues",
+      "notes": "Boots; language select, players/balls setup, title/options menu, and pinball table gameplay with ball launch, flippers, bumpers/bonus features, table animations, and pause work; rumble output is not implemented.",
+      "testedWith": "ebd6a16",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "0ADAEEF76DB5A6DF2786A45231E0934840F6EB44",
       "status": "playable",
       "notes": "Boots; intro briefing, and side-scrolling action gameplay with hero movement, jumps, attacks, enemies, and HP/XP HUD work.",
@@ -300,6 +307,13 @@
       "status": "playable",
       "notes": "Boots; title/team overview, main menu, friendly team/league screens, generated-terrain match gameplay with active worm/team labels, weapon/turn HUD, and GAME PAUSED overlay/resume work.",
       "testedWith": "b573595",
+      "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "26E60D551B71AC65FEEF7882062A61C0BAD03664",
+      "status": "playable",
+      "notes": "Boots; team/roster select, pre-game rules/info pages, and football gameplay with playbook pages, offensive/defensive plays, yard-gain/loss banners, and scoreboard/clock/down HUD work.",
+      "testedWith": "ebd6a16",
       "testedOn": "2026-12-23"
     },
     {
@@ -597,11 +611,39 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "4F6F14588E385357206F52E2C74B07B44D16F78F",
+      "status": "playable",
+      "notes": "Boots; title/character select, world-map/story screen, and city-destruction gameplay with monster movement/attacks, buildings/vehicles/enemies, score/health HUD, and START=CONTINUE pause/resume work.",
+      "testedWith": "ebd6a16",
+      "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "4FCB6698E4FD6BB03812A35ED545EC68B7C11FA7",
+      "status": "playable",
+      "notes": "Boots; main menu/new game and savanna platforming with Simba movement/jumps, collectibles/score, and health HUD work.",
+      "testedWith": "ebd6a16",
+      "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "5064F76557CE4235C8D1D4DA7BAC94E3AF352126",
+      "status": "playable",
+      "notes": "Boots; title/monster select, story panels, and city-destruction gameplay with George movement, attacks, buildings/vehicles/helicopters, score HUD, and pause/resume work.",
+      "testedWith": "ebd6a16",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "51BDCEED8FC384B593444A5306B6A46A4672C96B",
       "status": "playable",
       "notes": "Boots; 1P speed/round/music setup, falling-piece puzzle gameplay with movement, rotation, stacking, scoring, and pause work.",
       "testedWith": "60fed03",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "51DA92005E63C427F5EDF030C8A35B33B5E07CFC",
+      "status": "playable",
+      "notes": "Boots; title, main menu (Rules/Playbook/Practice/Options/Arcade/Season), team select/ratings, matchup/home-field intro, and football gameplay with plays, yard markers, banners, scoreboard/clock HUD, and playbook overlays work.",
+      "testedWith": "ebd6a16",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "520E48C50F6E997FCD841CA368FC9ABC1DBDDEC1",
@@ -1176,6 +1218,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "97B46BF9862C9A1EF73D41F18B3693C6D9C73C06",
+      "status": "playable",
+      "notes": "Boots; title and market-stage platforming with Aladdin movement/jumps/actions, market obstacles, HUD, and pause/RESUME work.",
+      "testedWith": "ebd6a16",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "97D96F8EC66ACBA996C7BEC0A713C84075F22680",
       "status": "playable",
       "notes": "Boots; title, intro, and canyon platforming with movement, jumping, obstacles, and score/lives/time HUD work.",
@@ -1237,6 +1286,13 @@
       "notes": "Boots; title/new game, world map, town exploration, movement, and NPC dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "9F8ADF286E5CE5868C758B1C2F195EF596A3DF2B",
+      "status": "playable",
+      "notes": "Boots; title/player menu, and side-scrolling street/house chase gameplay with Jerry movement/jumps/actions, hazards, timer/score HUD, and pause/resume work.",
+      "testedWith": "ebd6a16",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "A04D86A384C5C417BF9F1219EB14829D0459F469",
@@ -1384,6 +1440,13 @@
       "notes": "Boots; title, Normal Game select, world select, and side-scrolling platforming with movement, bombs, enemies, timer/lives HUD, and pause work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B1F7230DCCCAECB7AE9B2A0E786EFFAC2FC24497",
+      "status": "playable",
+      "notes": "Boots; password/season schedule/lineup screens, Today's Game intro, and court gameplay with player movement, dribbling/shooting, scoreboard/shot-clock HUD, scoring, and court-violation calls work.",
+      "testedWith": "ebd6a16",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "B23F3259FDEC43CE004E536D30255E1C2A642FFC",
@@ -1741,6 +1804,13 @@
       "notes": "Boots; title and 2D platforming gameplay with movement, jumps, enemies, collectibles, and lives/crystal HUD work.",
       "testedWith": "643d544",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "DB107AF55DF07FB8C771C712B05D6AEBB175E3C5",
+      "status": "playable",
+      "notes": "Boots; title/character select, intro dialogue, Stage 1 scene intro, and lab action gameplay with Dexter movement/actions, robots/enemies, item/experiment counters, and 1UP/POWER HUD work.",
+      "testedWith": "ebd6a16",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "DC37DF322B54A5DF5D04BC637E26B011B84598BF",
