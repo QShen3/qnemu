@@ -142,6 +142,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "15F58D2647FD772C8D08E6C0A23911F1F486AEE2",
+      "status": "playable",
+      "notes": "Boots; title/course select (Training Camp/Basic Control), instruction screen, and BMX gameplay with movement, jumps/tricks, stars/score HUD, and pause/continue work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "162B0AB1FCFCF9B7AC888F137FEDC41264219CF9",
       "status": "playable",
       "notes": "Boots; title menu, new-game confirmation, street intro and house dialogue work.",
@@ -168,6 +175,13 @@
       "notes": "Boots; title, Fish/Raise/Erase menu, name entry, and opening story dialogue with character introduction work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "18B5C14EE3B3F3C16B9D641C3B3824B15C0A0C78",
+      "status": "playable",
+      "notes": "Boots; title/menu, driver select, vehicle-category intro, and overhead boat racing with steering/throttle, track hazards, HUD, and finish/results flow (failed to qualify) work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "18C3E0A015FA79C8694B8554E3C46FD67F034C71",
@@ -441,6 +455,13 @@
       "notes": "Boots; title/menu and Centipede/Millipede shooter gameplay with player movement, shooting, bugs/mushrooms, score/hi-score HUD, and pause work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "4103B51BBD75572181D407821890F167462A996B",
+      "status": "playable",
+      "notes": "Boots; newspaper/title screens, customer guide and Monday intro, and street cycling gameplay with steering, speed control, paper throws, HUD, and Start pause/resume work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "414BA58340A27FC27B127BC01455B32764151FF0",
@@ -959,6 +980,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "89B7B2D4684D703EA5D323E3AAF4910DCDBC47D3",
+      "status": "playable",
+      "notes": "Boots; title/intro dialogue, morning activity intro, and camp platforming with Bart movement, jumps/platform handling, hazards, lives HUD, and pause/resume work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "89CC4F01653A6105EE5C00E10FC65AA1437FD320",
       "status": "playable",
       "notes": "Boots; title, opening Gangplank Galleon stage, movement, jumping, bananas, and lives/KONG HUD work.",
@@ -1006,6 +1034,13 @@
       "notes": "Boots; title, intro sequence and name entry work on DMG.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "8DCECC535909EF9D1B6DAC658FA41DDCBB75C208",
+      "status": "playable",
+      "notes": "Boots; language select, title/start, mission briefing, and side-scrolling action-platforming with Turok movement, jumps/climbing, shooting, enemies, lives/ammo HUD, and pause/resume work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "8E46D2920BCCC9A67FCFED404D0F8DD1BD9CB807",
@@ -1125,6 +1160,13 @@
       "notes": "Boots; logos and Lake Select screen with input work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "9BF642EABDB51625D1EF1AC470666EC8F5F10F77",
+      "status": "playable",
+      "notes": "Boots; title/main menu and 1P Level 01 gameplay with Yoshi/Mario movement, egg/enemy interactions, score/lives HUD, and pause/resume work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "9C337D3F56938AA46CFC8B85C0DB4631BCBE217C",
@@ -1400,6 +1442,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "BF2A73F7ADF200410038350C2C754A943D841681",
+      "status": "playable",
+      "notes": "Boots; title/control-type screen and isometric marble-course gameplay with rolling movement, ramps/slopes, score/timer HUD, and GAME OVER flow work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "C0613D654A4382F0C50FD4D389D3A6AEEF4D5207",
       "status": "minor-issues",
       "notes": "Title/profile setup, Ando Prime race start, podracer steering/boost, lap/time HUD, and race gameplay work; rumble output is not implemented.",
@@ -1412,6 +1461,13 @@
       "notes": "Boots; MMM01 menu appears and Bubble Bobble and Elevator Action start.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "C184E8E11EF2388C60B69D445A46FC22A11D175E",
+      "status": "playable",
+      "notes": "Boots; title/intro cutscene, main menu, and Jungle Level 1 platforming with Taz movement, jumps/spin actions, enemies, collectibles, score/lives/timer HUD, and pause/resume work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "C596D069D9FBD6372757E5D669A5144E2EB9D8FF",
@@ -1680,6 +1736,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "E61039C52C053A8AE1BDFFFA3F694934569BB570",
+      "status": "playable",
+      "notes": "Boots; title/intro scene and Fun House room platform-puzzle gameplay with Krusty movement, climbing/jumping, rats/obstacles, HUD, and Start pause/resume work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
+    },
+    {
       "sha1": "E61F7FAAD888E5A1C56FFE66FA3C0330B5EE459B",
       "status": "playable",
       "notes": "Boots; title/start menus, new-game time/date setup, egg and name entry, room gameplay, room menu, saving, and continue work with RTC persistence.",
@@ -1811,6 +1874,13 @@
       "notes": "Boots; new game, name entry, room movement, in-game menu, saving, and reloading SRAM/RTC work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "F34D0AC01F14C7C2671B6097C2EF891E70826D72",
+      "status": "playable",
+      "notes": "Boots; title/menu, team/lineup setup, and NBA Jam court gameplay with player movement, ball actions, and scoreboard/game-clock HUD work.",
+      "testedWith": "368f3df",
+      "testedOn": "2026-12-23"
     },
     {
       "sha1": "F3F7E37D64EEF74D65456BAE490E0A0B25897AC0",
