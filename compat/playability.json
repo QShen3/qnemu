@@ -121,6 +121,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "102AA62C873B7316B1B019D895989DCDEDB776A9",
+      "status": "playable",
+      "notes": "Boots; language select, title menu, opening story/dialogue, and side-scrolling action gameplay with Batman movement/actions, enemies, and HUD work.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "1155F2D5CC56C8275855B02A8B3826648CC5E904",
       "status": "playable",
       "notes": "Boots; title/menu, name entry, and opening village story dialogue with character introduction work.",
@@ -352,6 +359,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "2B704415803CF6172A1D07912B1155C51576A511",
+      "status": "minor-issues",
+      "notes": "Boots; Sierra/copyright, title menu, player/skill setup, and 3D pinball table gameplay with table views, flippers/bumpers, and bonus displays work; rumble output is not implemented.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "2C14B4C82072F2A55F9F699956F71071481808EC",
       "status": "playable",
       "notes": "Boots; title, story mode intro/dialogue, and bubble puzzle gameplay with aiming/shooting, colored bubbles, and win/round HUD work.",
@@ -562,6 +576,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "493834DB1C3C7859086A1C570A4BF5E5F6DD332B",
+      "status": "playable",
+      "notes": "Boots; title/start, mode select (Gator 1Player/2Players/Match Play), and pinball table gameplay with flippers, bumpers, bonus displays, and score HUD work.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "4947F04548DDCF22A6F064601DE48925099D1E1D",
       "status": "playable",
       "notes": "Boots; title/hero select, and Tatooine stage action-platforming with movement, jumping, shooting, enemies, lives, and respawn/hero-select flow work.",
@@ -763,6 +784,20 @@
       "notes": "Boots; name/gender/pet setup, intro, and farm/farmhouse/barn/shed exploration with movement and dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "5D9373D934DC3C672FF426960D565D8CF635925B",
+      "status": "playable",
+      "notes": "Boots; license/world-map level intro and side-scrolling platforming with Daffy movement/jumps/actions, enemies/collectibles, and score/lives/percentage HUD work.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "5FF68BC5EC735D090B24AAB79A787F77F26AFB08",
+      "status": "playable",
+      "notes": "Boots; title, Pooh's house exploration with movement, door/interaction prompts (Take a nap? Yes/No), and room transitions work.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "638266C9D2D16486C2ED00510176112071B05E2C",
@@ -1085,6 +1120,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "85F0A9FF87ECE93097A855D238BC6C7014893C08",
+      "status": "playable",
+      "notes": "Boots; title/mode select (1P Single/Music), Round-1 grid gameplay with moving characters/blocks and countdown timer, P counters, GAME OVER, and Continue flow work.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "86D841E84C68E4D15F4BBF72F1AA0FDDC86DCD34",
       "status": "playable",
       "notes": "Boots; title/intro and Level 1 street platforming with Tom/Jerry movement, jumps, collectibles, and hearts/timer HUD work.",
@@ -1104,6 +1146,13 @@
       "notes": "Boots; intro, file select, name entry, save slot creation, dialogue, overworld movement, and sword use work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "89374D81045A3BEDF24E42B58CE403B0A5FBCDDB",
+      "status": "playable",
+      "notes": "Boots; title/New Game, Stage 1 The Lounge intro, and side-scrolling platforming with mouse movement/jumps, collectibles/enemies, and item/score HUD work.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "89448B17700A6016A3F81DE09A15E097C060D103",
@@ -1251,6 +1300,13 @@
       "notes": "Boots; Game Select, Picross course/problem select, puzzle grid with clue numbers, cell carving and X marks, timer, and tutorial work.",
       "testedWith": "57a8879",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "9770BF59E932B41882839CE9EEC033F576094FEE",
+      "status": "playable",
+      "notes": "Boots; intro dialogue, name entry/confirmation, Ham-Chat tutorial, and clubhouse/town exploration with Hamtaro movement/actions, NPC dialogue, and room transitions work.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "97B46BF9862C9A1EF73D41F18B3693C6D9C73C06",
@@ -1552,6 +1608,13 @@
       "notes": "Boots; intro/language select, difficulty select, and side-scrolling action gameplay with movement, jumps, shooting, enemies, and HUD/quit prompt work.",
       "testedWith": "ea4be5d",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "BA004FAC4524B82FD74A9037A37734D0ABA07E50",
+      "status": "playable",
+      "notes": "Boots; language select, title/START, intro cutscene, and side-scrolling platforming with Bugs/Lola movement/jumps, train-car stages, and crates/enemies work.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "BA1268290FB2B1B70505D2D7B5825FC8A4816A4B",
@@ -2084,6 +2147,13 @@
       "notes": "Boots; new game, name entry, room movement, in-game menu, saving, and reloading SRAM/RTC work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "F2FA670FD20485B3BC1875DC8D31FB40374942BD",
+      "status": "playable",
+      "notes": "Boots; language select, title menu (New Game/Continue/Demo/Options), comic/story intro, and forest platforming with Donald movement/jumps/actions, enemies/items, HUD, and pause/RESUME menu work.",
+      "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "F34D0AC01F14C7C2671B6097C2EF891E70826D72",
