@@ -86,6 +86,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "0CE98889E5D9D6167338E91119394537318810DA",
+      "status": "playable",
+      "notes": "Boots; intro and side-scrolling street platforming with movement, actions, score, and lives HUD work.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "0CF2B8D0428F389F5361F67A0CD1ACE05A1C75CC",
       "status": "playable",
       "notes": "Boots; title and breakout-style paddle/ball/bricks gameplay with movement, score/stage/lives HUD, and pause work.",
@@ -112,6 +119,13 @@
       "notes": "Boots; title/new game, name entry, intro, and island beach gameplay with movement, searching, item Take/Eat/Leave menu, and stats HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "0EFFB4580EFEAA323174A960BFD521FA28A18959",
+      "status": "playable",
+      "notes": "Boots; title, intro dialogue, side-scrolling web-swinging action gameplay, movement, enemies, score/web HUD, and pause work.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "0F8670A583255CFF3E5B7CA71B5D7454D928FC48",
@@ -289,6 +303,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "1E475CBD5FB7099DF91155A103698E4E66DA7A86",
+      "status": "playable",
+      "notes": "Boots; title, mode select, beginner puzzle lesson intro, and block-pushing puzzle movement work.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "1EBC365058DBB4D4F7CCAD6185F4364D584BF250",
       "status": "playable",
       "notes": "Boots; title/new game, intro dialogue and choices, town/festival sequence, and town exploration with HUD work.",
@@ -378,6 +399,13 @@
       "notes": "Boots; title, story mode intro/dialogue, and bubble puzzle gameplay with aiming/shooting, colored bubbles, and win/round HUD work.",
       "testedWith": "770ff3c",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "2CB231E616008F2C809E0B2CAF40F477689E6D07",
+      "status": "playable",
+      "notes": "Boots; title/difficulty screen, Stage 1 vertical shooter gameplay, movement/shooting, enemies, and HUD work.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "2E23477EB8738D7FB45E13B02F054422222C9C4F",
@@ -534,6 +562,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "408B19A92C73DAA11B3B1A52AA6A987CC6615E97",
+      "status": "playable",
+      "notes": "Boots; title, Stage 1 side-scrolling action gameplay, movement/shooting, score, and lives HUD work.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "4103B51BBD75572181D407821890F167462A996B",
       "status": "playable",
       "notes": "Boots; newspaper/title screens, customer guide and Monday intro, and street cycling gameplay with steering, speed control, paper throws, HUD, and Start pause/resume work.",
@@ -609,6 +644,13 @@
       "notes": "Boots; intro, name entry, room movement, menu, saving, and reloading SRAM/RTC work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "49D13EEF514D26CEE37B10FF602E21A92B87B69D",
+      "status": "playable",
+      "notes": "Boots; title/credits, game setup menus, team options, and Home Run Derby batting gameplay with pitches, swings, and HUD work.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "4A61945C1E3A37301748314777835C0E122A67E6",
@@ -1066,6 +1108,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "7D78B06AD896FB949E28858D141F73A37C550FE2",
+      "status": "playable",
+      "notes": "Boots; title/menu; Super Breakout (via Select) and Battlezone both play with working controls, scores/lives, and pause.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "7E9E21DB84D1BFDAB3C604C9E3328F624F86A9B1",
       "status": "playable",
       "notes": "Boots; title/new game, name entry/difficulty, mission briefing/control/commander/intel/people tabs, and operative roster/reserve stats work.",
@@ -1092,6 +1141,13 @@
       "notes": "Boots; title/intro and desert/canyon platforming with Taz movement, jumps, collectibles/enemies, and score/lives/time HUD work.",
       "testedWith": "770ff3c",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "80C39D93CA58D0D6144FE7F7BDD47C3A4FCF0438",
+      "status": "playable",
+      "notes": "Boots; title, Stage 01 platforming, movement/jumping, collectibles, score/lives HUD, and pause work.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "819EFDE3EBD0F52B080A8307979803914D029035",
@@ -1743,6 +1799,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "C0D39EE87B908CDBD68C59F73E5DC2A7A6CCBEDC",
+      "status": "playable",
+      "notes": "Boots; title, intro story, side-scrolling action gameplay, movement/attacks, enemies, HUD, and pause work.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "C184E8E11EF2388C60B69D445A46FC22A11D175E",
       "status": "playable",
       "notes": "Boots; title/intro cutscene, main menu, and Jungle Level 1 platforming with Taz movement, jumps/spin actions, enemies, collectibles, score/lives/timer HUD, and pause/resume work.",
@@ -1804,6 +1867,13 @@
       "notes": "Boots; title, mode/character select, and versus fight gameplay with movement, attacks, health bars, and stages work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "CA586C59B2473A8BEC2F0F37504CB74E3A1E4D11",
+      "status": "playable",
+      "notes": "Boots; title, intro, and isometric room exploration with movement, interaction, and counter HUD work.",
+      "testedWith": "3e77cdf",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "CA69DDE7B176D4BEC9C51F92C37A5D68402AF616",
