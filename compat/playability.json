@@ -212,6 +212,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "178E18B7E6E65E726B4E06F80D89C55332EA868B",
+      "status": "playable",
+      "notes": "Boots; title/menu, level select, Stage 1 side-scrolling shooter gameplay, movement/shooting, enemies, HUD, and pause work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "18B5C14EE3B3F3C16B9D641C3B3824B15C0A0C78",
       "status": "playable",
       "notes": "Boots; title/menu, driver select, vehicle-category intro, and overhead boat racing with steering/throttle, track hazards, HUD, and finish/results flow (failed to qualify) work.",
@@ -252,6 +259,13 @@
       "notes": "Boots; title sequence and options/begin-game menu work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "1AAFCEF0DD5FBB8E95188631E0B2DECDF84E9AED",
+      "status": "playable",
+      "notes": "Boots; title, intro, burger-assembly platforming, movement/actions, enemies, scoring, lives, and miss/death flow work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "1C091225688D966928CC74336DBEF2E07D12A47C",
@@ -322,6 +336,13 @@
       "notes": "Boots; title, story intro, and opening jungle gameplay with movement, enemies, and HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "21B1E574A6F4543651E96DE65994E7B0B7A6A0F6",
+      "status": "playable",
+      "notes": "Boots; title, Period 1-1 top-down room gameplay, movement, actions, enemies, and status/HUD screens work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "2266499CFA10351B23FEFD2216308867D1F1558B",
@@ -595,6 +616,13 @@
       "notes": "Boots; World 1-1 movement, jumping, enemies, blocks, scoring, death/game over, and retry work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "435DBDAA9B9D2E0D0BC7C1C010CDC5EC9BD9F359",
+      "status": "playable",
+      "notes": "Boots; title/credits, menu, and one-player asteroid gameplay with ship movement/rotation, firing, asteroid splitting, and score/lives HUD work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "43EA5758FC6747014F024B567F5768EF43D5C841",
@@ -1365,6 +1393,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "952A14298DCDE28975F2CDD61F781000AFB53125",
+      "status": "playable",
+      "notes": "Boots; title, intro, side-scrolling platforming, movement/jumping, enemies, HUD, and pause work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "95D60B87862FCCD914446E0581146142D19C76BD",
       "status": "playable",
       "notes": "Boots; title, intro, event briefing, and checkerboard mini-game gameplay with Bart movement and balls/timer HUD work.",
@@ -1890,6 +1925,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CBBBA5D4F80F2B4AB3E882CEB4F79C293A17904F",
+      "status": "playable",
+      "notes": "Boots; title, intro story, side-scrolling platforming with movement/jumping, enemies, lives/timer/score HUD, and game-over flow work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "CC1F12F3EC3852657A14D11C13D1EF91FBDDA5BB",
       "status": "playable",
       "notes": "Boots; intro, and city stage platforming with movement, jumps, attacks, enemies, and health/score HUD work.",
@@ -1972,6 +2014,13 @@
       "notes": "Boots; file select, opening level movement, jumping, enemies, coins, timer, and scoring work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "D22CCA80A0855D7724539EF71F38E3F8F9656D6B",
+      "status": "playable",
+      "notes": "Boots; title, intro/control screens, city action gameplay, ghost movement, possession/energy meter, lives, and game-over/continue work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "D2E8A9ACEEC8639B528F712532A38FE0C2B0EDEF",
@@ -2121,6 +2170,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "E258D852713F392454D4291032CE50AD325ABA86",
+      "status": "playable",
+      "notes": "Boots; title, story intro, Round 01 platforming, movement/jumping/actions, enemies, and round/score/lives HUD work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "E2D16612C7CBEB3DA07BE696D154E366CBB3FCDD",
       "status": "playable",
       "notes": "Boots; title/options, wave 1 shooter gameplay, movement/shooting, enemies, score/lives HUD, and pause menu work.",
@@ -2210,6 +2266,13 @@
       "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "EBA09C60CD60FEBA0A7A9E82597DAD080CE78D22",
+      "status": "playable",
+      "notes": "Boots; title, startup/stage screens, side-scrolling shooter gameplay, movement/shooting, enemies, score/lives HUD, and game-over/continue work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "EC4E5AB0B78B3A72778700907CCCAB6306BFD0EA",
@@ -2329,6 +2392,13 @@
       "notes": "Boots; title/intro, map overworld, and 2D platforming stage with character movement, collectibles, and score/lives/timer HUD work.",
       "testedWith": "770ff3c",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "F5A4A5CCDA4F559CE85567C4B68F758216AEE2D4",
+      "status": "playable",
+      "notes": "Boots; title, select world/level and music screens, and cave puzzle gameplay with movement, boulders/gems, lives, diamonds, and timer HUD work.",
+      "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "F5D3085DE17A5181C07739E49BE7637FAA5FF932",
