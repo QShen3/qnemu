@@ -177,6 +177,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "1100F259FE30857D1103BEB116B888497F6FBDAA",
+      "status": "playable",
+      "notes": "Boots; title, language select, intro, and puzzle/room gameplay with character movement, counters/timer HUD, and screen transitions work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "1155F2D5CC56C8275855B02A8B3826648CC5E904",
       "status": "playable",
       "notes": "Boots; title/menu, name entry, and opening village story dialogue with character introduction work.",
@@ -352,6 +359,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "1DBB26DD94C9710B029F2F88473AED0267DB491C",
+      "status": "playable",
+      "notes": "Boots; title/credits, player select, and road/hazard crossing gameplay with movement, vehicles/logs, score/level HUD, and pause work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "1DBB3EB39E0A2D695136880E6DD0557EB48EBF21",
       "status": "playable",
       "notes": "Boots; title/intro, and miniature golf gameplay with movement, club/putt actions, hole map, and strokes/hole HUD work.",
@@ -408,11 +422,32 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "232D2F57AB4BEF748EB832DFB4085CC3DF1FD532",
+      "status": "playable",
+      "notes": "Boots; title, intro, mode select, and Stage 1 top-down action gameplay with movement/actions, enemies, and stage flow work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "237A08ABE860BCE316F1CE337AFB11EE0E566037",
+      "status": "playable",
+      "notes": "Boots; title/options, mission select, briefing, and cockpit flight gameplay with controls, weapons, and speed/altitude/heading HUD work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "249759398FB9E484B00E0D5416DA2411C79D2D39",
       "status": "playable",
       "notes": "Boots; title/language select, Championship menu, Fun Cup story intro, Arizona Desert intro, and desert road racing with racer movement, race HUD, and pause/RETURN-RETRY-QUIT menu work.",
       "testedWith": "551ad68",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "25BF89B112C9B134B2E4D07354D1A762AB0D4E92",
+      "status": "playable",
+      "notes": "Boots; title, key/sound setup, team/circuit/mode select, practice setup, and top-down racing gameplay with steering/speed, lap/time HUD, and pause work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "26137CA97B840C63A462BCF85677A5F3DB67FADF",
@@ -1150,6 +1185,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "72D11AE07B6701EFE109D20DAD6107FF6F603EA5",
+      "status": "playable",
+      "notes": "Boots; title/new game, Level 1 Stage 1 gameplay with fish movement/actions, enemies, score/time/lives HUD, and pause work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "739671D6CF151FA5527D68F78345197D278CDF19",
       "status": "playable",
       "notes": "Boots; title/menu and fixed shooter gameplay with ship movement, shooting, enemy waves, score/hi-score/1UP HUD, and pause work.",
@@ -1792,6 +1834,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "B0BD15BACE04E0A3EB89773F231AC3A532181A0A",
+      "status": "playable",
+      "notes": "Boots; title/menus, difficulty select, Level 01 Rovers first-person corridor gameplay with movement/shooting, HUD, and pause/resume work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "B1F7230DCCCAECB7AE9B2A0E786EFFAC2FC24497",
       "status": "playable",
       "notes": "Boots; password/season schedule/lineup screens, Today's Game intro, and court gameplay with player movement, dribbling/shooting, scoreboard/shot-clock HUD, scoring, and court-violation calls work.",
@@ -1946,6 +1995,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "C0C9DE672A31F314E98392160FC343CF46EE98B9",
+      "status": "playable",
+      "notes": "Boots; title, intro, Scene 1-1 building gameplay with movement, shooting, doors/elevators, enemies, HUD, and pause work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "C0D39EE87B908CDBD68C59F73E5DC2A7A6CCBEDC",
       "status": "playable",
       "notes": "Boots; title, intro story, side-scrolling action gameplay, movement/attacks, enemies, HUD, and pause work.",
@@ -1958,6 +2014,13 @@
       "notes": "Boots; title/intro cutscene, main menu, and Jungle Level 1 platforming with Taz movement, jumps/spin actions, enemies, collectibles, score/lives/timer HUD, and pause/resume work.",
       "testedWith": "368f3df",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "C4A0D02D5964335A18839C7C30AC05B6F40C33B3",
+      "status": "playable",
+      "notes": "Boots; title, Round 1-1 platforming with movement/jumping, enemies, items, HUD, and pause work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "C596D069D9FBD6372757E5D669A5144E2EB9D8FF",
@@ -2420,6 +2483,13 @@
       "notes": "Boots; language/options, party/team setup, battle loading, and battlefield gameplay with worm movement, weapon selection, terrain, and wind/timer/health HUD work.",
       "testedWith": "2ca4882",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "ECDBE43DB8714367BD606127E3276D8A3431841C",
+      "status": "playable",
+      "notes": "Boots; title/transmission select, race setup, and pseudo-3D racing gameplay with steering/acceleration, lap/time HUD, and pause work.",
+      "testedWith": "ab7b210",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "ED5F1110A9DB4C48D26D53AF0973E8B46FE7E4E1",
