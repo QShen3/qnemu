@@ -93,6 +93,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "0D5028CA6FCC10DF46D11CD4B56E5ADD1DC5E63E",
+      "status": "playable",
+      "notes": "Boots; player/name selection, menu/options, intro, road-crossing gameplay with traffic and HUD, and pause screen work.",
+      "testedWith": "3cd64d8",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "0DA71536A3E92DD537C7067EC1014A262DBC3837",
       "status": "playable",
       "notes": "Boots; title/New Game and 2.5D platforming gameplay with Gex movement, climbing/jumping, collectibles, enemies, and HUD work.",
@@ -478,6 +485,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "3A987CB4BA6F33717EA70D7388EC1DFE6AB934E8",
+      "status": "playable",
+      "notes": "Boots; logos/intro text and city-street side-scrolling action gameplay with movement, attacks, and HUD work.",
+      "testedWith": "3cd64d8",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "3B6ECF34043C0BCF2AC279EAF30B9D1B0D941E91",
       "status": "playable",
       "notes": "Boots; title/start, Ryu vs Balrog fight, movement/attacks, health bars, KO, and ranking screen work.",
@@ -790,6 +804,13 @@
       "status": "playable",
       "notes": "Boots; license/world-map level intro and side-scrolling platforming with Daffy movement/jumps/actions, enemies/collectibles, and score/lives/percentage HUD work.",
       "testedWith": "723eb04",
+      "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "5F36071DF7BE289C169768B1683947E972D26996",
+      "status": "playable",
+      "notes": "Boots; title, character select, and side-scrolling platforming with movement, actions, and HUD work.",
+      "testedWith": "3cd64d8",
       "testedOn": "2026-12-24"
     },
     {
@@ -1491,11 +1512,25 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "A69BEE8C26A520B648A780C67E4A73D54E1BF812",
+      "status": "playable",
+      "notes": "Boots; title/menu, story panel, and side-scrolling platforming with movement, actions, and HUD work.",
+      "testedWith": "3cd64d8",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "A6CE883727212E1AFB45B48431A46CFBC6F7F6EF",
       "status": "playable",
       "notes": "Boots; title, opening Cape Codswallop stage, movement, jumping, bananas, and lives/KONG HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "A76A8692246893545663BE9D1E4A6F2C1370ED09",
+      "status": "playable",
+      "notes": "Boots; title/menu, intro, jungle platforming, movement/jumping, objective text, HUD, and pause menu work.",
+      "testedWith": "3cd64d8",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "A790D96526972D7CEB026CA27AE41FF475CCB2C5",
@@ -1566,6 +1601,13 @@
       "notes": "Boots; publisher/title screens and Shell Shock beach gameplay with movement, jumps, collectibles, and score/cool/time HUD work.",
       "testedWith": "2ca4882",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "B3DF5F3BF73B42696261247C4C9C425A81322BB0",
+      "status": "playable",
+      "notes": "Boots; language select, title, intro text, and vehicle/jungle side-scrolling gameplay with movement and lives HUD work.",
+      "testedWith": "3cd64d8",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "B43626E2F20FA865783892AB8A012AA86E1DCEE2",
@@ -1834,6 +1876,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CEBDC7B9F5764AEBAB116BA0A5D06C67CD4BEA84",
+      "status": "playable",
+      "notes": "Boots; title/options, intro story and dialogue, castle map exploration, jumping, and inventory screen work.",
+      "testedWith": "3cd64d8",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "CF4801C7F82519344A50A25E35B1F5C7EE45C9A6",
       "status": "playable",
       "notes": "Boots; title and road/river crossing gameplay with Frogger movement, traffic/logs, lives/level HUD, and pause work.",
@@ -1995,6 +2044,20 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "E1B1C79C15A34984DDDBE270FC6770B32A31A0D7",
+      "status": "playable",
+      "notes": "Boots; intro pages, title menu, character select, mission briefing, and top-down gameplay with equip HUD work.",
+      "testedWith": "3cd64d8",
+      "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "E2D16612C7CBEB3DA07BE696D154E366CBB3FCDD",
+      "status": "playable",
+      "notes": "Boots; title/options, wave 1 shooter gameplay, movement/shooting, enemies, score/lives HUD, and pause menu work.",
+      "testedWith": "3cd64d8",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "E3B9B22E3E528EFC41E5B57FC9B3DCFA75DCD443",
       "status": "playable",
       "notes": "Boots; language select, title/menu, file select, and opening Hogwarts bedroom gameplay with movement and dialogue work.",
@@ -2049,6 +2112,13 @@
       "notes": "Boots; title/menu, language/campaign/terrain select, and top-down action gameplay with soldier movement, shooting, enemies, and Sarge health/weapon HUD work.",
       "testedWith": "6cc7e64",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "E9C3B1BB20EA74F363191EA9144009D1B13246BB",
+      "status": "playable",
+      "notes": "Boots; title, save/erase screen, intro, name entry, room exploration, and inventory/save screen work.",
+      "testedWith": "3cd64d8",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "EA432C3F2B0D92B4CF03D762E273ABC68F45F072",
