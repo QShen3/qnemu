@@ -72,11 +72,25 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "0A45D1B98646FD7832B5119B04BC8D6D6D0F657A",
+      "status": "playable",
+      "notes": "Boots; title and puzzle-platforming gameplay with movement, blob handling, licorice-ladder creation, tries/lives HUD, and pause work.",
+      "testedWith": "c373389",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "0ADAEEF76DB5A6DF2786A45231E0934840F6EB44",
       "status": "playable",
       "notes": "Boots; intro briefing, and side-scrolling action gameplay with hero movement, jumps, attacks, enemies, and HP/XP HUD work.",
       "testedWith": "60fed03",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "0BF73FFA90FDBA5A4EE4E2338BB2F0D01AF6FB88",
+      "status": "playable",
+      "notes": "Boots; title/attract and side-scrolling shooter gameplay with movement/actions, enemies, and score/lives HUD work.",
+      "testedWith": "c373389",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "0C8506DE2349ECF5241692DA2AFF239A0C40D862",
@@ -233,6 +247,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "1800CEEBA6ED491E5F85997C945AB52B09F6E4BA",
+      "status": "playable",
+      "notes": "Boots; title/menu, New Game story intro, Level 1 dragon-flight gameplay with movement/actions, HUD, and pause menu work.",
+      "testedWith": "c373389",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "18B5C14EE3B3F3C16B9D641C3B3824B15C0A0C78",
       "status": "playable",
       "notes": "Boots; title/menu, driver select, vehicle-category intro, and overhead boat racing with steering/throttle, track hazards, HUD, and finish/results flow (failed to qualify) work.",
@@ -286,6 +307,13 @@
       "status": "playable",
       "notes": "Boots; title, intro, burger-assembly platforming, movement/actions, enemies, scoring, lives, and miss/death flow work.",
       "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "1BF54293A332FD822911218DCC4A94FCDA949CCF",
+      "status": "playable",
+      "notes": "Boots; title, main menu, race setup/options, and behind-the-car racing gameplay with steering and time/speed HUD work.",
+      "testedWith": "c373389",
       "testedOn": "2026-12-24"
     },
     {
@@ -429,6 +457,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "2B136EF8E3DD082CCB4716035545FB2E03438C66",
+      "status": "playable",
+      "notes": "Boots; title and platforming/action gameplay with movement/jumping, enemies, HUD, and map/floor screens work.",
+      "testedWith": "c373389",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "2B704415803CF6172A1D07912B1155C51576A511",
       "status": "minor-issues",
       "notes": "Boots; Sierra/copyright, title menu, player/skill setup, and 3D pinball table gameplay with table views, flippers/bumpers, and bonus displays work; rumble output is not implemented.",
@@ -476,6 +511,13 @@
       "notes": "Boots; title/intro, Adventure mode, Jungle Hijinxs platforming with movement, jumping, rolling, bananas, enemies, and map screens work.",
       "testedWith": "57a8879",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "325EE739ECF5AA403741E8DAD36ABCFA441DD26B",
+      "status": "playable",
+      "notes": "Boots; logos, main/campaign menus, briefing, and helicopter mission gameplay with flight over sea/land, weapon arming, enemies, and terrain work.",
+      "testedWith": "c373389",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "334F1A93346D55E1BE2967F0AF952E37AA52FCA7",
@@ -756,6 +798,13 @@
       "notes": "Boots; language select, title/menu, file select, and Diagon Alley/Hogwarts gameplay with movement and dialogue work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "4E947908FDE7EF9892C59021C6EEA0607771F6D2",
+      "status": "playable",
+      "notes": "Boots; title/options, stage intro, and side-scrolling platforming with movement/jumping, enemies, and lives/score HUD work.",
+      "testedWith": "c373389",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "4F6F14588E385357206F52E2C74B07B44D16F78F",
@@ -1178,6 +1227,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "7DCCD7D3CA7223815E7B00A3B664F5E7D7D433B2",
+      "status": "playable",
+      "notes": "Boots; title/mode select and side-scrolling beat 'em up gameplay with movement/attacks, enemies, and score/lives HUD work.",
+      "testedWith": "c373389",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "7E9E21DB84D1BFDAB3C604C9E3328F624F86A9B1",
       "status": "playable",
       "notes": "Boots; title/new game, name entry/difficulty, mission briefing/control/commander/intel/people tabs, and operative roster/reserve stats work.",
@@ -1391,6 +1447,13 @@
       "notes": "Boots; intro, name entry, and opening gameplay movement work; text and tiles render correctly.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "906361B2066C2B48500B9B709F7B4ED1018309C0",
+      "status": "playable",
+      "notes": "Boots; title, intro cutscene, and side-scrolling action/platforming with movement/attacks, enemies, HUD, and pause work.",
+      "testedWith": "c373389",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "90979BAA1D0E24B41B5C304C5DDAF77450692D5A",
@@ -2413,6 +2476,13 @@
       "notes": "Boots; title/new game, and top-down exploration gameplay with movement, interactions, power-coupling inventory menu, and HUD work.",
       "testedWith": "6d696df",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "F168733DDF4F083559E52198A503E4F295FABF0D",
+      "status": "playable",
+      "notes": "Boots; title/copyright, intro story, and side-scrolling action gameplay with movement/attacks, enemies, and score/time/power HUD work.",
+      "testedWith": "c373389",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "F2F52230B536214EF7C9924F483392993E226CFB",
