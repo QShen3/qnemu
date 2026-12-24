@@ -9,6 +9,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "0106C3DC8016398E9D24E2472C867487C3BD376F",
+      "status": "playable",
+      "notes": "Boots; title/credits, menu, and one-player centipede gameplay with mushrooms/centipede, movement, and score/lives HUD work.",
+      "testedWith": "ce242c7",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "01C4E2145365A12560D162116378F1991807EF95",
       "status": "playable",
       "notes": "Boots; new game, name entry, intro, opening castle gameplay, movement, and field interaction messages work.",
@@ -98,6 +105,13 @@
       "notes": "Boots; title and breakout-style paddle/ball/bricks gameplay with movement, score/stage/lives HUD, and pause work.",
       "testedWith": "ea4be5d",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "0D1692FF60EF1F6A97BBFD2BF8C1548F1F7439ED",
+      "status": "playable",
+      "notes": "Boots; title, city select map, stage gameplay with movement, wire shots, bouncing targets, score/time/lives HUD, and game-over flow work.",
+      "testedWith": "ce242c7",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "0D5028CA6FCC10DF46D11CD4B56E5ADD1DC5E63E",
@@ -224,6 +238,13 @@
       "notes": "Boots; title/menu, driver select, vehicle-category intro, and overhead boat racing with steering/throttle, track hazards, HUD, and finish/results flow (failed to qualify) work.",
       "testedWith": "368f3df",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "18B90172789C87819FE4D606AA7874109BCD8024",
+      "status": "playable",
+      "notes": "Boots; title/options and mansion platforming/exploration with movement, ghost NPCs, and POSSESS prompt work.",
+      "testedWith": "ce242c7",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "18C3E0A015FA79C8694B8554E3C46FD67F034C71",
@@ -891,6 +912,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "601453F98BA7D92EBE71F3E86952A584CBEA090C",
+      "status": "playable",
+      "notes": "Boots; title, intro, and side-scrolling platforming with movement/jumping, enemies, and lives/score HUD work.",
+      "testedWith": "ce242c7",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "638266C9D2D16486C2ED00510176112071B05E2C",
       "status": "playable",
       "notes": "Boots; title/track select and pseudo-3D rally racing with car driving, countdown, position/best/current/time HUD work.",
@@ -1099,6 +1127,13 @@
       "notes": "Boots; title/intro, name entry/confirmation, and opening ship cabin movement and dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "76EF770B9C75485CC29869FCA6118887AEE208DA",
+      "status": "playable",
+      "notes": "Boots; title, player/music menu, intro/status screens, and Sector 1 helicopter gameplay with movement, HUD, and pause work.",
+      "testedWith": "ce242c7",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "78F9BD7F8C40274CF7282892A45E814103944060",
@@ -1505,6 +1540,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "A03982E2FFA9AA368FE11BC09F024207BADA45EB",
+      "status": "playable",
+      "notes": "Boots; title, Tower of Eyes intro, rotating-tower platforming with movement/jumping, enemies, and score/time/lives HUD work.",
+      "testedWith": "ce242c7",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "A04D86A384C5C417BF9F1219EB14829D0459F469",
       "status": "playable",
       "notes": "Boots; title/Tale of the Tape and boxing match gameplay with movement, punching, round timer, knockdowns/winner, and fight summary stats work.",
@@ -1524,6 +1566,13 @@
       "notes": "Boots; title and maze gameplay with Pac-Man movement, ghosts, pellets, score/high/1UP HUD, and ready/round flow work.",
       "testedWith": "ea4be5d",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "A067C4E20642A6C17F35A855E2D4815470FC6C6B",
+      "status": "playable",
+      "notes": "Boots; title, character select, intro story, and Scene 1 side-scrolling beat 'em up gameplay with movement/attacks, enemies, score/lives HUD, and pause work.",
+      "testedWith": "ce242c7",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "A0732F81E0C4F1BBA592563BDC0EAAE9D759EF28",
@@ -1869,6 +1918,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "C74F85035842F8A2D9560066D7065FF86D9107E2",
+      "status": "playable",
+      "notes": "Boots; title, intro story, and side-scrolling mountain platforming with movement/jumping, enemies, and lives/score HUD work.",
+      "testedWith": "ce242c7",
+      "testedOn": "2026-12-24"
+    },
+    {
       "sha1": "C8458C870E6AC535AAFF6BF97EC47FB3CB0DAA8A",
       "status": "playable",
       "notes": "Boots; intro, title, and Hoth stage platforming with movement, jumping, attacks, enemies, and health/Force HUD work.",
@@ -1888,6 +1944,13 @@
       "notes": "Boots; title menu, intro dialogue, and opening highway stage movement, jumping, and shooting work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "C8B34B5ABA3D448E357B59CDF106EE9B134713DB",
+      "status": "playable",
+      "notes": "Boots; title, stage select, and Area 4 side-scrolling run-and-gun gameplay with movement/shooting, enemies, and score/lives HUD work.",
+      "testedWith": "ce242c7",
+      "testedOn": "2026-12-24"
     },
     {
       "sha1": "C9D5B7A71BADCC7B198897B4888482F663F03504",
@@ -1929,6 +1992,13 @@
       "status": "playable",
       "notes": "Boots; title, intro story, side-scrolling platforming with movement/jumping, enemies, lives/timer/score HUD, and game-over flow work.",
       "testedWith": "a65073f",
+      "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "CBCD6254B1B0227BA6AA8D95C979ABB7FE8E4D38",
+      "status": "playable",
+      "notes": "Boots; title, control select, and Stage 1 driving/pursuit gameplay with steering/acceleration, traffic, and score/time/damage/distance HUD work.",
+      "testedWith": "ce242c7",
       "testedOn": "2026-12-24"
     },
     {
