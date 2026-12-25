@@ -655,6 +655,16 @@ void GbPpu::updateLyc()
 
 void GbPpu::updateStatIrq()
 {
+    if (!registers_.lcdEnabled()) {
+        // While the LCD is disabled the PPU mode is forced to 0, but that
+        // must not be treated as an active HBlank STAT source.  Otherwise
+        // writing STAT (including via the DMG write glitch) or leaving a
+        // mode source enabled would raise a spurious LCD interrupt while the
+        // screen is off.
+        statIrqLine_ = false;
+        return;
+    }
+
     const uint8_t mode = registers_.mode();
     const bool signal = ((registers_.stat & StatBits::mode0Interrupt) && mode == 0)
         || ((registers_.stat & StatBits::mode1Interrupt) && mode == 1)

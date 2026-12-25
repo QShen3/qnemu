@@ -335,6 +335,27 @@ TEST_F(GbPpuTest, DmgStatWriteRaisesSpuriousInterruptInVBlank)
     EXPECT_NE(interruptHandler->read(0xFF0F) & 0x02, 0);
 }
 
+TEST_F(GbPpuTest, DmgStatWriteWhileLcdOffDoesNotRaiseInterrupt)
+{
+    ppu->write(0xFF40, 0x00);
+    interruptHandler->write(0xFF0F, 0x00);
+
+    ppu->write(0xFF41, 0x40);
+    EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x02, 0);
+}
+
+TEST_F(GbPpuTest, StatInterruptStaysInactiveWhileLcdOff)
+{
+    ppu->write(0xFF41, 0x08);
+    ppu->write(0xFF40, 0x00);
+    interruptHandler->write(0xFF0F, 0x00);
+
+    for (int i = 0; i < 1000; ++i) {
+        ppu->step();
+    }
+    EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x02, 0);
+}
+
 TEST_F(GbPpuTest, CgbStatWriteDoesNotRaiseSpuriousInterrupt)
 {
     qnemu::CgbPpu cgbPpu(display, interruptHandler);
