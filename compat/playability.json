@@ -86,6 +86,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "0BF60583DA14CD32947F8E8E6B995C2B176D95C5",
+      "status": "playable",
+      "notes": "Boots; title, character/mode select, and versus fighting gameplay with movement/attacks, health bars, and game-over/continue flow work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "0BF73FFA90FDBA5A4EE4E2338BB2F0D01AF6FB88",
       "status": "playable",
       "notes": "Boots; title/attract and side-scrolling shooter gameplay with movement/actions, enemies, and score/lives HUD work.",
@@ -378,6 +385,13 @@
       "notes": "Boots; title, Area 1 side-scrolling movement, jumping, shooting, enemies, HUD, and game-over/continue screen work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "1E2AA42B7E0F974F45FBCA35160CDA6D5964F0AD",
+      "status": "playable",
+      "notes": "Boots; title, buster select, and top-down driving/action gameplay with movement, ghosts, and timer/score/lives HUD work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "1E475CBD5FB7099DF91155A103698E4E66DA7A86",
@@ -842,6 +856,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "4EA1609DC273623C677AAA0ACCD0CD8D4A03EFCA",
+      "status": "playable",
+      "notes": "Boots; title/intro, Stage 1 platforming with movement/jumping, enemies, lives/score HUD, and pause work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "4F6F14588E385357206F52E2C74B07B44D16F78F",
       "status": "playable",
       "notes": "Boots; title/character select, world-map/story screen, and city-destruction gameplay with monster movement/attacks, buildings/vehicles/enemies, score/health HUD, and START=CONTINUE pause/resume work.",
@@ -896,6 +917,13 @@
       "notes": "Boots; title and instruction/prompt mini-game screens with player indicators, clue text, and button-press selection flow work.",
       "testedWith": "8a7ceca",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "54CF45A997D390729DD23B9ED46A967B77CB7664",
+      "status": "playable",
+      "notes": "Boots; title/mode select and Stage 1 block-puzzle gameplay with cursor selection, block movement, timer/clear/block/stage HUD, and continue prompt work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "569881BEA21CF5FD542FF3DFC40E1626C6748CEB",
@@ -1022,6 +1050,13 @@
       "notes": "Boots; title, game-select notice, Game Select, and Turtle Bridge gameplay work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "6517AEE7CAA2FA60750005EF1DACAEAECEE7C2F6",
+      "status": "playable",
+      "notes": "Boots; title/mode/stage selection and Stage A-01 puzzle-platforming with movement, timer/score HUD, pause, and retry/stage-select flow work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "6565A3D89827717D8E5D2E041C743266BA14B412",
@@ -1379,6 +1414,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "87913E557DFB98C5F2A0F42EA074C36ECA57A4F7",
+      "status": "playable",
+      "notes": "Boots; title/start-password menu, intro, and Stage 1 maze gameplay with movement/actions, enemies, keys/items, and lives/score HUD work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "880374FB978B18AF4AA529E2E32F7FFB4D7DD2F4",
       "status": "playable",
       "notes": "Boots; intro, file select, name entry, save slot creation, dialogue, overworld movement, and sword use work.",
@@ -1645,6 +1687,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "A0087BD7421D73E1F8F339A266E62C2D03D081D6",
+      "status": "playable",
+      "notes": "Boots; title/mode select, name/team entry, contract/qualifying/results, car setup, and race gameplay with steering/acceleration and gear/speed/lap/time HUD work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "A03982E2FFA9AA368FE11BC09F024207BADA45EB",
       "status": "playable",
       "notes": "Boots; title, Tower of Eyes intro, rotating-tower platforming with movement/jumping, enemies, and score/time/lives HUD work.",
@@ -1713,6 +1762,13 @@
       "notes": "Boots; Kemco intro, comic story panels, 1-player start, and castle platforming with Bugs movement, ladders/doors, enemies/items, carrot/life HUD, and pause/resume work.",
       "testedWith": "551ad68",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "A26A4F0A51FB3AAD3F138EEDFE326A04AF9A1B56",
+      "status": "playable",
+      "notes": "Boots; title/logo/menu, Level 1 intro, and building firefighting gameplay with movement/actions, water/score/lives HUD, and pause work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "A302CDDC085D65CA778153E2A591BD648CE963C9",
@@ -2534,6 +2590,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "F064C897DA11945287ED793FE041D75C1B536709",
+      "status": "playable",
+      "notes": "Boots; title/options (code/level/music) and puzzle/action room gameplay with movement, gear hazards, lives/score HUD, and pause work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "F08BD36A0933AC56EEED2DD235D476D3B80A1F50",
       "status": "playable",
       "notes": "Boots; title/menu and side-scrolling platforming with Sylvester movement, jumps, collectibles, and score/lives HUD work.",
@@ -2630,6 +2693,13 @@
       "notes": "Boots; intro, mode select, and Area 1-1 top-down gameplay, movement, and field interactions work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "F7E5701E6FA8FE4440988D1207517668C35088C6",
+      "status": "playable",
+      "notes": "Boots; title, intro dialogue cutscenes, and side-scrolling action gameplay with movement/attacks, enemies, and score/timer HUD work.",
+      "testedWith": "5096192",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "F875F5A637FB861A0845B1753B90FE053D0A5A95",
