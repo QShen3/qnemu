@@ -356,6 +356,47 @@ TEST_F(GbPpuTest, StatInterruptStaysInactiveWhileLcdOff)
     EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x02, 0);
 }
 
+TEST_F(GbPpuTest, RetainedLycCoincidenceDoesNotRaiseInterruptWhenLcdReenabled)
+{
+    ppu->write(0xFF45, 144);
+    ppu->write(0xFF41, 0x40);
+    while (ppu->currentMode() != 1) {
+        ppu->step();
+    }
+    interruptHandler->write(0xFF0F, 0x00);
+
+    ppu->write(0xFF40, 0x00);
+    EXPECT_EQ(ppu->read(0xFF41) & 0x04, 0x04);
+
+    // LYC writes do nothing while the comparison clock is stopped.
+    ppu->write(0xFF45, 0x00);
+    EXPECT_EQ(ppu->read(0xFF41) & 0x04, 0x04);
+
+    // Re-enabling compares LY=0 with LYC=0, which is the same result, so no
+    // new STAT interrupt edge is created.
+    ppu->write(0xFF40, 0x80);
+    EXPECT_EQ(ppu->read(0xFF41) & 0x04, 0x04);
+    EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x02, 0);
+}
+
+TEST_F(GbPpuTest, NewLycCoincidenceOnLcdReenableRaisesInterrupt)
+{
+    ppu->write(0xFF45, 0x00);
+    ppu->write(0xFF41, 0x40);
+    while (ppu->currentMode() != 1) {
+        ppu->step();
+    }
+    ppu->write(0xFF40, 0x00);
+    interruptHandler->write(0xFF0F, 0x00);
+    EXPECT_EQ(ppu->read(0xFF41) & 0x04, 0);
+
+    // The stopped comparator retained "not equal"; enabling it now matches
+    // LY=0 with LYC=0 and must raise a STAT interrupt.
+    ppu->write(0xFF40, 0x80);
+    EXPECT_EQ(ppu->read(0xFF41) & 0x04, 0x04);
+    EXPECT_NE(interruptHandler->read(0xFF0F) & 0x02, 0);
+}
+
 TEST_F(GbPpuTest, DmgStatRewriteWithSameEnableValueDoesNotRaiseInterrupt)
 {
     ppu->write(0xFF41, 0x08);

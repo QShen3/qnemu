@@ -660,8 +660,9 @@ void GbPpu::updateStatIrq()
         // must not be treated as an active HBlank STAT source.  Otherwise
         // writing STAT (including via the DMG write glitch) or leaving a
         // mode source enabled would raise a spurious LCD interrupt while the
-        // screen is off.
-        statIrqLine_ = false;
+        // screen is off.  The interrupt line itself is left unchanged: the
+        // LY=LYC comparison clock is stopped and its retained result must
+        // not create a fresh edge when the LCD is re-enabled.
         return;
     }
 
