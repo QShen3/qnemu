@@ -1178,6 +1178,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "643CBD566D35CE8DBE0F24627E4862C09805A04C",
+      "status": "playable",
+      "notes": "Boots; title/bank intro, top-down maze chase gameplay with movement, collectibles/score, police/thieves, stage HUD, game over, and continue/title screens work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "649FEC320D3BAFD7A03670EE435A419D2A86C12B",
       "status": "playable",
       "notes": "Boots; title/New Game, opening story dialogue, Yes/No choices, and guest book sign flow work.",
@@ -1218,6 +1225,13 @@
       "notes": "Boots; title, opening area gameplay, movement, enemies/dinosaurs, and HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "6674BAAAE85A8EB6E950F1EA30527321C942A9BC",
+      "status": "playable",
+      "notes": "Boots; title, Player Select, Chapter 1 Karakuri Castle map, dialogue sequence, and top-down town/forest exploration with movement, NPCs/items, and HUD work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "680B38692F9CBD1E9E37CCFE45C5F65817164EC2",
@@ -1423,6 +1437,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "76CCF9AC82FAEBC7F9C4A4C8B5CD47DDEA46C486",
+      "status": "playable",
+      "notes": "Boots; title/intro and level gameplay with lemmings, cursor scrolling, skill bar/selection, pause, countdown timer, and terrain interactions work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "76EF770B9C75485CC29869FCA6118887AEE208DA",
       "status": "playable",
       "notes": "Boots; title, player/music menu, intro/status screens, and Sector 1 helicopter gameplay with movement, HUD, and pause work.",
@@ -1463,6 +1484,13 @@
       "notes": "Boots; title/main menu, career/training level select (Greenyville/Green Woods), and BMX park gameplay with rider movement/jumps/tricks, session timer/score HUD, and pause menu (Resume Play/View Goals/View Tricklist/Exit Run) work.",
       "testedWith": "551ad68",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "7D67AA8B17D7208D8ED234BD70B4DEF9582B362D",
+      "status": "playable",
+      "notes": "Boots; title and side-scrolling western town platforming with movement, jumps, ladders/doors, items, HUD counters, and scrolling town environments work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "7D78B06AD896FB949E28858D141F73A37C550FE2",
@@ -1673,6 +1701,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "8B4621471B376A6262FBED70C1191416AB3BE915",
+      "status": "playable",
+      "notes": "Boots; title/route-map intro, side-scrolling building action with movement, jumps, punches/kicks, enemies, score HUD, and multi-room progression work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "8B93C55EE2660C60CF86DD70058F96ACE98782C8",
       "status": "playable",
       "notes": "Boots; title/new game, Boy/Girl naming, and dungeon exploration with movement and HP/MP/WILL HUD work.",
@@ -1748,6 +1783,13 @@
       "notes": "Boots; Stage 1 Green Greens, movement, jumping, enemy encounters, and scoring work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "91446B1CC6DBF3B98B81F13E35FFE7BFAAA027AA",
+      "status": "playable",
+      "notes": "Boots; title/intro and side-scrolling forest platforming with tree climbing, movement/jumps, A/B actions, scrolling stage, and health/score HUD work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "91A8E49BF6EAC5FE62EC2CC5E6DECBD08CE9B515",
@@ -1895,6 +1937,13 @@
       "notes": "Boots; title, player select, and versus fighting gameplay with movement, attacks, ring-out HUD, timer, and match flow work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "9C7D7A82D0EEB4D7B4F4B7AE35E5EBD80C93D780",
+      "status": "playable",
+      "notes": "Boots; title, Stage 1 Sea of Coral, and side-scrolling underwater platform/action gameplay with swimming movement, A/B actions, terrain, hearts/score HUD, and stage scrolling work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "9D7DE25431F3E31F244925E317E3D0933F5EFA2E",
@@ -2175,6 +2224,13 @@
       "notes": "Boots; language select, title, intro text, and vehicle/jungle side-scrolling gameplay with movement and lives HUD work.",
       "testedWith": "3cd64d8",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "B41A14394BBD890E341BF5D27F297CB5E906FD60",
+      "status": "playable",
+      "notes": "Boots; title/copyright, Game Set Up, team select, coin toss, kickoff/field football gameplay with playbook/plays, scoreboard, pause menu, and stats screens work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "B43626E2F20FA865783892AB8A012AA86E1DCEE2",
@@ -2688,6 +2744,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "DD2DDAC2310409287299C287F1959196E0B4D14E",
+      "status": "playable",
+      "notes": "Boots; title/menu options (players/type/tune/level), grid-based loop puzzle playfield with controls, meter/counters, game over, hall of fame, and title loop work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "DD6E952B730C4BD85F8734156D43A2616B68C053",
       "status": "playable",
       "notes": "Boots; publisher logos, title, main menu, Bilbao mission intro, and top-down stealth gameplay with movement, actions, and HUD work.",
@@ -2847,6 +2910,13 @@
       "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "EB401C5DDFF1488013FF032918ED365E82104AE0",
+      "status": "playable",
+      "notes": "Boots; title/story intro and side-scrolling action platforming with movement, jumps, A/B actions, room scrolling, enemies/items, and HUD/counter work.",
+      "testedWith": "c9f9198",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "EBA09C60CD60FEBA0A7A9E82597DAD080CE78D22",
