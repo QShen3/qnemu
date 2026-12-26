@@ -233,11 +233,25 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "1139D6B799B8585BBB7868BD3BCA5BA9DEA4EEF5",
+      "status": "playable",
+      "notes": "Boots; title/stage and side-scrolling platforming with movement, jumps/actions, enemies/hazards, hearts/lives HUD, status/summary screen, and game-over/title loop work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "1155F2D5CC56C8275855B02A8B3826648CC5E904",
       "status": "playable",
       "notes": "Boots; title/menu, name entry, and opening village story dialogue with character introduction work.",
       "testedWith": "25af9e0",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "12A2C76EC96CC94A4C7EEAD6536EDDD5F3F9998F",
+      "status": "playable",
+      "notes": "Boots; title/menu (1/2 players/password), level select, pipe-grid puzzle gameplay with piece movement/placement, stage/distance/score HUD, result/high-score screens, and game-over/title loop work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "134C03F90B21FACF8720783C5DCEFB182E3839EC",
@@ -569,6 +583,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "282F9BBABD5A57D5E7755E5D00F4D65094F816D5",
+      "status": "playable",
+      "notes": "Boots; title/intro, Level 1-1 platforming with Pac-Man rolling/movement, jumps/actions, enemies/blocks, timer/item HUD, and pause/retire menu work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "28531A4EB668477DF98CAF0E87CEDC0E5FDFE53B",
       "status": "playable",
       "notes": "Boots; title and side-scrolling shooter gameplay with ship movement, shooting, beam/enemies, score/life HUD, and pause work.",
@@ -581,6 +602,13 @@
       "notes": "Boots; title/new game, story intro, and opening side-scrolling stage with movement, attacks, enemies, and HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "2A399B0524E9983FD361A98EC4B99D562361223B",
+      "status": "playable",
+      "notes": "Boots; title/attract and arena fighting gameplay with movement/attacks, multiple opponents, knockdowns, score/prize HUD, fight progression, and title/attract loop work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "2ACEE1A14BA611E73B0B7D6BCE170107213FCC0C",
@@ -602,6 +630,13 @@
       "notes": "Boots; Sierra/copyright, title menu, player/skill setup, and 3D pinball table gameplay with table views, flippers/bumpers, and bonus displays work; rumble output is not implemented.",
       "testedWith": "723eb04",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "2C00F5678D55DCB865B596FCB1DBECD2C9213988",
+      "status": "playable",
+      "notes": "Boots; title/character/adversary select and arcade court gameplay with bouncing ball, rounds, timer/score HUD, YOU LOST A GAME outcomes, game over, and title return work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "2C14B4C82072F2A55F9F699956F71071481808EC",
@@ -884,6 +919,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "473D84E2BFDB2DC2615B2EA416188C62FEDB4ECF",
+      "status": "playable",
+      "notes": "Boots; title/Daily Sun front page, subscriber/street intro, and overhead neighborhood cycling gameplay with movement/steering, papers/HUD counters, hazards, and scrolling streets work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "493834DB1C3C7859086A1C570A4BF5E5F6DD332B",
       "status": "playable",
       "notes": "Boots; title/start, mode select (Gator 1Player/2Players/Match Play), and pinball table gameplay with flippers, bumpers, bonus displays, and score HUD work.",
@@ -896,6 +938,13 @@
       "notes": "Boots; title/hero select, and Tatooine stage action-platforming with movement, jumping, shooting, enemies, lives, and respawn/hero-select flow work.",
       "testedWith": "418e909",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "4970BBF5456305F2BFDB27E3A0DC14BE4A0E10B7",
+      "status": "playable",
+      "notes": "Boots; title/intro and arcade platforming with movement, jumps/attacks, enemies/items/hearts, score/round HUD, continue/credits, and title/menu loop work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "49B163F7E57702BC939D642A18F591DE55D92DAE",
@@ -1484,6 +1533,13 @@
       "notes": "Boots; title, opening dialogue, and platforming gameplay with movement, jumps, carrots, enemies, and lives/score HUD work.",
       "testedWith": "418e909",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "7CA64A45EA6A68770658AE39EF21C41F806988C5",
+      "status": "playable",
+      "notes": "Boots; title/stage 01-01 intro and arcade gameplay with wire-shot firing, bouncing balls/gravity, score/time/lives HUD, GAME OVER, and retry flow work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "7CDB0BF463AD87EC8A68A564C3F03DBC890EDD7E",
@@ -2163,6 +2219,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "A84E46E6A102B9DD65C3156582C0B22B3D9D6832",
+      "status": "playable",
+      "notes": "Boots; title/GameTek screens and pinball table gameplay with plunger launch, upper/lower playfield views, flipper/launch inputs, lights/targets, and SHOOT AGAIN/prompt flow work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "A987998CF57D2EB2275DE94CD0E81254B711CCAC",
       "status": "playable",
       "notes": "Boots; title/IMF equipment menu, Mission 1 briefing, and top-down stealth action gameplay with movement, items, and HUD work.",
@@ -2483,6 +2546,13 @@
       "notes": "Boots; title, intro story, and side-scrolling mountain platforming with movement/jumping, enemies, and lives/score HUD work.",
       "testedWith": "ce242c7",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "C7B01CE2F83E00F6F3E0CA65DDEDFB2435119BA2",
+      "status": "playable",
+      "notes": "Boots; intro stills/dialogue, side-scrolling mall beat-'em-up gameplay with movement/attacks, enemies, lives/score/ammo HUD, game-over/final score/high-score, and title/top-punishers screens work.",
+      "testedWith": "7ba063e",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "C8458C870E6AC535AAFF6BF97EC47FB3CB0DAA8A",
