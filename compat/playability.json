@@ -646,6 +646,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "36266C67C4FB095566401C25B11981785AC20A7D",
+      "status": "playable",
+      "notes": "Boots; title/password menu, intro city screen, and side-scrolling action gameplay with movement, jumps/attacks, enemies/vehicles, scrolling stage, and HUD work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "36315DAB12915D2D2FAD7A37FCB5CE6809118C8A",
       "status": "playable",
       "notes": "Boots; title/intro story and warehouse block-pushing puzzle gameplay with player/crate movement, stage display, and Retry/Select/Passkey menu work.",
@@ -686,6 +693,13 @@
       "notes": "Boots; title/intro, four-character naming, and party battle/status menu gameplay work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "38B5EC2C74316696B7731CD88E56BE4519084168",
+      "status": "playable",
+      "notes": "Boots; title/intro, side-scrolling platforming with movement, jumping/actions, enemies/projectiles, HUD, and game-over/continue flow work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "3999993D31E457BB279EFAC3E4A65FE4967BA861",
@@ -1057,6 +1071,13 @@
       "notes": "Boots; intro, fighter select, versus fight gameplay with movement, attacks, health bars, and round flow work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "59C11DD527D47B24323F84FB8A1BB3D06A531F32",
+      "status": "playable",
+      "notes": "Boots; title/options, player select, and 2D fighting matches with movement/attacks, health/round HUD, timer, KO/rematch flow, and game over/title loop work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "5A6999C0CA4BE80A6259664FDFFBC79FD4BB1ED6",
@@ -1750,6 +1771,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "988A40823F7DB661BC91FFFF8FC1BCD80E64F18D",
+      "status": "playable",
+      "notes": "Boots; title/player options, practice track/event menus, and driving gameplay with steering/acceleration, speed/lap/position/time HUD, terrain, and pause work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "98A2D90717D8C9F7FEB2D7653AAAB6FAA0F3EE64",
       "status": "playable",
       "notes": "Boots; title/intro and beanstalk/cloud platforming with movement, jumps, enemies, and HUD work.",
@@ -2226,6 +2254,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "C07FAC4E1F29C4216ED94A2CDC7659DC3121B76E",
+      "status": "playable",
+      "notes": "Boots; option/feature menus and full 1-on-1 basketball match with movement, shots, scoreboard, timer, traveling violation, and player/period HUD work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "C0C9DE672A31F314E98392160FC343CF46EE98B9",
       "status": "playable",
       "notes": "Boots; title, intro, Scene 1-1 building gameplay with movement, shooting, doors/elevators, enemies, HUD, and pause work.",
@@ -2429,6 +2464,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "CECA61F9EE1E549CA5B70BF620159CF2C2290423",
+      "status": "playable",
+      "notes": "Boots; title/story, world-map cursor navigation and unit/castle info, character select into top-down action view, movement/attacks, battles, and return-to-map flow work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "CF4801C7F82519344A50A25E35B1F5C7EE45C9A6",
       "status": "playable",
       "notes": "Boots; title and road/river crossing gameplay with Frogger movement, traffic/logs, lives/level HUD, and pause work.",
@@ -2443,11 +2485,25 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "D0BF6E71DDAE1FAFF179309EAAB554C2AE994DE0",
+      "status": "playable",
+      "notes": "Boots; title/mode select, Player One/Two name entry, contestant intro, category/value board, clue display, and answer keyboard input work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "D11D94FA3C36B9F72E925070B66BB4F16D31001E",
       "status": "playable",
       "notes": "Boots; file select, opening level movement, jumping, enemies, coins, timer, and scoring work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "D1F93DB9A95C9023241E72FE0D7F9848322B53AA",
+      "status": "playable",
+      "notes": "Boots; title, venue and difficulty select, court match play with movement/swings, ball rally, scoreboard, and pause work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "D22CCA80A0855D7724539EF71F38E3F8F9656D6B",
@@ -2553,6 +2609,13 @@
       "notes": "Boots; gameplay, movement, and B/A inputs work without screen corruption or lockup.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "DC4DC933C3138A05AB1D11BF77B4C7405CDD524B",
+      "status": "playable",
+      "notes": "Boots; title/intro, side-scrolling platforming with movement, jumps and club attacks, enemies, health/score HUD, and game-over/restart flow work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "DD6E952B730C4BD85F8734156D43A2616B68C053",
@@ -2819,6 +2882,13 @@
       "notes": "Boots; title/copyright, intro story, and side-scrolling action gameplay with movement/attacks, enemies, and score/time/power HUD work.",
       "testedWith": "c373389",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "F186833A2CCEC808210EB4BA669F08401F950E23",
+      "status": "playable",
+      "notes": "Boots; title/cutscene, side-scrolling castle platforming with movement, jumping, fireball attacks, enemies, health/lives/coin HUD, and game-over/continue/password menu work.",
+      "testedWith": "15d9e57",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "F2F52230B536214EF7C9924F483392993E226CFB",
