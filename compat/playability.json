@@ -100,6 +100,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "0AD4A8F156BC6899E2337417CEDF9E279F8ABC08",
+      "status": "playable",
+      "notes": "Boots; title and side-scrolling shoot-'em-up gameplay with ship movement, shots/enemies, score/rest HUD, SHIP LOST message, and game-over/continue screens work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "0ADAEEF76DB5A6DF2786A45231E0934840F6EB44",
       "status": "playable",
       "notes": "Boots; intro briefing, and side-scrolling action gameplay with hero movement, jumps, attacks, enemies, and HP/XP HUD work.",
@@ -777,6 +784,13 @@
       "notes": "Boots; title/intro and side-scrolling beat-'em-up gameplay with movement, attacks, enemies, and score/lives HUD work.",
       "testedWith": "643d544",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "3FB6907D2352B34E0E60E3AE7B1D32F3E0C84FC9",
+      "status": "playable",
+      "notes": "Boots; title/level select (Easy/Normal/Hard/Hyper), falling block/Pac-Man puzzle gameplay with movement/actions, score/level HUD, and pause work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "405BC3736CFBEA3F2259AD3E53A9D64C6523DE4A",
@@ -1799,6 +1813,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "9308DADFEB1BECB81FE35015397DF6E8E8EAD06E",
+      "status": "playable",
+      "notes": "Boots; title/team select/position/strategy menus and soccer match gameplay with movement, kicks/actions, score/timer HUD, and final score/result screen work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "93460364E33E8FB09A0659738044D0297CD4DF69",
       "status": "playable",
       "notes": "Boots; title/difficulty/level select, The Amazon stage, movement, cane attack/jump, enemies, and HUD work.",
@@ -1832,6 +1853,13 @@
       "notes": "Boots; title, intro, event briefing, and checkerboard mini-game gameplay with Bart movement and balls/timer HUD work.",
       "testedWith": "6d696df",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "96D25741F02EA4744BB9AD81B32F04226847649C",
+      "status": "playable",
+      "notes": "Boots; title/stage intro and puzzle-platform platforming with character movement, actions, blocks/enemies, stage/map indicator, item counts, and HUD work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "9712F37171B8A0CDC99A60170EA7B2AED161195E",
@@ -2147,6 +2175,13 @@
       "notes": "Boots; title and top-down facility exploration/action gameplay with Ripley movement, enemies, and ammo/lives HUD work.",
       "testedWith": "2ca4882",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "ACD93F152574A47E2BEF3BA739F722BEC90BADEF",
+      "status": "playable",
+      "notes": "Boots; title and side-scrolling/arena action gameplay with character movement, attacks, enemies/items, score/HUD counters, and GAME OVER/title loop work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "AE37915058035DF4CEEDD72D709F91EFB4878EFF",
@@ -2590,6 +2625,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "CECA1552909ACAAD74241CB3CEF360EBB845AC3B",
+      "status": "playable",
+      "notes": "Boots; logos, initials prompt (choosing No), team/matchup select, and 2-on-2 arcade basketball gameplay with movement, passing/shooting, score/clock HUD, and court action work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "CECA61F9EE1E549CA5B70BF620159CF2C2290423",
       "status": "playable",
       "notes": "Boots; title/story, world-map cursor navigation and unit/castle info, character select into top-down action view, movement/attacks, battles, and return-to-map flow work.",
@@ -2728,6 +2770,13 @@
       "notes": "Boots; title/character select, intro dialogue, Stage 1 scene intro, and lab action gameplay with Dexter movement/actions, robots/enemies, item/experiment counters, and 1UP/POWER HUD work.",
       "testedWith": "ebd6a16",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "DB7919CD2E31084AE569821D5ACB18140B3CFEF4",
+      "status": "playable",
+      "notes": "Boots; title/game options, race intro, and cockpit F1 racing with acceleration/braking, steering, gear/speed, lap/split timers, track scenery, and HUD work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "DC37DF322B54A5DF5D04BC637E26B011B84598BF",
@@ -2975,6 +3024,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "EF3EF15B791CEFF34D7D9BB5B3AF2E05842C8323",
+      "status": "playable",
+      "notes": "Boots; title/intro and Level 1 dungeon gameplay with walking/running, jumping, ledge/falling, hazards, timer HUD, and retry/death flow work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "EF7D6684A0F737C01A1F2CC2C6609E0F3AC1310E",
       "status": "playable",
       "notes": "Boots; title and Stage 1-1 action platforming with movement, jumps/attacks, enemies, and score/weapon/lives HUD work.",
@@ -3108,6 +3164,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "F6930EA45B012EBD16C1D637AE763DFB94198623",
+      "status": "playable",
+      "notes": "Boots; story/PUSH START intro and side-scrolling action gameplay with movement, melee/attacks, enemies, weapon/ammo and score HUD, timer, and mission result screens work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "F7058F31DDAEC63F3B9C45EE9CAF3C8E2CAE1CA8",
       "status": "playable",
       "notes": "Boots; intro, mode select, and Area 1-1 top-down gameplay, movement, and field interactions work.",
@@ -3197,6 +3260,13 @@
       "notes": "Boots; title, Stage 01 movement, jumping, whip attacks, enemies, timer, score, and life HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "FF2EDDBB7FC60EFDCAB60BAD53D404768AFC9F40",
+      "status": "playable",
+      "notes": "Boots; title/player stats/select screens and 1-on-1 basketball gameplay with movement, shots, score/timer HUD, TRAVELING call, and BIRD WINS result screen work.",
+      "testedWith": "f33ee22",
+      "testedOn": "2026-12-26"
     }
   ]
 }
