@@ -16,6 +16,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "010EB2CBAB987EC242CD0792C789A07C00106F48",
+      "status": "playable",
+      "notes": "Boots; title/intro, Scene 1 intro, and side-scrolling action gameplay with movement, A/B actions, enemies, health/ammo/score HUD, and scene transitions work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "01C4E2145365A12560D162116378F1991807EF95",
       "status": "playable",
       "notes": "Boots; new game, name entry, intro, opening castle gameplay, movement, and field interaction messages work.",
@@ -282,6 +289,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "1754FDE0B1C40752A5716A291E842E38401BAF08",
+      "status": "playable",
+      "notes": "Boots; title/level intro, level 1 Just Dig terrain with lemmings, cursor scrolling, pause, skill selection window/icons, OUT/IN/TIME HUD, and level timer work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "1773C4719C3134845A91FEF3A897034D5A70825E",
       "status": "playable",
       "notes": "Boots; title, Fish/Raise/Erase menu, name entry, and opening story dialogue with character introduction work.",
@@ -357,6 +371,13 @@
       "notes": "Boots; title, intro, burger-assembly platforming, movement/actions, enemies, scoring, lives, and miss/death flow work.",
       "testedWith": "a65073f",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "1B5AC034B1333B3340FBDC5C128BC12ABD310043",
+      "status": "playable",
+      "notes": "Boots; title/game select, player select, and 2D fighting matches with movement/attacks, combos, health/power HUD, timer, K.O., continue countdown, and game-over/title loop work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "1BF54293A332FD822911218DCC4A94FCDA949CCF",
@@ -1080,6 +1101,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "59D13714F8477DB50CF164254480DD25959ECD23",
+      "status": "playable",
+      "notes": "Boots; title/name entry/player select/tournament setup, hole intro, overhead course view, club/swing gauge, and shot resolution with stroke/terrain HUD work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "5A6999C0CA4BE80A6259664FDFFBC79FD4BB1ED6",
       "status": "playable",
       "notes": "Boots; title/intro, pause menu, jungle platforming with movement, jumps, attacks, collectibles, HUD, and level-complete/title flow work.",
@@ -1199,6 +1227,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "683FCB45CF98F8D84C221FFB180B06BF81C1CF74",
+      "status": "playable",
+      "notes": "Boots; title/character/adversary select and arcade court gameplay with movement/actions, bouncing ball, rounds, timer/score HUD, YOU LOST A GAME outcomes, game over, and title return work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "68BF63BA6A6C9F3A71A933D6F00E5212C66DCD03",
       "status": "playable",
       "notes": "Boots; title/menu and jungle/treetop platforming with movement, climbing, jumping, and health/lives HUD work.",
@@ -1309,6 +1344,13 @@
       "notes": "Boots; title/Hi Scores screens, cellar instructions, and multi-room house escape gameplay with Tommy movement/actions, obstacles, score/items/time HUD, and room progression work.",
       "testedWith": "b573595",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "7092AFA1C1EA592BCD3AFD185AE17A7B1CDF6800",
+      "status": "playable",
+      "notes": "Boots; title/team-select/lineup/bullpen menus, Today's Game screen, and baseball gameplay with pitching, batting/swings, strikes/outs, fielding views, and score/lineup HUD work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "7183BCB54DD35F3A07D8FE63339B768F13B8168D",
@@ -1491,6 +1533,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "82A6808F0C4CB1E05A4C2A38A39B0C37874B4211",
+      "status": "playable",
+      "notes": "Boots; title/map menu, driver/garage/shop rosters, race info/betting screens, and first-person road racing with acceleration/steering, traffic, position/speed HUD, and damage work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "8450758A8338700468F862C73F344C63B921812F",
       "status": "playable",
       "notes": "Boots; title and Start into the map screen work.",
@@ -1538,6 +1587,13 @@
       "notes": "Boots; title/mode select (1P Single/Music), Round-1 grid gameplay with moving characters/blocks and countdown timer, P counters, GAME OVER, and Continue flow work.",
       "testedWith": "723eb04",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "85F6B02815E7131FDD96F3802EB0A17D93277E75",
+      "status": "playable",
+      "notes": "Boots; title/tutorial, wave objective display, conveyor/paddle/bin playfield with tile drops, drop meter, wave/KLAX HUD, and continue/title loop work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "861F1CD6EA513A003AB8364B37FA73C63B555E38",
@@ -1797,6 +1853,13 @@
       "notes": "Boots; language select, title/player menu, Kitchen Capers intro, and top-down kitchen maze gameplay with mouse movement, collectibles/enemies, timer/score HUD, and PAUSE/resume work.",
       "testedWith": "551ad68",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "99EB275DF25BAA6D1B53F5518E93C5F5913A2B6A",
+      "status": "playable",
+      "notes": "Boots; title/world map, town exploration and movement, castle dialogue/password scene, and Avalot map flow work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "9A7DA0E4D3F49E4A0B94E85CD64E28A687D81260",
@@ -2070,6 +2133,13 @@
       "notes": "Boots; title, Normal Game select, world select, and side-scrolling platforming with movement, bombs, enemies, timer/lives HUD, and pause work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B0BB485E2B57793DA9F153DB074C13A060A1E0D4",
+      "status": "playable",
+      "notes": "Boots; title/mode select and side-scrolling beat-'em-up stages with movement, punches/kicks/jumps, enemies, health/lives/timer HUD, deaths, and continue/restart flow work.",
+      "testedWith": "acdc34b",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "B0BC752E3AD25FCB83D8CA04A82A0F5E35381DB2",
