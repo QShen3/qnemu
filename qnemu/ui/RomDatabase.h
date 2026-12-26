@@ -59,6 +59,9 @@ public:
     bool hasSize(quint32 size) const { return sizes.contains(size); }
     int count() const { return records.size(); }
 
+    /// Distinct platform labels present in the snapshot, e.g. "GB" and "GBC".
+    QStringList platforms() const;
+
     QString source() const { return sourceValue; }
     QString sourceUrl() const { return sourceUrlValue; }
     QString sourceCommit() const { return sourceCommitValue; }

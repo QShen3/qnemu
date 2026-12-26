@@ -44,7 +44,12 @@ set(GB_TEST_SRCS
     gb/timer/GbTimerTest.cpp)
 
 set(CORE_TEST_SRCS
+    core/CompositeRomInspectorTest.cpp
+    core/CompositeSessionHostTest.cpp
     core/EmulationLoopTest.cpp)
+
+set(FC_TEST_SRCS
+    fc/cartridge/NesRomInspectorTest.cpp)
 
 set(HOST_TEST_SRCS
     save/SaveManagerTest.cpp
@@ -63,6 +68,7 @@ add_executable(
     qnemu_test
     ${GB_TEST_SRCS}
     ${CORE_TEST_SRCS}
+    ${FC_TEST_SRCS}
     ${HOST_TEST_SRCS})
 set_target_properties(qnemu_test PROPERTIES
     AUTOMOC ON AUTOUIC OFF AUTORCC OFF)

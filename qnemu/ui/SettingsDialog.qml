@@ -177,6 +177,17 @@ ApplicationWindow {
         return count === 1 ? qsTr("1 game found") : qsTr("%1 games found").arg(count);
     }
 
+    function libraryFolderHelp(platformId) {
+        switch (platformId) {
+        case "gbc":
+            return qsTr("ROMs are scanned recursively from this folder and classified by cartridge header. Only CGB-only cartridges appear in this library.");
+        case "fc":
+            return qsTr("ROMs are scanned recursively from this folder. FC (NES) images are recognised by their iNES or NES 2.0 header.");
+        default:
+            return qsTr("ROMs are scanned recursively from this folder and classified by cartridge header, not file extension. Dual-mode cartridges stay in the GB library.");
+        }
+    }
+
     onClosing: capturingButton = ""
 
     Shortcut {
@@ -758,9 +769,7 @@ ApplicationWindow {
 
                                 Label {
                                     Layout.fillWidth: true
-                                    text: platformSettingsPage.platformId === "gbc"
-                                        ? qsTr("ROMs are scanned recursively from this folder and classified by cartridge header. Only CGB-only cartridges appear in this library.")
-                                        : qsTr("ROMs are scanned recursively from this folder and classified by cartridge header, not file extension. Dual-mode cartridges stay in the GB library.")
+                                    text: settingsWindow.libraryFolderHelp(platformSettingsPage.platformId)
                                     color: uiTheme.mutedText
                                     font.pixelSize: 11
                                     wrapMode: Text.WordWrap

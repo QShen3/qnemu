@@ -45,6 +45,18 @@ public:
 
     virtual RomProbeResult inspectFile(const std::string& path) const = 0;
     virtual RomProbeResult inspectBuffer(const std::vector<uint8_t>& data) const = 0;
+
+    /**
+     * Cheap content check used to route a buffer that has no usable file name.
+     *
+     * Inspectors with a strict format signature (for example the iNES magic)
+     * override this; the default never matches, so extension routing stays
+     * authoritative for everything else.
+     */
+    virtual bool matchesBuffer(const std::vector<uint8_t>& /*data*/) const
+    {
+        return false;
+    }
 };
 
 }  // namespace qnemu

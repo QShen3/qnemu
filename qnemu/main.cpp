@@ -2,8 +2,11 @@
  *  Copyright [2020] <qazxdrcssc2006@163.com>
  */
 
+#include <memory>
 #include <optional>
 #include <string>
+#include <utility>
+#include <vector>
 
 #include <QtCore/QCommandLineOption>
 #include <QtCore/QCommandLineParser>
@@ -18,6 +21,7 @@
 #include <QtQml/qqml.h>
 #include <QtQuickControls2/QQuickStyle>
 
+#include "qnemu/core/CompositeSessionHost.h"
 #include "qnemu/gb/GbSessionHost.h"
 #include "qnemu/ui/AppController.h"
 #include "qnemu/ui/EmulatorItem.h"
@@ -32,7 +36,7 @@ int main(int argc, char* argv[])
     QGuiApplication::setApplicationVersion("0.1.0");
 
     QCommandLineParser parser;
-    parser.setApplicationDescription("QNEmu Game Boy / Game Boy Color emulator");
+    parser.setApplicationDescription("QNEmu Game Boy / Game Boy Color / FC (NES) emulator");
     parser.addHelpOption();
     parser.addVersionOption();
     // Do not call this "--platform": QGuiApplication treats "-platform" as
@@ -64,7 +68,10 @@ int main(int argc, char* argv[])
     parser.addOption(irRomOption);
     parser.process(app);
 
-    auto sessionHost = qnemu::createGbSessionHost();
+    // Every console registers its own host; the composite picks one per ROM.
+    std::vector<std::unique_ptr<qnemu::SessionHost>> hosts;
+    hosts.push_back(qnemu::createGbSessionHost());
+    auto sessionHost = std::make_unique<qnemu::CompositeSessionHost>(std::move(hosts));
     std::optional<std::string> platformOverride;
     if (parser.isSet(platformOption)) {
         const QString platformName = parser.value(platformOption).toLower();

@@ -158,6 +158,28 @@ Item {
         return "#1b1b1b";
     }
 
+    function badgeColor(platformId) {
+        switch (platformId) {
+        case "gbc":
+            return page.theme.gbc;
+        case "fc":
+            return page.theme.fc;
+        default:
+            return page.theme.gb;
+        }
+    }
+
+    function badgeTextColor(platformId) {
+        switch (platformId) {
+        case "gbc":
+            return page.theme.gbcText;
+        case "fc":
+            return page.theme.fcText;
+        default:
+            return page.theme.gbText;
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.leftMargin: 16
@@ -567,12 +589,12 @@ Item {
                     Layout.preferredWidth: 40
                     Layout.preferredHeight: 22
                     radius: 5
-                    color: model.platformId === "gbc" ? page.theme.gbc : page.theme.gb
+                    color: page.badgeColor(model.platformId)
 
                     Label {
                         anchors.centerIn: parent
                         text: model.platform
-                        color: model.platformId === "gbc" ? page.theme.gbcText : page.theme.gbText
+                        color: page.badgeTextColor(model.platformId)
                         font.pixelSize: 10
                         font.bold: true
                         font.letterSpacing: 0.5

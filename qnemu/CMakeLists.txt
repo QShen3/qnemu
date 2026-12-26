@@ -2,6 +2,7 @@ add_subdirectory(core)
 add_subdirectory(sound)
 add_subdirectory(save)
 add_subdirectory(gb)
+add_subdirectory(fc)
 
 # Qt/QML host layer shared by the application and the UI tests.
 add_library(qnemu_ui STATIC
@@ -23,6 +24,7 @@ target_link_libraries(
     qnemu_ui
     PUBLIC
         gb
+        fc_cartridge
         sound
         ${QNEMU_LIBARCHIVE_TARGET}
         Qt6::Core

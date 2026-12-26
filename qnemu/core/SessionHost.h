@@ -13,6 +13,9 @@
 #include <vector>
 
 #include "qnemu/core/EmulatorSession.h"
+// SessionLoadRequest owns a sound sink, so its destructor needs the complete
+// type in every translation unit that includes this header.
+#include "qnemu/sound/SoundInterface.h"
 
 namespace qnemu
 {
@@ -25,6 +28,9 @@ class SoundInterface;
 struct SessionLoadRequest
 {
     std::string romPath;
+    /// Lowercase ROM extension without the dot ("nes").  Set for archive
+    /// entries, whose `romPath` is the archive itself; empty when unknown.
+    std::string romExtension;
     std::string saveIdentity;
     bool fromMemory = false;
     std::vector<uint8_t> romData;
@@ -82,6 +88,10 @@ public:
 
     /// Host-defined preference keys exposed to the Settings/AppSettings layer.
     virtual std::vector<std::string> launchPreferenceKeys() const = 0;
+
+    /// True when this host can wire two or more systems together.  A routing
+    /// host uses it to reject link play before any session is created.
+    virtual bool supportsLinkPlay() const { return true; }
 
     virtual LoadedSession load(SessionLoadRequest request,
         const SessionLoadContext& context) const = 0;

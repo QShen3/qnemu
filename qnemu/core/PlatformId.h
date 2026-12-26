@@ -23,6 +23,7 @@ enum class PlatformId : uint8_t
 {
     gameBoy,
     gameBoyColor,
+    familyComputer,
 };
 
 /// Stable lowercase key used in settings and QML, e.g. "gb" or "gbc".
@@ -33,6 +34,8 @@ inline constexpr const char* platformKey(PlatformId platform)
         return "gb";
     case PlatformId::gameBoyColor:
         return "gbc";
+    case PlatformId::familyComputer:
+        return "fc";
     }
     return "unknown";
 }
@@ -45,6 +48,8 @@ inline constexpr const char* platformDisplayName(PlatformId platform)
         return "GB";
     case PlatformId::gameBoyColor:
         return "GBC";
+    case PlatformId::familyComputer:
+        return "FC";
     }
     return "Unknown";
 }
@@ -57,13 +62,15 @@ inline constexpr const char* platformLongName(PlatformId platform)
         return "Game Boy";
     case PlatformId::gameBoyColor:
         return "Game Boy Color";
+    case PlatformId::familyComputer:
+        return "FC (NES)";
     }
     return "Unknown";
 }
 
-inline constexpr std::array<PlatformId, 2> allPlatformIds()
+inline constexpr std::array<PlatformId, 3> allPlatformIds()
 {
-    return {PlatformId::gameBoy, PlatformId::gameBoyColor};
+    return {PlatformId::gameBoy, PlatformId::gameBoyColor, PlatformId::familyComputer};
 }
 
 inline constexpr std::optional<PlatformId> platformFromKey(std::string_view key)
@@ -73,6 +80,9 @@ inline constexpr std::optional<PlatformId> platformFromKey(std::string_view key)
     }
     if (key == "gbc") {
         return PlatformId::gameBoyColor;
+    }
+    if (key == "fc") {
+        return PlatformId::familyComputer;
     }
     return std::nullopt;
 }

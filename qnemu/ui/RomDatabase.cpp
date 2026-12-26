@@ -193,6 +193,19 @@ const RomRecord* RomDatabase::find(const QByteArray& sha1) const
     return &records.at(*it);
 }
 
+QStringList RomDatabase::platforms() const
+{
+    QSet<QString> labels;
+    for (const RomRecord& record : records) {
+        if (!record.platform.isEmpty()) {
+            labels.insert(record.platform);
+        }
+    }
+    QStringList result(labels.values());
+    result.sort(Qt::CaseInsensitive);
+    return result;
+}
+
 QString RomDatabase::sourceLabel() const
 {
     if (sourceValue.isEmpty()) {

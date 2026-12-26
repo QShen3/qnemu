@@ -21,6 +21,7 @@
 #include "qnemu/ui/GameLibrary.h"
 #include "qnemu/ui/RomArchive.h"
 #include "qnemu/gb/cartridge/GbRomInspector.h"
+#include "qnemu/fc/cartridge/NesRomInspector.h"
 
 namespace qnemu
 {
@@ -121,52 +122,36 @@ QStringList inspectorExtensions(const RomInspector& inspector)
     return extensions;
 }
 
-ScanResult scanPath(const QString& path, const RomInspector& inspector,
-    const RomDatabase& database)
+/// Maps the platform labels stored in a database snapshot ("GB", "GBC", "FC")
+/// onto library platform ids.
+QSet<QString> platformIdsOf(const RomDatabase& database)
 {
-    ScanResult result;
-    result.path = path;
-    try {
-        const QFileInfo info(path);
-        if (!info.exists()) {
-            result.error = QStringLiteral("File missing");
-            return result;
-        }
-
-        if (RomArchive::isArchivePath(path)) {
-            RomArchiveEntry archive;
-            QString error;
-            if (!RomArchive::read(path, &archive, &error,
-                    inspectorExtensions(inspector))) {
-                result.error = error;
-                return result;
-            }
-            result.archiveEntry = archive.name;
-            const std::vector<uint8_t> romData(archive.data.begin(), archive.data.end());
-            const RomProbeResult probe = inspector.inspectBuffer(romData);
-            if (!probe.valid) {
-                result.error = QString::fromStdString(probe.error);
-                return result;
-            }
-            result.metadata = probe.metadata;
-            result.hash = RomDatabase::hashData(archive.data);
-        } else {
-            const RomProbeResult probe = inspector.inspectFile(path.toStdString());
-            if (!probe.valid) {
-                result.error = QString::fromStdString(probe.error);
-                return result;
-            }
-            result.metadata = probe.metadata;
-            const quint32 fileSize = static_cast<quint32>(info.size());
-            if (database.hasSize(fileSize)) {
-                result.hash = RomDatabase::hashFile(path);
+    QSet<QString> ids;
+    for (const QString& label : database.platforms()) {
+        for (const PlatformId platform : allPlatformIds()) {
+            if (label.compare(QString::fromLatin1(platformDisplayName(platform)),
+                    Qt::CaseInsensitive) == 0) {
+                ids.insert(QString::fromLatin1(platformKey(platform)));
             }
         }
-        result.valid = true;
-    } catch (const std::exception& error) {
-        result.error = QString::fromUtf8(error.what());
     }
-    return result;
+    return ids;
+}
+
+std::vector<std::unique_ptr<RomInspector>> defaultInspectors()
+{
+    std::vector<std::unique_ptr<RomInspector>> inspectors;
+    inspectors.push_back(createGbRomInspector());
+    inspectors.push_back(createNesRomInspector());
+    return inspectors;
+}
+
+std::vector<std::unique_ptr<RomInspector>> singleInspector(
+    std::unique_ptr<RomInspector> inspector)
+{
+    std::vector<std::unique_ptr<RomInspector>> inspectors;
+    inspectors.push_back(std::move(inspector));
+    return inspectors;
 }
 
 }  // namespace
@@ -478,8 +463,15 @@ void PlatformListModel::setEntryLibraryPath(const QString& id, const QString& pa
 
 GameLibrary::GameLibrary(QObject* parent, const QString& databasePath,
     std::unique_ptr<RomInspector> inspector) :
+    GameLibrary(parent, databasePath,
+        inspector ? singleInspector(std::move(inspector)) : defaultInspectors())
+{
+}
+
+GameLibrary::GameLibrary(QObject* parent, const QString& databasePath,
+    std::vector<std::unique_ptr<RomInspector>> inspectors) :
     QObject(parent),
-    romInspector(inspector ? std::move(inspector) : createGbRomInspector())
+    romInspector(std::make_unique<CompositeRomInspector>(std::move(inspectors)))
 {
     for (const PlatformId platform : allPlatformIds()) {
         auto collection = std::make_unique<PlatformCollection>();
@@ -507,8 +499,12 @@ GameLibrary::GameLibrary(QObject* parent, const QString& databasePath,
         this, &GameLibrary::finishScan);
 
     if (!databasePath.isEmpty()) {
+        DatabaseSource source;
         QString error;
-        if (!database.load(databasePath, &error)) {
+        if (source.database.load(databasePath, &error)) {
+            source.platformIds = platformIdsOf(source.database);
+            databaseSources.push_back(std::move(source));
+        } else {
             qWarning() << "Game database not loaded:" << error;
         }
     }
@@ -521,6 +517,50 @@ GameLibrary::~GameLibrary()
     if (scanHasFuture && scanWatcher.isRunning()) {
         scanWatcher.waitForFinished();
     }
+}
+
+QString GameLibrary::databaseSource() const
+{
+    QStringList labels;
+    for (const DatabaseSource& source : databaseSources) {
+        const QString label = source.database.sourceLabel();
+        if (!label.isEmpty() && !labels.contains(label)) {
+            labels.append(label);
+        }
+    }
+    return labels.join(QStringLiteral("; "));
+}
+
+QString GameLibrary::databaseVersion() const
+{
+    QStringList versions;
+    for (const DatabaseSource& source : databaseSources) {
+        const QString version = source.database.datVersion();
+        if (!version.isEmpty() && !versions.contains(version)) {
+            versions.append(version);
+        }
+    }
+    return versions.join(QStringLiteral("; "));
+}
+
+QString GameLibrary::databaseLicenseUrl() const
+{
+    for (const DatabaseSource& source : databaseSources) {
+        const QString url = source.database.sourceLicenseUrl();
+        if (!url.isEmpty()) {
+            return url;
+        }
+    }
+    return {};
+}
+
+int GameLibrary::databaseCount() const
+{
+    int total = 0;
+    for (const DatabaseSource& source : databaseSources) {
+        total += source.database.count();
+    }
+    return total;
 }
 
 GameLibrary::PlatformCollection* GameLibrary::collectionFor(const QString& id) const
@@ -855,12 +895,12 @@ void GameLibrary::startScan()
         return;
     }
 
-    const RomDatabase* databasePtr = &database;
-    const RomInspector* inspectorPtr = romInspector.get();
+    const CompositeRomInspector* inspectorPtr = romInspector.get();
+    const std::vector<DatabaseSource>* sourcesPtr = &databaseSources;
     scanHasFuture = true;
     scanWatcher.setFuture(QtConcurrent::mapped(pending,
-        [databasePtr, inspectorPtr](const QString& path) {
-            return scanPath(path, *inspectorPtr, *databasePtr);
+        [inspectorPtr, sourcesPtr](const QString& path) {
+            return scanPath(path, *inspectorPtr, *sourcesPtr);
         }));
 }
 
@@ -1055,6 +1095,11 @@ GameEntry GameLibrary::makeEntry(const QString& path,
 
     applyMetadata(entry, metadata);
     entry.archiveEntry = archiveEntry;
+    if (entry.title.isEmpty() && !archiveEntry.isEmpty()) {
+        // FC headers carry no title, so an archive entry falls back to its own
+        // file name rather than the archive's.
+        entry.title = QFileInfo(archiveEntry).completeBaseName();
+    }
     if (hash.valid) {
         applyHash(entry, hash);
         applyDatabase(entry, hash);
@@ -1087,7 +1132,11 @@ PlatformId GameLibrary::platformForPath(const QString& path) const
 
 void GameLibrary::applyDatabase(GameEntry& entry, const RomHash& hash) const
 {
-    const RomRecord* record = database.find(hash.sha1);
+    const DatabaseSource* source = databaseSourceFor(databaseSources, entry.platformId);
+    if (source == nullptr) {
+        return;
+    }
+    const RomRecord* record = source->database.find(hash.sha1);
     if (record == nullptr || static_cast<quint64>(record->size) != hash.size) {
         return;
     }
@@ -1111,6 +1160,75 @@ void GameLibrary::applyDatabase(GameEntry& entry, const RomHash& hash) const
     entry.genre = record->genre;
     entry.year = record->year;
     entry.databaseName = record->name;
+}
+
+const GameLibrary::DatabaseSource* GameLibrary::databaseSourceFor(
+    const std::vector<DatabaseSource>& sources, const QString& platformId)
+{
+    for (const DatabaseSource& source : sources) {
+        if (source.platformIds.contains(platformId)) {
+            return &source;
+        }
+    }
+    return nullptr;
+}
+
+ScanResult GameLibrary::scanPath(const QString& path,
+    const CompositeRomInspector& inspector,
+    const std::vector<DatabaseSource>& sources)
+{
+    ScanResult result;
+    result.path = path;
+    try {
+        const QFileInfo info(path);
+        if (!info.exists()) {
+            result.error = QStringLiteral("File missing");
+            return result;
+        }
+
+        if (RomArchive::isArchivePath(path)) {
+            RomArchiveEntry archive;
+            QString error;
+            if (!RomArchive::read(path, &archive, &error,
+                    inspectorExtensions(inspector))) {
+                result.error = error;
+                return result;
+            }
+            result.archiveEntry = archive.name;
+            const std::vector<uint8_t> romData(archive.data.begin(), archive.data.end());
+            const RomProbeResult probe =
+                inspector.inspectNamedBuffer(archive.name.toStdString(), romData);
+            if (!probe.valid) {
+                result.error = QString::fromStdString(probe.error);
+                return result;
+            }
+            result.metadata = probe.metadata;
+            const DatabaseSource* source = databaseSourceFor(sources,
+                QString::fromLatin1(platformKey(probe.metadata.platform)));
+            if (source != nullptr) {
+                result.hash = RomDatabase::hashData(archive.data);
+            }
+        } else {
+            const RomProbeResult probe = inspector.inspectFile(path.toStdString());
+            if (!probe.valid) {
+                result.error = QString::fromStdString(probe.error);
+                return result;
+            }
+            result.metadata = probe.metadata;
+            const quint32 fileSize = static_cast<quint32>(info.size());
+            // Only hash a file when the database for its platform knows the
+            // size; platforms without a snapshot are never hashed.
+            const DatabaseSource* source = databaseSourceFor(sources,
+                QString::fromLatin1(platformKey(probe.metadata.platform)));
+            if (source != nullptr && source->database.hasSize(fileSize)) {
+                result.hash = RomDatabase::hashFile(path);
+            }
+        }
+        result.valid = true;
+    } catch (const std::exception& error) {
+        result.error = QString::fromUtf8(error.what());
+    }
+    return result;
 }
 
 bool GameLibrary::isUnder(const QString& path, const QString& directory)

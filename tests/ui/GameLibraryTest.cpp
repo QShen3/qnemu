@@ -308,16 +308,27 @@ TEST_F(GameLibraryTest, PlatformModelTracksCollections)
 
     qnemu::GameLibrary library(nullptr, QString());
     QAbstractItemModel* platforms = library.platforms();
-    ASSERT_EQ(platforms->rowCount(), 2);
+    ASSERT_EQ(platforms->rowCount(), 3);
     const QModelIndex gbIndex = platforms->index(0, 0);
     const QModelIndex gbcIndex = platforms->index(1, 0);
+    const QModelIndex fcIndex = platforms->index(2, 0);
     EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::IdRole).toString(),
         QStringLiteral("gb"));
     EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::NameRole).toString(),
         QStringLiteral("GB"));
+    EXPECT_EQ(platforms->data(gbcIndex, qnemu::PlatformListModel::IdRole).toString(),
+        QStringLiteral("gbc"));
+    EXPECT_EQ(platforms->data(gbcIndex, qnemu::PlatformListModel::NameRole).toString(),
+        QStringLiteral("GBC"));
     EXPECT_EQ(platforms->data(gbcIndex,
                   qnemu::PlatformListModel::DisplayNameRole).toString(),
         QStringLiteral("Game Boy Color"));
+    EXPECT_EQ(platforms->data(fcIndex, qnemu::PlatformListModel::IdRole).toString(),
+        QStringLiteral("fc"));
+    EXPECT_EQ(platforms->data(fcIndex, qnemu::PlatformListModel::NameRole).toString(),
+        QStringLiteral("FC"));
+    EXPECT_EQ(platforms->data(fcIndex, qnemu::PlatformListModel::DisplayNameRole).toString(),
+        QStringLiteral("FC (NES)"));
     EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::CountRole).toInt(), 0);
 
     library.setPaths(roms.path(), roms.path());
@@ -325,6 +336,7 @@ TEST_F(GameLibraryTest, PlatformModelTracksCollections)
     EXPECT_EQ(library.totalCount(), 2);
     EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::CountRole).toInt(), 1);
     EXPECT_EQ(platforms->data(gbcIndex, qnemu::PlatformListModel::CountRole).toInt(), 1);
+    EXPECT_EQ(platforms->data(fcIndex, qnemu::PlatformListModel::CountRole).toInt(), 0);
     EXPECT_EQ(platforms->data(gbcIndex,
                   qnemu::PlatformListModel::LibraryPathRole).toString(),
         QDir::cleanPath(roms.path()));
@@ -334,12 +346,116 @@ TEST_F(GameLibraryTest, PlatformModelTracksCollections)
     EXPECT_EQ(library.platformLibraryPath(QStringLiteral("gbc")),
         QDir::cleanPath(roms.path()));
     EXPECT_EQ(library.platformIds(),
-        QStringList({QStringLiteral("gb"), QStringLiteral("gbc")}));
+        QStringList({QStringLiteral("gb"), QStringLiteral("gbc"), QStringLiteral("fc")}));
 
     library.setFilterText(QStringLiteral("CGB!"));
     EXPECT_EQ(platforms->data(gbIndex, qnemu::PlatformListModel::CountRole).toInt(), 0);
     EXPECT_EQ(platforms->data(gbcIndex, qnemu::PlatformListModel::CountRole).toInt(), 1);
     EXPECT_EQ(library.totalCount(), 1);
+}
+
+TEST_F(GameLibraryTest, ClassifiesFcRomsByInesHeader)
+{
+    QTemporaryDir roms;
+    ASSERT_TRUE(roms.isValid());
+
+    // A minimal iNES image: one 16 KiB PRG bank, no CHR-ROM, mapper 1.
+    QByteArray image(16 + 16 * 1024, '\0');
+    image.replace(0, 4, QByteArray("NES\x1A", 4));
+    image[4] = 1;
+    image[6] = static_cast<char>(0x12);  // battery, mapper low nibble 1
+
+    const QString fcPath = roms.filePath(QStringLiteral("Final Fantasy [JP].nes"));
+    QFile fcFile(fcPath);
+    ASSERT_TRUE(fcFile.open(QIODevice::WriteOnly));
+    ASSERT_EQ(fcFile.write(image), image.size());
+    fcFile.close();
+
+    // Not an iNES image: the header parser must reject it instead of listing it.
+    const QString brokenPath = roms.filePath(QStringLiteral("broken.nes"));
+    QFile brokenFile(brokenPath);
+    ASSERT_TRUE(brokenFile.open(QIODevice::WriteOnly));
+    ASSERT_EQ(brokenFile.write(QByteArray(64, '\0')), 64);
+    brokenFile.close();
+
+    qnemu::GameLibrary library(nullptr, QString());
+    QHash<QString, QString> paths;
+    paths.insert(QStringLiteral("fc"), roms.path());
+    library.setPlatformPaths(paths);
+    library.waitForScan();
+
+    QAbstractItemModel* platforms = library.platforms();
+    const QModelIndex fcIndex = platforms->index(2, 0);
+    ASSERT_EQ(platforms->data(fcIndex, qnemu::PlatformListModel::IdRole).toString(),
+        QStringLiteral("fc"));
+    // The unreadable image still gets a fallback row, like any other ROM whose
+    // header cannot be parsed.
+    EXPECT_EQ(platforms->data(fcIndex, qnemu::PlatformListModel::CountRole).toInt(), 2);
+    EXPECT_EQ(library.totalCount(), 2);
+
+    auto* fcGames = qobject_cast<QAbstractItemModel*>(
+        platforms->data(fcIndex, qnemu::PlatformListModel::GamesRole).value<QObject*>());
+    ASSERT_NE(fcGames, nullptr);
+    ASSERT_EQ(fcGames->rowCount(), 2);
+
+    QModelIndex game;
+    for (int row = 0; row < fcGames->rowCount(); ++row) {
+        const QModelIndex candidate = fcGames->index(row, 0);
+        if (fcGames->data(candidate, qnemu::GameListModel::TitleRole).toString()
+            == QStringLiteral("Final Fantasy [JP]")) {
+            game = candidate;
+        }
+    }
+    ASSERT_TRUE(game.isValid());
+    EXPECT_EQ(fcGames->data(game, qnemu::GameListModel::PlatformRole).toString(),
+        QStringLiteral("FC"));
+    EXPECT_EQ(fcGames->data(game, qnemu::GameListModel::PlatformIdRole).toString(),
+        QStringLiteral("fc"));
+    EXPECT_EQ(fcGames->data(game, qnemu::GameListModel::RegionRole).toString(),
+        QStringLiteral("Unknown"));
+    // No database snapshot covers FC yet, so nothing is hashed or badged.
+    EXPECT_TRUE(fcGames->data(game, qnemu::GameListModel::Sha1Role).toString().isEmpty());
+    EXPECT_EQ(fcGames->data(game, qnemu::GameListModel::StatusRole).toString(),
+        QStringLiteral("unknown"));
+}
+
+TEST_F(GameLibraryTest, ClassifiesFcArchivesByEntryName)
+{
+    QTemporaryDir roms;
+    ASSERT_TRUE(roms.isValid());
+
+    QByteArray image(16 + 16 * 1024, '\0');
+    image.replace(0, 4, QByteArray("NES\x1A", 4));
+    image[4] = 1;
+
+    const QString zipPath = roms.filePath(QStringLiteral("final-fantasy.zip"));
+    ASSERT_TRUE(writeTestArchive(zipPath.toStdString(), {
+        {"Final Fantasy [JP].nes",
+            std::vector<uint8_t>(image.begin(), image.end())},
+    }));
+
+    qnemu::GameLibrary library(nullptr, QString());
+    QHash<QString, QString> paths;
+    paths.insert(QStringLiteral("fc"), roms.path());
+    library.setPlatformPaths(paths);
+    library.waitForScan();
+
+    const QModelIndex fcIndex = library.platforms()->index(2, 0);
+    ASSERT_EQ(library.platforms()->data(fcIndex, qnemu::PlatformListModel::IdRole).toString(),
+        QStringLiteral("fc"));
+    ASSERT_EQ(library.platforms()->data(fcIndex, qnemu::PlatformListModel::CountRole).toInt(), 1);
+    auto* fcGames = qobject_cast<QAbstractItemModel*>(
+        library.platforms()->data(fcIndex, qnemu::PlatformListModel::GamesRole).value<QObject*>());
+    ASSERT_NE(fcGames, nullptr);
+    ASSERT_EQ(fcGames->rowCount(), 1);
+    const QModelIndex game = fcGames->index(0, 0);
+    EXPECT_EQ(fcGames->data(game, qnemu::GameListModel::TitleRole).toString(),
+        QStringLiteral("Final Fantasy [JP]"));
+    EXPECT_EQ(fcGames->data(game, qnemu::GameListModel::ArchiveEntryRole).toString(),
+        QStringLiteral("Final Fantasy [JP].nes"));
+    EXPECT_EQ(fcGames->data(game, qnemu::GameListModel::PlatformIdRole).toString(),
+        QStringLiteral("fc"));
+    EXPECT_TRUE(fcGames->data(game, qnemu::GameListModel::Sha1Role).toString().isEmpty());
 }
 
 TEST(GameFilterProxyModelTest, FiltersByRegionLanguageAndStatus)

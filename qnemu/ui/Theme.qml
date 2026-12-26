@@ -30,6 +30,8 @@ QtObject {
     readonly property color gbText: "#14210a"
     readonly property color gbc: "#7a6ad8"
     readonly property color gbcText: "#ffffff"
+    readonly property color fc: "#c8402f"
+    readonly property color fcText: "#ffffff"
 
     function withAlpha(color, alpha) {
         return Qt.rgba(color.r, color.g, color.b, alpha);

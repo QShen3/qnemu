@@ -10,6 +10,7 @@
 #include <QHash>
 #include <QMap>
 #include <QObject>
+#include <QSet>
 #include <QSettings>
 #include <QSortFilterProxyModel>
 #include <QString>
@@ -18,6 +19,7 @@
 #include <memory>
 #include <vector>
 
+#include "qnemu/core/CompositeRomInspector.h"
 #include "qnemu/core/PlatformId.h"
 #include "qnemu/core/RomInspector.h"
 #include "qnemu/ui/RomDatabase.h"
@@ -228,6 +230,9 @@ public:
     explicit GameLibrary(QObject* parent = nullptr,
         const QString& databasePath = QStringLiteral(":/data/romdb.json"),
         std::unique_ptr<RomInspector> romInspector = nullptr);
+    /// Registers several platform inspectors; the library routes by extension.
+    GameLibrary(QObject* parent, const QString& databasePath,
+        std::vector<std::unique_ptr<RomInspector>> romInspectors);
     ~GameLibrary() override;
 
     QAbstractItemModel* platforms() { return &platformListModel; }
@@ -252,10 +257,11 @@ public:
     void setLanguageFilter(const QString& language);
     void setStatusFilter(const QString& status);
     Q_INVOKABLE void clearFilters();
-    QString databaseSource() const { return database.sourceLabel(); }
-    QString databaseVersion() const { return database.datVersion(); }
-    QString databaseLicenseUrl() const { return database.sourceLicenseUrl(); }
-    int databaseCount() const { return database.count(); }
+    /// Aggregated over every loaded database snapshot.
+    QString databaseSource() const;
+    QString databaseVersion() const;
+    QString databaseLicenseUrl() const;
+    int databaseCount() const;
 
     /// Compatibility helper for the fixed GB/GBC tests and callers.
     void setPaths(const QString& gbPath, const QString& gbcPath);
@@ -294,6 +300,13 @@ private:
         bool valid = false;
     };
 
+    /// One database snapshot plus the platform ids its records belong to.
+    struct DatabaseSource
+    {
+        RomDatabase database;
+        QSet<QString> platformIds;
+    };
+
     void loadLists();
     void saveLists();
     void scan();
@@ -307,6 +320,11 @@ private:
     PlatformId platformForPath(const QString& path) const;
     void applyDatabase(GameEntry& entry, const RomHash& hash) const;
     static bool isUnder(const QString& path, const QString& directory);
+    static ScanResult scanPath(const QString& path,
+        const CompositeRomInspector& inspector,
+        const std::vector<DatabaseSource>& sources);
+    static const DatabaseSource* databaseSourceFor(
+        const std::vector<DatabaseSource>& sources, const QString& platformId);
 
     struct PlatformCollection
     {
@@ -322,8 +340,8 @@ private:
 
     std::vector<std::unique_ptr<PlatformCollection>> platformCollections;
     PlatformListModel platformListModel;
-    RomDatabase database;
-    std::unique_ptr<RomInspector> romInspector;
+    std::vector<DatabaseSource> databaseSources;
+    std::unique_ptr<CompositeRomInspector> romInspector;
     QFutureWatcher<ScanResult> scanWatcher;
     QMap<QString, GameEntry> scanEntries;
     QHash<QString, HashCacheEntry> hashCache;

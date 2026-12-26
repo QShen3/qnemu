@@ -594,6 +594,7 @@ SessionLoadRequest AppController::makeLoadRequest(const QString& path,
 
     SessionLoadRequest request;
     request.romPath = path.toStdString();
+    request.romExtension = QFileInfo(path).suffix().toLower().toStdString();
     request.saveIdentity = path.toStdString();
     request.saveDirectory = saveDirectory.toStdString();
     request.display = std::shared_ptr<DisplayInterface>(item,
@@ -615,6 +616,8 @@ SessionLoadRequest AppController::makeLoadRequest(const QString& path,
         }
         request.fromMemory = true;
         request.romData.assign(archive.data.begin(), archive.data.end());
+        // The archive path says nothing about the console; the entry name does.
+        request.romExtension = QFileInfo(archive.name).suffix().toLower().toStdString();
         request.displayName += " / " + archive.name.toStdString();
     }
     return request;
