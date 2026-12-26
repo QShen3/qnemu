@@ -100,6 +100,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "0BE0F2A952497B321655DBEE5C89678F40BF0B5A",
+      "status": "playable",
+      "notes": "Boots; title/mode/member/rules menus and 1-on-1 half-court basketball match with movement, shots, timer countdown, traveling call, and TIME UP result screen work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "0BF60583DA14CD32947F8E8E6B995C2B176D95C5",
       "status": "playable",
       "notes": "Boots; title, character/mode select, and versus fighting gameplay with movement/attacks, health bars, and game-over/continue flow work.",
@@ -224,6 +231,13 @@
       "notes": "Boots; title/intro and side-scrolling exploration/action gameplay with Zorro movement, sword/actions, enemies, and health HUD/pause work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "13F2FC0945FB7A90F4D87D8C4E310DEC9AF6B792",
+      "status": "playable",
+      "notes": "Boots; title, team select, handicap settings, coin toss, kickoff, and playable soccer matches with movement, A/B actions, GOAL sequence, and player HUD work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "14DE1E47820B8AEF8475D1BA94EA3D49CC45D06C",
@@ -772,6 +786,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "41A00B379864CC0BE08DE75AE0DE5BB2C6FBB045",
+      "status": "playable",
+      "notes": "Boots; title/menu, Solitaire board, touchstone cursor movement, Help/Hint/Pouch menus, legal stone placement with score update, and pouch/status display work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "4235ECC5416A3FB0A455BEC19BF26ECC9A12197B",
       "status": "playable",
       "notes": "Boots; title/menu, password screen, casino selection, and Blackjack gameplay with betting, dealing, hit/stand options, and cash/bet HUD work.",
@@ -912,6 +933,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "4EE9BA152E2339497D6AD49ACA6F2C78A8431480",
+      "status": "playable",
+      "notes": "Boots; title/intro, character bio, and side-scrolling action platforming with movement, jumping, A/B actions, enemies, multi-room progression, and HUD work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "4F6F14588E385357206F52E2C74B07B44D16F78F",
       "status": "playable",
       "notes": "Boots; title/character select, world-map/story screen, and city-destruction gameplay with monster movement/attacks, buildings/vehicles/enemies, score/health HUD, and START=CONTINUE pause/resume work.",
@@ -1001,6 +1029,13 @@
       "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "579579D660CDC84AF2428CCD1B30B40A2FB592FA",
+      "status": "playable",
+      "notes": "Boots; title/story, loading/passcode screens, TOY DOOR area, and side-view door/room exploration with movement, A/B actions, door transitions, and HUD work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "57CD13938FB394752F1E070026DF716771561CC2",
@@ -2051,6 +2086,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "B656BA6C03D0CB5C81C2ED8C5C64EA8E36660AAA",
+      "status": "playable",
+      "notes": "Boots; title/start menu, side-scrolling cave/ruin platforming with movement, jumps, whip/actions, enemies, health/score/timer HUD, and pause screens work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "B7143367D71932AD525C5DB94F5295686E6C58E5",
       "status": "playable",
       "notes": "Boots; intro, title, and city action gameplay with movement, jumping, attacks, enemies, timer, lives/score HUD, and respawn flow work.",
@@ -2105,6 +2147,13 @@
       "notes": "Boots; intro, Stage 1 gameplay, movement, attacks, enemies, and lives/score HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "BAC74527DBD276F395D5C89F14450BB5BC2BAAB1",
+      "status": "playable",
+      "notes": "Boots; title/main menu, course select, hole intro, overhead golf with strokes/swing, terrain/water penalty screen, and score HUD work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "BB1120B0116EDA3FC157C66766BEFFCC7A04F826",
@@ -2534,6 +2583,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "E03754173A5D62CB9DA7D2306BC41B0E23E3D519",
+      "status": "playable",
+      "notes": "Boots; title/player select/name entry, world-map intro, dialogue briefing, and side-view/top-down action gameplay with movement, actions, enemies, and HUD work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "E09277358A7FD4F3A6206464DD9D39F3ABE66A53",
       "status": "playable",
       "notes": "Boots; title/intro/entry level select, and block-pushing puzzle room gameplay with Lolo movement, enemies, and HUD work.",
@@ -2644,6 +2700,13 @@
       "notes": "Boots; title, fight intro, and versus gameplay with movement, attacks, health bars, and stages work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "EA8B7A5D8D16B4448A3D758FFF1F91F27DB60292",
+      "status": "playable",
+      "notes": "Boots; title/main menu, mission briefing, isometric helicopter gameplay with flight/movement, machine-gun/hydra firing, enemies/buildings, and weapon/armour HUD work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "EA9BCAE617FDF159B045185467AE58B2E4A48B9A",
@@ -2819,6 +2882,13 @@
       "notes": "Boots; title, New Junk City intro, and platforming gameplay with movement, jumps, shooting, enemies, and health/ammo/score HUD work.",
       "testedWith": "60fed03",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "F62D369B576CFD2882F8E03A5A32238EB1599477",
+      "status": "playable",
+      "notes": "Boots; title/intro, safety briefing, and building platforming with movement, jumping, enemies, score/lives HUD, pause, and game-over/retry flow work.",
+      "testedWith": "43c5cf5",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "F6563F526FC786C8666D75DFBA9E6D42D787EA89",
