@@ -30,6 +30,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "0206230B55C15A8C18FBB85F852967E44B33A0A4",
+      "status": "playable",
+      "notes": "Boots; title and vertical shooter gameplay with movement/shooting, enemies and bells, score/lives HUD, and game-over/title loop work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "0256082F482AF57E0472F5713A432A22BFA4D2FC",
       "status": "playable",
       "notes": "Boots; title/menu, machine type select, and F1 racing gameplay with driving, speed/time/rank/last HUD, and pause work.",
@@ -436,6 +443,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "1D1DFDAB693FDB1A3A1388CAE34AF017F79C41AB",
+      "status": "playable",
+      "notes": "Boots; title, main menu (START GAME/MUSIC/SOUND TEST/PASSWORD), HORROR WORLD intro, and castle/platforming gameplay with movement, HUD, obstacles, and scene transitions work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "1D6F1AFED7CE7A90A07219449D4D3B679AFEDA6B",
       "status": "playable",
       "notes": "Boots; title/music, match intro, and boxing match gameplay with movement, punches, stamina/health bars, timer, knockdown/referee count, and pause work.",
@@ -602,6 +616,13 @@
       "notes": "Boots; title/new game, story intro, and opening side-scrolling stage with movement, attacks, enemies, and HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "2A270597D7B814A1C8819A5698AB922200569206",
+      "status": "playable",
+      "notes": "Boots; briefing/menus, throttle/launch sequence to THRUST 99% and READY FOR LAUNCH, and active flight gameplay with cockpit/HUD and scenery work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "2A399B0524E9983FD361A98EC4B99D562361223B",
@@ -996,6 +1017,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "4E3976FE32F4DB8F2E56EAE539D7CAE04D1B64CB",
+      "status": "playable",
+      "notes": "Boots; world description, isometric terrain/world map, icon/command grid, and terrain updates work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "4E4DA0ED89C2BAAED64600F7EACA90AEEADC084E",
       "status": "playable",
       "notes": "Boots; game select, Manhole gameplay, controls, score/lives, and game-over sequence work.",
@@ -1080,6 +1108,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "527AEAAA52722605C98314CB7E522BB3A95A3B29",
+      "status": "playable",
+      "notes": "Boots; title/menu and 5x5 bingo board gameplay with number calls, tile marking, C tiles, score 250, OH! TOO BAD! prompts, and next-board flow work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "5313C62C51B9B5417F764FE67B687F403F9765BB",
       "status": "playable",
       "notes": "Boots; title/file select, name entry, and outfit color setup work.",
@@ -1150,6 +1185,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "58243F69598F2119F42DC4B35E89F04F92BB6D72",
+      "status": "playable",
+      "notes": "Boots; title/high-score table intro, Select exit from attract table, Start into Player 1 game, Down ball launch, active pinball table with ball/bumpers/scoring, bonus and BALL 2 flow, and pause/exit overlay work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "59752879EFAF2F271CE4B8A9D4A455056A2985D0",
       "status": "playable",
       "notes": "Boots; intro, fighter select, versus fight gameplay with movement, attacks, health bars, and round flow work.",
@@ -1169,6 +1211,13 @@
       "notes": "Boots; title/name entry/player select/tournament setup, hole intro, overhead course view, club/swing gauge, and shot resolution with stroke/terrain HUD work.",
       "testedWith": "acdc34b",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "5A2E27C74DF619ADF2C80964F9EDCEBD0D82C581",
+      "status": "playable",
+      "notes": "Boots; intro and side-scrolling platforming with movement, A/B actions, moving platforms, enemies, lives/time/score HUD, and score progression work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "5A6999C0CA4BE80A6259664FDFFBC79FD4BB1ED6",
@@ -2436,6 +2485,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "BD56A1E96C3D310B522E25D7B72CEEF26AF87F2E",
+      "status": "playable",
+      "notes": "Boots; Level 1 pyramid gameplay with Q*bert jumps, tile color changes, enemies/balls, lives, HUD, and speech popup work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "BD684074944CCC02B5F997E7AB95D0B03327773D",
       "status": "playable",
       "notes": "Boots; multi-character name entry, intro, and opening shrine gameplay with movement, dialogue, and item acquisition work.",
@@ -2483,6 +2539,13 @@
       "notes": "Boots; option/feature menus and full 1-on-1 basketball match with movement, shots, scoreboard, timer, traveling violation, and player/period HUD work.",
       "testedWith": "15d9e57",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "C0C8F28A9B66B6C08A0ED4D31A186C3382160C3D",
+      "status": "playable",
+      "notes": "Boots; round-select menu and top-down racing gameplay with steering, track and score progression work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "C0C9DE672A31F314E98392160FC343CF46EE98B9",
@@ -3330,6 +3393,13 @@
       "notes": "Boots; title, Stage 01 movement, jumping, whip attacks, enemies, timer, score, and life HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "FF0FDF447E91AF93FDA6C1B6A1675986D798798A",
+      "status": "playable",
+      "notes": "Boots; player/name setup, club/course/tee selection, and golf gameplay with swing/fade meter, shots to fairway/rough, wind and score HUD work.",
+      "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "FF2EDDBB7FC60EFDCAB60BAD53D404768AFC9F40",
