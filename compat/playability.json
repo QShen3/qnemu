@@ -30,6 +30,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "05490AB94AE5E01DD02B4A578BFCCC5647816408",
+      "status": "playable",
+      "notes": "Boots; title, stage intro, and side-scrolling action gameplay with movement/attacks, enemies, and life/hammer HUD work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "058C34BC2D86CC7D6A3F5263A21946661662F893",
       "status": "playable",
       "notes": "Boots; player count/name/token setup and board gameplay with token movement, cash/property display, and turn prompts work.",
@@ -56,6 +63,13 @@
       "notes": "Boots; mode/file select, World 1-1 movement, jumping, enemies, coins/score, death, and retry work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "07B6174A413858F84BFC480169945C7FD1A372B9",
+      "status": "playable",
+      "notes": "Boots; game-select menu and playable minigames including Ball/Game A with movement, score/top HUD, and pause overlay work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "08AABD7BE3D4B78A8B124A58AFAE4FEC758B225F",
@@ -112,6 +126,13 @@
       "notes": "Boots; title/menu and side-scrolling balloon platforming with Alice movement, flight, items/enemies, and score/lives HUD work.",
       "testedWith": "ea4be5d",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "0CB722D9D4E349BEA1B1AFA85D8D3B93F2DC2AAD",
+      "status": "playable",
+      "notes": "Boots; title, intro, and Stage 1 platforming with Gizmo movement/jumping, enemies, and lives/hearts HUD work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "0CE98889E5D9D6167338E91119394537318810DA",
@@ -504,6 +525,13 @@
       "notes": "Boots; title/new game, story intro, and opening side-scrolling stage with movement, attacks, enemies, and HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "2ACEE1A14BA611E73B0B7D6BCE170107213FCC0C",
+      "status": "playable",
+      "notes": "Boots; title/name registration, course select, hole intro, and overhead golf gameplay with swing/power meter, terrain, and shot HUD work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "2B136EF8E3DD082CCB4716035545FB2E03438C66",
@@ -1325,6 +1353,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "7F3408C951A161F93394812D34F6D2534658B7D3",
+      "status": "playable",
+      "notes": "Boots; title, intro, and side-scrolling action gameplay with movement, actions, projectiles, and score/lives HUD work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "80575304CCEDBD26C0366D8F6F0F0FAAE09A4F13",
       "status": "playable",
       "notes": "Boots; title/menu, course record/qualifying screens, and side-scrolling motocross gameplay with bike movement, jumps, obstacles, and timer/best HUD work.",
@@ -1659,6 +1694,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "9BB15769B2674D41075B45256DBFFFC18483FD84",
+      "status": "playable",
+      "notes": "Boots; title/mode/options/team/formation/lineup menus and top-down soccer match gameplay with movement/kick, scoreboard, timer, and pause work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "9BF642EABDB51625D1EF1AC470666EC8F5F10F77",
       "status": "playable",
       "notes": "Boots; title/main menu and 1P Level 01 gameplay with Yoshi/Mario movement, egg/enemy interactions, score/lives HUD, and pause/resume work.",
@@ -1671,6 +1713,13 @@
       "notes": "Boots; title, player select, and versus fighting gameplay with movement, attacks, ring-out HUD, timer, and match flow work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "9D7DE25431F3E31F244925E317E3D0933F5EFA2E",
+      "status": "playable",
+      "notes": "Boots; name entry, intro story/dialogue, overworld forest movement/exploration, NPC dialogue, and item/status menu screens work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "9EB52C525620E7BDA619F2161961071E8996C0DB",
@@ -1748,6 +1797,13 @@
       "notes": "Boots; title/new game, mission intro dialogue, top-down city movement, and mission/HUD display work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "A0CA7187B55135150F348D44544D3A6E6D51394E",
+      "status": "playable",
+      "notes": "Boots; title/credits and pinball-table gameplay with launch/flippers, gear/ball/score/multiplier HUD, bonus/jackpot events, and pause/continue prompt work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "A14CF8C28E8BCC573B7ED6543CB40D6B1467FA6B",
@@ -1888,6 +1944,13 @@
       "notes": "Boots; title, Normal Game select, world select, and side-scrolling platforming with movement, bombs, enemies, timer/lives HUD, and pause work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B0BC752E3AD25FCB83D8CA04A82A0F5E35381DB2",
+      "status": "playable",
+      "notes": "Boots; title/high-score screens and Level 01 puzzle arena with rotating player-sphere controls, target spheres, and score/level/timer HUD work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "B0BD15BACE04E0A3EB89773F231AC3A532181A0A",
@@ -2063,6 +2126,13 @@
       "notes": "Boots; title, intro story, side-scrolling action gameplay, movement/attacks, enemies, HUD, and pause work.",
       "testedWith": "3e77cdf",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "C0FA19386AA1E325AF42E8DD2CAF8E66112B9578",
+      "status": "playable",
+      "notes": "Boots; title/new-game menu and top-down monster action gameplay with movement/attacks, breakable objects/enemies, score, and life/status HUD work.",
+      "testedWith": "98fbe98",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "C184E8E11EF2388C60B69D445A46FC22A11D175E",
