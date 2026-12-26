@@ -321,6 +321,39 @@ TEST_F(GbPpuTest, DmgLyc144InterruptLatchesWithVBlank)
     EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x03, 0x03);
 }
 
+TEST_F(GbPpuTest, DmgLycLineHandsOffToMode2WithoutStatRetrigger)
+{
+    ppu->write(0xFF45, 0x01);
+    ppu->write(0xFF41, 0x60);
+
+    while (ppu->read(0xFF44) != 1) {
+        ppu->step();
+    }
+    interruptHandler->write(0xFF0F, 0x00);
+
+    // Line 1 matches LYC, so entering mode 2 raises the STAT line.
+    ppu->step();
+    EXPECT_NE(interruptHandler->read(0xFF0F) & 0x02, 0);
+    interruptHandler->write(0xFF0F, 0x00);
+
+    // LYC stops matching on line 2, but mode 2 starts at the same line
+    // boundary.  The STAT line must stay asserted rather than pulse low and
+    // high again, which would request a second STAT interrupt.
+    while (ppu->read(0xFF44) != 2) {
+        ppu->step();
+    }
+    ppu->step();
+    EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x02, 0);
+
+    // A following non-matching line must still raise mode-2 normally.
+    while (ppu->read(0xFF44) != 3) {
+        ppu->step();
+    }
+    interruptHandler->write(0xFF0F, 0x00);
+    ppu->step();
+    EXPECT_NE(interruptHandler->read(0xFF0F) & 0x02, 0);
+}
+
 TEST_F(GbPpuTest, DmgStatWriteRaisesSpuriousInterruptInVBlank)
 {
     ppu->write(0xFF41, 0x00);

@@ -63,7 +63,7 @@ void GbCpu::step()
     const uint8_t pending = pendingInterrupts();
 
     if (ime_ && pending != 0) {
-        dispatchInterrupt(pending);
+        dispatchInterrupt();
         return;
     }
 
@@ -280,18 +280,8 @@ uint8_t GbCpu::pendingInterrupts()
         & 0x1F);
 }
 
-void GbCpu::dispatchInterrupt(uint8_t pending)
+void GbCpu::dispatchInterrupt()
 {
-    uint8_t mask = 0x01;
-    uint16_t vector = 0x40;
-    for (uint8_t index = 0; index < 5; ++index) {
-        if ((pending & mask) != 0) {
-            vector = static_cast<uint16_t>(0x40 + index * 8);
-            break;
-        }
-        mask = static_cast<uint8_t>(mask << 1);
-    }
-
     ime_ = false;
     imeDelay_ = 0;
     halted_ = false;
@@ -303,34 +293,41 @@ void GbCpu::dispatchInterrupt(uint8_t pending)
     haltBug_ = false;
 
     // Hardware takes five M-cycles: two internal, push high, push low, then
-    // the final internal cycle before the vector is fetched.
+    // the final internal cycle before the vector is fetched.  The decision to
+    // dispatch was made at the end of the previous instruction, but the
+    // interrupt source is sampled again after the pushes; a source asserted
+    // during dispatch can take over, and if none remain the jump goes to 0.
     tick(8);
     write8(static_cast<uint16_t>(registers_.sp - 1), static_cast<uint8_t>(registers_.pc >> 8));
+    const uint8_t interruptEnableAfterHighPush = bus.read(interruptEnableAddress);
 
-    // The high-byte push can target IE when SP=0.  Hardware re-evaluates the
-    // pending interrupts after that write: if the selected source vanished,
-    // dispatch is canceled; if another source is still pending, that source
-    // takes over.
-    const uint8_t afterHighPush = pendingInterrupts();
-    if ((afterHighPush & mask) == 0) {
-        if (afterHighPush == 0) {
-            registers_.pc = 0x0000;
-            return;
-        }
+    uint8_t pending = 0;
+    const uint16_t lowAddress = static_cast<uint16_t>(registers_.sp - 2);
+    if (lowAddress == interruptFlagAddress) {
+        // A low-byte push onto IF does not affect the request being sampled.
+        const uint8_t oldFlags = static_cast<uint8_t>(bus.read(interruptFlagAddress) & 0x1F);
+        write8(lowAddress, static_cast<uint8_t>(registers_.pc & 0xFF));
+        pending = static_cast<uint8_t>(interruptEnableAfterHighPush & oldFlags);
+    } else {
+        write8(lowAddress, static_cast<uint8_t>(registers_.pc & 0xFF));
+        pending = static_cast<uint8_t>(interruptEnableAfterHighPush
+            & bus.read(interruptFlagAddress) & 0x1F);
+    }
 
-        mask = 0x01;
+    uint8_t mask = 0;
+    uint16_t vector = 0x0000;
+    if (pending != 0) {
         for (uint8_t index = 0; index < 5; ++index) {
-            if ((afterHighPush & mask) != 0) {
+            mask = static_cast<uint8_t>(1U << index);
+            if ((pending & mask) != 0) {
                 vector = static_cast<uint16_t>(0x40 + index * 8);
                 break;
             }
-            mask = static_cast<uint8_t>(mask << 1);
         }
+        bus.write(interruptFlagAddress,
+            static_cast<uint8_t>(bus.read(interruptFlagAddress) & static_cast<uint8_t>(~mask)));
     }
 
-    write8(static_cast<uint16_t>(registers_.sp - 2), static_cast<uint8_t>(registers_.pc & 0xFF));
-    bus.write(interruptFlagAddress,
-        static_cast<uint8_t>(bus.read(interruptFlagAddress) & static_cast<uint8_t>(~mask)));
     registers_.sp -= 2;
     registers_.pc = vector;
     tick(4);

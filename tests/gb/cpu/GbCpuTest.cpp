@@ -30,6 +30,27 @@ public:
     bool stalled = true;
 };
 
+class InterruptMutatingBus : public TestBus
+{
+public:
+    void tick(uint8_t cycles) override
+    {
+        for (uint8_t i = 0; i < cycles; ++i) {
+            ++ticks;
+            if (injectAt != 0 && ticks == injectAt) {
+                memory.at(0xFF0F) = static_cast<uint8_t>(memory.at(0xFF0F) | injectFlags);
+            }
+            if (clearAt != 0 && ticks == clearAt) {
+                memory.at(0xFF0F) = 0;
+            }
+        }
+    }
+
+    uint64_t injectAt = 0;
+    uint8_t injectFlags = 0;
+    uint64_t clearAt = 0;
+};
+
 class GbCpuTest : public testing::Test
 {
 protected:
@@ -657,6 +678,80 @@ TEST_F(GbCpuTest, InterruptPriorityUsesLowestBitFirst)
     cpu.step();
     EXPECT_EQ(cpu.registers().pc, 0x0048);  // LCD wins over timer
     EXPECT_EQ(bus.memory[0xFF0F], 0x04);
+}
+
+TEST(GbCpuInterruptDispatchTest, SelectsSourceAssertedAfterHighPush)
+{
+    InterruptMutatingBus bus;
+    qnemu::GbCpu cpu(bus);
+    bus.memory.at(0x0100) = 0xFB;  // EI
+    bus.memory.at(0x0101) = 0x00;  // NOP
+    bus.memory.at(0x0102) = 0x00;  // NOP
+    cpu.step();
+    cpu.step();
+
+    bus.memory.at(0xFF0F) = 0x04;  // Timer pending at the dispatch decision
+    bus.memory.at(0xFFFF) = 0x06;  // LCD (STAT) and timer enabled
+    cpu.registers().pc = 0x1234;
+    cpu.registers().sp = 0xFFFE;
+    const uint64_t before = cpu.cycles();
+    bus.injectAt = bus.ticks + 10;
+    bus.injectFlags = 0x02;
+
+    cpu.step();
+    EXPECT_EQ(cpu.registers().pc, 0x0048);  // STAT wins once asserted
+    EXPECT_EQ(bus.memory.at(0xFF0F), 0x04);  // Only STAT is acknowledged
+    EXPECT_EQ(bus.memory.at(0xFFFD), 0x12);
+    EXPECT_EQ(bus.memory.at(0xFFFC), 0x34);
+    EXPECT_EQ(cpu.registers().sp, 0xFFFC);
+    EXPECT_EQ(cpu.cycles() - before, 20U);
+}
+
+TEST(GbCpuInterruptDispatchTest, ClearsPendingSourceJumpsToResetVector)
+{
+    InterruptMutatingBus bus;
+    qnemu::GbCpu cpu(bus);
+    bus.memory.at(0x0100) = 0xFB;
+    bus.memory.at(0x0101) = 0x00;
+    bus.memory.at(0x0102) = 0x00;
+    cpu.step();
+    cpu.step();
+
+    bus.memory.at(0xFF0F) = 0x04;
+    bus.memory.at(0xFFFF) = 0x04;
+    cpu.registers().pc = 0x1234;
+    cpu.registers().sp = 0xFFFE;
+    const uint64_t before = cpu.cycles();
+    bus.clearAt = bus.ticks + 4;
+
+    cpu.step();
+    EXPECT_EQ(cpu.registers().pc, 0x0000);
+    EXPECT_EQ(bus.memory.at(0xFF0F), 0x00);
+    EXPECT_EQ(bus.memory.at(0xFFFD), 0x12);
+    EXPECT_EQ(bus.memory.at(0xFFFC), 0x34);
+    EXPECT_EQ(cpu.registers().sp, 0xFFFC);
+    EXPECT_EQ(cpu.cycles() - before, 20U);
+}
+
+TEST(GbCpuInterruptDispatchTest, LowPushOntoIfKeepsSampledFlags)
+{
+    InterruptMutatingBus bus;
+    qnemu::GbCpu cpu(bus);
+    bus.memory.at(0x0100) = 0xFB;
+    bus.memory.at(0x0101) = 0x00;
+    bus.memory.at(0x0102) = 0x00;
+    cpu.step();
+    cpu.step();
+
+    bus.memory.at(0xFF0F) = 0x04;
+    bus.memory.at(0xFFFF) = 0x04;
+    cpu.registers().pc = 0x1202;
+    cpu.registers().sp = 0xFF11;  // Low-byte push targets IF
+
+    cpu.step();
+    EXPECT_EQ(cpu.registers().pc, 0x0050);  // Old timer flag selected, not pushed STAT flag
+    EXPECT_EQ(bus.memory.at(0xFF0F), 0x02);  // Pushed low byte remains
+    EXPECT_EQ(cpu.registers().sp, 0xFF0F);
 }
 
 TEST_F(GbCpuTest, HaltWithImeZeroWakesWithoutDispatching)

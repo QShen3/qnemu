@@ -540,21 +540,19 @@ void GbPpu::stepTiming()
             registers_.ly = 0;
             windowLine_ = 0;
         }
-        if (registers_.ly >= 144 || registers_.ly == 0) {
-            if (registers_.ly == 144) {
-                // Line 144 is latched together with the VBlank transition
-                // on the first dot of the line.
-                registers_.setLycCoincidence(false);
-                updateStatIrq();
-            } else {
-                updateLyc();
-            }
-        } else {
-            // The LY=LYC comparator lags a little behind the LY increment;
-            // the new result becomes visible at the start of the line.
+        if (registers_.ly == 144) {
+            // Line 144 is latched together with the VBlank transition on the
+            // first dot of the line.
             registers_.setLycCoincidence(false);
             updateStatIrq();
+        } else if (registers_.ly >= 145 || registers_.ly == 0) {
+            updateLyc();
         }
+        // On visible lines the LY=LYC comparator lags a little behind the LY
+        // increment; the new result becomes visible at the start of the line
+        // together with mode 2.  Keep the old coincidence flag and STAT line
+        // state until then so an LYC match on the previous line hands off to
+        // the next line's mode-2 source without a spurious low/high edge.
     }
 }
 

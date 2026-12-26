@@ -183,7 +183,9 @@ GUI thread:
 - Interrupts are handled at instruction boundaries: IME, the EI
   one-instruction delay, IF/IE priority, HALT, the HALT bug and STOP. When an
   interrupt dispatch takes over the next fetch, any armed HALT bug is cleared
-  so it cannot corrupt the first instruction of the handler.
+  so it cannot corrupt the first instruction of the handler. The interrupt
+  vector is sampled again after the PC pushes, so a source asserted during
+  dispatch can take over and an empty IF & IE jumps to address 0.
 - `GbCpuBus` adapts the MMU's 1 T-cycle `step()` to the CPU's 4 T-cycle bus
   accesses. The emulation thread lives in `Gb`, not in the CPU.
 
@@ -208,8 +210,10 @@ The PPU is split into four Qt-free pieces under `qnemu/gb/gpu`:
   fetches and the final object-compositing pass.
 
 STAT interrupts use an edge/blocking line rather than firing on every mode
-change. On CGB, the mode-2 STAT source is pulsed on the final dot of line 143,
-one dot before VBlank; DMG/SGB pulse it at the VBlank boundary instead.
+change. An LYC match keeps the line asserted through the next line's mode 2
+entry so the handoff does not create a fresh edge. On CGB, the mode-2 STAT
+source is pulsed on the final dot of line 143, one dot before VBlank;
+DMG/SGB pulse it at the VBlank boundary instead.
 Writing STAT on DMG/SGB briefly acts as if all STAT interrupt enables were
 set, reproducing the spurious STAT interrupt relied on by Zerd no Densetsu
 and Road Rash; CGB hardware (including its DMG compatibility mode) does not

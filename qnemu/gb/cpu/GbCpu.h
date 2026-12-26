@@ -75,7 +75,7 @@ private:
 
     // Interrupts and sleep states.
     uint8_t pendingInterrupts();
-    void dispatchInterrupt(uint8_t pending);
+    void dispatchInterrupt();
     void halt();
     void stop();
 
