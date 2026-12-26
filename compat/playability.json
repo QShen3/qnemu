@@ -380,6 +380,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "1D6F1AFED7CE7A90A07219449D4D3B679AFEDA6B",
+      "status": "playable",
+      "notes": "Boots; title/music, match intro, and boxing match gameplay with movement, punches, stamina/health bars, timer, knockdown/referee count, and pause work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "1DA5834CD7CEA711195CD8581614C5022DA768B7",
       "status": "playable",
       "notes": "Boots; intro, title, opening room gameplay, movement, and TALK/USE/LVL/CHK menu work.",
@@ -434,6 +441,13 @@
       "notes": "Boots; title, story intro, and opening jungle gameplay with movement, enemies, and HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "215CCEACCD4A33A2DA6205F33A2803FF4004E2B1",
+      "status": "playable",
+      "notes": "Boots; logos, title/intro story, and side-scrolling platforming gameplay with movement/jumping/attacks, enemies, score/lives HUD, and pause work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "21B1E574A6F4543651E96DE65994E7B0B7A6A0F6",
@@ -758,6 +772,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "4235ECC5416A3FB0A455BEC19BF26ECC9A12197B",
+      "status": "playable",
+      "notes": "Boots; title/menu, password screen, casino selection, and Blackjack gameplay with betting, dealing, hit/stand options, and cash/bet HUD work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "435DBDAA9B9D2E0D0BC7C1C010CDC5EC9BD9F359",
       "status": "playable",
       "notes": "Boots; title/credits, menu, and one-player asteroid gameplay with ship movement/rotation, firing, asteroid splitting, and score/lives HUD work.",
@@ -966,6 +987,13 @@
       "notes": "Boots; title/new game/options, and side-scrolling monster action gameplay with Godzilla movement, attacks, enemies/vehicles, and health HUD/pause work.",
       "testedWith": "6cc7e64",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "570D7CC03E80E199E856160912431C21A6CA0F6C",
+      "status": "playable",
+      "notes": "Boots; title/intro, compass-driven map location selection, Tink briefings, and cave/forest platforming with movement/jumping/attacks, collectibles, and HUD work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "57347305AB297DAA4332564623C4A098E6DBB1A3",
@@ -1255,6 +1283,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "7372E49DBE5CBB25B8201F52CA544737D06E0FB6",
+      "status": "playable",
+      "notes": "Boots; title screen and top-down maze action gameplay with movement, holes/traps, aliens, and score/lives HUD work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "739671D6CF151FA5527D68F78345197D278CDF19",
       "status": "playable",
       "notes": "Boots; title/menu and fixed shooter gameplay with ship movement, shooting, enemy waves, score/hi-score/1UP HUD, and pause work.",
@@ -1274,6 +1309,13 @@
       "notes": "Boots; intro, movement, jumping, shooting, cliff traversal, and Morph Ball work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "76261091ADB7DEF20A4F76AA6C062C60C6D9761C",
+      "status": "playable",
+      "notes": "Boots; title, sound/mode/round select, and overhead maze driving gameplay with movement, dot/score pickup, and lives/status HUD work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "76901B7E5CADF9611DD4FAC52E8501155C1E33A2",
@@ -1407,6 +1449,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "853E6F96BCBA40BC4CFA72898B02AEBC3F9D9498",
+      "status": "playable",
+      "notes": "Boots; title/dialogue and hotel exploration/action gameplay with movement/actions, enemies, item pickup scoring, lives/hits HUD, game over, and restart work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
+    },
+    {
       "sha1": "8561D62CD7DF59082D6B3C048CA3B85A30D769B7",
       "status": "playable",
       "notes": "Boots; title/menu, character select, and dinosaur fighting gameplay with movement, attacks, health bars, and round/first blood flow work.",
@@ -1433,6 +1482,13 @@
       "notes": "Boots; title/mode select (1P Single/Music), Round-1 grid gameplay with moving characters/blocks and countdown timer, P counters, GAME OVER, and Continue flow work.",
       "testedWith": "723eb04",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "861F1CD6EA513A003AB8364B37FA73C63B555E38",
+      "status": "playable",
+      "notes": "Boots; title/mode select, wrestler select/introduction, ring wrestling gameplay with movement/grapples, referee, and result screen work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "86D841E84C68E4D15F4BBF72F1AA0FDDC86DCD34",
@@ -1832,6 +1888,13 @@
       "notes": "Boots; intro cutscene, top-down facility gameplay, movement, and item-alert tutorial dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "A3142C83F391EDA6F445226F2D49BD8A384BE411",
+      "status": "playable",
+      "notes": "Boots; title/intro and house exploration gameplay with Kevin movement between rooms, doors/items, score/lives/hits HUD, and pause work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "A35CCDF0789CE84DF3C12CFE7C4B9B98AF08CA9A",
@@ -2658,6 +2721,13 @@
       "notes": "Boots; title/story intro, pause menu, and school/playground exploration/action gameplay with movement, doors/stairs, enemies, and hearts/stars HUD work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "EFDBB5F86D6FF3B3F248B0360AB548AC1CEB1E0E",
+      "status": "playable",
+      "notes": "Boots; logos, title/menu, mission briefing, and side-scrolling platforming gameplay with movement/attacks, enemies/ladders, HUD, and pause/status screen work.",
+      "testedWith": "f4649c4",
+      "testedOn": "2026-12-26"
     },
     {
       "sha1": "F064C897DA11945287ED793FE041D75C1B536709",
