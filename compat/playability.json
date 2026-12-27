@@ -170,6 +170,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "0BA051E85F793DB4466F10AB7452C778C55337DF",
+      "status": "playable",
+      "notes": "Boots; house/street opening scene, Ashibe and Goma-chan table event, town map exploration, command menu (はなす/しらべる/もちもの/じょうたい/なかま), and dialogue/description text work.",
+      "testedWith": "0b5b2b7",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "0BE0F2A952497B321655DBEE5C89678F40BF0B5A",
       "status": "playable",
       "notes": "Boots; title/mode/member/rules menus and 1-on-1 half-court basketball match with movement, shots, timer countdown, traveling call, and TIME UP result screen work.",
@@ -254,11 +261,25 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "0E9D907E9EBF8D69FB94133362590C8AC6AA6392",
+      "status": "playable",
+      "notes": "Boots; Data East title, 1P/2P and 9-BALL/POCKET mode select, break shot power gauge, and pool table gameplay with ball motion/pocketing work.",
+      "testedWith": "0b5b2b7",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "0EFFB4580EFEAA323174A960BFD521FA28A18959",
       "status": "playable",
       "notes": "Boots; title, intro dialogue, side-scrolling web-swinging action gameplay, movement, enemies, score/web HUD, and pause work.",
       "testedWith": "3e77cdf",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "0F29818190EA9CE8C242B648BA64D50CC5408E5A",
+      "status": "playable",
+      "notes": "Boots; Pony Canyon logo and The Highway Racing title, name entry, class/course setup and race start, and night highway racing gameplay with speed/gear/turbo/life HUD and PAUSE overlay work.",
+      "testedWith": "0b5b2b7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "0F8670A583255CFF3E5B7CA71B5D7454D928FC48",
@@ -525,6 +546,13 @@
       "notes": "Boots; intro, file select, name entry, bedroom movement, dialogue, Shield acquisition, and exiting to the overworld work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "1C5A97AA3A09362C94FDD630456E5E59AE3AF5FA",
+      "status": "playable",
+      "notes": "Boots; Magical Company title, shogi opponent select (仙人/和尚/坊さん), and shogi board gameplay with piece cursor/movement and 0手/あなた HUD work.",
+      "testedWith": "0b5b2b7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "1C79EB31A6754B4E96D33A182D36833208DC7177",
@@ -1836,6 +1864,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "6A128648584AE17AC6DEE5A2BDBA10B0BB220434",
+      "status": "playable",
+      "notes": "Boots; Konami title/copyright, STAGE 1-4 select, and side-scrolling skateboard gameplay with skater movement, ramps/bins, and score/time HUD work.",
+      "testedWith": "0b5b2b7",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "6AB6890E8F688BCD87E97886A1748A4D9D341909",
       "status": "playable",
       "notes": "Boots; title logo, menu, and intro text render correctly after fixing LYC=144/VBlank interrupt ordering.",
@@ -1869,6 +1904,13 @@
       "notes": "Boots; language select, title, and top-down action-adventure gameplay with movement, jumping, inventory grid, and hearts/ammo HUD work.",
       "testedWith": "6d696df",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "6E1610450DA0C836983A1C310524639FEFCC304F",
+      "status": "playable",
+      "notes": "Boots; Electronic Arts title, Tour de Thrash intro/stage, and skate-park halfpipe gameplay with skater, tricks, and TIME/SPD/BNS/SCR HUD work.",
+      "testedWith": "0b5b2b7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "6E3739C0538467C220750F2E8D474433692BAC09",
@@ -1953,6 +1995,13 @@
       "notes": "Boots; title/team-select/lineup/bullpen menus, Today's Game screen, and baseball gameplay with pitching, batting/swings, strikes/outs, fielding views, and score/lineup HUD work.",
       "testedWith": "acdc34b",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "714134877092DDB688DED5D3516D7DB4B22E329E",
+      "status": "playable",
+      "notes": "Boots; Irem Fighter title, hero select, card cut and first-turn hand selection, and STAGE 1 turn-based network map gameplay with PLAYER TURN and character/item HUD work.",
+      "testedWith": "0b5b2b7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "7183BCB54DD35F3A07D8FE63339B768F13B8168D",
@@ -2944,6 +2993,13 @@
       "status": "playable",
       "notes": "Boots; title and mission map, top-down rescue level gameplay with movement, hazards, timer HUD, pause (PLAY/MAP) screen, and map/mission transitions work.",
       "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "A5BE079336E48552E53706F0380F35829D91B3C0",
+      "status": "playable",
+      "notes": "Boots; FOX Interactive/Creation logos, opening house/treehouse scene, and side-scrolling action gameplay with Bart movement, score/health/time HUD, and PAUSE work.",
+      "testedWith": "0b5b2b7",
       "testedOn": "2026-12-27"
     },
     {
@@ -4025,6 +4081,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "E6A728CAFD14A4DF952467F2A7434FF14E53E268",
+      "status": "playable",
+      "notes": "Boots; TDK/DreamWorks logos, language select and Shrek main menu (Spielen/Passwort/Übung/Optionen), Wald action gameplay with health bar, and pause/password menu work.",
+      "testedWith": "0b5b2b7",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "E7CF9EABEAD0E5C0D3228871BB8219643E5BD7E0",
       "status": "playable",
       "notes": "Boots; opening story text/scenes, colosseum sequence, and status/menu screens with HP/EXP/items work.",
@@ -4394,6 +4457,13 @@
       "notes": "Boots; intro, mode select, and Area 1-1 top-down gameplay, movement, and field interactions work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "F73E5FDA698E102D8CAD610BD601C73F6EC6E51A",
+      "status": "playable",
+      "notes": "Boots; Acclaim/Software Creations title, Bart & the Beanstalk intro story, and side-scrolling platformer gameplay with Bart movement/jumping, enemies, and HUD work.",
+      "testedWith": "0b5b2b7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "F7E5701E6FA8FE4440988D1207517668C35088C6",
