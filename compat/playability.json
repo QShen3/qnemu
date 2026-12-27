@@ -100,6 +100,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "07BF2DD8C1BEBD40A63FB571C587F0E77286C6A0",
+      "status": "playable",
+      "notes": "Boots; SNOOPY MAGIC SHOW title menu (GAME START/PASSWORD), STAGE 001 top-down grid action with Snoopy, balls and magic cards, HI-SCORE/SCORE/lives HUD, and life-loss/stage screens work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "0840846BD0A3956FC49B5C7AEC598ADE93E3FF77",
       "status": "playable",
       "notes": "Boots; name-entry screen with kana keyboard, rule-settings menu, main menu (対局/ルール設定/記録), and opening dialogue scenes work.",
@@ -574,6 +581,13 @@
       "notes": "Boots; title, room intro, and gameplay board work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "1D0D3512F32176B7035F9C2A77D4636B1D08B349",
+      "status": "playable",
+      "notes": "Boots; The Smurfs Nightmare title with START/OPTIONS, color opening story dialogue, and village gameplay with Smurf movement and rescue objectives work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "1D1DFDAB693FDB1A3A1388CAE34AF017F79C41AB",
@@ -1472,6 +1486,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "535A85E3955EC58754395A8BF7C4F5B7D319E57F",
+      "status": "playable",
+      "notes": "Boots; title/story scene with Snoopy, errand 1 card, and top-down town map exploration with Snoopy movement, HUD and event popups work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "53D7FA6FDAC65519F8A78F4A42E79E56162589AD",
       "status": "playable",
       "notes": "Boots; DC/copyright, title/start, Mission 1 Area 1 intro, and top-down/vertical action gameplay with soldier movement, forest/terrain, lives/ammo/timer HUD, and PAUSE overlay work.",
@@ -1799,6 +1820,13 @@
       "notes": "Boots; title, Player Select, Chapter 1 Karakuri Castle map, dialogue sequence, and top-down town/forest exploration with movement, NPCs/items, and HUD work.",
       "testedWith": "c9f9198",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "66B78EC7DE2D407B3B4FAC0323AD6C6DF223C744",
+      "status": "playable",
+      "notes": "Boots; Infogrames/Hudson/Mermaid Studios logos, title and mode select (normal/special/point race/sudden death/squash), character and court select, and tennis match gameplay with serving/rallying, point scoring, and pause menu work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "67111295FE2095861256B46E7417E4C1D115A6FE",
@@ -2583,6 +2611,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "9087B44139EA56D85C8ECADB2603A2D599C2A00B",
+      "status": "playable",
+      "notes": "Boots; Rare/Tradewest title with PRESS START, attract/demo scene, and side-scrolling platform gameplay with snake movement, jumping/attacks, enemies, and lives/score HUD work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "90979BAA1D0E24B41B5C304C5DDAF77450692D5A",
       "status": "playable",
       "notes": "Boots; Stage 1 Green Greens, movement, jumping, enemy encounters, and scoring work.",
@@ -2917,6 +2952,13 @@
       "notes": "Boots; title/credits and pinball-table gameplay with launch/flippers, gear/ball/score/multiplier HUD, bonus/jackpot events, and pause/continue prompt work.",
       "testedWith": "98fbe98",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "A0D6A85331FB034F68F05629A5FF85E13ADAB205",
+      "status": "playable",
+      "notes": "Boots; language select, Gargamel intro story, The Smurfs title/GAME OPTIONS, ACT 1 THE FOREST screen, and side-scrolling platform gameplay with Smurf movement/jumping, enemies, score and timer HUD work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "A14CF8C28E8BCC573B7ED6543CB40D6B1467FA6B",
@@ -3997,6 +4039,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "E138C3AC1BC2E23091E71CC1AA90788770622458",
+      "status": "playable",
+      "notes": "Boots; language select, Le Cristal Magique intro story, select screen (language/music/password/level easy), Africa map, and side-scrolling platform gameplay with Smurf movement, items, score and lives HUD work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "E17FA516E0F85C6DD80F29573363E42528D88266",
       "status": "playable",
       "notes": "Boots; copyright/title and falling-block puzzle gameplay with block movement/cursor, character blocks, and LINES/NEXT/LEVEL/STAGE HUD work.",
@@ -4128,6 +4177,13 @@
       "notes": "Boots; title/menu, language/campaign/terrain select, and top-down action gameplay with soldier movement, shooting, enemies, and Sarge health/weapon HUD work.",
       "testedWith": "6cc7e64",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "E99284640D67643102E68ACA25BF56D78A1A0D39",
+      "status": "playable",
+      "notes": "Boots; Bottom Up title menu (hajime kara/tsuzuki kara/VS data), kana name entry, ROUND 1 VS opponent intro, READY screen, and snowboard course gameplay with rider movement and TIME/SCORE HUD work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "E9A3EDD28503EE94DB8EC4EA48832DC2BA0264D9",
@@ -4296,6 +4352,13 @@
       "notes": "Boots; title/story intro, pause menu, and school/playground exploration/action gameplay with movement, doors/stairs, enemies, and hearts/stars HUD work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "EFBC4BC9714393D5F493AD653FC1FA2180B40892",
+      "status": "playable",
+      "notes": "Boots; language select (Francais/Deutsch/English/Espanol), Le Cauchemar des Schtroumpfs title with START/OPTIONS, French opening story dialogue, and village gameplay with Smurf movement work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "EFDBB5F86D6FF3B3F248B0360AB548AC1CEB1E0E",
@@ -4569,6 +4632,13 @@
       "notes": "Boots; title, name entry and confirmation screens work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "FCE53AED026E3171AC5C26D21D5DBCBBB2C14968",
+      "status": "playable",
+      "notes": "Boots; THQ/DreamWorks logos, Small Soldiers title and main menu (START/PASSCODE/OPTIONS/MUSIC TEST/MAIN), MUST FIND A HIDING PLACE opening briefing, and side-scrolling toy-store action gameplay with player/enemy movement, combat, and mission-complete screen work.",
+      "testedWith": "5c09d11",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "FD9116EFCD8EB9698F483CC5745F83B3674D7D13",
