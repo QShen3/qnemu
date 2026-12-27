@@ -8,12 +8,12 @@ ApplicationWindow {
     signal settingsRequested
 
     readonly property bool touchUi: Qt.platform.os === "android"
+    readonly property real touchBarHeight: touchUi ? 46 : 0
 
     width: 320
     height: 288
     minimumWidth: touchUi ? 0 : 160
     minimumHeight: touchUi ? 0 : 144
-    visible: false
     title: appController.windowTitle + (appController.paused ? qsTr(" (Paused)") : "")
     color: "black"
 
@@ -85,6 +85,8 @@ ApplicationWindow {
     }
 
     menuBar: MenuBar {
+        visible: !gameWindow.touchUi
+
         Menu {
             title: qsTr("&Game")
 
@@ -168,10 +170,16 @@ ApplicationWindow {
         Item {
             id: viewport
 
-            anchors.centerIn: parent
             readonly property real frameAspect: appController.frameWidth / appController.frameHeight
-            width: Math.min(parent.width, parent.height * frameAspect)
+            readonly property real availableHeight: gameWindow.touchUi
+                ? parent.height - gameWindow.touchBarHeight
+                : parent.height
+            width: Math.min(parent.width, availableHeight * frameAspect)
             height: width / frameAspect
+            x: Math.round((parent.width - width) / 2)
+            y: gameWindow.touchUi
+                ? gameWindow.touchBarHeight
+                : Math.round((parent.height - height) / 2)
 
             EmulatorItem {
                 id: emulator
@@ -182,6 +190,60 @@ ApplicationWindow {
                 TapHandler {
                     onTapped: emulator.forceActiveFocus()
                 }
+            }
+        }
+    }
+
+    // Touch-friendly replacement for the desktop menu bar on Android.
+    Rectangle {
+        id: touchBar
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        height: gameWindow.touchBarHeight
+        visible: gameWindow.touchUi
+        color: gameWindow.palette.window
+        z: 45
+
+        Row {
+            anchors.left: parent.left
+            anchors.leftMargin: 4
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 0
+
+            ToolButton {
+                text: qsTr("Library")
+                font.pixelSize: 13
+                implicitWidth: 66
+                implicitHeight: 40
+                onClicked: appController.showLibrary()
+            }
+
+            ToolButton {
+                text: appController.paused ? qsTr("Resume") : qsTr("Pause")
+                font.pixelSize: 13
+                implicitWidth: 72
+                implicitHeight: 40
+                enabled: appController.hasGame
+                onClicked: appController.togglePause()
+            }
+
+            ToolButton {
+                text: qsTr("Screenshot")
+                font.pixelSize: 13
+                implicitWidth: 86
+                implicitHeight: 40
+                enabled: appController.hasGame
+                onClicked: appController.takeScreenshot()
+            }
+
+            ToolButton {
+                text: qsTr("Settings")
+                font.pixelSize: 13
+                implicitWidth: 70
+                implicitHeight: 40
+                onClicked: gameWindow.settingsRequested()
             }
         }
     }
@@ -213,7 +275,7 @@ ApplicationWindow {
 
             Label {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: gameWindow.touchUi ? qsTr("Use the menu to resume") : qsTr("Space or Ctrl+P to resume")
+                text: gameWindow.touchUi ? qsTr("Tap Resume to continue") : qsTr("Space or Ctrl+P to resume")
                 color: "#b3ffffff"
                 font.pixelSize: 11
             }
@@ -225,6 +287,8 @@ ApplicationWindow {
 
         anchors.fill: parent
         emulator: emulator
+        gameBottom: viewport.y + viewport.height
+        topInset: gameWindow.touchBarHeight
         visible: gameWindow.touchUi
         z: 30
     }

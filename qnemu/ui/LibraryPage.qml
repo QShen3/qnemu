@@ -6,7 +6,9 @@ Item {
     id: page
 
     signal addGameRequested
+    signal openRomRequested
     signal settingsRequested(string platform)
+    signal settingsDialogRequested
     signal linkPlayRequested(var paths, var titles, bool infrared)
     signal saveDataRequested(string path, string title)
 
@@ -253,15 +255,62 @@ Item {
             ToolButton {
                 id: refreshButton
 
-                // The circular-arrow glyph is missing from Android's font fallback.
-                text: page.touchUi ? qsTr("Refresh") : "↻"
-                font.pixelSize: page.touchUi ? 11 : 15
-                implicitWidth: page.touchUi ? 60 : 30
+                visible: !page.touchUi
+                text: "↻"
+                font.pixelSize: 15
+                implicitWidth: 30
                 implicitHeight: 30
                 enabled: !appController.library.loading
                 ToolTip.visible: hovered
                 ToolTip.text: qsTr("Rescan library folders")
                 onClicked: appController.refreshLibrary()
+            }
+
+            ToolButton {
+                id: moreButton
+
+                visible: page.touchUi
+                text: qsTr("More")
+                font.pixelSize: 11
+                implicitWidth: 52
+                implicitHeight: 30
+                onClicked: touchMenu.open()
+
+                Menu {
+                    id: touchMenu
+
+                    y: moreButton.height
+                    x: moreButton.width - width
+
+                    MenuItem {
+                        text: qsTr("Settings...")
+                        onTriggered: page.settingsDialogRequested()
+                    }
+
+                    MenuItem {
+                        text: qsTr("Refresh library")
+                        enabled: !appController.library.loading
+                        onTriggered: appController.refreshLibrary()
+                    }
+
+                    MenuItem {
+                        text: qsTr("Open ROM...")
+                        onTriggered: page.openRomRequested()
+                    }
+
+                    MenuItem {
+                        text: qsTr("Infrared Link Play...")
+                        enabled: !appController.library.loading
+                        onTriggered: page.beginLinkSelection("", "", 2, true)
+                    }
+
+                    MenuSeparator {}
+
+                    MenuItem {
+                        text: qsTr("Exit")
+                        onTriggered: Qt.quit()
+                    }
+                }
             }
         }
 

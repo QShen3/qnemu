@@ -7,11 +7,17 @@ Item {
     id: root
 
     property Item emulator: null
+    // Vertical position of the game viewport's bottom edge, in the same
+    // coordinate system as this overlay (used to place Select/Start below
+    // the screen in portrait).
+    property real gameBottom: 0
+    // Height of the game window's touch toolbar above this overlay.
+    property real topInset: 0
 
     readonly property real unit: Math.min(width, height)
-    readonly property real dpadSize: Math.round(unit * 0.42)
-    readonly property real actionSize: Math.round(unit * 0.20)
-    readonly property real margin: Math.round(unit * 0.055)
+    readonly property real dpadSize: Math.round(unit * 0.44)
+    readonly property real actionSize: Math.round(unit * 0.21)
+    readonly property real margin: Math.round(unit * 0.05)
 
     component PadButton: Rectangle {
         id: button
@@ -31,7 +37,7 @@ Item {
             color: button.down ? "#e6000000" : "#ffffffff"
             font.pixelSize: button.round
                 ? Math.max(12, Math.round(Math.min(button.width, button.height) * 0.42))
-                : Math.max(10, Math.round(button.height * 0.42))
+                : Math.min(14, Math.max(10, Math.round(button.height * 0.42)))
             font.bold: true
         }
 
@@ -133,24 +139,30 @@ Item {
     }
 
     Row {
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.dpadSize + root.margin + 8
-        spacing: 14
+        id: systemButtons
+
+        readonly property bool portrait: root.height > root.width
+
+        x: portrait ? Math.round((root.width - width) / 2) : root.margin
+        y: portrait
+            ? Math.min(root.gameBottom + 12,
+                root.height - root.dpadSize - root.margin - height - 8)
+            : root.topInset + 8
+        spacing: portrait ? 16 : 12
 
         PadButton {
             buttonName: "select"
             label: "SELECT"
             round: false
-            width: 76
-            height: 34
+            width: systemButtons.portrait ? 92 : 82
+            height: systemButtons.portrait ? 38 : 34
         }
         PadButton {
             buttonName: "start"
             label: "START"
             round: false
-            width: 76
-            height: 34
+            width: systemButtons.portrait ? 92 : 82
+            height: systemButtons.portrait ? 38 : 34
         }
     }
 }

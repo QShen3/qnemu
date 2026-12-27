@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
+import QtQuick.Window
 
 ApplicationWindow {
     id: settingsWindow
@@ -10,6 +11,8 @@ ApplicationWindow {
     property var parentWindow: null
     property int currentPage: 0
     property string capturingButton: ""
+
+    readonly property bool touchUi: Qt.platform.os === "android"
 
     readonly property var navItems: {
         const items = [{
@@ -103,11 +106,10 @@ ApplicationWindow {
     }
 
     title: qsTr("QNEmu Settings")
-    width: 760
-    height: 720
-    minimumWidth: 680
-    minimumHeight: 560
-    visible: false
+    width: touchUi ? Screen.desktopAvailableWidth : 760
+    height: touchUi ? Screen.desktopAvailableHeight : 720
+    minimumWidth: touchUi ? 0 : 680
+    minimumHeight: touchUi ? 0 : 560
     modality: Qt.ApplicationModal
     flags: Qt.Dialog
     transientParent: parentWindow
@@ -125,7 +127,10 @@ ApplicationWindow {
         if (index >= 0 && index < navItems.length) {
             currentPage = index;
         }
-        if (!visible) {
+        if (touchUi) {
+            x = 0;
+            y = 0;
+        } else if (!visible) {
             const target = anchor || parentWindow;
             if (target) {
                 transientParent = target;
@@ -207,6 +212,7 @@ ApplicationWindow {
         Rectangle {
             Layout.preferredWidth: 200
             Layout.fillHeight: true
+            visible: !settingsWindow.touchUi
             color: uiTheme.sidebar
 
             Rectangle {
@@ -292,8 +298,32 @@ ApplicationWindow {
         ColumnLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.margins: 24
-            spacing: 14
+            Layout.margins: settingsWindow.touchUi ? 12 : 24
+            spacing: settingsWindow.touchUi ? 10 : 14
+
+            RowLayout {
+                visible: settingsWindow.touchUi
+                Layout.fillWidth: true
+                spacing: 8
+
+                ComboBox {
+                    Layout.fillWidth: true
+                    implicitHeight: 38
+                    model: settingsWindow.navItems.map(function (item) {
+                        return item.title;
+                    })
+                    currentIndex: settingsWindow.currentPage
+                    onActivated: settingsWindow.currentPage = currentIndex
+                }
+
+                ToolButton {
+                    text: qsTr("Close")
+                    font.pixelSize: 13
+                    implicitWidth: 64
+                    implicitHeight: 38
+                    onClicked: settingsWindow.close()
+                }
+            }
 
             ColumnLayout {
                 spacing: 2

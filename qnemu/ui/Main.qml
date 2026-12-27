@@ -12,15 +12,9 @@ ApplicationWindow {
     height: 520
     minimumWidth: touchUi ? 0 : 560
     minimumHeight: touchUi ? 0 : 420
-    visible: true
+    visibility: touchUi ? Window.FullScreen : Window.Windowed
     title: qsTr("QNEmu Library")
     color: palette.window
-
-    Component.onCompleted: {
-        if (touchUi) {
-            visibility = Window.FullScreen;
-        }
-    }
 
     Theme {
         id: uiTheme
@@ -30,6 +24,8 @@ ApplicationWindow {
     onClosing: Qt.quit()
 
     menuBar: MenuBar {
+        visible: !window.touchUi
+
         Menu {
             title: qsTr("&File")
 
@@ -164,6 +160,8 @@ ApplicationWindow {
         anchors.fill: parent
         theme: uiTheme
         onAddGameRequested: addGameDialog.open()
+        onOpenRomRequested: openDialog.open()
+        onSettingsDialogRequested: settingsDialog.showPage(settingsDialog.currentPage, window)
         onSettingsRequested: function (platform) {
             settingsDialog.showPlatformPage(platform, window);
         }
