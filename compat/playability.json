@@ -268,6 +268,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "119A0AB3D82FABBAFF5949DACD6B77E20C7A8FB0",
+      "status": "playable",
+      "notes": "Boots; title/new-or-continue menus, overworld map, and RPG character/status/party/item menus with LV/HP/MP/G HUD work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "11B22799A4FE7A605C54C7D5FB9B9F61ECEFFD08",
       "status": "playable",
       "notes": "Boots; title and side-scrolling action gameplay with movement, shooting, enemies, and enemy/score/life HUD work.",
@@ -413,6 +420,13 @@
       "notes": "Boots; title, opening island stage, movement, jumping, enemies, and score/lives HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "196EFF1C40B3DC552E6FAC9E16CC0F5F0E293434",
+      "status": "playable",
+      "notes": "Boots; title/1P-2P and difficulty/level select, block-puzzle platform gameplay with movement/blocks, LEVEL/SCORE HUD, and pause work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "19E6FB8B61EC20025061B2703079DB926BE93C96",
@@ -786,6 +800,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "33350360394904A03C069261CC53AB1381F326B7",
+      "status": "playable",
+      "notes": "Boots; title/menu, friendly-match team selection (Brazil vs Albania), pre-match START flow, FIRST HALF intro, and soccer match gameplay with players/ball/score-time HUD work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "334F1A93346D55E1BE2967F0AF952E37AA52FCA7",
       "status": "playable",
       "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
@@ -1052,6 +1073,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "4558565434FB3527178A183D6C4C4FB1A132E3D2",
+      "status": "playable",
+      "notes": "Boots; title/menu, friendly-match team selection (Brazil vs Albania), pre-match START flow, FIRST HALF intro, and soccer match gameplay with players/ball/score-time HUD work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "465614BB236C507A5709ECAB95827A8BE4E2E6B8",
       "status": "playable",
       "notes": "Boots; intro, title/new game, and opening stage gameplay with movement, enemies, and health HUD work.",
@@ -1099,6 +1127,13 @@
       "notes": "Boots; title/intro and arcade platforming with movement, jumps/attacks, enemies/items/hearts, score/round HUD, continue/credits, and title/menu loop work.",
       "testedWith": "7ba063e",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "49A07665695018B29DEF2CF3F843E10B88889775",
+      "status": "playable",
+      "notes": "Boots; title and stage-select, side-scrolling action gameplay with movement/jumps, hazards, STAGE/SCORE/LIFE HUD, and pause work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "49B163F7E57702BC939D642A18F591DE55D92DAE",
@@ -2016,6 +2051,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "86CB1F29E5D061431978D6DC48D7278B9C290CDA",
+      "status": "playable",
+      "notes": "Boots; title/1P-2P and difficulty/level select, block-puzzle platform gameplay with movement/blocks, LEVEL/SCORE HUD, and pause work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "86D841E84C68E4D15F4BBF72F1AA0FDDC86DCD34",
       "status": "playable",
       "notes": "Boots; title/intro and Level 1 street platforming with Tom/Jerry movement, jumps, collectibles, and hearts/timer HUD work.",
@@ -2252,6 +2294,13 @@
       "notes": "Boots; title/stage intro and puzzle-platform platforming with character movement, actions, blocks/enemies, stage/map indicator, item counts, and HUD work.",
       "testedWith": "f33ee22",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "96EF7D31AD098A620BA7AC57AFEF416972707EA3",
+      "status": "playable",
+      "notes": "Boots; intro story text, name/sex entry, and opening bedroom/town exploration with dialogue work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "9712F37171B8A0CDC99A60170EA7B2AED161195E",
@@ -2730,6 +2779,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "B535B2B78611BA1EB59E530456545FCED0FDDB76",
+      "status": "playable",
+      "notes": "Boots; title and platform/action gameplay with movement, obstacles, STAGE/SCORE HUD, and pause work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "B656BA6C03D0CB5C81C2ED8C5C64EA8E36660AAA",
       "status": "playable",
       "notes": "Boots; title/start menu, side-scrolling cave/ruin platforming with movement, jumps, whip/actions, enemies, health/score/timer HUD, and pause screens work.",
@@ -3022,6 +3078,13 @@
       "notes": "Boots; title, stage select, and Area 4 side-scrolling run-and-gun gameplay with movement/shooting, enemies, and score/lives HUD work.",
       "testedWith": "ce242c7",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "C8DCBEFC0352B0590FD85A683D983B5510A63519",
+      "status": "playable",
+      "notes": "Boots; intro story text, character/party setup, and turn-based battle gameplay with command menu, enemies, attacks, and HP/AP/DP status HUD work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "C9D5B7A71BADCC7B198897B4888482F663F03504",
@@ -3554,6 +3617,13 @@
       "notes": "Boots; title, startup/stage screens, side-scrolling shooter gameplay, movement/shooting, enemies, score/lives HUD, and game-over/continue work.",
       "testedWith": "a65073f",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "EC27E608B2787DC18184BE7A5A713A1D88403AFD",
+      "status": "playable",
+      "notes": "Boots; language select, intro dialogue/cutscenes, options menu (difficulty/music/SFX), and overhead facility exploration gameplay work.",
+      "testedWith": "c986954",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "EC4E5AB0B78B3A72778700907CCCAB6306BFD0EA",
