@@ -114,6 +114,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "099E2EC855F47344F5D188CC57F540C88CDB33FD",
+      "status": "playable",
+      "notes": "Boots; copyright/WayForward logo, title (New Game/Password), Level 1-1 intro, and side-scrolling school platform gameplay with movement/jumps, HUD, and PAUSED overlay work.",
+      "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "0A45D1B98646FD7832B5119B04BC8D6D6D0F657A",
       "status": "playable",
       "notes": "Boots; title and puzzle-platforming gameplay with movement, blob handling, licorice-ladder creation, tries/lives HUD, and pause work.",
@@ -287,6 +294,13 @@
       "notes": "Boots; title/menu (1/2 players/password), level select, pipe-grid puzzle gameplay with piece movement/placement, stage/distance/score HUD, result/high-score screens, and game-over/title loop work.",
       "testedWith": "7ba063e",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "13092603EA1D54264BC48F02C2796947BADB462C",
+      "status": "playable",
+      "notes": "Boots; logos/title menu (prologue/new game), name/sex entry and confirmation flow, and opening prologue story scene work.",
+      "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "134C03F90B21FACF8720783C5DCEFB182E3839EC",
@@ -1185,6 +1199,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "4E30A9B06B5048449057376C8F37B3F687FABD18",
+      "status": "playable",
+      "notes": "Boots; logos, prologue/intro dialogue, title menu (prologue/new game/options), and opening story/dialogue scenes work.",
+      "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "4E3976FE32F4DB8F2E56EAE539D7CAE04D1B64CB",
       "status": "playable",
       "notes": "Boots; world description, isometric terrain/world map, icon/command grid, and terrain updates work.",
@@ -1836,10 +1857,24 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "79600F8602CA33F2B39A9B8D9824DFF55DFC1EF0",
+      "status": "playable",
+      "notes": "Boots; option menu (rest/auto shot/level/button config) and horizontal shoot-'em-up gameplay with ship movement/shooting, enemies, terrain, and SCORE/REST HUD work.",
+      "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "79D1EDA07E792497506FF1494E5222DB2A52702F",
       "status": "playable",
       "notes": "Boots; Hudson/GB KISS title menu (new game/date-time/registration), intro room exploration, dialogue/choices, and NPC interactions work.",
       "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "7A219159EF46C5EF88EB6B478667C2EC80194EDC",
+      "status": "playable",
+      "notes": "Boots; copyright/intro transition and side-scrolling platform gameplay with movement/jumping, bricks/hazards, HUD, and PAUSED overlay work.",
+      "testedWith": "26a7b80",
       "testedOn": "2026-12-27"
     },
     {
@@ -2413,6 +2448,13 @@
       "notes": "Boots; title, player select, and versus fighting gameplay with movement, attacks, ring-out HUD, timer, and match flow work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "9C383013C5EC0E1F2C33B95D66CD93A3D0743928",
+      "status": "playable",
+      "notes": "Boots; copyright/Natsume/title, story panels, villain profile (Crab Mantis), Chapter 1 splash, and side-scrolling action gameplay with Ranger movement/weapons, enemies, and HUD work.",
+      "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "9C7D7A82D0EEB4D7B4F4B7AE35E5EBD80C93D780",
@@ -3031,6 +3073,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "C731F8BE269D74748AE54FE5CE5FAEA89A825E0F",
+      "status": "playable",
+      "notes": "Boots; title/Start-Continue menu, story dialogue/portraits, and side-scrolling beat-'em-up gameplay with movement/attacks, enemies, health HUD, and pause overlay work.",
+      "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "C74F85035842F8A2D9560066D7065FF86D9107E2",
       "status": "playable",
       "notes": "Boots; title, intro story, and side-scrolling mountain platforming with movement/jumping, enemies, and lives/score HUD work.",
@@ -3542,6 +3591,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "E7D0F2F21CDCDA49516F682092D0B2017E82D379",
+      "status": "playable",
+      "notes": "Boots; copyright/THQ logos, difficulty/quit prompts, area/character select (Rescue/Battle/Megazord, Red Ranger stats), mission briefing, and side-scrolling action gameplay with Ranger movement, HUD, and timer work.",
+      "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "E8184E1AE44D744AA54A082BD9979A46E144E6FB",
       "status": "playable",
       "notes": "Boots; intro, world map movement, and story dialogue work.",
@@ -3752,6 +3808,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "F2330533B10C22E98C140BB550827618985253CB",
+      "status": "playable",
+      "notes": "Boots; mode/level menus and Renju board gameplay with stone placement, 1P/2P turn and move counters, and tutorial/menu screens work.",
+      "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "F2F52230B536214EF7C9924F483392993E226CFB",
       "status": "playable",
       "notes": "Boots; new game, name entry, room movement, in-game menu, saving, and reloading SRAM/RTC work.",
@@ -3883,6 +3946,13 @@
       "notes": "Boots; title/main menu, name entry/register confirm, and opening story dialogue/choices work.",
       "testedWith": "770ff3c",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "F983BD9B58EE07204E50C9FDD8A76BA57F2FB40C",
+      "status": "playable",
+      "notes": "Boots; title/credits and side-scrolling ninja action platforming with movement/jumping/attacks, enemies, and HUD work.",
+      "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "F9D5287BC9D6EDA9EC36E9B5A8DBC38CF2CFFECF",
