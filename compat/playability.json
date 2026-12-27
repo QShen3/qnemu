@@ -212,6 +212,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "0C8DA92984888A2C4EEA29A3CB05DC75F35EFAAA",
+      "status": "playable",
+      "notes": "Boots; Tecmo/Solomon title and NEW GAME, opening Japanese story dialogue and save prompt, stage-select map with tower/fountain, and interior dialogue scene work.",
+      "testedWith": "89cf022",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "0CB5ADC9BDEF5320F3F156EFED0D47A618E2299F",
       "status": "playable",
       "notes": "Boots; title/menu and side-scrolling balloon platforming with Alice movement, flight, items/enemies, and score/lives HUD work.",
@@ -464,6 +471,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "185B95313D437B9E4BED2D10A346D16C4640325C",
+      "status": "playable",
+      "notes": "Boots; Beam Software/Interplay logos, Klondike draw-mode selection, and Klondike solitaire tableau/foundation gameplay with card cursor, draw, OPTIONS menu (Redeal/Undo/Deal Again/New Game/Game Over/Music) and score/time HUD work.",
+      "testedWith": "89cf022",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "1899A1EE1A6D7B69E2697395CE23FC3CE1E88624",
       "status": "playable",
       "notes": "Boots; title/main menu (counseling/what-would-you-do/Osaka check/panel/slot modes), illustrated dialogue/scene screens, and menu navigation work.",
@@ -688,6 +702,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "220F5B230559AE0C5742A31C59A90615C7FB8613",
+      "status": "playable",
+      "notes": "Boots; Hect Solitaire title/PUSH START, SELECT PLAYER name-entry keyboard (SOUND ON, KILL), SCORE BOARD, and No.3 SKATING peg-solitaire board puzzle with cursor/moves and PAR/STEP HUD work.",
+      "testedWith": "89cf022",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "2266499CFA10351B23FEFD2216308867D1F1558B",
       "status": "playable",
       "notes": "Boots; intro codec, title/menu, stage select, mission briefing, top-down movement/actions, and Start menu work.",
@@ -905,6 +926,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "306B85BEC28FA6E4A47F9CCAA5384AFD8547C7EA",
+      "status": "playable",
+      "notes": "Boots; Looney Tunes/Warner Bros. copyright, Soreyuke! Speedy Gonzales title (NEW GAME/PASSWORD), world map with ICE ZONE, and side-scrolling platform gameplay with Speedy movement/jumping, enemies, and LIVES/SCORE/TIME HUD work.",
+      "testedWith": "89cf022",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "30EA96BA1F4FFBE2546EAC86F57827138C5D676E",
       "status": "minor-issues",
       "notes": "Boots; title/menu (RUMBLE ON option), boxer select, pre-fight intro, and boxing gameplay with movement, punches, health/stamina bars, timer, and YOU LOSE/continue countdown work; rumble output is not implemented.",
@@ -1022,6 +1050,13 @@
       "notes": "Boots; intro, area 1-01 gameplay with movement, bombs/enemies, rescue objective, game-over/continue, and recognition screen work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "36ABF2BE4A16DF8E9FE30307CBD8CB949A9B9BDB",
+      "status": "playable",
+      "notes": "Boots; Tecmo title/START and PASS/PASSWORD screen, level-select screen, and room puzzle/platform gameplay with blocks, enemies, items, STATUS/CONTROL/EXIT overlay and PAUSE work.",
+      "testedWith": "89cf022",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "37085973519D61E17797693B23016493DA56A462",
@@ -3283,6 +3318,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "B3B46D61C49A22145CE57B881D355B86D5C5ECC1",
+      "status": "playable",
+      "notes": "Boots; title/START-PASSWORD, opening illustrated story panels, castle map, and side-scrolling platform gameplay with Kid movement/jumping, enemies, ladders, score/lives HUD, and STAGE PASSWORD screen work.",
+      "testedWith": "89cf022",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "B3B80B4A48FAEC9CC71D80A6B08B12B3541B4C1B",
       "status": "playable",
       "notes": "Boots; opening town/character dialogue, hourglass story scenes, and name-entry screen with on-screen kana grid work.",
@@ -3315,6 +3357,13 @@
       "status": "playable",
       "notes": "Boots; logos, title/Start-Options-1Player menu, and side-scrolling action/platforming with movement, shooting, enemies, and score HUD work.",
       "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "B50A35A605BAEFBA743819C2F0F3A494EAEC4E11",
+      "status": "playable",
+      "notes": "Boots; Jaleco Soldam title/PUSH START, SELECT MODE screen, and falling-block puzzle gameplay with piece movement/stacking and SCORE/LINE/LEVEL HUD work.",
+      "testedWith": "89cf022",
       "testedOn": "2026-12-27"
     },
     {
@@ -4039,6 +4088,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "DC60824A69856A162AEE6F7FA86BD2D283FADD32",
+      "status": "playable",
+      "notes": "Boots; SELECT LEVEL screen, LEVEL 1 ROOM 1 intro, and single-screen room puzzle/platform gameplay with blocks, enemies, items, STATUS/CONTROL/EXIT overlay and PAUSE work.",
+      "testedWith": "89cf022",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "DD2DDAC2310409287299C287F1959196E0B4D14E",
       "status": "playable",
       "notes": "Boots; title/menu options (players/type/tune/level), grid-based loop puzzle playfield with controls, meter/counters, game over, hall of fame, and title loop work.",
@@ -4156,6 +4212,13 @@
       "notes": "Boots; language select, title/menu, file select, and opening Hogwarts bedroom gameplay with movement and dialogue work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "E3E4D1E2D1FE6D0683DB9D17356080542E1A6905",
+      "status": "playable",
+      "notes": "Boots; opening story scenes/dialogue with Dokin-chan and Baikinman, side-scrolling five-tower path gameplay with Anpanman movement/enemies, and options menu (kantan/data erase/high score/back) work.",
+      "testedWith": "89cf022",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "E413B0AB506CB12B68439CCC0A72E4664C112378",
@@ -4722,6 +4785,13 @@
       "status": "playable",
       "notes": "Boots; logos/title menu (Start/Options/Password), intro/dialogue cutscenes, and top-down action gameplay with movement, bow attacks, enemies, and HUD work.",
       "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "FE75B7B7A904CE76130D65B67D24E291BA3C2693",
+      "status": "playable",
+      "notes": "Boots; Agatsuma/Pinocchio startup logo, opening Anpanman story dialogue scenes, and top-down indoor room exploration with character movement and dialogue boxes work.",
+      "testedWith": "89cf022",
       "testedOn": "2026-12-27"
     },
     {
