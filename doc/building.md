@@ -87,6 +87,54 @@ Qt Multimedia supplies audio output and system camera input for Game Boy
 Camera. Camera availability depends on the host having a camera; otherwise the
 emulator falls back to the configurable virtual image (or built-in test card).
 
+## Android (experimental)
+
+QNEmu can be cross-compiled for Android (arm64-v8a). The Android build runs
+full-screen with an on-screen gamepad (D-pad, A/B, Select/Start) and keeps its
+library, saves and screenshots in app-private storage.
+
+Requirements:
+
+- Qt 6.12.1 for Android (arm64-v8a) with Qt Multimedia and Qt Sensors, plus the
+  matching Qt 6.12.1 desktop host tools (`QT_HOST_PATH`)
+- Android SDK, NDK r30 and JDK 17
+- libarchive built as a static arm64-v8a library with zlib support, e.g.:
+
+```bash
+cmake -S libarchive-3.8.9 -B libarchive-build -G Ninja \
+  -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake \
+  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PWD/libarchive-prefix \
+  -DBUILD_SHARED_LIBS=OFF -DENABLE_TEST=OFF -DENABLE_OPENSSL=OFF \
+  -DENABLE_BZip2=OFF -DENABLE_LZMA=OFF -DENABLE_LZ4=OFF -DENABLE_ZSTD=OFF
+cmake --build libarchive-build --target install
+```
+
+Configure and build the `qnemu` APK:
+
+```bash
+cmake -S . -B build-android -G Ninja \
+  -DCMAKE_TOOLCHAIN_FILE=$QT_ANDROID/lib/cmake/Qt6/qt.toolchain.cmake \
+  -DQT_HOST_PATH=$QT_HOST \
+  -DANDROID_SDK_ROOT=$ANDROID_SDK_ROOT -DANDROID_NDK_ROOT=$ANDROID_NDK_ROOT \
+  -DCMAKE_BUILD_TYPE=Release -DQT_ANDROID_BUILD_ALL_ABIS=OFF \
+  -DBUILD_TESTING=OFF \
+  -DLibArchive_INCLUDE_DIR=$PWD/libarchive-prefix/include \
+  -DLibArchive_LIBRARY=$PWD/libarchive-prefix/lib/libarchive.a
+cmake --build build-android
+```
+
+The release APK is written under
+`build-android/qnemu/android-build/build/outputs/apk/release/` and is unsigned;
+sign it with `apksigner` before installing, or pass
+`-DQT_ANDROID_DEPLOYMENT_TYPE=debug` when configuring to get a debug-signed,
+debuggable APK for `adb install -r`.
+
+On Android the default library folders live in the app's external files
+directory, `/sdcard/Android/data/cc.qshen.qnemu/files/QNEmu/Library/{GB,GBC,FC}`.
+Copy ROMs or archives there (for example with `adb push`) and refresh the
+library.
+
 ## Packaging notes
 
 When packaging a macOS `.app` or a Windows build, bundle libarchive (or link it

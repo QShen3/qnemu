@@ -7,22 +7,31 @@ ApplicationWindow {
 
     signal settingsRequested
 
+    readonly property bool touchUi: Qt.platform.os === "android"
+
     width: 320
     height: 288
-    minimumWidth: 160
-    minimumHeight: 144
+    minimumWidth: touchUi ? 0 : 160
+    minimumHeight: touchUi ? 0 : 144
     visible: false
     title: appController.windowTitle + (appController.paused ? qsTr(" (Paused)") : "")
     color: "black"
 
     function applyScale() {
+        if (touchUi) {
+            return;
+        }
         const factor = appController.scaleFactor;
         width = Math.round(appController.frameWidth * 2 * factor);
         height = Math.round(appController.frameHeight * 2 * factor) + (menuBar ? menuBar.height : 0);
     }
 
     function present() {
-        applyScale();
+        if (touchUi) {
+            visibility = Window.FullScreen;
+        } else {
+            applyScale();
+        }
         show();
         raise();
         requestActivate();
@@ -204,11 +213,20 @@ ApplicationWindow {
 
             Label {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: qsTr("Space or Ctrl+P to resume")
+                text: gameWindow.touchUi ? qsTr("Use the menu to resume") : qsTr("Space or Ctrl+P to resume")
                 color: "#b3ffffff"
                 font.pixelSize: 11
             }
         }
+    }
+
+    TouchControls {
+        id: touchControls
+
+        anchors.fill: parent
+        emulator: emulator
+        visible: gameWindow.touchUi
+        z: 30
     }
 
     StatusToast {

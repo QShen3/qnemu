@@ -6,13 +6,21 @@ import QNEmu 1.0
 ApplicationWindow {
     id: window
 
+    readonly property bool touchUi: Qt.platform.os === "android"
+
     width: 720
     height: 520
-    minimumWidth: 560
-    minimumHeight: 420
+    minimumWidth: touchUi ? 0 : 560
+    minimumHeight: touchUi ? 0 : 420
     visible: true
     title: qsTr("QNEmu Library")
     color: palette.window
+
+    Component.onCompleted: {
+        if (touchUi) {
+            visibility = Window.FullScreen;
+        }
+    }
 
     Theme {
         id: uiTheme

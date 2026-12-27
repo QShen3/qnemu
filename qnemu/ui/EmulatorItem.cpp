@@ -17,6 +17,40 @@
 namespace qnemu
 {
 
+namespace
+{
+
+std::optional<InputButton> virtualButtonFromName(const QString& name)
+{
+    if (name == QStringLiteral("up")) {
+        return InputButton::up;
+    }
+    if (name == QStringLiteral("down")) {
+        return InputButton::down;
+    }
+    if (name == QStringLiteral("left")) {
+        return InputButton::left;
+    }
+    if (name == QStringLiteral("right")) {
+        return InputButton::right;
+    }
+    if (name == QStringLiteral("a")) {
+        return InputButton::a;
+    }
+    if (name == QStringLiteral("b")) {
+        return InputButton::b;
+    }
+    if (name == QStringLiteral("select")) {
+        return InputButton::select;
+    }
+    if (name == QStringLiteral("start")) {
+        return InputButton::start;
+    }
+    return std::nullopt;
+}
+
+}  // namespace
+
 EmulatorItem::EmulatorItem(QQuickItem* parent) : QQuickPaintedItem(parent),
     systemAccelerometer_(this)
 {
@@ -224,10 +258,40 @@ void EmulatorItem::releaseAllButtons()
     }
     pressedKeys.clear();
 
+    for (const auto button : std::as_const(pressedVirtualButtons)) {
+        if (buttonReleaseCallback) {
+            buttonReleaseCallback(button);
+        }
+    }
+    pressedVirtualButtons.clear();
+
     const bool hadTilt = !pressedTiltKeys.isEmpty();
     pressedTiltKeys.clear();
     if (hadTilt && !systemAccelerometerEnabled_) {
         emitAccelerometer(0.0F, 0.0F);
+    }
+}
+
+void EmulatorItem::pressVirtualButton(const QString& name)
+{
+    const auto button = virtualButtonFromName(name);
+    if (!button || pressedVirtualButtons.contains(name)) {
+        return;
+    }
+    pressedVirtualButtons.insert(name, *button);
+    if (buttonPressCallback) {
+        buttonPressCallback(*button);
+    }
+}
+
+void EmulatorItem::releaseVirtualButton(const QString& name)
+{
+    if (!pressedVirtualButtons.contains(name)) {
+        return;
+    }
+    const InputButton button = pressedVirtualButtons.take(name);
+    if (buttonReleaseCallback) {
+        buttonReleaseCallback(button);
     }
 }
 

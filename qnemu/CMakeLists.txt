@@ -39,13 +39,27 @@ target_link_libraries(
     PRIVATE
         qnemu_warnings)
 
-add_executable(qnemu main.cpp)
+if(ANDROID)
+    # The static Android libarchive we link is built with zlib support.
+    target_link_libraries(qnemu_ui PUBLIC z)
+
+    qt_add_executable(qnemu main.cpp)
+    set_target_properties(qnemu PROPERTIES
+        QT_ANDROID_PACKAGE_NAME "cc.qshen.qnemu"
+        QT_ANDROID_APP_NAME "QNEmu"
+        QT_ANDROID_VERSION_NAME "0.1.0"
+        QT_ANDROID_VERSION_CODE "1"
+    )
+else()
+    add_executable(qnemu main.cpp)
+endif()
 qt_add_resources(qnemu "qml"
     PREFIX "/qml"
     BASE ui
     FILES
         ui/Main.qml
         ui/GameWindow.qml
+        ui/TouchControls.qml
         ui/LinkWindow.qml
         ui/LinkPlayDialog.qml
         ui/SaveManagerDialog.qml

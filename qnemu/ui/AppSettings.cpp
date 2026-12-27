@@ -139,12 +139,27 @@ AppSettings::AppSettings(QObject* parent, bool systemAccelerometerAvailable,
 
 QString AppSettings::defaultLibraryPath(const QString& platform)
 {
+#ifdef Q_OS_ANDROID
+    // Scoped storage makes the public Documents folder unwritable without
+    // permissions; use the app's external files directory so ROMs can still
+    // be copied in over USB/adb without root.
+    QString documents = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
+    if (documents.isEmpty()) {
+        documents = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    }
+    if (documents.isEmpty()) {
+        documents = QDir::homePath();
+    }
+    return QDir(QDir(documents).filePath(QStringLiteral("QNEmu/Library")))
+        .filePath(platform);
+#else
     QString documents = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
     if (documents.isEmpty()) {
         documents = QDir::homePath();
     }
     return QDir(QDir(documents).filePath(QStringLiteral("QNEmu/Library")))
         .filePath(platform);
+#endif
 }
 
 QString AppSettings::defaultSavePath()
@@ -158,6 +173,16 @@ QString AppSettings::defaultSavePath()
 
 QString AppSettings::defaultScreenshotPath()
 {
+#ifdef Q_OS_ANDROID
+    QString base = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
+    if (base.isEmpty()) {
+        base = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    }
+    if (base.isEmpty()) {
+        base = QDir::homePath();
+    }
+    return QDir(base).filePath(QStringLiteral("QNEmu"));
+#else
     QString base = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
     if (base.isEmpty()) {
         base = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
@@ -166,6 +191,7 @@ QString AppSettings::defaultScreenshotPath()
         base = QDir::homePath();
     }
     return QDir(base).filePath(QStringLiteral("QNEmu"));
+#endif
 }
 
 bool AppSettings::isValidLaunchPlatform(const QString& value)

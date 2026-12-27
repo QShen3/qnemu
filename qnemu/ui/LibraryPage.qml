@@ -10,6 +10,8 @@ Item {
     signal linkPlayRequested(var paths, var titles, bool infrared)
     signal saveDataRequested(string path, string title)
 
+    readonly property bool touchUi: Qt.platform.os === "android"
+
     /// Application palette passed from the main window so custom labels follow
     /// the system light/dark theme.
     property var theme
@@ -251,9 +253,10 @@ Item {
             ToolButton {
                 id: refreshButton
 
-                text: "↻"
-                font.pixelSize: 15
-                implicitWidth: 30
+                // The circular-arrow glyph is missing from Android's font fallback.
+                text: page.touchUi ? qsTr("Refresh") : "↻"
+                font.pixelSize: page.touchUi ? 11 : 15
+                implicitWidth: page.touchUi ? 60 : 30
                 implicitHeight: 30
                 enabled: !appController.library.loading
                 ToolTip.visible: hovered

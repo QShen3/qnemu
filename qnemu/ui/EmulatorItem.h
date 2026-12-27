@@ -70,6 +70,11 @@ public:
     /// Releases every key currently held in this view (window deactivation).
     Q_INVOKABLE void releaseAllButtons();
 
+    /// Presses or releases a virtual gamepad button ("up", "down", "left",
+    /// "right", "a", "b", "select", "start").  Used by the touch overlay.
+    Q_INVOKABLE void pressVirtualButton(const QString& name);
+    Q_INVOKABLE void releaseVirtualButton(const QString& name);
+
     /// Returns a copy of the latest presented frame (thread-safe).
     QImage snapshot() const;
 
@@ -102,6 +107,7 @@ private:
     QSet<int> pressedKeys;
     QHash<int, int> tiltBindings;
     QSet<int> pressedTiltKeys;
+    QHash<QString, InputButton> pressedVirtualButtons;
     bool systemAccelerometerEnabled_ = false;
     SystemAccelerometer systemAccelerometer_;
     SystemCamera systemCamera_;
