@@ -51,6 +51,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "03901428FE3A791A0078C9295AA4E41994282013",
+      "status": "playable",
+      "notes": "Boots; title/cutscene scenes with character portraits and dialogue, plus character-select screen work.",
+      "testedWith": "c28708b",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "05490AB94AE5E01DD02B4A578BFCCC5647816408",
       "status": "playable",
       "notes": "Boots; title, stage intro, and side-scrolling action gameplay with movement/attacks, enemies, and life/hammer HUD work.",
@@ -352,6 +359,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "15C4A88E7FBBEED6F529B86601285794E92CCF0C",
+      "status": "playable",
+      "notes": "Boots; logo/copyright and point-and-click castle door scene with MOVE, Japanese command menu (しらべる/とる/あける etc.), and opening event/description text work.",
+      "testedWith": "c28708b",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "15DCF2F868686AEA28611DF69089E1929AC186F9",
       "status": "playable",
       "notes": "Boots; title menu (STORY/CHALLENGE/OPTION), Insect Island intro, and side-scrolling platforming with movement, actions, enemies, HUD, and pause/unpause work.",
@@ -590,6 +604,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "2058964274D8BD596BB81BC24E9CFE306411C803",
+      "status": "playable",
+      "notes": "Boots; copyright screen and House Stage Shanghai tile-matching board gameplay with layered tiles, cursor/selection, and TIME HUD work.",
+      "testedWith": "c28708b",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "208B054CA63C43F32BEFA989C75E8DE96847F4FE",
       "status": "playable",
       "notes": "Boots; title, story intro, and opening jungle gameplay with movement, enemies, and HUD work.",
@@ -650,6 +671,13 @@
       "status": "playable",
       "notes": "Boots; title/new game/options, character/ally setup, My Dungeon menu, dungeon map, and monster/status/cost screens work.",
       "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "2569352EA796864FCD769CC9B25C6497516134C6",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Activision copyright and Shanghai mahjong solitaire board gameplay with tile cursor/selection, tile matching/removal, and layout/remaining-tile HUD work.",
+      "testedWith": "c28708b",
       "testedOn": "2026-12-27"
     },
     {
@@ -1248,6 +1276,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "4E0C0E15BEAC73913320F8AB68001F90F52BEB92",
+      "status": "playable",
+      "notes": "Boots; Kemco title/language select, opening story/scene, and point-and-click castle gameplay with MOVE and LOOK/TAKE/OPEN/CLOSE command menu work.",
+      "testedWith": "c28708b",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "4E1D964D31013E79ECAE4A49DCD3777CC7E06AF2",
       "status": "playable",
       "notes": "Boots; language select, title/menu, mission briefing, and isometric helicopter action with flight movement/actions, base/terrain objects, ENERGY HUD, and pause/RESUME flow work.",
@@ -1372,6 +1407,13 @@
       "notes": "Boots; title/file select, name entry, and outfit color setup work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "53D7FA6FDAC65519F8A78F4A42E79E56162589AD",
+      "status": "playable",
+      "notes": "Boots; DC/copyright, title/start, Mission 1 Area 1 intro, and top-down/vertical action gameplay with soldier movement, forest/terrain, lives/ammo/timer HUD, and PAUSE overlay work.",
+      "testedWith": "c28708b",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "54C4F732A8C328A9331A8A500438B1B1E9472B39",
@@ -1659,6 +1701,13 @@
       "notes": "Boots; title, opening area gameplay, movement, enemies/dinosaurs, and HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "66349ABF080E85738875F22A86E0453E5B68F425",
+      "status": "playable",
+      "notes": "Boots; Telegames/Junglevision title/menu (Start/Password), Shadow Labs/Level 1 intro, and room-based maze shooter gameplay with character movement/shooting, enemies, and ROOM/LEVEL/bullet HUD work.",
+      "testedWith": "c28708b",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "6674BAAAE85A8EB6E950F1EA30527321C942A9BC",
@@ -1990,6 +2039,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "7B5AABC533784634CA210A2ED2B44BA136DC7276",
+      "status": "playable",
+      "notes": "Boots; title/cutscene scenes with character portraits and dialogue, plus character-select screen work.",
+      "testedWith": "c28708b",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "7BAA81C93EA86A5DDB9B26545A446FE9B8979590",
       "status": "playable",
       "notes": "Boots; title, opening dialogue, and platforming gameplay with movement, jumps, carrots, enemies, and lives/score HUD work.",
@@ -2119,6 +2175,13 @@
       "notes": "Boots; title/map menu, driver/garage/shop rosters, race info/betting screens, and first-person road racing with acceleration/steering, traffic, position/speed HUD, and damage work.",
       "testedWith": "acdc34b",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "82FE97442AA625FD36CF865D82F78B07108EDE7F",
+      "status": "playable",
+      "notes": "Boots; copyright/title mode and game-select menus (Shanghai/Kong Kong etc.), CPU/Human and table selection, and Shanghai tile-matching board gameplay with layered tiles and TIME HUD work.",
+      "testedWith": "c28708b",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "8450758A8338700468F862C73F344C63B921812F",
@@ -3589,6 +3652,13 @@
       "notes": "Boots; title/menu, wrestler and match option select, and 1v1 wrestling gameplay with movement, attacks, health bars, and HUD/pause work.",
       "testedWith": "6cc7e64",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "D5CC81D0379982FE69E8FE30868FDCC621DD1BAE",
+      "status": "playable",
+      "notes": "Boots; Nintendo/HAL Laboratory copyright and Shanghai mahjong solitaire board gameplay with tile cursor/selection, tile matching/removal, and layout/remaining-tile HUD work.",
+      "testedWith": "c28708b",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "D5D2A3F194AF308A2E7FBBF0F893537BD9E44A68",
