@@ -430,7 +430,7 @@ TEST_F(GbPpuTest, NewLycCoincidenceOnLcdReenableRaisesInterrupt)
     EXPECT_NE(interruptHandler->read(0xFF0F) & 0x02, 0);
 }
 
-TEST_F(GbPpuTest, DmgStatRewriteWithSameEnableValueDoesNotRaiseInterrupt)
+TEST_F(GbPpuTest, DmgStatRewriteWithSameEnableValueRaisesSpuriousInterrupt)
 {
     ppu->write(0xFF41, 0x08);
     while (ppu->currentMode() != 2) {
@@ -438,8 +438,24 @@ TEST_F(GbPpuTest, DmgStatRewriteWithSameEnableValueDoesNotRaiseInterrupt)
     }
     interruptHandler->write(0xFF0F, 0x00);
 
+    // The DMG STAT write quirk applies to every write, even when the
+    // written enable bits match the previous value.
     ppu->write(0xFF41, 0x08);
-    EXPECT_EQ(interruptHandler->read(0xFF0F) & 0x02, 0);
+    EXPECT_NE(interruptHandler->read(0xFF0F) & 0x02, 0);
+}
+
+TEST_F(GbPpuTest, DmgStatRewriteInVBlankRaisesSpuriousInterrupt)
+{
+    ppu->write(0xFF41, 0x40);
+    while (ppu->currentMode() != 1) {
+        ppu->step();
+    }
+    interruptHandler->write(0xFF0F, 0x00);
+
+    // Road Rash rewrites STAT=$40 during VBlank while already enabled for
+    // LYC; the transient all-sources write must still pulse mode 1.
+    ppu->write(0xFF41, 0x40);
+    EXPECT_NE(interruptHandler->read(0xFF0F) & 0x02, 0);
 }
 
 TEST_F(GbPpuTest, CgbStatWriteDoesNotRaiseSpuriousInterrupt)

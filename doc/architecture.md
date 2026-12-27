@@ -214,11 +214,12 @@ change. An LYC match keeps the line asserted through the next line's mode 2
 entry so the handoff does not create a fresh edge. On CGB, the mode-2 STAT
 source is pulsed on the final dot of line 143, one dot before VBlank;
 DMG/SGB pulse it at the VBlank boundary instead.
-Writing STAT on DMG/SGB briefly acts as if all STAT interrupt enables were
-set, reproducing the spurious STAT interrupt relied on by Zerd no Densetsu
-and Road Rash; CGB hardware (including its DMG compatibility mode) does not
-have this quirk. The LY=LYC comparator latches line 144 together with the
-VBlank transition, so a LYC=144 STAT request cannot outrun the VBlank
+Writing STAT on DMG/SGB briefly acts as if `$FF` were written (all STAT
+interrupt enables set) for one M-cycle before the actual value lands, even
+when the written enable bits are unchanged, reproducing the spurious STAT
+interrupt relied on by Xerd no Densetsu and Road Rash; CGB hardware
+(including its DMG compatibility mode) does not have this quirk. The LY=LYC
+comparator latches line 144 together with the VBlank transition, so a LYC=144 STAT request cannot outrun the VBlank
 interrupt (Final Fantasy Legend II relies on the VBlank handler running
 first).
 `GbCpuBus` also implements CGB `KEY0`/`KEY1` and double-speed switching,

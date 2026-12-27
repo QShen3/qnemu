@@ -758,11 +758,11 @@ void GbPpu::writeStat(uint8_t value)
 {
     const uint8_t oldStat = registers_.stat;
     const uint8_t newStat = static_cast<uint8_t>((value & 0x78) | (oldStat & 0x07));
-    if (!video_->mode2InterruptPrecedesVBlank() && ((oldStat ^ newStat) & 0x78) != 0) {
-        // DMG/SGB hardware briefly acts as if all STAT interrupt enables
-        // were set while STAT is written.  This only matters when an enable
-        // bit actually changes; writing the same enable value again (common
-        // in raster handlers) does not create a new spurious edge.
+    if (!video_->mode2InterruptPrecedesVBlank()) {
+        // DMG/SGB hardware acts as if 0xFF were written to STAT for one
+        // M-cycle before the actual value lands.  This happens on every
+        // write, even when the written enable bits are unchanged (Road
+        // Rash relies on rewriting STAT=$40 during VBlank).
         registers_.stat = static_cast<uint8_t>(oldStat | 0x78);
         updateStatIrq();
     }
