@@ -93,6 +93,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "0840846BD0A3956FC49B5C7AEC598ADE93E3FF77",
+      "status": "playable",
+      "notes": "Boots; name-entry screen with kana keyboard, rule-settings menu, main menu (対局/ルール設定/記録), and opening dialogue scenes work.",
+      "testedWith": "3370dbd",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "08AABD7BE3D4B78A8B124A58AFAE4FEC758B225F",
       "status": "playable",
       "notes": "Boots; title/player select, Stage 1 sewer gameplay, movement, jumps/attacks, enemies, and score HUD work.",
@@ -758,6 +765,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "2CB0368452033029EF8B8D92698D95ED41114A73",
+      "status": "playable",
+      "notes": "Boots; title/intro and grid strategy map gameplay with unit movement/commands and HP/status HUD work.",
+      "testedWith": "3370dbd",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "2CB231E616008F2C809E0B2CAF40F477689E6D07",
       "status": "playable",
       "notes": "Boots; title/difficulty screen, Stage 1 vertical shooter gameplay, movement/shooting, enemies, and HUD work.",
@@ -1052,6 +1066,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "42EC788B74B03000164533C87CAB0292B0D37995",
+      "status": "playable",
+      "notes": "Boots; team select (USA/BRA/ITA/JPN), match setup/READY screen, and beach volleyball gameplay with players/net/ball, scoreboard, and PAUSE overlay work.",
+      "testedWith": "3370dbd",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "435DBDAA9B9D2E0D0BC7C1C010CDC5EC9BD9F359",
       "status": "playable",
       "notes": "Boots; title/credits, menu, and one-player asteroid gameplay with ship movement/rotation, firing, asteroid splitting, and score/lives HUD work.",
@@ -1091,6 +1112,13 @@
       "status": "playable",
       "notes": "Boots; mode select, race start, and behind-car racing with acceleration/steering, RPM/speed/gear HUD, body/tire damage, lap/rank/time display, and pause work.",
       "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "4494A8A9F960C55B056B12D2D2760CC976E36E17",
+      "status": "playable",
+      "notes": "Boots; title/intro and grid strategy map gameplay with unit movement/commands and HP/status HUD work.",
+      "testedWith": "3370dbd",
       "testedOn": "2026-12-27"
     },
     {
@@ -1339,6 +1367,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "560D62B96A1B9820E3FD953F76E33B4F5FDC9E2F",
+      "status": "playable",
+      "notes": "Boots; titles/menu, fleet placement on grid, and battleship turn gameplay with shots, hit/miss/sunk messages, and enemy grid work.",
+      "testedWith": "3370dbd",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "569881BEA21CF5FD542FF3DFC40E1626C6748CEB",
       "status": "playable",
       "notes": "Boots; title/start, Round 01 platform gameplay with movement, jumping, bubble/enemy actions, score HUD, and Game Over/Continue flow work.",
@@ -1399,6 +1434,13 @@
       "status": "playable",
       "notes": "Boots; title/high-score table intro, Select exit from attract table, Start into Player 1 game, Down ball launch, active pinball table with ball/bumpers/scoring, bonus and BALL 2 flow, and pause/exit overlay work.",
       "testedWith": "f0ac681",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "58C0C524B07018BEB2D9178DE53FE2F6CBB6670F",
+      "status": "playable",
+      "notes": "Boots; combined prologue text and opening dialogue/portrait screens with LV/HP/MP/GOLD/EX status HUD work.",
+      "testedWith": "3370dbd",
       "testedOn": "2026-12-27"
     },
     {
@@ -1687,6 +1729,13 @@
       "notes": "Boots; title/start, intro and Round 01 platform/arena gameplay with movement, jumps, bubble/enemy actions, score/round HUD, and Continue YES/NO flow work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "6E524D0894DE0DB1B3EB4CA0C1075F6EA1A2FFC1",
+      "status": "playable",
+      "notes": "Boots; title/file select (3 slots), intro story, wizard dialogue, and shop/command menu (items/gold/inspect/use/drop) work.",
+      "testedWith": "3370dbd",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "6E52DCACA1A97AE557C4C87E4281667A9D9B14C5",
@@ -2443,6 +2492,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "998A5E6DF52DFF24AE686E287EED06F125940194",
+      "status": "playable",
+      "notes": "Boots; title/start-continue, name entry, opening top-down action-RPG exploration, dialogue, command menu (items/magic/equipment/discuss), and HP/MP HUD work.",
+      "testedWith": "3370dbd",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "999BB7878472B657375E04B75ED86EFA90933A55",
       "status": "playable",
       "notes": "Boots; publisher/title screens and side-scrolling castle action with movement/jumping, enemies, and HP HUD work.",
@@ -2672,6 +2728,13 @@
       "notes": "Boots; title/menu and Asteroids shooter gameplay with ship movement, shooting, asteroids, score/lives HUD, and pause work.",
       "testedWith": "4d157f6",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "A52A8DCD93C4FA4F020719C83780092B514D2B03",
+      "status": "playable",
+      "notes": "Boots; prologue text pages and opening dialogue/portrait screens with LV/HP/MP/GOLD/EX status HUD work.",
+      "testedWith": "3370dbd",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "A57AEB43EF88FFD09F5028368A3142C3E9F5E792",
@@ -3715,6 +3778,13 @@
       "notes": "Boots; title/game selection and side-scrolling shooter gameplay with ship movement, shooting, enemies, score HUD, and pause work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "E7CF9EABEAD0E5C0D3228871BB8219643E5BD7E0",
+      "status": "playable",
+      "notes": "Boots; opening story text/scenes, colosseum sequence, and status/menu screens with HP/EXP/items work.",
+      "testedWith": "3370dbd",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "E7D0F2F21CDCDA49516F682092D0B2017E82D379",
