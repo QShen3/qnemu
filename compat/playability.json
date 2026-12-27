@@ -1045,6 +1045,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "42834C6A1EA9A0E1D73BB01AC83A4BC504C86C4E",
+      "status": "playable",
+      "notes": "Boots; logos/title, start/continue and save/load menu screens, and side-scrolling castle action platforming with movement/jumps, enemies/hazards, and HUD work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "435DBDAA9B9D2E0D0BC7C1C010CDC5EC9BD9F359",
       "status": "playable",
       "notes": "Boots; title/credits, menu, and one-player asteroid gameplay with ship movement/rotation, firing, asteroid splitting, and score/lives HUD work.",
@@ -1465,6 +1472,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "5CCAF8450862DAB90B45B06AB2DF291D72EA6033",
+      "status": "playable",
+      "notes": "Boots; opening town/character dialogue, hourglass story scenes, and name-entry screen with on-screen kana grid work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "5D35BAA2FADD07796ED8B441F82ED5B136A999C7",
       "status": "playable",
       "notes": "Boots; title/boss-select intro, opening stage platforming with movement/jumps/shooting, enemies, and weapon/health HUD work.",
@@ -1766,6 +1780,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "72DFCC83DBD78AD2B5B43014FC9ADF05431E230C",
+      "status": "playable",
+      "notes": "Boots; Imagineer logo/title and fortune-telling profile entry screens with name, birthday, blood type, and gender selection work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "7372E49DBE5CBB25B8201F52CA544737D06E0FB6",
       "status": "playable",
       "notes": "Boots; title screen and top-down maze action gameplay with movement, holes/traps, aliens, and score/lives HUD work.",
@@ -1967,6 +1988,13 @@
       "notes": "Boots; title, intro, and side-scrolling action gameplay with movement, actions, projectiles, and score/lives HUD work.",
       "testedWith": "98fbe98",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "7FF76205C59CD090FDC91B2D8C57CB44FD4B009B",
+      "status": "playable",
+      "notes": "Boots; copyright/STAGE intro and falling-block puzzle gameplay with stack/movement, character blocks, and SCORE/TIME HUD work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "80575304CCEDBD26C0366D8F6F0F0FAAE09A4F13",
@@ -2471,6 +2499,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "9DCB5A95E808423E6BD1149319CA8EDA069363C8",
+      "status": "playable",
+      "notes": "Boots; title/mode select (Same Game/Tume Game/Ranking/Option), Level 1 intro, and card-clearing puzzle gameplay with cursor/selection, retry/give-up/BGM menu, and POINT/TIME/SCORE HUD work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "9EB52C525620E7BDA619F2161961071E8996C0DB",
       "status": "playable",
       "notes": "Boots; title/new game, world map, town exploration, movement, and NPC dialogue work.",
@@ -2793,6 +2828,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "B3B80B4A48FAEC9CC71D80A6B08B12B3541B4C1B",
+      "status": "playable",
+      "notes": "Boots; opening town/character dialogue, hourglass story scenes, and name-entry screen with on-screen kana grid work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "B3DF5F3BF73B42696261247C4C9C425A81322BB0",
       "status": "playable",
       "notes": "Boots; language select, title, intro text, and vehicle/jungle side-scrolling gameplay with movement and lives HUD work.",
@@ -2861,6 +2903,13 @@
       "notes": "Boots; title and western stage platforming with movement, jumps, enemies, and LIFE/TIME/SCORE HUD work.",
       "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B783B770E6680745DCC0B599199A4429957C874E",
+      "status": "playable",
+      "notes": "Boots; title/main menu (Full Race/Time Attack/Password/Options), track select, and 3D-style racing gameplay with car movement, track, and TIME/SPEED/LAP/POS/CP HUD work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "B858E5A7B5B87578FB14A60A2D9A330A6C8A10EB",
@@ -3521,6 +3570,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "E17FA516E0F85C6DD80F29573363E42528D88266",
+      "status": "playable",
+      "notes": "Boots; copyright/title and falling-block puzzle gameplay with block movement/cursor, character blocks, and LINES/NEXT/LEVEL/STAGE HUD work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "E1B1C79C15A34984DDDBE270FC6770B32A31A0D7",
       "status": "playable",
       "notes": "Boots; intro pages, title menu, character select, mission briefing, and top-down gameplay with equip HUD work.",
@@ -3612,6 +3668,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "E94128D58341CAAEE595ED75292908A9AC5A466D",
+      "status": "playable",
+      "notes": "Boots; Koei/dragon intro, 1P/2P and scenario/year/level select, and ruler-selection strategy map with prompt work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "E98CEA1A113BA4774CE26AB16D61625F0870B6AD",
       "status": "playable",
       "notes": "Boots; title/menu, language/campaign/terrain select, and top-down action gameplay with soldier movement, shooting, enemies, and Sarge health/weapon HUD work.",
@@ -3694,6 +3757,13 @@
       "notes": "Boots; language/options, party/team setup, battle loading, and battlefield gameplay with worm movement, weapon selection, terrain, and wind/timer/health HUD work.",
       "testedWith": "2ca4882",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "EC6089FF2CFCB17FAF6A8EA9A4171869B3C7289B",
+      "status": "playable",
+      "notes": "Boots; Kou Shibusawa intro, map setup/confirmation prompts, and ruler-selection strategy map with year/ruler labels work.",
+      "testedWith": "9d118f8",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "ECDBE43DB8714367BD606127E3276D8A3431841C",
