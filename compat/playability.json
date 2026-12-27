@@ -156,6 +156,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "0AD803E30CD4653855A0C878E4C7A63F1183E369",
+      "status": "playable",
+      "notes": "Boots; title/copyright and opening room exploration, NPC dialogue/character portraits (angel/devil), and story scenes work.",
+      "testedWith": "c9b3ec0",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "0ADAEEF76DB5A6DF2786A45231E0934840F6EB44",
       "status": "playable",
       "notes": "Boots; intro briefing, and side-scrolling action gameplay with hero movement, jumps, attacks, enemies, and HP/XP HUD work.",
@@ -919,6 +926,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "3563D3085198BF40BA92C4DE40093E5FA2D422D5",
+      "status": "playable",
+      "notes": "Boots; Activision/title, main menu (Career/Free Ride/VS/Credits/Password), password entry, and board/rider select screens with speed/accel/jump/spin/control stats work.",
+      "testedWith": "c9b3ec0",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "36266C67C4FB095566401C25B11981785AC20A7D",
       "status": "playable",
       "notes": "Boots; title/password menu, intro city screen, and side-scrolling action gameplay with movement, jumps/attacks, enemies/vehicles, scrolling stage, and HUD work.",
@@ -1099,6 +1113,13 @@
       "notes": "Boots; title/menu, Solitaire board, touchstone cursor movement, Help/Hint/Pouch menus, legal stone placement with score update, and pouch/status display work.",
       "testedWith": "43c5cf5",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "421D20BF556E28D07801D808ECFEF45DAF86A974",
+      "status": "playable",
+      "notes": "Boots; opening dream silhouette dialogue, overhead room/house exploration, scene activity, and story dialogue work.",
+      "testedWith": "c9b3ec0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "4235ECC5416A3FB0A455BEC19BF26ECC9A12197B",
@@ -1605,6 +1626,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "5E9E68D9235CF8149232B85FD6080BA8796CB85E",
+      "status": "playable",
+      "notes": "Boots; logos/credits, title/duel-mode/options menu, and versus fighting gameplay with movement/attacks, health bars, and PAUSE overlay work.",
+      "testedWith": "c9b3ec0",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "5EA438C5B52696255E8DF74EB19E3CAC1427A14A",
       "status": "playable",
       "notes": "Boots; title/intro, side-scrolling platforming with Rayman movement/jumps, collectibles, hazards/water, hearts/lives HUD, and GAME OVER flow work.",
@@ -1728,6 +1756,13 @@
       "status": "playable",
       "notes": "Boots; title menu, league/team select, roster/stats screens, and baseball gameplay with pitching/batting, fielders/runners, and scoreboard HUD work.",
       "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "67DAAF5AAD65D91109B122E61C1EB3A864437FD4",
+      "status": "playable",
+      "notes": "Boots; Enterbrain/Atlus/Card Summoner title and name-entry screen with kana grid and mode/OK buttons work.",
+      "testedWith": "c9b3ec0",
       "testedOn": "2026-12-27"
     },
     {
@@ -2191,6 +2226,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "84CB709A3E66B8B5F8B9415BC3CD34BF8F7E7B12",
+      "status": "playable",
+      "notes": "Boots; Toei/Shouei copyright and tile-board puzzle gameplay with cursor/character movement, tile layout, and scene transitions work.",
+      "testedWith": "c9b3ec0",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "84CC6452823EB05EE38679AEC86E3CC6E4A50E6F",
       "status": "playable",
       "notes": "Boots; title, room intro, and gameplay board work.",
@@ -2378,6 +2420,13 @@
       "notes": "Boots; title and side-scrolling platforming with Bonk movement, jumps/headbutts, enemies, and hearts/score/lives HUD work.",
       "testedWith": "770ff3c",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "8D65A4F9F7B903D145FA863D09C8894DB4FD742A",
+      "status": "playable",
+      "notes": "Boots; King logo, prediction-file select, and race basic settings screens (date/race/distance/track/condition/field/class) work.",
+      "testedWith": "c9b3ec0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "8DB8AD90505D9A2B4485E903B9F5D67BB9C0C149",
@@ -3120,6 +3169,13 @@
       "notes": "Boots; title and street brawler/shooter gameplay with movement, attacks, enemies, and ammo/score/lives/time HUD work.",
       "testedWith": "2ca4882",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "B8B7F4177D87124A5CD6C931FBC2EE3C6D97B3D4",
+      "status": "playable",
+      "notes": "Boots; title/1-player/options, Super Fight match intro (Muto vs Hashimoto, 8-min 3-fall), READY screen, and ring wrestling gameplay with movement/attacks, health/timer HUD, and PAUSE overlay work.",
+      "testedWith": "c9b3ec0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "B8D400EE3D78A38F721F97E5222108D3586D2E63",
@@ -3955,6 +4011,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "E9A3EDD28503EE94DB8EC4EA48832DC2BA0264D9",
+      "status": "playable",
+      "notes": "Boots; opening classroom dialogue/scenes, overhead room exploration, dream silhouette cutscenes, and story progression work.",
+      "testedWith": "c9b3ec0",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "E9C3B1BB20EA74F363191EA9144009D1B13246BB",
       "status": "playable",
       "notes": "Boots; title, save/erase screen, intro, name entry, room exploration, and inventory/save screen work.",
@@ -4275,6 +4338,13 @@
       "notes": "Boots; title, intro dialogue cutscenes, and side-scrolling action gameplay with movement/attacks, enemies, and score/timer HUD work.",
       "testedWith": "5096192",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "F81FE7427484D9C2AF043819690FAE9B81B29813",
+      "status": "playable",
+      "notes": "Boots; Mattel/Vivendi copyright, title/start, password entry, and password menu (Continue/Magic Tools/Magic Show Tickets/Quit Game) over dimmed forest gameplay scene work.",
+      "testedWith": "c9b3ec0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "F875F5A637FB861A0845B1753B90FE053D0A5A95",
