@@ -436,6 +436,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "1899A1EE1A6D7B69E2697395CE23FC3CE1E88624",
+      "status": "playable",
+      "notes": "Boots; title/main menu (counseling/what-would-you-do/Osaka check/panel/slot modes), illustrated dialogue/scene screens, and menu navigation work.",
+      "testedWith": "4a8afbb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "18B5C14EE3B3F3C16B9D641C3B3824B15C0A0C78",
       "status": "playable",
       "notes": "Boots; title/menu, driver select, vehicle-category intro, and overhead boat racing with steering/throttle, track hazards, HUD, and finish/results flow (failed to qualify) work.",
@@ -678,6 +685,13 @@
       "status": "playable",
       "notes": "Boots; title/new game/options, character/ally setup, My Dungeon menu, dungeon map, and monster/status/cost screens work.",
       "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "2555E4B9426FF90EFD431D46BE5371D3E0A6DABF",
+      "status": "playable",
+      "notes": "Boots; title/copyright, opening room story/dialogue, and side-scrolling city action gameplay with characters, buildings, and name/gauge HUD work.",
+      "testedWith": "4a8afbb",
       "testedOn": "2026-12-27"
     },
     {
@@ -1479,6 +1493,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "5716F20E0726450A4FF7C9C6FD3FDC8004D38A77",
+      "status": "playable",
+      "notes": "Boots; story/dialogue scenes with character portraits, race track/briefing scenes, and pit/race command menu (tire change/item check/race start) work.",
+      "testedWith": "4a8afbb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "57347305AB297DAA4332564623C4A098E6DBB1A3",
       "status": "playable",
       "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
@@ -1675,6 +1696,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "62E1D4DC9F6FAE94E981BDCF2FA4B65BB3949644",
+      "status": "playable",
+      "notes": "Boots; title/logo and top-down room gameplay with knight movement, dialogue, LIFE/EXP/LV/CP HUD, and item/sub-card screens work.",
+      "testedWith": "4a8afbb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "638266C9D2D16486C2ED00510176112071B05E2C",
       "status": "playable",
       "notes": "Boots; title/track select and pseudo-3D rally racing with car driving, countdown, position/best/current/time HUD work.",
@@ -1794,6 +1822,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "6927C466F838A913850A7EECB86FE75840F1CF09",
+      "status": "playable",
+      "notes": "Boots; title/mode select (hon-shogi/1-player/sente-gote) and shogi board gameplay with piece cursor/movement, hand/captures, and move/status HUD work.",
+      "testedWith": "4a8afbb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "696B9AD1E9CFB7112977C9A7C05CF64FE8423D8A",
       "status": "playable",
       "notes": "Boots; title/stage select, intro text, Crystal Castle gameplay, movement, jumping, and whip attacks work.",
@@ -1855,6 +1890,13 @@
       "notes": "Boots; menu, Boot Camp instructions, and isometric action gameplay with soldier movement, shooting/projectiles, enemies/obstacles, and HEALTH/WEAPON HUD work.",
       "testedWith": "b573595",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "6E84A906F9E1CE43272DB84C63F1B037096AC34F",
+      "status": "playable",
+      "notes": "Boots; game mode select (Normal/Challenge levels) and tile-matching board gameplay with cursor/selection, tile removal, and T/S/ROUND HUD work.",
+      "testedWith": "4a8afbb",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "6E8A43BC0C18129D74FF3322658A2CE8C24D201E",
@@ -2032,6 +2074,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "76D5D8C622F62563E0AB1E242B924B24C8DC42F0",
+      "status": "playable",
+      "notes": "Boots; title/mode select (hon-shogi/1-player/sente-gote) and shogi board gameplay with piece cursor/movement, hand/captures, and move/status HUD work.",
+      "testedWith": "4a8afbb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "76EF770B9C75485CC29869FCA6118887AEE208DA",
       "status": "playable",
       "notes": "Boots; title, player/music menu, intro/status screens, and Sector 1 helicopter gameplay with movement, HUD, and pause work.",
@@ -2086,6 +2135,13 @@
       "notes": "Boots; title, opening dialogue, and platforming gameplay with movement, jumps, carrots, enemies, and lives/score HUD work.",
       "testedWith": "418e909",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "7C89CEBC4DFCF8713C94B0553E4F4D4F8945052F",
+      "status": "playable",
+      "notes": "Boots; title/mode select (hon-shogi/1-player/sente-gote) and shogi board gameplay with piece cursor/movement, hand/captures, and move/status HUD work.",
+      "testedWith": "4a8afbb",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "7CA64A45EA6A68770658AE39EF21C41F806988C5",
@@ -4284,6 +4340,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "F47114A20DB53B8B789790DDCFF1CD3105B35482",
+      "status": "playable",
+      "notes": "Boots; title/main menu (counseling/what-would-you-do/biorhythm/compatibility/esper check), name entry, and illustrated quiz/dialogue scenes work.",
+      "testedWith": "4a8afbb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "F4CDC771299E9E6539443A9C9D62D3842877E618",
       "status": "playable",
       "notes": "Boots; title/intro, map overworld, and 2D platforming stage with character movement, collectibles, and score/lives/timer HUD work.",
@@ -4372,6 +4435,13 @@
       "status": "playable",
       "notes": "Boots; title/credits and side-scrolling ninja action platforming with movement/jumping/attacks, enemies, and HUD work.",
       "testedWith": "26a7b80",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "F9B048C7C18148197AD82EC9DEC65CE124D663E1",
+      "status": "playable",
+      "notes": "Boots; GAINAX/title menu (new/continue/settings) and opening SCENE:01 visual-novel scenes/dialogue with character portraits work.",
+      "testedWith": "4a8afbb",
       "testedOn": "2026-12-27"
     },
     {
