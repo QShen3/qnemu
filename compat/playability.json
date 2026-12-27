@@ -100,6 +100,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "08DAD9AC1F045D1C9E403C4EA1368AEE991E0094",
+      "status": "playable",
+      "notes": "Boots; title/PLAY-QUIT menu, GET READY intro, side-scrolling platforming with rat movement/jumps, enemies, collectibles, lives/score/time HUD, and cutscene/retry flow work.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "0940A1A86127CF8228A6A015035D8189218F57DB",
       "status": "minor-issues",
       "notes": "Boots; language select, players/balls setup, title/options menu, and pinball table gameplay with ball launch, flippers, bumpers/bonus features, table animations, and pause work; rumble output is not implemented.",
@@ -898,6 +905,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "40E278161A0268F00DCAE5B7F16AE390D0400937",
+      "status": "playable",
+      "notes": "Boots; title and side-scrolling platformer gameplay with Ren/Stimpy movement, jumps/actions, hazards, timer/lives/score HUD, and stage transitions work.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "4103B51BBD75572181D407821890F167462A996B",
       "status": "playable",
       "notes": "Boots; newspaper/title screens, customer guide and Monday intro, and street cycling gameplay with steering, speed control, paper throws, HUD, and Start pause/resume work.",
@@ -994,6 +1008,13 @@
       "notes": "Boots; title/Daily Sun front page, subscriber/street intro, and overhead neighborhood cycling gameplay with movement/steering, papers/HUD counters, hazards, and scrolling streets work.",
       "testedWith": "7ba063e",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "48D5F02A126C32423569065F31D2C5695E39FD2F",
+      "status": "playable",
+      "notes": "Boots; title/story, North Atlantic map intro, and side-scrolling submarine action with movement, missiles/enemies, sonar/status HUD, score, and pause work.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "493834DB1C3C7859086A1C570A4BF5E5F6DD332B",
@@ -1302,6 +1323,13 @@
       "notes": "Boots; intro, file/name entry, wake-up, Shield acquisition, dialogue, and Mabe Village overworld movement work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "5B2FA3DA4DCD8AFCD88C00134A2BBC8942135897",
+      "status": "playable",
+      "notes": "Boots; title/menu and horse-racing prediction data-input forms (venue, meeting, day, race, field size, course, distance, track condition, class) work; result display reports no data when empty.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "5B48252BDE9F47D0FFD33F0E84CF30EC769946E7",
@@ -1736,6 +1764,13 @@
       "notes": "Boots; title/new game, name entry/difficulty, mission briefing/control/commander/intel/people tabs, and operative roster/reserve stats work.",
       "testedWith": "6cc7e64",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "7EE86635F9D9735CC57673B08995BE7003FF6082",
+      "status": "playable",
+      "notes": "Boots; title/PLAY-QUIT menu, GET READY intro, side-scrolling platforming with rat movement/jumps, enemies, collectibles, lives/score/time HUD, and cutscene/retry flow work.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "7F2062E51B4FC87378C1D5E6B9578C9277B94E0B",
@@ -2345,6 +2380,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "A57AEB43EF88FFD09F5028368A3142C3E9F5E792",
+      "status": "playable",
+      "notes": "Boots; title and mission map, top-down rescue level gameplay with movement, hazards, timer HUD, pause (PLAY/MAP) screen, and map/mission transitions work.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "A68451E7D3ACCD81B240C4B60A1F552E39211EDE",
       "status": "playable",
       "notes": "Boots; title/intro, name entry/confirmation, and opening ship cabin movement and dialogue work.",
@@ -2378,6 +2420,13 @@
       "notes": "Boots; title, file select, bonus chance, and Stage 1-1 block-breaking gameplay with paddle movement, ball bounces, enemies, and score work.",
       "testedWith": "57a8879",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "A7A2CD7BBB4CAE171B5F2C798293AFEFE2882AFC",
+      "status": "playable",
+      "notes": "Boots; title, team/roster and lineup/menu screens, then baseball batting view with pitcher/batter, pitches/swings, scoreboard, runners, and count/status HUD work.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "A84E46E6A102B9DD65C3156582C0B22B3D9D6832",
@@ -2975,6 +3024,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "D5D2A3F194AF308A2E7FBBF0F893537BD9E44A68",
+      "status": "playable",
+      "notes": "Boots; title/main menu (1P vs COM, 1P vs 2P), level/turn setup, and Gomoku board gameplay with stone placement, turn/move counter, and board flow work.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "D696BA3562BED549A144FFE0B97FBF4C528F325F",
       "status": "playable",
       "notes": "Boots; title, character select, and 1v1 fighting gameplay with movement, attacks, health bars, timer, and match HUD work.",
@@ -3008,6 +3064,13 @@
       "notes": "Boots; name/birthday setup, confirmation, village story dialogue, and farm/outdoor movement work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "DA7634AA8E34BE43D7DC89A572BE2126795989AF",
+      "status": "playable",
+      "notes": "Boots; title, ALL SYSTEMS GO intro, and side-scrolling space action with character movement, enemies/obstacles, and score/lives HUD work.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "DAC6DE548743C6B51A3DAA5903C28B7FCCDB6CB2",
@@ -3050,6 +3113,13 @@
       "notes": "Boots; title/menu options (players/type/tune/level), grid-based loop puzzle playfield with controls, meter/counters, game over, hall of fame, and title loop work.",
       "testedWith": "c9f9198",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "DD49A66372411DA76023E993B3476190F76EECA8",
+      "status": "playable",
+      "notes": "Boots; title, Japanese story intro, dialogue/command menu (talk/use/status/search), top-down room/corridor exploration with movement, and room transitions work.",
+      "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "DD6E952B730C4BD85F8734156D43A2616B68C053",
