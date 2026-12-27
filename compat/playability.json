@@ -135,6 +135,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "0ACA4297EC6DC582B668681452F1805AAB991BEC",
+      "status": "playable",
+      "notes": "Boots; copyright/NewKidCo intro, activity menu (Start Game/Select Game/Minus/Plus/Choose/Count), and counting activity scenes work.",
+      "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "0AD4A8F156BC6899E2337417CEDF9E279F8ABC08",
       "status": "playable",
       "notes": "Boots; title and side-scrolling shoot-'em-up gameplay with ship movement, shots/enemies, score/rest HUD, SHIP LOST message, and game-over/continue screens work.",
@@ -639,6 +646,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "24B9BEA003A5653FF592D3D63F5AC116C1DE2D60",
+      "status": "playable",
+      "notes": "Boots; title/new game/options, character/ally setup, My Dungeon menu, dungeon map, and monster/status/cost screens work.",
+      "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "25BF89B112C9B134B2E4D07354D1A762AB0D4E92",
       "status": "playable",
       "notes": "Boots; title, key/sound setup, team/circuit/mode select, practice setup, and top-down racing gameplay with steering/speed, lap/time HUD, and pause work.",
@@ -805,6 +819,13 @@
       "notes": "Boots; title/menu (RUMBLE ON option), boxer select, pre-fight intro, and boxing gameplay with movement, punches, health/stamina bars, timer, and YOU LOSE/continue countdown work; rumble output is not implemented.",
       "testedWith": "b573595",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "3122B3C12C2580C3A81D70C5648F767BF3590AAF",
+      "status": "playable",
+      "notes": "Boots; level/mode select and snake maze gameplay with snake movement/growth, pellets/obstacles, HUD, and PAUSE overlay work.",
+      "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "32522DFCE902D564E69348541348AFC054307F65",
@@ -1568,6 +1589,13 @@
       "notes": "Boots; title, intro, and side-scrolling platforming with movement/jumping, enemies, and lives/score HUD work.",
       "testedWith": "ce242c7",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "60F240476D2FAC81B1EFB83E1128E6223C766F15",
+      "status": "playable",
+      "notes": "Boots; copyright/NewKidCo, Grouchland options (music/sound/difficulty), story intro text, and side-scrolling street gameplay with Elmo movement/items and HUD work.",
+      "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "62BFBB19B825C3305C819DA06332F731437C51F0",
@@ -2625,6 +2653,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "A05A67F2D29BF29C56C9533C172DA02EE0AD26B1",
+      "status": "minor-issues",
+      "notes": "Boots; Singer title, buttonhole mode/width/density settings and data-transfer menus work, but without a linked sewing machine it reports CHECK CONNECTION OF LINK CABLE AND POWER SWITCH.",
+      "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "A05F50D3571C0572EB0433474A99C966A67A2D1B",
       "status": "playable",
       "notes": "Boots; title and maze gameplay with Pac-Man movement, ghosts, pellets, score/high/1UP HUD, and ready/round flow work.",
@@ -2741,6 +2776,13 @@
       "status": "playable",
       "notes": "Boots; title and mission map, top-down rescue level gameplay with movement, hazards, timer HUD, pause (PLAY/MAP) screen, and map/mission transitions work.",
       "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "A60F4F815467298BD3928FE4AEE0EDD763EBE85D",
+      "status": "playable",
+      "notes": "Boots; title/intro, top-down ninja action room gameplay, old-man dialogue/choice prompt, subsequent room/corridor progression, and item menu screens work.",
+      "testedWith": "57dd9cb",
       "testedOn": "2026-12-27"
     },
     {
@@ -3185,6 +3227,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "C10249EF96A1989C3532A48917862B4DD8BAD12A",
+      "status": "playable",
+      "notes": "Boots; Banpresto/copyright intro, tactical battle map with unit tiles and dialogue/portrait scenes work.",
+      "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "C184E8E11EF2388C60B69D445A46FC22A11D175E",
       "status": "playable",
       "notes": "Boots; title/intro cutscene, main menu, and Jungle Level 1 platforming with Taz movement, jumps/spin actions, enemies, collectibles, score/lives/timer HUD, and pause/resume work.",
@@ -3211,6 +3260,20 @@
       "notes": "Boots; title and side-scrolling street brawl with movement, attacks, enemies, and score/lives HUD work.",
       "testedWith": "643d544",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "C5F4D432F37A261DA5D11426A36893718EF94B86",
+      "status": "playable",
+      "notes": "Boots; logos and rowing sports minigame with character boat, water/scenery, timer/count HUD, and PAUSE Start prompt work.",
+      "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "C63EA7FF94250F1F7514A01250BBD5F04A5D2037",
+      "status": "playable",
+      "notes": "Boots; copyright/title and interactive alphabet activity gameplay with Elmo walking/letter selection and activity screens work.",
+      "testedWith": "57dd9cb",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "C64DDF11C12D34F13D86E4A468B1EEDACB698081",
@@ -3868,6 +3931,13 @@
       "status": "playable",
       "notes": "Boots; title/story, wrestler select, and ring wrestling gameplay with movement/attacks, health/timer HUD, and pause work (same game data as Japan release).",
       "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "EB9F0C6D3C137BE7991E9D28FE48D5026BEB2F35",
+      "status": "playable",
+      "notes": "Boots; Sensible Soccer menu/options, Friendly Match setup, and pitch/team selection lists (Zagreb/Antwerp/etc.) work.",
+      "testedWith": "57dd9cb",
       "testedOn": "2026-12-27"
     },
     {
