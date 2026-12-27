@@ -289,6 +289,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "15DCF2F868686AEA28611DF69089E1929AC186F9",
+      "status": "playable",
+      "notes": "Boots; title menu (STORY/CHALLENGE/OPTION), Insect Island intro, and side-scrolling platforming with movement, actions, enemies, HUD, and pause/unpause work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "15F58D2647FD772C8D08E6C0A23911F1F486AEE2",
       "status": "playable",
       "notes": "Boots; title/course select (Training Camp/Basic Control), instruction screen, and BMX gameplay with movement, jumps/tricks, stars/score HUD, and pause/continue work.",
@@ -611,6 +618,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "28E13DB505CBB5C178002ACF02E5C0BFCFC6B08F",
+      "status": "playable",
+      "notes": "Boots; title/start, side-scrolling shooter gameplay with ship movement, shots, enemies, score/lives HUD, and GAME PAUSED overlay/resume work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "29F5DE9E4C0F21BF8BFFC721DACF1790446A5923",
       "status": "playable",
       "notes": "Boots; title/new game, story intro, and opening side-scrolling stage with movement, attacks, enemies, and HUD work.",
@@ -707,6 +721,13 @@
       "notes": "Boots; logos, main/campaign menus, briefing, and helicopter mission gameplay with flight over sea/land, weapon arming, enemies, and terrain work.",
       "testedWith": "c373389",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "32C63BE36093DB84FB5FEC110AD5AF49BE78C4AF",
+      "status": "playable",
+      "notes": "Boots; title/password, character select, room intro, top-down R/C vehicle room exploration with movement/room scrolling, and pause menu (Continue/Inventory/Controls/Exit Level/Help) work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "334F1A93346D55E1BE2967F0AF952E37AA52FCA7",
@@ -842,6 +863,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "3E9AE5693208B8C377792C0FB67D682C6158B14D",
+      "status": "playable",
+      "notes": "Boots; title/main menu, player/CPU select, and versus fighting gameplay with movement/attacks, health bars, and round timer work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "3FB6907D2352B34E0E60E3AE7B1D32F3E0C84FC9",
       "status": "playable",
       "notes": "Boots; title/level select (Easy/Normal/Hard/Hyper), falling block/Pac-Man puzzle gameplay with movement/actions, score/level HUD, and pause work.",
@@ -919,6 +947,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "440573CE4EA3BAB679E25315CD3F05C5530F6BD1",
+      "status": "playable",
+      "notes": "Boots; title, start, and side-scrolling shooter gameplay with ship movement, shots, enemies, score/lives HUD, and pause work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "44236627939371A6DB564852F0536F969B21595E",
       "status": "playable",
       "notes": "Boots; title, character select, and street skate gameplay with movement, ollies, falls, timer/score HUD, and session-end flow work.",
@@ -931,6 +966,13 @@
       "notes": "Boots; intro, overworld exploration, movement, monsters, and AP HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "4466B36294176B3E1FC1558CD00ABDFA4247A75D",
+      "status": "playable",
+      "notes": "Boots; mode select, race start, and behind-car racing with acceleration/steering, RPM/speed/gear HUD, body/tire damage, lap/rank/time display, and pause work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "465614BB236C507A5709ECAB95827A8BE4E2E6B8",
@@ -1099,6 +1141,13 @@
       "notes": "Boots; title, main menu (Rules/Playbook/Practice/Options/Arcade/Season), team select/ratings, matchup/home-field intro, and football gameplay with plays, yard markers, banners, scoreboard/clock HUD, and playbook overlays work.",
       "testedWith": "ebd6a16",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "51E5408E5E8243C762F4218FD4138C849EE7D625",
+      "status": "playable",
+      "notes": "Boots; title/start/difficulty, CASTLE/FIELD select, castle build placement with cursor, BATTLE 1 Ready, and active battlefield defense gameplay with cannons/projectiles and pause work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "520E48C50F6E997FCD841CA368FC9ABC1DBDDEC1",
@@ -1346,6 +1395,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "67111295FE2095861256B46E7417E4C1D115A6FE",
+      "status": "playable",
+      "notes": "Boots; car/course selection and behind-the-car driving gameplay with steering/acceleration, speedometer/tach, lap/qualify timers, checkpoint markers, and pause work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "680B38692F9CBD1E9E37CCFE45C5F65817164EC2",
       "status": "playable",
       "notes": "Boots; title/story intro and side-scrolling gameplay with character movement, collectibles/items, and score/lives/time HUD work.",
@@ -1521,6 +1577,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "73C6B524136EF7E5318F526561B99DD0488CF36E",
+      "status": "playable",
+      "notes": "Boots; title and side-scrolling shooter gameplay with ship movement, shots, enemies, score/lives HUD, and pause work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "74591CC9501AF93873F9A5D3EB12DA12C0723BBC",
       "status": "playable",
       "notes": "Boots; gameplay, options, line clearing, scoring, and game over/restart work.",
@@ -1533,6 +1596,13 @@
       "notes": "Boots; intro, movement, jumping, shooting, cliff traversal, and Morph Ball work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "750143B2057B604123972A978A51A14A7E8621BF",
+      "status": "playable",
+      "notes": "Boots; intro, difficulty/route selection, and top-down racing gameplay with steering, lap/position/nitro/damage HUD, and course progression work.",
+      "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "76261091ADB7DEF20A4F76AA6C062C60C6D9761C",
