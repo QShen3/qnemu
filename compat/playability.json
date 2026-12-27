@@ -268,6 +268,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "11B22799A4FE7A605C54C7D5FB9B9F61ECEFFD08",
+      "status": "playable",
+      "notes": "Boots; title and side-scrolling action gameplay with movement, shooting, enemies, and enemy/score/life HUD work.",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "12A2C76EC96CC94A4C7EEAD6536EDDD5F3F9998F",
       "status": "playable",
       "notes": "Boots; title/menu (1/2 players/password), level select, pipe-grid puzzle gameplay with piece movement/placement, stage/distance/score HUD, result/high-score screens, and game-over/title loop work.",
@@ -1738,6 +1745,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "79D1EDA07E792497506FF1494E5222DB2A52702F",
+      "status": "playable",
+      "notes": "Boots; Hudson/GB KISS title menu (new game/date-time/registration), intro room exploration, dialogue/choices, and NPC interactions work.",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "7A50FDF0B8AD15556C933DF0657FAE0A2CD8BC92",
       "status": "playable",
       "notes": "Boots; title/menu and side-scrolling shooter gameplay with Vic Viper movement, shooting, asteroids/enemies, score/shield HUD, and Ship Lost/Game Over flow work.",
@@ -1771,6 +1785,13 @@
       "notes": "Boots; title/main menu, career/training level select (Greenyville/Green Woods), and BMX park gameplay with rider movement/jumps/tricks, session timer/score HUD, and pause menu (Resume Play/View Goals/View Tricklist/Exit Run) work.",
       "testedWith": "551ad68",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "7D6424BFECFEB17AEE9F779DCB9BAC47114730CD",
+      "status": "playable",
+      "notes": "Boots; title/GB KISS setup, opening room exploration, dialogue/choices, and NPC interactions work (same opening flow as Comic Bom Bom version).",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "7D67AA8B17D7208D8ED234BD70B4DEF9582B362D",
@@ -2212,6 +2233,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "999BB7878472B657375E04B75ED86EFA90933A55",
+      "status": "playable",
+      "notes": "Boots; publisher/title screens and side-scrolling castle action with movement/jumping, enemies, and HP HUD work.",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "99C71A51921D802A0FCAEA1F67B54EF4EC653900",
       "status": "playable",
       "notes": "Boots; language select, title/player menu, Kitchen Capers intro, and top-down kitchen maze gameplay with mouse movement, collectibles/enemies, timer/score HUD, and PAUSE/resume work.",
@@ -2485,6 +2513,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "AA5FA94C51CE454D76FAA8BF5B3729557D064904",
+      "status": "playable",
+      "notes": "Boots; logos, title/Start-Options-1Player menu, and side-scrolling action/platforming with movement, shooting, enemies, and score HUD work.",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "AB4D11EEE7FAEA42C637505469E0671C9D4A83F8",
       "status": "playable",
       "notes": "Boots; title and top-down facility exploration/action gameplay with Ripley movement, enemies, and ammo/lives HUD work.",
@@ -2595,6 +2630,13 @@
       "notes": "Boots; title, fighter select, and versus fight gameplay with movement, attacks, health bars, and stages work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B4B78CB9B606D64E8EBB80E047B3B4B4767C019C",
+      "status": "playable",
+      "notes": "Boots; logos, title/Start-Options-1Player menu, and side-scrolling action/platforming with movement, shooting, enemies, and score HUD work.",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "B656BA6C03D0CB5C81C2ED8C5C64EA8E36660AAA",
@@ -2875,6 +2917,13 @@
       "notes": "Boots; title, difficulty select, intro, Niagara stage gameplay, movement, cane actions, enemies, and HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "CA0484363D1D427474DE028F037C7D566E9C1FEA",
+      "status": "playable",
+      "notes": "Boots; logos/intro (DETROIT ON PATROL), side-scrolling action gameplay with movement/shooting, enemies, score HUD, and pause overlay/resume work.",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "CA26852EE2C0E691CD0FC30A44DE84FD1465B4DE",
@@ -3409,6 +3458,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "EDE737E99108BE29DAF94FEE8E10F5DD770731BB",
+      "status": "playable",
+      "notes": "Boots; title, driver-select screens with vehicle class/race/win/points stats and Start validation, map pointer movement, and Drivers/Garage/Shop panel navigation work.",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "EE9A375A16CA77883B7E30C92FC6BEB8F772DF5F",
       "status": "playable",
       "notes": "Boots; title/main menu, biographies, ring select, and wrestling gameplay with wrestler movement/attacks, health bars, and match HUD work.",
@@ -3654,6 +3710,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "FBAC3BDC8ED40C0F752EC711C4CC82262358F9BD",
+      "status": "playable",
+      "notes": "Boots; OCP News intro/cutscenes, overhead/targeting action exploration with reticle movement and room transition, and Lewis dialogue work.",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "FBBDB1D2073BAFA45943CB5F4D4AAE5648120089",
       "status": "playable",
       "notes": "Boots; title/intro, The Pride Lands stage, movement, jumping/attacks, enemies, and HUD work.",
@@ -3673,6 +3736,13 @@
       "notes": "Boots; title, Stage 01 movement, jumping, whip attacks, enemies, timer, score, and life HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "FE0C42E949BC41F070B22DD24E643AA42B007667",
+      "status": "playable",
+      "notes": "Boots; logos/title menu (Start/Options/Password), intro/dialogue cutscenes, and top-down action gameplay with movement, bow attacks, enemies, and HUD work.",
+      "testedWith": "ad5e428",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "FF0FDF447E91AF93FDA6C1B6A1675986D798798A",
