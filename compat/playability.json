@@ -982,6 +982,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "353EB6AAF40A78EBF1BCA9298726D068A5986EFA",
+      "status": "playable",
+      "notes": "Boots; Acclaim/Broadsword logos, language select, main menu (New Game/Load Game, Game 1-3), Select Team (Premier), Difficulty, League Fixtures/results screens, and Tactics Screen formation/style editing work.",
+      "testedWith": "3084de7",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "3563D3085198BF40BA92C4DE40093E5FA2D422D5",
       "status": "playable",
       "notes": "Boots; Activision/title, main menu (Career/Free Ride/VS/Credits/Password), password entry, and board/rider select screens with speed/accel/jump/spin/control stats work.",
@@ -1022,6 +1029,13 @@
       "notes": "Boots; title/Quest Mode menu, New Game, stage movement, object interactions, and Jinbe dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "3798924873D76952810B28925662F9CF805A17CC",
+      "status": "playable",
+      "notes": "Boots; Capcom USA/Toaplan title and single-screen platform gameplay with snow-throwing player, enemies, and score/lives HUD work.",
+      "testedWith": "3084de7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "37D0737BE3773AD62664645D34505A136F0BE99B",
@@ -1204,6 +1218,13 @@
       "notes": "Boots; title/credits, menu, and one-player asteroid gameplay with ship movement/rotation, firing, asteroid splitting, and score/lives HUD work.",
       "testedWith": "a65073f",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "436BED2117772F4632A37D54A83E2310DDDF1121",
+      "status": "playable",
+      "notes": "Boots; Wanadoo/Vicarious Visions logos, language select, SnowCross title (Tournament/Linked Play/Password), SPORT class/course select (Valley Spring), stat point allocation (Acceleration/Top Speed/Traction), and side-scrolling snowmobile race with rivals and HUD work.",
+      "testedWith": "3084de7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "43EA5758FC6747014F024B567F5768EF43D5C841",
@@ -1962,6 +1983,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "6E641FEE2628E98890E579E3AB6574B1757B8D08",
+      "status": "playable",
+      "notes": "Boots; Sony Imagesoft/Kitty Group title with PUSH START, SELECT GAME MODE (1/2 Players), SELECT COM TEAM, and 1-player soccer match gameplay with players/ball, scrolling view, score/time HUD, GOAL sequence and kickoff work.",
+      "testedWith": "3084de7",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "6E84A906F9E1CE43272DB84C63F1B037096AC34F",
       "status": "playable",
       "notes": "Boots; game mode select (Normal/Challenge levels) and tile-matching board gameplay with cursor/selection, tile removal, and T/S/ROUND HUD work.",
@@ -2113,6 +2141,13 @@
       "status": "playable",
       "notes": "Boots; intro, difficulty/route selection, and top-down racing gameplay with steering, lap/position/nitro/damage HUD, and course progression work.",
       "testedWith": "c5ab053",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "7554B42D1C38508FD615828C96AB58EA8F41DE4D",
+      "status": "playable",
+      "notes": "Boots; SELECT GAME MODE (1 PLAYER/2 PLAYERS), kickoff and active soccer match gameplay with players/ball, scrolling field, score/time HUD, and pause scoreboard overlay work.",
+      "testedWith": "3084de7",
       "testedOn": "2026-12-27"
     },
     {
@@ -2426,6 +2461,13 @@
       "status": "playable",
       "notes": "Boots; title and hunting setup menus (location/weapon/time/scent) plus overhead map/hunting gameplay and HUD work.",
       "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "865E5BD17E336B4696FB891BC21C966EF2E186C9",
+      "status": "playable",
+      "notes": "Boots; Disney Interactive logo, Snow White title/menu (New game/Password/Options/Credits), Easy/Challenge character select, Story/Playground selection, Chapter 1 title, and palace-garden platform gameplay with movement, items and HUD work.",
+      "testedWith": "3084de7",
       "testedOn": "2026-12-27"
     },
     {
@@ -3101,6 +3143,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "A8D6ACB026B0D0A8A2BCAEA094951E915A3DEB80",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo, STAGE 1 READY and vertical space-shooter gameplay with ship/enemy movement, shots, score/lives HUD, PAUSE overlay, and GAME OVER/restart flow work.",
+      "testedWith": "3084de7",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "A987998CF57D2EB2275DE94CD0E81254B711CCAC",
       "status": "playable",
       "notes": "Boots; title/IMF equipment menu, Mission 1 briefing, and top-down stealth action gameplay with movement, items, and HUD work.",
@@ -3393,6 +3442,13 @@
       "notes": "Boots; title, stage select, Marathon mode, and block-board gameplay with cursor movement/swaps, timer, and pause menu work.",
       "testedWith": "57a8879",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "BC21FB3AA1A58E2AEF30FABE103B2E5BEC02B535",
+      "status": "playable",
+      "notes": "Boots; Peanuts/Kemco copyright and title menu (1 PLAYER/2 PLAYER, GAME START/PASSWORD), STAGE 001 top-down grid action with Snoopy, balls and magic cards, READY GO, SCORE/lives HUD and stage-result screens work.",
+      "testedWith": "3084de7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "BC598168A70BBBC1B89B3DE13086EC89E8CE9DED",
@@ -3855,6 +3911,13 @@
       "notes": "Boots; title and mall exploration/platforming gameplay with Angelica movement and actions, shops/doors, level/points/required HUD, and pause/resume work.",
       "testedWith": "b573595",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "D46E6BB01129F0725E73B6B9ACA35A1ACEB7E415",
+      "status": "playable",
+      "notes": "Boots; Toaplan title and single-screen platform gameplay with snow-throwing player, enemies, and score/lives HUD work.",
+      "testedWith": "3084de7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "D5C37EABE3311666123B22F44A973C06D96BFCE0",
@@ -4583,6 +4646,13 @@
       "notes": "Boots; title menu and warehouse block-pushing puzzle gameplay with player/crate movement, stage display, and retry/select menu work.",
       "testedWith": "42995cd",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "F9FD41616185EAD719774ACB2B826C5C7359CDB2",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo, TEAM SELECT, PLAY STYLE formation screen, TEST MATCH Germany vs Italy, and top-down soccer match gameplay with players, ball, GOAL/net sequence, and score/time HUD work.",
+      "testedWith": "3084de7",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "FB15A0AE700A11F0925113E5F5C9CB5C655ACDB5",
