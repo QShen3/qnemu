@@ -44,6 +44,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "02C18D98A07B3AF9A1D26D0C3003F8E75C81F4D9",
+      "status": "playable",
+      "notes": "Boots; title, team/roster and lineup/menu screens, then baseball batting view with pitcher/batter, pitches/swings, scoreboard, runners, and count/status HUD work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "05490AB94AE5E01DD02B4A578BFCCC5647816408",
       "status": "playable",
       "notes": "Boots; title, stage intro, and side-scrolling action gameplay with movement/attacks, enemies, and life/hammer HUD work.",
@@ -1227,6 +1234,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "57FD028FD44D6096967A3C80AFD9E17C38C2513E",
+      "status": "playable",
+      "notes": "Boots; title menu, Japanese dialogue/event scenes, and overhead town-map exploration with NPCs and screen transitions work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "581A12695AE42BECAA078AC2694A11767A96DC61",
       "status": "playable",
       "notes": "Boots; name entry, opening gameplay, movement, and field interaction messages work.",
@@ -1311,6 +1325,20 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "5E423DFAB8221B69A641D2E535EBFE1E3759A2E4",
+      "status": "playable",
+      "notes": "Boots; title, GET READY intro, and side-scrolling platforming with rat movement/jumps, enemies, collectibles, lives/score/time HUD, and death/respawn flow work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "5EA438C5B52696255E8DF74EB19E3CAC1427A14A",
+      "status": "playable",
+      "notes": "Boots; title/intro, side-scrolling platforming with Rayman movement/jumps, collectibles, hazards/water, hearts/lives HUD, and GAME OVER flow work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "5F36071DF7BE289C169768B1683947E972D26996",
       "status": "playable",
       "notes": "Boots; title, character select, and side-scrolling platforming with movement, actions, and HUD work.",
@@ -1330,6 +1358,13 @@
       "notes": "Boots; title, intro, and side-scrolling platforming with movement/jumping, enemies, and lives/score HUD work.",
       "testedWith": "ce242c7",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "62BFBB19B825C3305C819DA06332F731437C51F0",
+      "status": "playable",
+      "notes": "Boots; title, opening story dialogue with character portraits, chapter transition, and dojo scene work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "638266C9D2D16486C2ED00510176112071B05E2C",
@@ -2000,6 +2035,13 @@
       "notes": "Boots; title/difficulty/level select, The Amazon stage, movement, cane attack/jump, enemies, and HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "9360AA3E7062399527686ED55B06FAEAA388178C",
+      "status": "playable",
+      "notes": "Boots; title/main menu, difficulty select, and top-down/isometric scooter gameplay with movement, obstacles, score/time HUD, and pause work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "9402014D14969432142ABFDE728C6F1A10EE4DAC",
@@ -2702,6 +2744,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "C869D7FC1FCE8EA7CA534E29E8DA826017F4CA4F",
+      "status": "playable",
+      "notes": "Boots; title and stage select, then timed maze/collection stage gameplay with character movement, objects, and score/time/lives HUD work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "C877449BA0889FDCACF23C49B0611D0CA57283C5",
       "status": "playable",
       "notes": "Boots; title menu, intro dialogue, and opening highway stage movement, jumping, and shooting work.",
@@ -3059,6 +3108,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "E250E681B26835FF60B5EF0D9CE4513D8CAF59E5",
+      "status": "playable",
+      "notes": "Boots; title, 1P/2P and MACHINE SELECT ship stats, then 3D rail/cockpit shooting with tunnel turns, radar/weapon HUD, and enemy targets work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "E258D852713F392454D4291032CE50AD325ABA86",
       "status": "playable",
       "notes": "Boots; title, story intro, Round 01 platforming, movement/jumping/actions, enemies, and round/score/lives HUD work.",
@@ -3220,6 +3276,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "EF057156806DDDCC3D0CC5776843C639C6C3CAE4",
+      "status": "playable",
+      "notes": "Boots; title/intro text, then side-scrolling platforming with Rayman movement/jumps, hazards/water, enemies, collectibles, and hearts/lives HUD work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "EF2F6402E8EF367273200E3B07F310EBD80CCDC2",
       "status": "playable",
       "notes": "Boots; title/language select, and dungeon platforming with movement, jumping, traps, timer/health HUD, and pause work.",
@@ -3330,6 +3393,13 @@
       "notes": "Boots; title/story intro and Jekyll Labs exterior exploration gameplay with Shaggy/Scooby movement, dialogue, and pause/prompts work.",
       "testedWith": "42995cd",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "F470BF48B02E95B7F2C0D82B5C676BD298AB6D52",
+      "status": "playable",
+      "notes": "Boots; title, STAGE 1 intro, and side-scrolling platform/action with character movement, climbing/obstacles, enemies, and lives/score HUD work.",
+      "testedWith": "a0b020f",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "F4CDC771299E9E6539443A9C9D62D3842877E618",
