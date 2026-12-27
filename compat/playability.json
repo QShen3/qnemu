@@ -1836,6 +1836,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "758FF1BF4FE54FEBA8750238CD062A1AD37843E7",
+      "status": "playable",
+      "notes": "Boots; title/intro and grid-based action-puzzle gameplay with movement/bombs, enemies, ROUND/TIME/life HUD, and round intro work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "76261091ADB7DEF20A4F76AA6C062C60C6D9761C",
       "status": "playable",
       "notes": "Boots; title, sound/mode/round select, and overhead maze driving gameplay with movement, dot/score pickup, and lives/status HUD work.",
@@ -2107,6 +2114,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "86A57796557698DEF6EE760BFA03C8E3BEFCC4EF",
+      "status": "playable",
+      "notes": "Boots; title/main menu commands and province strategy map with territory tiles, flags, and command/status HUD work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "86AB2D43E62F8A765992BDEBE38B41A8D95EF5CB",
       "status": "playable",
       "notes": "Boots; logos/title menu, tournament bracket, and tennis match gameplay with court movement/swings, ball rallies, and score HUD work.",
@@ -2196,6 +2210,13 @@
       "notes": "Boots; title/route-map intro, side-scrolling building action with movement, jumps, punches/kicks, enemies, score HUD, and multi-room progression work.",
       "testedWith": "c9f9198",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "8B6D7DB97DA4664353241D67EA225E74DBA6A170",
+      "status": "playable",
+      "notes": "Boots; title/1P-2P select, map intro, and Scotland Yard board gameplay with zoomed map, taxi/bus/underground routes, TURN/vehicle counts, and ? markers work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "8B93C55EE2660C60CF86DD70058F96ACE98782C8",
@@ -2744,11 +2765,25 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "AB74474CD63A2C74BF9617907270D26B5D183B89",
+      "status": "playable",
+      "notes": "Boots; copyright/Neon logo and side-scrolling platformer gameplay with character movement/jumping, enemies/items, HUD, and PAUSE overlay work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "ACD93F152574A47E2BEF3BA739F722BEC90BADEF",
       "status": "playable",
       "notes": "Boots; title and side-scrolling/arena action gameplay with character movement, attacks, enemies/items, score/HUD counters, and GAME OVER/title loop work.",
       "testedWith": "f33ee22",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "AE24E07E8906BAE07661CF5B8F50CD9B86A5C94D",
+      "status": "playable",
+      "notes": "Boots; logos/main menu, game-type/profile/player-order setup, tile drawing, board/rack gameplay, and pause menu work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "AE37915058035DF4CEEDD72D709F91EFB4878EFF",
@@ -2982,6 +3017,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "BC598168A70BBBC1B89B3DE13086EC89E8CE9DED",
+      "status": "playable",
+      "notes": "Boots; overworld exploration with knight movement, event/dialogue text, and encounter battle scenes with player/enemy sprites work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "BD210707DF413D97EAA1D5B050F3A1B859C30C5E",
       "status": "playable",
       "notes": "Boots; skater/level select, goals checklist, and Foundry gameplay with movement, jumps/grinds, collectibles, and timer/best-score HUD work.",
@@ -3008,6 +3050,13 @@
       "notes": "Boots; title, car/weather/track select, and OutRun-style racing with driving, lap/time/speed/shift HUD, and continue/retry menu work.",
       "testedWith": "6cc7e64",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "BED7B913A395AE4B62EAC39FF8D6B3093529ED45",
+      "status": "playable",
+      "notes": "Boots; title/menu, character select/tournament bracket, and versus fighting gameplay with movement/attacks, health bars, rounds, and victory/defeat work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "BF007BF9C22633D67B7B46AEF656D136DD2D9B25",
@@ -3388,6 +3437,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "D3E747B341D76DC3582257FE53111ECE385EB399",
+      "status": "playable",
+      "notes": "Boots; character roster/intro and versus fighting gameplay with movement/attacks, health bars, and rounds work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "D407B9C20C5381F46EC460858539A5B6F559E04F",
       "status": "playable",
       "notes": "Boots; name/gender/pet setup, intro, and farm/farmhouse/barn/bedroom exploration with dialogue work.",
@@ -3491,6 +3547,13 @@
       "notes": "Boots; title/game options, race intro, and cockpit F1 racing with acceleration/braking, steering, gear/speed, lap/split timers, track scenery, and HUD work.",
       "testedWith": "f33ee22",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "DB7CC42B4E2A181C31CAA4AE8635EC33B5A09F73",
+      "status": "playable",
+      "notes": "Boots; title/start, trainer select, name entry with on-screen kana keyboard, and opening room dialogue/scenes work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "DC37DF322B54A5DF5D04BC637E26B011B84598BF",
@@ -3638,6 +3701,13 @@
       "notes": "Boots; title/start menus, new-game time/date setup, egg and name entry, room gameplay, room menu, saving, and continue work with RTC persistence.",
       "testedWith": "c22952a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "E62B70188B146B82196F09720E99C7DD6F03036F",
+      "status": "playable",
+      "notes": "Boots; character intro/select and versus fighting gameplay with movement/attacks, health bars, and round transitions (FIGHT!/ROUND 2) work.",
+      "testedWith": "6512742",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "E6A5C632B616E520B10B8B7589207C87C0092047",
