@@ -541,6 +541,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "201ABC73CF669F71A477A431D387518F4B488C1F",
+      "status": "playable",
+      "notes": "Boots; title/boss-select intro, opening stage platforming with movement/jumps/shooting, enemies, and weapon/health HUD work.",
+      "testedWith": "0a413d9",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "208B054CA63C43F32BEFA989C75E8DE96847F4FE",
       "status": "playable",
       "notes": "Boots; title, story intro, and opening jungle gameplay with movement, enemies, and HUD work.",
@@ -630,6 +637,13 @@
       "notes": "Boots; player select, Round 1-1 gameplay, movement, bomb placement/explosions, timer, enemy counter, and game-over sequence work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "27A96410B38E695D9B80AE861AF3B472F0E84C60",
+      "status": "playable",
+      "notes": "Boots; Hudson/GB KISS title menu, opening room exploration, dialogue/choices, and NPC interactions work.",
+      "testedWith": "0a413d9",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "282F9BBABD5A57D5E7755E5D00F4D65094F816D5",
@@ -730,6 +744,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "2F82DD4A1537111D14F11EB13C7CE6FC748E83FE",
+      "status": "playable",
+      "notes": "Boots; Hudson intro, opening room exploration, dialogue/choices, and NPC interactions work.",
+      "testedWith": "0a413d9",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "300FE89F98711853BEE86CCD81481D55B5097B2D",
       "status": "playable",
       "notes": "Boots; skate shop/skater/board menus, course checklist, and skate-street gameplay with movement, ollies, grinds, collectibles, and timer/score HUD work.",
@@ -776,6 +797,13 @@
       "status": "playable",
       "notes": "Boots; title/island select and top-down boat racing with steering/throttle, rival boats, lap/time/position HUD, and pause work.",
       "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "338070ED1CED15EACA02198AB32B9E82A92F77EE",
+      "status": "playable",
+      "notes": "Boots; title/mode/character select, battle intro, vertical action/puzzle gameplay with movement/blocks, SCORE/LEVEL HUD, and pause work.",
+      "testedWith": "0a413d9",
       "testedOn": "2026-12-27"
     },
     {
@@ -1381,6 +1409,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "5D35BAA2FADD07796ED8B441F82ED5B136A999C7",
+      "status": "playable",
+      "notes": "Boots; title/boss-select intro, opening stage platforming with movement/jumps/shooting, enemies, and weapon/health HUD work.",
+      "testedWith": "0a413d9",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "5D9373D934DC3C672FF426960D565D8CF635925B",
       "status": "playable",
       "notes": "Boots; license/world-map level intro and side-scrolling platforming with Daffy movement/jumps/actions, enemies/collectibles, and score/lives/percentage HUD work.",
@@ -1694,6 +1729,13 @@
       "notes": "Boots; gameplay, options, line clearing, scoring, and game over/restart work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "745A6D813BA561B53379A718312E7E8B6730C15F",
+      "status": "playable",
+      "notes": "Boots; copyright/intro, name entry, Custom Build robot part selection/stat screens, Save Robot slots, and main Robot Wars/Workshop/Options menu work.",
+      "testedWith": "0a413d9",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "74A2FAD86B9A4C013149B1E214BC4600EFB1066D",
@@ -2098,6 +2140,13 @@
       "notes": "Boots; Stage 1 Green Greens, movement, jumping, enemy encounters, and scoring work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "91318509322FBCD1E1E05B98243227377D8F31D5",
+      "status": "playable",
+      "notes": "Boots; title/boss-select intro, opening stage platforming with movement/jumps/shooting, enemies, and weapon/health HUD work.",
+      "testedWith": "0a413d9",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "91446B1CC6DBF3B98B81F13E35FFE7BFAAA027AA",
@@ -2513,6 +2562,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "AA59C7852897FB612DD20FC65ABA64D1785FE5D2",
+      "status": "playable",
+      "notes": "Boots; title/GB KISS menu, intro dialogue, room exploration, and robot creation/profile screens (name/birthday/sex) work.",
+      "testedWith": "0a413d9",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "AA5FA94C51CE454D76FAA8BF5B3729557D064904",
       "status": "playable",
       "notes": "Boots; logos, title/Start-Options-1Player menu, and side-scrolling action/platforming with movement, shooting, enemies, and score HUD work.",
@@ -2644,6 +2700,13 @@
       "notes": "Boots; title/start menu, side-scrolling cave/ruin platforming with movement, jumps, whip/actions, enemies, health/score/timer HUD, and pause screens work.",
       "testedWith": "43c5cf5",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "B6B9B7B2FB2FF11D41C6531FE21BFD5AA89F7AB4",
+      "status": "playable",
+      "notes": "Boots; logos/main menu (French) and side-scrolling skate/street gameplay with movement/jumping, obstacles/NPCs, and scene scrolling work.",
+      "testedWith": "0a413d9",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "B7143367D71932AD525C5DB94F5295686E6C58E5",
@@ -3162,6 +3225,13 @@
       "notes": "Boots; title/menu, file select, intro story, and platforming stages with movement, jumps, HUD, Game Over, and return to title work.",
       "testedWith": "60fed03",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "D9C5C22F1F5A2A922CB2B39D5E8F3DF31C1155D7",
+      "status": "playable",
+      "notes": "Boots; logos/main menu and side-scrolling skate/street gameplay with movement/jumping, obstacles/NPCs, and scene scrolling work.",
+      "testedWith": "0a413d9",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "DA745AA63684F53FB3EE6C19463ED4C132441CCB",
