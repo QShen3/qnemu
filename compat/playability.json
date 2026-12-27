@@ -1535,6 +1535,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "678EA6EC765C467862BE861D2C61FBB3A582C1F2",
+      "status": "playable",
+      "notes": "Boots; title menu, league/team select, roster/stats screens, and baseball gameplay with pitching/batting, fielders/runners, and scoreboard HUD work.",
+      "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "680B38692F9CBD1E9E37CCFE45C5F65817164EC2",
       "status": "playable",
       "notes": "Boots; title/story intro and side-scrolling gameplay with character movement, collectibles/items, and score/lives/time HUD work.",
@@ -1757,6 +1764,13 @@
       "notes": "Boots; title, sound/mode/round select, and overhead maze driving gameplay with movement, dot/score pickup, and lives/status HUD work.",
       "testedWith": "f4649c4",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "7632E23853DD2579012489F75BD370473F0F2C46",
+      "status": "playable",
+      "notes": "Boots; title/name entry, intro text, top-down action gameplay with movement/combat, enemies, MP/health HUD, and ITEM/POW/MAP/SAV menus work.",
+      "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "76901B7E5CADF9611DD4FAC52E8501155C1E33A2",
@@ -1986,6 +2000,20 @@
       "notes": "Boots; title/mode select, wrestler select/introduction, ring wrestling gameplay with movement/grapples, referee, and result screen work.",
       "testedWith": "f4649c4",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "864BBF4437EA1210E9E3012B290659AF765C87B4",
+      "status": "playable",
+      "notes": "Boots; title and hunting setup menus (location/weapon/time/scent) plus overhead map/hunting gameplay and HUD work.",
+      "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "86AB2D43E62F8A765992BDEBE38B41A8D95EF5CB",
+      "status": "playable",
+      "notes": "Boots; logos/title menu, tournament bracket, and tennis match gameplay with court movement/swings, ball rallies, and score HUD work.",
+      "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "86D841E84C68E4D15F4BBF72F1AA0FDDC86DCD34",
@@ -2576,6 +2604,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "AB0A9630C16407549DA28FF47AC4DA33579975E4",
+      "status": "playable",
+      "notes": "Boots; title/intro dialogue and menu, overhead room movement, world-map selection, and side-scrolling shooter gameplay with ship movement/scrolling and terrain work.",
+      "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "AB4D11EEE7FAEA42C637505469E0671C9D4A83F8",
       "status": "playable",
       "notes": "Boots; title and top-down facility exploration/action gameplay with Ripley movement, enemies, and ammo/lives HUD work.",
@@ -2714,6 +2749,13 @@
       "notes": "Boots; intro, title, and city action gameplay with movement, jumping, attacks, enemies, timer, lives/score HUD, and respawn flow work.",
       "testedWith": "418e909",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "B7308301706C5414BB75F33232042124D9A608F1",
+      "status": "playable",
+      "notes": "Boots; intro cutscene/dialogue, stage-select map, and desert stage action gameplay with movement/jumps/shooting, enemies, and health/weapon HUD work.",
+      "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "B76AA64CC4123B7900569FF9DB680935198DB73F",
@@ -2889,6 +2931,13 @@
       "notes": "Boots; title/intro cutscene, main menu, and Jungle Level 1 platforming with Taz movement, jumps/spin actions, enemies, collectibles, score/lives/timer HUD, and pause/resume work.",
       "testedWith": "368f3df",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "C47D50814489B7426CE110D35D1C059D0C24AF21",
+      "status": "playable",
+      "notes": "Boots; title/intro (X) and opening highway stage action gameplay with movement/jumps/shooting, enemies, and health/weapon HUD work.",
+      "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "C4A0D02D5964335A18839C7C30AC05B6F40C33B3",
@@ -3122,6 +3171,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "D0835A9C5DC7FCA4DA4D62A9BC244525ECD76EE7",
+      "status": "playable",
+      "notes": "Boots; intro dialogue, boss/stage intro, and opening platformer gameplay with movement/jumps/shooting, enemies, and HUD work.",
+      "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "D0BF6E71DDAE1FAFF179309EAAB554C2AE994DE0",
       "status": "playable",
       "notes": "Boots; title/mode select, Player One/Two name entry, contestant intro, category/value board, clue display, and answer keyboard input work.",
@@ -3196,6 +3252,13 @@
       "status": "playable",
       "notes": "Boots; title/main menu (1P vs COM, 1P vs 2P), level/turn setup, and Gomoku board gameplay with stone placement, turn/move counter, and board flow work.",
       "testedWith": "27573a0",
+      "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "D5EEB34B24691EB6895D3349A05E2A75D910CF16",
+      "status": "playable",
+      "notes": "Boots; title/1P-2P select, top-down action-RPG room gameplay with movement/combat, enemies/items, STATUS/passcode screen, and HUD work.",
+      "testedWith": "1104a31",
       "testedOn": "2026-12-27"
     },
     {
@@ -3638,6 +3701,13 @@
       "notes": "Boots; title/menu, team/lineup setup, and NBA Jam court gameplay with player movement, ball actions, and scoreboard/game-clock HUD work.",
       "testedWith": "368f3df",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "F3904D2069A888E45CA44878461324E4C2A8B03D",
+      "status": "playable",
+      "notes": "Boots; intro/boss stage screens (Mercury) and opening platformer gameplay with movement/jumps/shooting, enemies, and HUD work.",
+      "testedWith": "1104a31",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "F3F7E37D64EEF74D65456BAE490E0A0B25897AC0",
