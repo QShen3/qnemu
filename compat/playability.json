@@ -296,6 +296,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "15134178346C5209197F4847D7DE5EF86BE36B85",
+      "status": "playable",
+      "notes": "Boots; rider select, Start menu, training briefing, and side-scrolling BMX gameplay with movement/jumps/tricks, score HUD, and pause work.",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "155EB5458C971A9A84E3BE19711994CA2A4C24D8",
       "status": "playable",
       "notes": "Boots; title, intro, and side-scrolling flight gameplay with plane movement, pickups/blocks, and score/money/life HUD work.",
@@ -695,6 +702,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "2CAF47C20D8632E47C4426DD3564E76415139973",
+      "status": "playable",
+      "notes": "Boots; title/intro and side-scrolling platforming with Rhino movement, jumping/attacks, enemies/collectibles, HUD, and pause work.",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "2CB231E616008F2C809E0B2CAF40F477689E6D07",
       "status": "playable",
       "notes": "Boots; title/difficulty screen, Stage 1 vertical shooter gameplay, movement/shooting, enemies, and HUD work.",
@@ -749,6 +763,13 @@
       "notes": "Boots; title/start menu, Robot Master select, and stage movement, jumping, and shooting work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "3354D6E79B8094BBAA4EF48EB8BD2B0774C46E1A",
+      "status": "playable",
+      "notes": "Boots; title/island select and top-down boat racing with steering/throttle, rival boats, lap/time/position HUD, and pause work.",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "33C28A2183F8B95CC2D8E0B6A0B005BFC230F1FC",
@@ -1008,6 +1029,13 @@
       "notes": "Boots; title/Daily Sun front page, subscriber/street intro, and overhead neighborhood cycling gameplay with movement/steering, papers/HUD counters, hazards, and scrolling streets work.",
       "testedWith": "7ba063e",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "488E699490598234E762ECF864C75EDCB1BC6066",
+      "status": "playable",
+      "notes": "Boots; licensing/title/intro, Sierra Nevada race intro, and active motorcycle racing with acceleration/steering/braking, rival racer, speed/gear/distance HUD, and pause overlay/resume work.",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "48D5F02A126C32423569065F31D2C5695E39FD2F",
@@ -1477,6 +1505,13 @@
       "notes": "Boots; title/character/adversary select and arcade court gameplay with movement/actions, bouncing ball, rounds, timer/score HUD, YOU LOST A GAME outcomes, game over, and title return work.",
       "testedWith": "acdc34b",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "685C31496DE738C27160D1F75408DA6B95DAAAE8",
+      "status": "playable",
+      "notes": "Boots; title, driver select, and active overhead road driving with movement/steering, traffic/scenery, and speed/time HUD work.",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "68BF63BA6A6C9F3A71A933D6F00E5212C66DCD03",
@@ -2079,6 +2114,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "93A8A28244461B564E828CCA876821FB7A60FC89",
+      "status": "playable",
+      "notes": "Boots; title/menus, boxer/opponent select, and active boxing match with movement, punches, health/stamina bars, round timer, and HUD work.",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "9402014D14969432142ABFDE728C6F1A10EE4DAC",
       "status": "minor-issues",
       "notes": "Pinball tables, flippers, launching, scoring, ball save, and bonus rounds work; rumble output is not implemented.",
@@ -2527,6 +2569,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "B3329C0F92C1A6A6CFA894F487F68A7FCCEB5844",
+      "status": "playable",
+      "notes": "Boots; title/intro, rider/race setup, and active motorcycle racing with steering/throttle/combat, opponents, speed/position HUD, and PAUSED overlay work.",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "B3DF5F3BF73B42696261247C4C9C425A81322BB0",
       "status": "playable",
       "notes": "Boots; language select, title, intro text, and vehicle/jungle side-scrolling gameplay with movement and lives HUD work.",
@@ -2763,6 +2812,13 @@
       "notes": "Boots; New Game opening/story scenes, movement, jumping, and enemy encounters work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "C6689E9DF7312DDFF14F3E7B483FB02107C7B84B",
+      "status": "playable",
+      "notes": "Boots; title/story, wrestler select, and ring wrestling gameplay with movement/attacks, health/timer HUD, and pause work.",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "C74F85035842F8A2D9560066D7065FF86D9107E2",
@@ -3199,6 +3255,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "E33352F0AC19D28983EBED0758D022861473EC0E",
+      "status": "playable",
+      "notes": "Boots; title/story, stage select, and side-scrolling ninja platforming with movement, jumps/attacks, enemies, health/score HUD, and pause work.",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
+    },
+    {
       "sha1": "E3B9B22E3E528EFC41E5B57FC9B3DCFA75DCD443",
       "status": "playable",
       "notes": "Boots; language select, title/menu, file select, and opening Hogwarts bedroom gameplay with movement and dialogue work.",
@@ -3295,6 +3358,13 @@
       "notes": "Boots; title/story intro and side-scrolling action platforming with movement, jumps, A/B actions, room scrolling, enemies/items, and HUD/counter work.",
       "testedWith": "c9f9198",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "EB9509415D08792A29712814A7887824F11624C0",
+      "status": "playable",
+      "notes": "Boots; title/story, wrestler select, and ring wrestling gameplay with movement/attacks, health/timer HUD, and pause work (same game data as Japan release).",
+      "testedWith": "864c9a5",
+      "testedOn": "2026-12-27"
     },
     {
       "sha1": "EBA09C60CD60FEBA0A7A9E82597DAD080CE78D22",
