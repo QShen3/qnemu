@@ -688,6 +688,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "211221BD34B3AE86CE5D647A81CAAB8BB91BFA71",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo, Sokoban title and opening story scenes (characters/rocket), and Sokoban No.01-01 crate-pushing puzzle with boxes, player movement, retry/level-select menus and score display work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "215CCEACCD4A33A2DA6205F33A2803FF4004E2B1",
       "status": "playable",
       "notes": "Boots; logos, title/intro story, and side-scrolling platforming gameplay with movement/jumping/attacks, enemies, score/lives HUD, and pause work.",
@@ -1094,6 +1101,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "392A8087633969ED0BE05E7DA628D6E92BEFB711",
+      "status": "playable",
+      "notes": "Boots; Activision/Taito/Crawfish logos, title menu (Play/Code/Options), SELECT YOUR SHIP and briefing screens, and color Space Invaders gameplay with ship movement/shots, alien waves, SHIELD bar and SCORE/HISCORE HUD work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "3999993D31E457BB279EFAC3E4A65FE4967BA861",
       "status": "playable",
       "notes": "Boots; title, intro, block-stacking gameplay with movement and drops, round clear, and difficulty select work.",
@@ -1176,6 +1190,13 @@
       "notes": "Boots; title, Stage 1 side-scrolling action gameplay, movement/shooting, score, and lives HUD work.",
       "testedWith": "3e77cdf",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "40D16062BF170647CDF060359FC65FF02350F40A",
+      "status": "playable",
+      "notes": "Boots; Taito/Activision/Crawfish logos, Space Invaders X title menu (Play/Code/Options), SELECT YOUR SHIP and briefing screens, and color Space Invaders gameplay with ship movement/shots, alien waves, SHIELD bar and SCORE/HISCORE HUD work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "40E278161A0268F00DCAE5B7F16AE390D0400937",
@@ -2926,6 +2947,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "9D662A4B95F8B562406EB89FAD8CADE1EDACA954",
+      "status": "playable",
+      "notes": "Boots; Imagineer/TimeNet logo and Space-Net Cosmo Blue title, opening portrait dialogue, agent registration (kana name, age, sex, blood type, confirmation), and Rainbow System warp-planet selection map with planet names and validation messages work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "9D7DE25431F3E31F244925E317E3D0933F5EFA2E",
       "status": "playable",
       "notes": "Boots; name entry, intro story/dialogue, overworld forest movement/exploration, NPC dialogue, and item/status menu screens work.",
@@ -2938,6 +2966,13 @@
       "notes": "Boots; title/mode select (Same Game/Tume Game/Ranking/Option), Level 1 intro, and card-clearing puzzle gameplay with cursor/selection, retry/give-up/BGM menu, and POINT/TIME/SCORE HUD work.",
       "testedWith": "9d118f8",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "9E94553ECB76E95EB85A5F8FBBB201B96271710A",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo, SELECT GAME MODE (1/2 Player), ROUND 01 READY, and vertical Space Invaders gameplay with cannon movement, shots, descending aliens, shields, SCORE/lives HUD and round restart work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "9EB52C525620E7BDA619F2161961071E8996C0DB",
@@ -3190,6 +3225,13 @@
       "notes": "Boots; title/IMF equipment menu, Mission 1 briefing, and top-down stealth action gameplay with movement, items, and HUD work.",
       "testedWith": "6cc7e64",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "AA0CFCB8E049533BC4AE9AFE4E97F5336425D5A7",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo, warehouse mode prompt, and Sokoban No.01-01 crate-pushing puzzle gameplay with player/box movement, retry/level-select menus and score display work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "AA59C7852897FB612DD20FC65ABA64D1785FE5D2",
@@ -3780,6 +3822,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CB249BD50DC8C7D503544383AF6FB5DF0E874AE5",
+      "status": "playable",
+      "notes": "Boots; J-WING logo, title menu (Story/Original/Edit/Option), opening Japanese story text and cutscene, and tile-grid Story gameplay with player movement and crate/object interactions work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "CBBBA5D4F80F2B4AB3E882CEB4F79C293A17904F",
       "status": "playable",
       "notes": "Boots; title, intro story, side-scrolling platforming with movement/jumping, enemies, lives/timer/score HUD, and game-over flow work.",
@@ -4032,6 +4081,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "DA48687F3A5EE547510A0EA9EB05859B4EA9531D",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Taito title, SELECT GAME MODE (1 Player/VS Play), and vertical Space Invaders gameplay with cannon movement, shots, descending aliens, shields, SCORE/lives HUD, and ROUND READY restart flow work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "DA745AA63684F53FB3EE6C19463ED4C132441CCB",
       "status": "playable",
       "notes": "Boots; name/birthday setup, confirmation, village story dialogue, and farm/outdoor movement work.",
@@ -4121,6 +4177,13 @@
       "notes": "Boots; intro, title/main menu, new-game story, and street beat-'em-up gameplay with movement, attacks, enemies, and HUD work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "DED83FDE342A5DC9E56CDBB91ACAD2CD5F4AC754",
+      "status": "playable",
+      "notes": "Boots; title and adventure-record/new-adventure settings (story speed/battle animation), gender selection, kana name entry/confirmation, and top-down RPG map gameplay with party sprites and NPC dialogue work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "DFAB75AB6BDC0765BA9A5D33A93FFDB114A49CBF",
@@ -4247,6 +4310,13 @@
       "notes": "Boots; character intro/select and versus fighting gameplay with movement/attacks, health bars, and round transitions (FIGHT!/ROUND 2) work.",
       "testedWith": "6512742",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "E6738767434F53AF8221FB06513C0758AB228A94",
+      "status": "playable",
+      "notes": "Boots; KID/Agetec title (NEW GAME/PASSWORD), SELECT LEVEL (EAGLE/ALBATROSS/ACE), STAGE 1 arena shooter gameplay with player movement/shots, enemies, TOP/SCORE/lives HUD, damage flash, and CONTINUE/END screen work.",
+      "testedWith": "1430343",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "E6A5C632B616E520B10B8B7589207C87C0092047",
