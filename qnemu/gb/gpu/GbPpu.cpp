@@ -547,12 +547,21 @@ void GbPpu::stepTiming()
             updateStatIrq();
         } else if (registers_.ly >= 145 || registers_.ly == 0) {
             updateLyc();
+        } else {
+            // On visible lines the LY=LYC comparator result is only visible
+            // after the next line's mode 2 entry, so clear the flag together
+            // with the LY increment.  If the line was held high by a previous
+            // LYC match, hand it off to the next line's mode-2 source so the
+            // transition does not create a spurious low/high edge (Pinball
+            // Fantasies).
+            const bool handOffLine = statIrqLine_
+                && (registers_.stat & StatBits::mode2Interrupt) != 0;
+            registers_.setLycCoincidence(false);
+            updateStatIrq();
+            if (handOffLine) {
+                statIrqLine_ = true;
+            }
         }
-        // On visible lines the LY=LYC comparator lags a little behind the LY
-        // increment; the new result becomes visible at the start of the line
-        // together with mode 2.  Keep the old coincidence flag and STAT line
-        // state until then so an LYC match on the previous line hands off to
-        // the next line's mode-2 source without a spurious low/high edge.
     }
 }
 

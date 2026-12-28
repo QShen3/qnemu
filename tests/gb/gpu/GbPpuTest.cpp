@@ -354,6 +354,21 @@ TEST_F(GbPpuTest, DmgLycLineHandsOffToMode2WithoutStatRetrigger)
     EXPECT_NE(interruptHandler->read(0xFF0F) & 0x02, 0);
 }
 
+TEST_F(GbPpuTest, LycCoincidenceClearsAtVisibleLineBoundary)
+{
+    // LYC=0 matches line 0.
+    while (ppu->read(0xFF44) != 1) {
+        ppu->step();
+    }
+
+    // The LY increment clears the visible LY=LYC flag immediately, before the
+    // next line enters mode 2.
+    EXPECT_EQ(ppu->read(0xFF41) & 0x07, 0x00);
+
+    ppu->step();
+    EXPECT_EQ(ppu->read(0xFF41) & 0x07, 0x02);
+}
+
 TEST_F(GbPpuTest, DmgStatWriteRaisesSpuriousInterruptInVBlank)
 {
     ppu->write(0xFF41, 0x00);
