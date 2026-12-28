@@ -639,6 +639,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "1DBFA27EBC11C63B86CB36075B807B24426DCFD5",
+      "status": "playable",
+      "notes": "Boots; Take 2/Tarantula/DMA logos, title and save-bank select, opening cutscenes with the scientist and EVO robot, and in-game station/space action sequences with mission/pause menu options (Smashing Start/Continue/Mission Brief/Replay Zone/Exit Zone/Leave SV) work.",
+      "testedWith": "3f2bbfe",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "1DC3E1C62E62F77AC633408B544AC1D02B3761EB",
       "status": "playable",
       "notes": "Boots; title, Area 1 side-scrolling movement, jumping, shooting, enemies, HUD, and game-over/continue screen work.",
@@ -1505,6 +1512,13 @@
       "notes": "Boots; title/character select, world-map/story screen, and city-destruction gameplay with monster movement/attacks, buildings/vehicles/enemies, score/health HUD, and START=CONTINUE pause/resume work.",
       "testedWith": "ebd6a16",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "4F816EEC1B5DC79928ADE9F3A3C687B8AA5B2F87",
+      "status": "playable",
+      "notes": "Boots; Konami/Todd McFarlane logos, Spawn title menu (START/PASSWORD/OPTIONS), comic-panel intro, chapter title cards, and side-scrolling action gameplay (alley on foot and highway motorcycle sequence) with enemies and timer/health HUD work.",
+      "testedWith": "3f2bbfe",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "4FCB6698E4FD6BB03812A35ED545EC68B7C11FA7",
@@ -2403,6 +2417,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "805BE36B4701DDA53B967C0153B9BFCC2C059F75",
+      "status": "playable",
+      "notes": "Boots; Looney Tunes/Warner Bros. copyright, Speedy Gonzales title (NEW GAME/PASSWORD), world map (COUNTRY/ICE/FOREST/MEXICO/DESERT), and side-scrolling platform gameplay in ICE ZONE with Speedy movement, enemies and LIVES/SCORE/TIME HUD work.",
+      "testedWith": "3f2bbfe",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "80A0E66754CE81A01385941459B9EA15A450B2B6",
       "status": "playable",
       "notes": "Boots; title/intro and desert/canyon platforming with Taz movement, jumps, collectibles/enemies, and score/lives/time HUD work.",
@@ -2695,6 +2716,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "8F448EAB7E6A05266D62F3564A00813F79314736",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo, TOWER 1-01 intro, and single-screen action/platform gameplay with Spanky movement/jumping, ball attacks, enemies, score/lives HUD and pause indicator work.",
+      "testedWith": "3f2bbfe",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "901DFC83C72E172D35A376835807FC788444A9BB",
       "status": "playable",
       "notes": "Boots; intro, name entry, and opening gameplay movement work; text and tiles render correctly.",
@@ -2798,6 +2826,13 @@
       "notes": "Boots; title, intro, event briefing, and checkerboard mini-game gameplay with Bart movement and balls/timer HUD work.",
       "testedWith": "6d696df",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "95F868358979C5BBDFA70920FB35B7D4E00BF8CC",
+      "status": "playable",
+      "notes": "Boots; Warner Bros./Sunsoft copyright, Speedy Gonzales Aztec Adventure title (NEW GAME/PASSWORD), WORLD MAP with Streets of Mexico City, and color side-scrolling platform gameplay with Speedy movement, enemies, and LIVES/SCORE/TIME HUD work.",
+      "testedWith": "3f2bbfe",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "96D25741F02EA4744BB9AD81B32F04226847649C",
@@ -2961,6 +2996,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "9D85634232053A52B8D3BBCA0F613337FCAB32A8",
+      "status": "playable",
+      "notes": "Boots; Nintendo/LJN/Marvel copyright, intro comic panel (Peter Parker wakes up with his head throbbing), and side-scrolling building action gameplay with Spider-Man movement/jumping, HUD icons and lives work.",
+      "testedWith": "3f2bbfe",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "9DCB5A95E808423E6BD1149319CA8EDA069363C8",
       "status": "playable",
       "notes": "Boots; title/mode select (Same Game/Tume Game/Ranking/Option), Level 1 intro, and card-clearing puzzle gameplay with cursor/selection, retry/give-up/BGM menu, and POINT/TIME/SCORE HUD work.",
@@ -2980,6 +3022,13 @@
       "notes": "Boots; title/new game, world map, town exploration, movement, and NPC dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "9EC7EF7F362CDA3C28A727D2D8A8458FFD80CDA0",
+      "status": "playable",
+      "notes": "Boots; 23 Bitmap Brothers/Spidersoft copyright, title menu (Knockout/League/Cup), team/player-stat screens for Brutal Deluxe and Revolver, and top-down arena match gameplay with players, ball and scoreboard/timer HUD work.",
+      "testedWith": "3f2bbfe",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "9F8ADF286E5CE5868C758B1C2F195EF596A3DF2B",
@@ -3231,6 +3280,13 @@
       "status": "playable",
       "notes": "Boots; Nintendo logo, warehouse mode prompt, and Sokoban No.01-01 crate-pushing puzzle gameplay with player/box movement, retry/level-select menus and score display work.",
       "testedWith": "1430343",
+      "testedOn": "2026-12-28"
+    },
+    {
+      "sha1": "AA4669D5A6D1C3A53DE889543D8477ADAE6F3ED4",
+      "status": "playable",
+      "notes": "Boots; Imagineer/TimeNet logo and Space-Net Cosmo Red title, opening portrait dialogue, agent registration (kana name, age, sex, blood type, confirmation), and Rainbow System warp-planet selection map with selectable planets, planet names and validation messages work.",
+      "testedWith": "3f2bbfe",
       "testedOn": "2026-12-28"
     },
     {
@@ -4242,6 +4298,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "E2319966EA5EBB99DB6F6178BB927DC1C7F734B2",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo, SELECT GAME MODE (EASY/HARD) and PUSH START, and side-scrolling beat 'em up gameplay with player movement/punches/kicks, enemies, and score/lives/time HUD work.",
+      "testedWith": "3f2bbfe",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "E250E681B26835FF60B5EF0D9CE4513D8CAF59E5",
       "status": "playable",
       "notes": "Boots; title, 1P/2P and MACHINE SELECT ship stats, then 3D rail/cockpit shooting with tunnel turns, radar/weapon HUD, and enemy targets work.",
@@ -4513,6 +4576,13 @@
       "notes": "Boots; title/main menu, biographies, ring select, and wrestling gameplay with wrestler movement/attacks, health bars, and match HUD work.",
       "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "EF05291A6197E5F1D9790422466E2663E76F64D4",
+      "status": "playable",
+      "notes": "Boots; Activision/Vicarious Visions/Marvel copyright, SPIDER-MAN title/CONTINUE, night-city and Japanese cutscene dialogue, and side-scrolling rooftop action gameplay with Spider-Man running/jumping, health bar, lives x2 and PAUSE work.",
+      "testedWith": "3f2bbfe",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "EF057156806DDDCC3D0CC5776843C639C6C3CAE4",
