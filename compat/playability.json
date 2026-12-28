@@ -751,6 +751,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "23C51363B64BD7CE2F2581E1FE9C5368FD8D8AFB",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Tonkin House title Sports Collection, TEAM SELECT (USA/BRA/ITA/JPN), READY match screen, and volleyball match gameplay with players, net, ball, scoreboard and PAUSE overlay work.",
+      "testedWith": "46eb6cb",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "249759398FB9E484B00E0D5416DA2411C79D2D39",
       "status": "playable",
       "notes": "Boots; title/language select, Championship menu, Fun Cup story intro, Arizona Desert intro, and desert road racing with racer movement, race HUD, and pause/RETURN-RETRY-QUIT menu work.",
@@ -812,6 +819,13 @@
       "notes": "Boots; player select, Round 1-1 gameplay, movement, bomb placement/explosions, timer, enemy counter, and game-over sequence work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "27A8C04BF7126D2B9F564B5F8F709C08817D9692",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Imagineer/Richard Naylor/Enigma Variations copyright, photo-portrait intro, and tile-sliding puzzle gameplay with cursor/block movement and TIME/LIVES HUD work.",
+      "testedWith": "46eb6cb",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "27A96410B38E695D9B80AE861AF3B472F0E84C60",
@@ -1112,6 +1126,13 @@
       "status": "playable",
       "notes": "Boots; Activision/Taito/Crawfish logos, title menu (Play/Code/Options), SELECT YOUR SHIP and briefing screens, and color Space Invaders gameplay with ship movement/shots, alien waves, SHIELD bar and SCORE/HISCORE HUD work.",
       "testedWith": "1430343",
+      "testedOn": "2026-12-28"
+    },
+    {
+      "sha1": "39761CFEDCFE4E5CF161F58A91F5FD364FC3DDB9",
+      "status": "playable",
+      "notes": "Boots; Unexpected Development/Malibu Games copyright, GAME SELECTION (Start a New Game/Restart Old Game), PLAYER 1 SELECTION (name/skill/M-F), COUNTRY OAKS course intro, and golf tee/power/top-spin/back-spin gameplay screens and HUD work.",
+      "testedWith": "46eb6cb",
       "testedOn": "2026-12-28"
     },
     {
@@ -1799,6 +1820,13 @@
       "notes": "Boots; title/intro, side-scrolling platforming with Rayman movement/jumps, collectibles, hazards/water, hearts/lives HUD, and GAME OVER flow work.",
       "testedWith": "a0b020f",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "5EEF57753B7FAAE2B9710E38BE30662B0B77383A",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo and intro city illustration, then side-scrolling platform gameplay with Spirou movement, jumping, doors, enemies and score/lives HUD work.",
+      "testedWith": "46eb6cb",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "5F36071DF7BE289C169768B1683947E972D26996",
@@ -3241,6 +3269,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "A777C399BB4B8D3E55EE0E8B29890E20B859D5E4",
+      "status": "playable",
+      "notes": "Boots; Konami title, name entry, F1 car info, GAME SELECT (Practice/Single Race/Series Circuit), COURSE SELECT (Sydney), and F1 racing gameplay with B acceleration, track scrolling, speed/gear/position/lap-time HUD work.",
+      "testedWith": "46eb6cb",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "A790D96526972D7CEB026CA27AE41FF475CCB2C5",
       "status": "playable",
       "notes": "Boots; title, file select, bonus chance, and Stage 1-1 block-breaking gameplay with paddle movement, ball bounces, enemies, and score work.",
@@ -3325,6 +3360,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "AB8272544D97B97D48420649070A927E6A0D2AC7",
+      "status": "playable",
+      "notes": "Boots; title Press A to Play, ONE PLAYER/TWO PLAYERS select, Football/Baseball selection, Innings, Team City (Cincinnati vs Atlanta), and baseball match gameplay with field view, pitcher/batter screens, pitch control and scoreboard/innings HUD work.",
+      "testedWith": "46eb6cb",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "ACD93F152574A47E2BEF3BA739F722BEC90BADEF",
       "status": "playable",
       "notes": "Boots; title and side-scrolling/arena action gameplay with character movement, attacks, enemies/items, score/HUD counters, and GAME OVER/title loop work.",
@@ -3344,6 +3386,13 @@
       "notes": "Boots; New Game opening/story scenes, movement, jumping, and enemy encounters work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "AE46EBE1D5A8BD13E9D7533B1FE3B04392630E41",
+      "status": "playable",
+      "notes": "Boots; Ubi Soft/Planet Interactive logos, multi-language select (English/Francais/Deutsch/Espanol/Italiano/Nederlands/Dansk), title and main menu (START/OPTIONS/PASSWORD/UBI KEY), intro comic panels, and color side-scrolling station platform gameplay with Spirou movement/jumping and HUD work.",
+      "testedWith": "46eb6cb",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "AE65800302438E37A99E623A71D1C954D73C843E",
@@ -3773,6 +3822,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "C71D031DA8206798A56BEAE6A90F143174A76947",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Imagineer/Richard Naylor/Enigma Variations copyright, photo-portrait intro, and tile-sliding puzzle gameplay with cursor/block movement and TIME/LIVES HUD work.",
+      "testedWith": "46eb6cb",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "C731F8BE269D74748AE54FE5CE5FAEA89A825E0F",
       "status": "playable",
       "notes": "Boots; title/Start-Continue menu, story dialogue/portraits, and side-scrolling beat-'em-up gameplay with movement/attacks, enemies, health HUD, and pause overlay work.",
@@ -4046,6 +4102,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "D3BEA58987C9904056587242BF3AD26F91B4EF34",
+      "status": "playable",
+      "notes": "Boots; Viacom/Nickelodeon/THQ copyright, title Press Start, main menu (New Game/Continue/Options), password/continue screen, comic-panel intro, and side-scrolling Bikini Bottom platform gameplay with SpongeBob movement/jumping, NPCs, signs and HUD work.",
+      "testedWith": "46eb6cb",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "D3E747B341D76DC3582257FE53111ECE385EB399",
       "status": "playable",
       "notes": "Boots; character roster/intro and versus fighting gameplay with movement/attacks, health bars, and rounds work.",
@@ -4121,6 +4184,13 @@
       "notes": "Boots; intro, name entry, room movement, menu, saving, and reloading SRAM/RTC work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "D9687896481316D873046DACA43CC0E259C32929",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Marvel/LJN copyright, STAGE 1-1 CENTRAL PARK (STOP 20 MUGGERS!), and side-scrolling action gameplay with Spider-Man movement/attacks, enemies, and score/health/lives HUD work.",
+      "testedWith": "46eb6cb",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "D984DEAF66933571404EB5BE754972D73EC7FBD5",
