@@ -961,6 +961,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "2E5E0610A7C535980B6A185CAB83248F6D6096B3",
+      "status": "playable",
+      "notes": "Boots; Ubi Soft logo, Street Racer title and GAME SELECT (Practice/Time Challenge/Championship/Bumper/Survival/Exit), character bio/stats, and stadium circuit racing gameplay with LAP/TIME/POS/TURBO HUD and league table/continue/quit screens work.",
+      "testedWith": "69cdd7f",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "2F82DD4A1537111D14F11EB13C7CE6FC748E83FE",
       "status": "playable",
       "notes": "Boots; Hudson intro, opening room exploration, dialogue/choices, and NPC interactions work.",
@@ -1203,6 +1210,13 @@
       "status": "playable",
       "notes": "Boots; Enix logo, space/anime opening cutscenes, ship crash scene, and in-game sci-fi facility sequence with character sprites, dialogue boxes and exploration movement work.",
       "testedWith": "e175348",
+      "testedOn": "2026-12-28"
+    },
+    {
+      "sha1": "3D2D65252FD57DC1D96C234A436FA377A769C708",
+      "status": "playable",
+      "notes": "Boots; Acclaim/Probe copyright, title mode menu (Skill/1P/2P/Music/Mode), intro camp/hi-score, and circular radar/wedge puzzle gameplay with glyph tiles, revealed symbols and ADR/LEV/delta counters work.",
+      "testedWith": "69cdd7f",
       "testedOn": "2026-12-28"
     },
     {
@@ -1472,6 +1486,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "4C22E06CB98119923126F6500568CE9F136A33C5",
+      "status": "playable",
+      "notes": "Boots; Accolade 1992 title and options prompt, vertically scrolling terrain shooter gameplay with ship movement/shots, enemies, SCORE/LIVES HUD, and game-over CONTINUE? YES/NO screen work.",
+      "testedWith": "69cdd7f",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "4C689CE3B99A5B585A452B095D72A688391EA0EB",
       "status": "playable",
       "notes": "Boots; title/menu and bug jungle platforming with movement, jumping, items/berries, and score/lives HUD work.",
@@ -1617,6 +1638,13 @@
       "notes": "Boots; title/menu and 5x5 bingo board gameplay with number calls, tile marking, C tiles, score 250, OH! TOO BAD! prompts, and next-board flow work.",
       "testedWith": "f0ac681",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "52FDAC69097E9323AB867E0139E860B9AD55D500",
+      "status": "playable",
+      "notes": "Boots; Capcom title GAME START, character select portrait grid, and Ryu vs Ken fight gameplay with movement/attacks, health/KO bars, ROUND 1/2 and stage work.",
+      "testedWith": "69cdd7f",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "5313C62C51B9B5417F764FE67B687F403F9765BB",
@@ -1813,6 +1841,13 @@
       "notes": "Boots; name/gender/pet setup, intro, and farm/farmhouse/barn/shed exploration with movement and dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "5C1D738F23A68CCE8D2561F91F06C9998E0FE5A9",
+      "status": "playable",
+      "notes": "Boots; Nintendo license, language select (English/French/German), Stranded Kids title, Select Player (Boy/Girl), name entry, and top-down island/beach exploration with character movement and dialogue boxes work.",
+      "testedWith": "69cdd7f",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "5CCAF8450862DAB90B45B06AB2DF291D72EA6033",
@@ -2625,6 +2660,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "86A97AD95738BBCBBE94FC9911D6FD6A92A7A636",
+      "status": "playable",
+      "notes": "Boots; Absolute 1994 title, START GAME/PASSWORD menu and command verification, and space gameplay with starships, phasers/torpedoes, POWER LEVEL/PHASERS/SHIELDS HUD and pause work.",
+      "testedWith": "69cdd7f",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "86AB2D43E62F8A765992BDEBE38B41A8D95EF5CB",
       "status": "playable",
       "notes": "Boots; logos/title menu, tournament bracket, and tennis match gameplay with court movement/swings, ball rallies, and score HUD work.",
@@ -2700,6 +2742,13 @@
       "notes": "Boots; title, file select, Level 1 Grass Land gameplay, movement, and jumping work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "8A50EB7863BF6ABF329F218AEA8BBD354A1BD970",
+      "status": "playable",
+      "notes": "Boots; Absolute Entertainment 1993 title, START GAME/PASSWORD menu and command verification, LCARS Picard/Enterprise/status/course screens, and space navigation/target gameplay with starfield, course/E.T.A. and systems HUD work.",
+      "testedWith": "69cdd7f",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "8AADD7DFB4ADD75D5AC5351658762E5F56E78C66",
@@ -3598,6 +3647,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "B7265343BD77F966B31F871FD471559266E5FC82",
+      "status": "playable",
+      "notes": "Boots; Koei title, top-down grid room/level gameplay with character movement, roaches, items and counter, LEVEL 1/2 banners, RETRY? prompt, and OPTION menu (Retry/Answer/Level/Help/BGM) work.",
+      "testedWith": "69cdd7f",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "B7308301706C5414BB75F33232042124D9A608F1",
       "status": "playable",
       "notes": "Boots; intro cutscene/dialogue, stage-select map, and desert stage action gameplay with movement/jumps/shooting, enemies, and health/weapon HUD work.",
@@ -3710,6 +3766,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "BCA2E328FE76D877F09251F2EFD5438116F0648C",
+      "status": "playable",
+      "notes": "Boots; Paramount/Ultra copyright, Enterprise bridge/portrait intro, galactic star map, and space/bridge gameplay with starfield ship, SHIELDS/POWER HUD and control panels work.",
+      "testedWith": "69cdd7f",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "BCC923E6E73EFE7E865625BB6ECF2EF08E380826",
       "status": "playable",
       "notes": "Boots; Nintendo/Visual Concepts/Virgin Games copyright, and side-scrolling platform gameplay with Spot and companion movement/jumping, HARD/EASY platform signs, world map (CARBONATED FOREST) and score/lives/SPOTS HUD work.",
@@ -3764,6 +3827,13 @@
       "notes": "Boots; title/control-type screen and isometric marble-course gameplay with rolling movement, ramps/slopes, score/timer HUD, and GAME OVER flow work.",
       "testedWith": "368f3df",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "C0086C92381B1561153FBE97FA455FC8C6573C1D",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Capcom title, player select and MAIN MENU (Start/Set Up/Player Change/Option/End), and 1P vs fight gameplay with Ryu/Charlie movement/attacks, health/level bars, TRAINING/round flow and pause menu work.",
+      "testedWith": "69cdd7f",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "C0613D654A4382F0C50FD4D389D3A6AEEF4D5207",
