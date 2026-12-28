@@ -44,6 +44,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "0296D0A60933C798B21399195789D10EB319872F",
+      "status": "playable",
+      "notes": "Boots; title Push Start, character/setup select screens, LET'S BATTLE intro, and color 1P vs CPU fighting gameplay with Jack/Pol health bars, ROUND 1, movement/attacks and stage work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "02C18D98A07B3AF9A1D26D0C3003F8E75C81F4D9",
       "status": "playable",
       "notes": "Boots; title, team/roster and lineup/menu screens, then baseball batting view with pitcher/batter, pitches/swings, scoreboard, runners, and count/status HUD work.",
@@ -112,6 +119,13 @@
       "notes": "Boots; SNOOPY MAGIC SHOW title menu (GAME START/PASSWORD), STAGE 001 top-down grid action with Snoopy, balls and magic cards, HI-SCORE/SCORE/lives HUD, and life-loss/stage screens work.",
       "testedWith": "5c09d11",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "081A6F607C4A07FC0BAB2F86CF0D1ADFF1173239",
+      "status": "playable",
+      "notes": "Boots; title/PLAYER SELECT grid, RULES screen, and 1P vs CPU fighting gameplay with Jack vs Goeire, health bars, ROUND 1, movement/attacks and stage work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "0840846BD0A3956FC49B5C7AEC598ADE93E3FF77",
@@ -693,6 +707,13 @@
       "notes": "Boots; title/new game, intro dialogue and choices, town/festival sequence, and town exploration with HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "1FB714757E9A0AD02C96FEB57A0D04163E44DC74",
+      "status": "playable",
+      "notes": "Boots; STAR FISH presents Super Black Bass Pocket title, DATA1-3 new-game save slots, assistant intro dialogues, ENTRY name keyboard, STAGE MAP/tournament intro, and top-down lake/boat fishing gameplay with TIME/fish counters, lure selection grid and dialogue tips work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "201ABC73CF669F71A477A431D387518F4B488C1F",
@@ -1372,6 +1393,13 @@
       "notes": "Boots; title, start, and side-scrolling shooter gameplay with ship movement, shots, enemies, score/lives HUD, and pause work.",
       "testedWith": "c5ab053",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "44070E77EB2B56B67F979E444D404E56B67EDBB0",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Elorg/BPS copyright, Super Bombliss DX title and 1PLAYER/2PLAYERS/OPTION select, stage/level select, and color falling-block puzzle gameplay with NEXT queue, Score/Stage/Grand Score HUD work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "44236627939371A6DB564852F0536F969B21595E",
@@ -2723,6 +2751,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "86EC8D2E1A3151878B3D6A6C22D14A1AC7D26E39",
+      "status": "playable",
+      "notes": "Boots; STAR FISH presents Super Black Bass Pocket 2 title, scenario select/record transfer menu, save slots and assistant intro, name-entry keyboard and confirmation, wake-up story dialogues, STAGE MAP/tournament intro, and top-down lake/boat fishing gameplay with TIME/fish counters, lure selection grid and dialogue tips work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "8710CEECBE3E7ADE67C0362CC3B455ACEB67A90D",
       "status": "playable",
       "notes": "Boots; title/intro and mansion platforming with movement, jumping, enemies, hearts/score HUD, and stairs/rooms work.",
@@ -2828,6 +2863,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "8C795B6D8EBC3A796821A6B2879F3E5CEBF9215C",
+      "status": "playable",
+      "notes": "Boots; Morning Star Multimedia/credits, title and version/players/brick-sound setup screen, and color brick-breaking gameplay with paddle movement, B-serve ball launch, ball bounce, brick destruction and ball/score HUD work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "8D1B81E456B271AD8F49A2C6EFC9CA2504A24591",
       "status": "playable",
       "notes": "Boots; title and side-scrolling platforming with Bonk movement, jumps/headbutts, enemies, and hearts/score/lives HUD work.",
@@ -2882,6 +2924,13 @@
       "notes": "Boots; Nintendo logo, TOWER 1-01 intro, and single-screen action/platform gameplay with Spanky movement/jumping, ball attacks, enemies, score/lives HUD and pause indicator work.",
       "testedWith": "3f2bbfe",
       "testedOn": "2026-12-28"
+    },
+    {
+      "sha1": "8F44CD2D819A3CD0AB697E60939D5921E29609AC",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Elorg/BPS copyright, Super Bombliss title and 1PLAYER/2PLAYERS mode select, Select Stage screen, and falling-block puzzle gameplay with NEXT queue, Score/Stage/Grand Score HUD work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "901DFC83C72E172D35A376835807FC788444A9BB",
@@ -3633,6 +3682,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "B416F8FE1D229BD4E90259F2E6A7D78DD1F7BF3E",
+      "status": "playable",
+      "notes": "Boots; STAR FISH presents Super Black Bass Pocket 3 title, save slots and assistant intro, ENTRY name keyboard, lake/dock intro scenes, and color top-down fishing gameplay with TIME/fish counters, lure selection grid and dialogue tips work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "B41A14394BBD890E341BF5D27F297CB5E906FD60",
       "status": "playable",
       "notes": "Boots; title/copyright, Game Set Up, team select, coin toss, kickoff/field football gameplay with playbook/plays, scoreboard, pause menu, and stats screens work.",
@@ -4331,6 +4387,13 @@
       "notes": "Boots; Toaplan title and single-screen platform gameplay with snow-throwing player, enemies, and score/lives HUD work.",
       "testedWith": "3084de7",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "D5184C1849D8E0ADDD4E1D31812068931BF98ADC",
+      "status": "playable",
+      "notes": "Boots; Taito 1994 title and menu (1P START/VS PLAY START/OPTION), PARTS SELECT and Nancy at Chase H.Q. briefing, and pseudo-3D chase driving gameplay with B acceleration, road/scenery scrolling, SCORE/TIME/SPEED/DAMAGE/DISTANCE HUD work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "D5C37EABE3311666123B22F44A973C06D96BFCE0",
@@ -5115,6 +5178,13 @@
       "notes": "Boots; title/credits and side-scrolling ninja action platforming with movement/jumping/attacks, enemies, and HUD work.",
       "testedWith": "26a7b80",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "F98FF68B3004212D09904C5DB5CCFCF1D20405C3",
+      "status": "playable",
+      "notes": "Boots; Morning Star Multimedia/credits, title and version/players/brick-sound setup screen, and brick-breaking gameplay with paddle movement, B-serve ball launch, ball bounce, brick destruction and ball/score HUD work.",
+      "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "F9B048C7C18148197AD82EC9DEC65CE124D663E1",
