@@ -1115,6 +1115,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "36EAC648D0406C84D6708695F30BC8739D1BC648",
+      "status": "playable",
+      "notes": "Boots; Hudson title, My-B name entry kana keyboard, mode select, B-Da Mode menu/LEVEL 1 select, and top-down marble-shooting stage gameplay with B-Daman launcher, bomb targets, retry prompt and score/result screens work.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "37085973519D61E17797693B23016493DA56A462",
       "status": "playable",
       "notes": "Boots; title/Quest Mode menu, New Game, stage movement, object interactions, and Jinbe dialogue work.",
@@ -1430,6 +1437,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "48F225F86985D5FB09877E028BAAD8A6F3EE8D95",
+      "status": "playable",
+      "notes": "Boots; I'MAX title (START/PASSWORD), LEVEL SELECT (EASY/HARD), stage intro, and side-scrolling sumo beat 'em up gameplay with player movement/attacks, rival sumos, health/lives HUD work.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "493834DB1C3C7859086A1C570A4BF5E5F6DD332B",
       "status": "playable",
       "notes": "Boots; title/start, mode select (Gator 1Player/2Players/Match Play), and pinball table gameplay with flippers, bumpers, bonus displays, and score HUD work.",
@@ -1500,6 +1514,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "4D3CB96DA714D785DFBCC3BA242F9A7A221C9CBB",
+      "status": "playable",
+      "notes": "Boots; HOT-B presents/title (NEW GAME/CONTINUE), ENTRY name-entry keyboard and tournament registration dialogue, STAGE MAP Green Lake, tournament intro speeches, and top-down lake/boat fishing gameplay with TIME/fish counters, lure selection grid and dialogue tips work.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "4D8FA4D930F7F2BA7D674EED1C5A284F20C434CA",
       "status": "playable",
       "notes": "Boots; title/intro and side-scrolling platforming gameplay with Bugs movement, jumping, and environments/obstacles work.",
@@ -1512,6 +1533,13 @@
       "notes": "Boots; Kemco title/language select, opening story/scene, and point-and-click castle gameplay with MOVE and LOOK/TAKE/OPEN/CLOSE command menu work.",
       "testedWith": "c28708b",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "4E1D17772EB939CB0A3BCE73E4378384D96836CE",
+      "status": "playable",
+      "notes": "Boots; Ubi Soft logo, Street Racer title and GAME SELECT (Practice/Time Challenge/Championship/Bumper/Survival/Exit), character bio/stats, and stadium circuit racing gameplay with LAP/TIME/POS/TURBO HUD and league table/continue/quit screens work.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "4E1D964D31013E79ECAE4A49DCD3777CC7E06AF2",
@@ -2410,6 +2438,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "7AD8CB997676B30BEFDEBB7FAE2A341D3712CEF1",
+      "status": "playable",
+      "notes": "Boots; Absolute 1994 title/intro quote, Iraq/Kuwait/Saudi map and MISSION 1 briefing, and first-person tank gameplay with dashboard (120mm/LASER/SMOKE, ammo/radar/compass) and controls work.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "7B5AABC533784634CA210A2ED2B44BA136DC7276",
       "status": "playable",
       "notes": "Boots; title/cutscene scenes with character portraits and dialogue, plus character-select screen work.",
@@ -2777,6 +2812,13 @@
       "notes": "Boots; title/new game, Boy/Girl naming, and dungeon exploration with movement and HP/MP/WILL HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "8C587086F3DEC061027322DA305081E3AA06FF60",
+      "status": "minor-issues",
+      "notes": "Boots; STAR FISH presents Super Black Bass Real Fight title and color fishing gameplay with lake/boat view, LINE/TIME HUD, cast/line-distance tracking, fish on line and dialogue prompts work; rumble output is not implemented.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "8C69EB7EC5BC809EDC8CAA255576F919EA722DAD",
@@ -3675,6 +3717,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "B7DAC857947FCE1069145A1F5D560C26AA3C8F42",
+      "status": "playable",
+      "notes": "Boots; Bandai 1992 title (START/PASSWORD/OPTION), STAGE 1 portrait card, and side-scrolling action gameplay with hero movement, large rock block obstacles/stage scrolling and PHO LIFE HUD work.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "B858E5A7B5B87578FB14A60A2D9A330A6C8A10EB",
       "status": "playable",
       "notes": "Boots; title and street brawler/shooter gameplay with movement, attacks, enemies, and ammo/score/lives/time HUD work.",
@@ -4249,6 +4298,13 @@
       "testedOn": "2026-12-28"
     },
     {
+      "sha1": "D3C31E41709C54AF328787036DB1B98997F508EA",
+      "status": "playable",
+      "notes": "Boots; Activision copyright/logo, Stuart Little The Journey Home title/menu (STORY GAME/QUICK GAME/OPTIONS/PASSWORD/CREDITS/HI-SCORE), comic-panel intro/dialogue, and side-scrolling house platform gameplay with Stuart movement/jumping, obstacles, hearts/LIVES/SCORE HUD work.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "D3E747B341D76DC3582257FE53111ECE385EB399",
       "status": "playable",
       "notes": "Boots; character roster/intro and versus fighting gameplay with movement/attacks, health bars, and rounds work.",
@@ -4443,6 +4499,13 @@
       "notes": "Boots; intro, title/main menu, new-game story, and street beat-'em-up gameplay with movement, attacks, enemies, and HUD work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "DE575DF6A3752FE3A2013A752054B7B76975E367",
+      "status": "playable",
+      "notes": "Boots; I'MAX title (START/PASSWORD), LEVEL SELECT (EASY/HARD), stage intro, and side-scrolling sumo beat 'em up gameplay with player movement/attacks, rival sumos, health/lives HUD work.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "DED83FDE342A5DC9E56CDBB91ACAD2CD5F4AC754",
@@ -4667,6 +4730,13 @@
       "notes": "Boots; title, save/erase screen, intro, name entry, room exploration, and inventory/save screen work.",
       "testedWith": "3cd64d8",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "EA2445E062C535F8D8A3129D7016F5E8A7AC82CF",
+      "status": "playable",
+      "notes": "Boots; title/class race setup (Special Class/1 Race/1 USA/Lap 03), CAR SELECT list/stats, START POSITION grid, and pseudo-3D F1 racing gameplay with A acceleration, track/scenery scrolling, speed/lap/time/position HUD work.",
+      "testedWith": "a3bfb4a",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "EA432C3F2B0D92B4CF03D762E273ABC68F45F072",
