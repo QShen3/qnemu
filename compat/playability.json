@@ -93,6 +93,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "075512A3AF4BC7C2DA2D51D84DF2D04C81B2A8AD",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Visual Concepts/Virgin Games copyright, and side-scrolling platform gameplay with Spot and companion movement/jumping, HARD/EASY platform signs, world map (CARBONATED FOREST) and score/lives/SPOTS HUD work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "07B6174A413858F84BFC480169945C7FD1A372B9",
       "status": "playable",
       "notes": "Boots; game-select menu and playable minigames including Ball/Game A with movement, score/top HUD, and pause overlay work.",
@@ -436,6 +443,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "170A9B400E7DB3270883DBB58704FC141053FAA9",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Sports Illustrated for Kids title and CONTENTS menu (It's Snowtime/Blazin' Boards/Paths of Glory/Triathlon/Table Dare), winter sports race gameplay with obstacles, timer/score HUD, and GAME PAUSED overlay work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "171E4D54F22F8DC137D12828FCC2DA9874C56970",
       "status": "playable",
       "notes": "Boots; title and Round 1 puzzle-room gameplay with character movement, blocks/enemies, and Round/scroll menu work.",
@@ -539,6 +553,13 @@
       "notes": "Boots; title sequence and options/begin-game menu work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "1A84BB71A8E655F9741F825D515CB9CE02CFAB9A",
+      "status": "playable",
+      "notes": "Boots; Kemco 1992 title, SELECT A SPY (WHITE/BLACK), FIRST OPERATION TARGET briefing/GOOD LUCK, and top-down room gameplay with spy movement, doors, trap items and TRAP TIME HUD work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "1AAFCEF0DD5FBB8E95188631E0B2DECDF84E9AED",
@@ -1178,6 +1199,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "3D07AE53BA21EDA4923BF4DA6C938E2A407C990C",
+      "status": "playable",
+      "notes": "Boots; Enix logo, space/anime opening cutscenes, ship crash scene, and in-game sci-fi facility sequence with character sprites, dialogue boxes and exploration movement work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "3D8A6FCC644290C9D88FE2918BFA6007EE811DE8",
       "status": "playable",
       "notes": "Boots; title and flip-screen room action/puzzle gameplay with player movement, stage display, score HUD, and pause work.",
@@ -1624,6 +1652,13 @@
       "notes": "Boots; title/mode select and Stage 1 block-puzzle gameplay with cursor selection, block movement, timer/clear/block/stage HUD, and continue prompt work.",
       "testedWith": "5096192",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "556F6BF41D671A80B0B71D5897C4D8A6FFC7B5B1",
+      "status": "playable",
+      "notes": "Boots; Atlus title (ADVENTURE/VS/PASSWORD) and prologue story/dialogue scenes, then top-down maze room exploration with Spud movement and room transitions work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "560D62B96A1B9820E3FD953F76E33B4F5FDC9E2F",
@@ -2170,6 +2205,13 @@
       "notes": "Boots; title and Start into gameplay work.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "7249CDAF769F959F527A6E01435420BB8102DF7A",
+      "status": "playable",
+      "notes": "Boots; Kemco title, training YES/NO prompt, MODE MENU (VS COM/VS PLAYER), MISSION SELECT (Special Agent/Money Bags/Speed Boat/Sky Cars), and split-screen spy gameplay with rooms, doors, traps/items, timer and status HUD work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "728E458D4B13CDC8A0026DC28C5A14F1D72D9DA4",
@@ -3038,6 +3080,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "9E203F04857CD84EC49B0E6C6D4917B1A5CC199E",
+      "status": "playable",
+      "notes": "Boots; Kemco/First Star copyright, SPY vs SPY title, mode select (VS COM/VS PLAYER), and split-screen spy-vs-spy gameplay with rooms, doors, traps/items, timer and status HUD work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "9E94553ECB76E95EB85A5F8FBBB201B96271710A",
       "status": "playable",
       "notes": "Boots; Nintendo logo, SELECT GAME MODE (1/2 Player), ROUND 01 READY, and vertical Space Invaders gameplay with cannon movement, shots, descending aliens, shields, SCORE/lives HUD and round restart work.",
@@ -3374,6 +3423,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "ACE72E1D6607B162BDAA88499DB9828444ECD2C0",
+      "status": "playable",
+      "notes": "Boots; Nintendo/DTMC/Hect title/instructions, and two-dimensional poker grid gameplay with NEXT card queue, card placement cursor, CARD/TIME/LV/RND/RPLY/POINT HUD, and PAUSE screen work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "AE24E07E8906BAE07661CF5B8F50CD9B86A5C94D",
       "status": "playable",
       "notes": "Boots; logos/main menu, game-type/profile/player-order setup, tile drawing, board/rack gameplay, and pause menu work.",
@@ -3654,6 +3710,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "BCC923E6E73EFE7E865625BB6ECF2EF08E380826",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Visual Concepts/Virgin Games copyright, and side-scrolling platform gameplay with Spot and companion movement/jumping, HARD/EASY platform signs, world map (CARBONATED FOREST) and score/lives/SPOTS HUD work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
+    },
+    {
       "sha1": "BD210707DF413D97EAA1D5B050F3A1B859C30C5E",
       "status": "playable",
       "notes": "Boots; skater/level select, goals checklist, and Foundry gameplay with movement, jumps/grinds, collectibles, and timer/best-score HUD work.",
@@ -3925,6 +3988,13 @@
       "notes": "Boots; title/Level 1 Jungle By Day, and platforming with Mowgli movement, jumping, collectibles, and lives/time HUD work.",
       "testedWith": "2ca4882",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "CAABAA2E9CBAB27859DB80EF6B0E90E7B94B3BD0",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo, mode select screen (4 modes), and block/puzzle action gameplay with NEXT queue, playfield pieces/characters, LEVEL/TIME/SCORE HUD and pause work.",
+      "testedWith": "e175348",
+      "testedOn": "2026-12-28"
     },
     {
       "sha1": "CB1811AC8969F6B683DF954B57138DD28EBB40FF",
