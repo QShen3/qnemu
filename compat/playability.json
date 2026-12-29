@@ -989,6 +989,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "2DBE45E3D5912B270B8BFACC5D9FFC836FE74284",
+      "status": "playable",
+      "notes": "Boots; Banpresto copyright/credits, title/menu, robot table intro, and color pinball gameplay with ball launch, table action, ball save, end-of-ball bonus, game over and save/score screens work.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "2E23477EB8738D7FB45E13B02F054422222C9C4F",
       "status": "playable",
       "notes": "Boots; intro, title/start game, run-and-gun stage gameplay with movement, jumping, shooting, enemies, platforms, score, and continue flow work.",
@@ -1169,6 +1176,13 @@
       "notes": "Boots; Capcom USA/Toaplan title and single-screen platform gameplay with snow-throwing player, enemies, and score/lives HUD work.",
       "testedWith": "3084de7",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "37C0A74532ED283F56E940BB5C38E757A0EEE6E0",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Rare copyright, title screen, and isometric RC-car racing gameplay with car movement, track obstacles and race position/lap/score/time HUD work.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "37D0737BE3773AD62664645D34505A136F0BE99B",
@@ -1507,6 +1521,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "4974D8E868CC359DCA73312749B71B0F163DF92E",
+      "status": "playable",
+      "notes": "Boots; Nintendo/PBS intro dialogue, name-entry keyboard, game-start screens, and board-game map with trains and property/company status screens work.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "49A07665695018B29DEF2CF3F843E10B88889775",
       "status": "playable",
       "notes": "Boots; title and stage-select, side-scrolling action gameplay with movement/jumps, hazards, STAGE/SCORE/LIFE HUD, and pause work.",
@@ -1540,6 +1561,13 @@
       "notes": "Boots; title/intro and side-scrolling action gameplay with movement, attacks, enemies, and LIFE/HUD work.",
       "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "4B96D2447B763F08D079EB07B95B6627D3FC120B",
+      "status": "playable",
+      "notes": "Boots; title, bear story intro, hiragana name-entry keyboard, birthday setup, town map, and color house interior exploration with bear movement and furniture interaction work.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "4C22E06CB98119923126F6500568CE9F136A33C5",
@@ -2023,6 +2051,13 @@
       "notes": "Boots; title/track select and pseudo-3D rally racing with car driving, countdown, position/best/current/time HUD work.",
       "testedWith": "6cc7e64",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "642F4F6B043D8886D02552430BF3B3C87142AD2D",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Banpresto title, Rider vs opponent matchup intro, and pachinko board gameplay with animated pocket reveals, character effects and score displays work.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "643CBD566D35CE8DBE0F24627E4862C09805A04C",
@@ -3584,6 +3619,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "AAADB040EE6D85418E12F9993BEB4F2CB8DC9953",
+      "status": "playable",
+      "notes": "Boots; Nintendo title, map/status screen, and side-scrolling platforming gameplay with Mario, enemies, blocks/obstacles and lives/score/coin/time HUD work.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "AB0A9630C16407549DA28FF47AC4DA33579975E4",
       "status": "playable",
       "notes": "Boots; title/intro dialogue and menu, overhead room movement, world-map selection, and side-scrolling shooter gameplay with ship movement/scrolling and terrain work.",
@@ -3617,6 +3659,13 @@
       "notes": "Boots; title and side-scrolling/arena action gameplay with character movement, attacks, enemies/items, score/HUD counters, and GAME OVER/title loop work.",
       "testedWith": "f33ee22",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "ACDE7750BCF99D7BB76B895534FDA43ECE222DFA",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Leland/Tradewest copyright, initials/country entry, race intro, and top-down off-road truck racing gameplay with track movement, rivals and position/lap/score HUD work.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "ACE72E1D6607B162BDAA88499DB9828444ECD2C0",
@@ -4053,6 +4102,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "C142845225145F1ECE8AA4CDFD207402146EDFC0",
+      "status": "playable",
+      "notes": "Boots; Nintendo title, controller/player setup, name entry, game setup menus, and board-game map with date/destination distance prompts, train movement, and property/company stock screens work.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "C178DAFC472DE4C8DCDBC8361EE078641AE61B84",
       "status": "playable",
       "notes": "Boots; title and language/flag select, main menu, squad selection/tactics, top-down football match gameplay with player movement, ball and match clock, plus league table/results screens work.",
@@ -4268,6 +4324,13 @@
       "notes": "Boots; title, control select, and Stage 1 driving/pursuit gameplay with steering/acceleration, traffic, and score/time/damage/distance HUD work.",
       "testedWith": "ce242c7",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "CBD6CA89332EE11F89B580E53B53285760DD025A",
+      "status": "minor-issues",
+      "notes": "Boots; title/PUSH START, fishing tutorial dialogue with portraits and fish/rod choice screens, then color underwater fishing gameplay with rod/line, fish swimming, line/HUD indicators and pause work; rumble output is not implemented.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "CC1F12F3EC3852657A14D11C13D1EF91FBDDA5BB",
@@ -4765,6 +4828,13 @@
       "notes": "Boots; title/intro scene and Fun House room platform-puzzle gameplay with Krusty movement, climbing/jumping, rats/obstacles, HUD, and Start pause/resume work.",
       "testedWith": "368f3df",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "E61D564E1FF19EB4B7C62A6CD96214F2BCA4B01D",
+      "status": "playable",
+      "notes": "Boots; Super Mario Bros. Deluxe title/menu, file select, overworld map, and color side-scrolling platforming gameplay with Mario, blocks/enemies, coin/score/time/lives HUD work.",
+      "testedWith": "0076b6f",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "E61F7FAAD888E5A1C56FFE66FA3C0330B5EE459B",
