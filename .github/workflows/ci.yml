@@ -72,7 +72,9 @@ jobs:
 
   macos:
     name: macOS (AppleClang)
-    runs-on: macos-latest
+    # The arm64 macos-latest runners frequently fail to acquire under capacity
+    # constraints; the Intel image is much more reliable for this job.
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
