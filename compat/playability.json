@@ -457,6 +457,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "16F5D02E0272FBB2B0A3C219487484C7013BA4FB",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Epoch logo, cloud intro/title, color room interior with rabbit character, then illustrated village map with location markers/labels, D-pad selection, hearts and dialogue prompts work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "170A9B400E7DB3270883DBB58704FC141053FAA9",
       "status": "playable",
       "notes": "Boots; Nintendo/Sports Illustrated for Kids title and CONTENTS menu (It's Snowtime/Blazin' Boards/Paths of Glory/Triathlon/Table Dare), winter sports race gameplay with obstacles, timer/score HUD, and GAME PAUSED overlay work.",
@@ -723,6 +730,13 @@
       "testedOn": "2026-12-29"
     },
     {
+      "sha1": "1FF322B5F44D21C951DCDF8D062D99FFA65827E3",
+      "status": "playable",
+      "notes": "Boots; Nintendo/THQ presents, story text, controls diagram, and side-scrolling platformer gameplay with Swamp Thing movement/jumping, enemies, NORMAL health/lives/score HUD work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "201ABC73CF669F71A477A431D387518F4B488C1F",
       "status": "playable",
       "notes": "Boots; title/boss-select intro, opening stage platforming with movement/jumps/shooting, enemies, and weapon/health HUD work.",
@@ -805,6 +819,13 @@
       "notes": "Boots; Nintendo/Tonkin House title Sports Collection, TEAM SELECT (USA/BRA/ITA/JPN), READY match screen, and volleyball match gameplay with players, net, ball, scoreboard and PAUSE overlay work.",
       "testedWith": "46eb6cb",
       "testedOn": "2026-12-28"
+    },
+    {
+      "sha1": "2489B5C2572246EDF3F28F9D62ABCDA9D63B62BF",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Ubisoft/Suzuki Alstare Extreme Racing title, TIME ATTACK/CHAMPIONSHIP/OPTIONS/DUAL RACE menu, and color motorcycle racing gameplay with track scenery, rider, lap/position/speed/time/gear HUD and pause work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "249759398FB9E484B00E0D5416DA2411C79D2D39",
@@ -1276,6 +1297,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "3CCB37FD8E6E39A9E8421EE6F1AE199B4586AFC1",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Kemco title, FILE 1-3 NEW slots, intro story, King's room dialogue, and first-person RPG exploration with room map, MOVE/LOOK/ITEM/OPEN/MAGIC/HIT/POWER command menu and GOLD status work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "3D07AE53BA21EDA4923BF4DA6C938E2A407C990C",
       "status": "playable",
       "notes": "Boots; Enix logo, space/anime opening cutscenes, ship crash scene, and in-game sci-fi facility sequence with character sprites, dialogue boxes and exploration movement work.",
@@ -1449,6 +1477,13 @@
       "notes": "Boots; Nintendo/Elorg/BPS copyright, Super Bombliss DX title and 1PLAYER/2PLAYERS/OPTION select, stage/level select, and color falling-block puzzle gameplay with NEXT queue, Score/Stage/Grand Score HUD work.",
       "testedWith": "41b6429",
       "testedOn": "2026-12-29"
+    },
+    {
+      "sha1": "440D0010386F3F2D658740CC6584558F546482A6",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Epoch logo, cloud title, storybook scenes with rabbit family and pendant, house interior exploration, item/inventory screens (pendant, watering can, etc.), status/options screens and dialogue work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "44236627939371A6DB564852F0536F969B21595E",
@@ -1976,6 +2011,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "5B6F268D945BCDB070195459582F01B434C01495",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Koei presents, character select and name entry, island/town intro and color visual-novel scenes with portraits/dialogue, allowance/heart counters, inventory/recipe ingredient screens and cooking dialogue work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "5B85D2ACCD3877E80D73A7AD19D9F55C288F43CC",
       "status": "playable",
       "notes": "Boots; name/gender/pet setup, intro, and farm/farmhouse/barn/shed exploration with movement and dialogue work.",
@@ -2037,6 +2079,13 @@
       "notes": "Boots; Nintendo logo and intro city illustration, then side-scrolling platform gameplay with Spirou movement, jumping, doors, enemies and score/lives HUD work.",
       "testedWith": "46eb6cb",
       "testedOn": "2026-12-28"
+    },
+    {
+      "sha1": "5F30147162E2A38DBB90A233F22DF0A6AA3D99FB",
+      "status": "playable",
+      "notes": "Boots; Nintendo title, prologue text pages, then first-person RPG gameplay with room movement, MOVE/LOOK/OPEN/MAGIC/USE/HIT/POWER menus, enemy encounters/battles, Moth/Skeleton battles, HP/MP/GOLD/EX HUD and level-ups work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "5F36071DF7BE289C169768B1683947E972D26996",
@@ -2648,6 +2697,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "7E037008EABF01FA647CDFB0D5C88766A6F77423",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, SCI copyright/logo, SWiV title/start/password menu, and color top-down shoot-'em-up gameplay with vehicle, projectiles, enemies/terrain, SC/BULLET/lives HUD and pause work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "7E9E21DB84D1BFDAB3C604C9E3328F624F86A9B1",
       "status": "playable",
       "notes": "Boots; title/new game, name entry/difficulty, mission briefing/control/commander/intel/people tabs, and operative roster/reserve stats work.",
@@ -3232,6 +3288,13 @@
       "notes": "Boots; title/intro and beanstalk/cloud platforming with movement, jumps, enemies, and HUD work.",
       "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "98D0E39251413F2F3BF2F001C48CCF88F27190BA",
+      "status": "playable",
+      "notes": "Boots; Nintendo/LoZC title and START/CONTINUE, driver story dialogue, machine select with gear/accelerator/body/spin stats and money, top-down F1 circuit racing with multiple cars, then finish/result points screen work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "98F46ABBD8792BF716928BF2E28AF94AF467EF51",
@@ -4226,6 +4289,13 @@
       "notes": "Boots; title/story, wrestler select, and ring wrestling gameplay with movement/attacks, health/timer HUD, and pause work.",
       "testedWith": "864c9a5",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "C681530A49A5287EF59B4BAE02CB1F9E82C72386",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Software 2000 copyright and Swing title/intro, then color arcade puzzle gameplay with numbered balls/columns stacking on girders, target/bonus rows, score/level HUD and pause work.",
+      "testedWith": "50f7bdb",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "C71D031DA8206798A56BEAE6A90F143174A76947",
