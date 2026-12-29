@@ -499,6 +499,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "1810B088F5CB395512A04BA6A3C47D9AB74AA8CC",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Culture Brain title and PUSH START, then side-scrolling beat-'em-up gameplay with Jack, enemy waves, health/score HUD, GAME OVER and return to title work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "185B95313D437B9E4BED2D10A346D16C4640325C",
       "status": "playable",
       "notes": "Boots; Beam Software/Interplay logos, Klondike draw-mode selection, and Klondike solitaire tableau/foundation gameplay with card cursor, draw, OPTIONS menu (Redeal/Undo/Deal Again/New Game/Game Over/Music) and score/time HUD work.",
@@ -952,6 +959,13 @@
       "notes": "Boots; title, story mode intro/dialogue, and bubble puzzle gameplay with aiming/shooting, colored bubbles, and win/round HUD work.",
       "testedWith": "770ff3c",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "2C2A1C2DE0C2A88BC0A73B44F04F2CA434573D68",
+      "status": "playable",
+      "notes": "Boots; Super Chinese Land 1-2-3' title/start prompt, SGB-style intro illustration, and side-scrolling beat-'em-up gameplay with Jack, enemies, health and score HUD work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "2CAF47C20D8632E47C4426DD3564E76415139973",
@@ -1976,6 +1990,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "608092D4BE5D32D5B8B4D50C2D9284A00EA885CB",
+      "status": "playable",
+      "notes": "Boots; Nintendo and Super Hunchback title with Imagineer/Ocean copyright, then side-scrolling platformer gameplay with movement, rolling hazards and score/EXTRA HUD work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "60F240476D2FAC81B1EFB83E1128E6223C766F15",
       "status": "playable",
       "notes": "Boots; copyright/NewKidCo, Grouchland options (music/sound/difficulty), story intro text, and side-scrolling street gameplay with Elmo movement/items and HUD work.",
@@ -2177,6 +2198,13 @@
       "notes": "Boots; language select, title, and top-down action-adventure gameplay with movement, jumping, inventory grid, and hearts/ammo HUD work.",
       "testedWith": "6d696df",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "6D8EF3FDD1702D629C679636698E1D483FC3723B",
+      "status": "playable",
+      "notes": "Boots; title/PUSH START, story intro panels/dialogue, and top-down village overworld exploration with player movement, animated NPCs/buildings and HUD work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "6E1610450DA0C836983A1C310524639FEFCC304F",
@@ -2571,6 +2599,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "7F355E4A02FBEFA3F539FA95F089C8A48508A937",
+      "status": "playable",
+      "notes": "Boots; title/PUSH START, story intro panels/dialogue, top-down overworld movement, random encounter/battle menu and side-view turn-based combat, then return to overworld work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "7FF76205C59CD090FDC91B2D8C57CB44FD4B009B",
       "status": "playable",
       "notes": "Boots; copyright/STAGE intro and falling-block puzzle gameplay with stack/movement, character blocks, and SCORE/TIME HUD work.",
@@ -2847,6 +2882,13 @@
       "notes": "Boots; title/new game, Boy/Girl naming, and dungeon exploration with movement and HP/MP/WILL HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "8BECF5A8834285F2AFF42812C8E44D864EE46D02",
+      "status": "playable",
+      "notes": "Boots; VR1 Japan logo, character dialogue scenes with portraits and name plates, then top-down school/map exploration with player movement work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "8C587086F3DEC061027322DA305081E3AA06FF60",
@@ -3192,6 +3234,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "9D53FBFEEEC5A1A8352177C157CE615621C4B30C",
+      "status": "playable",
+      "notes": "Boots; Nintendo and Super Hunchback title with Ocean of America copyright, then side-scrolling platformer gameplay with movement, rolling hazards and score/EXTRA HUD work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "9D662A4B95F8B562406EB89FAD8CADE1EDACA954",
       "status": "playable",
       "notes": "Boots; Imagineer/TimeNet logo and Space-Net Cosmo Blue title, opening portrait dialogue, agent registration (kana name, age, sex, blood type, confirmation), and Rainbow System warp-planet selection map with planet names and validation messages work.",
@@ -3449,6 +3498,13 @@
       "notes": "Boots; title, opening Cape Codswallop stage, movement, jumping, bananas, and lives/KONG HUD work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "A724C6DD33B84AE9120D041FC49D66692C798DD0",
+      "status": "playable",
+      "notes": "Boots; title, mode menu, 5月 calendar/intro, and color rhythm-stage gameplay with note lane, timer countdown, player animations and pause menu work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "A76A8692246893545663BE9D1E4A6F2C1370ED09",
@@ -3997,6 +4053,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "C178DAFC472DE4C8DCDBC8361EE078641AE61B84",
+      "status": "playable",
+      "notes": "Boots; title and language/flag select, main menu, squad selection/tactics, top-down football match gameplay with player movement, ball and match clock, plus league table/results screens work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "C184E8E11EF2388C60B69D445A46FC22A11D175E",
       "status": "playable",
       "notes": "Boots; title/intro cutscene, main menu, and Jungle Level 1 platforming with Taz movement, jumps/spin actions, enemies, collectibles, score/lives/timer HUD, and pause/resume work.",
@@ -4170,6 +4233,13 @@
       "notes": "Boots; Nintendo logo, mode select screen (4 modes), and block/puzzle action gameplay with NEXT queue, playfield pieces/characters, LEVEL/TIME/SCORE HUD and pause work.",
       "testedWith": "e175348",
       "testedOn": "2026-12-28"
+    },
+    {
+      "sha1": "CACB8A79CF66DCB8C3D4F71C94D535CF9E5AD63B",
+      "status": "playable",
+      "notes": "Boots; Ocean presents and Super James Pond title, then side-scrolling platformer gameplay with character movement/jumping, obstacles and score HUD work.",
+      "testedWith": "e0d69f3",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "CB1811AC8969F6B683DF954B57138DD28EBB40FF",
