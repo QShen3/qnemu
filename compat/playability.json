@@ -849,6 +849,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "267D77866C798D33C973FFF25D246FFF584BF9A3",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Banpresto title, 1P/2P mode, opening story text, robot team selection (Mazinger Z, Aphrodite A, Boss Borot, etc.), tactical grid map with robot sprites, command menu and unit/pilot status panels work.",
+      "testedWith": "40ba01c",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "26E60D551B71AC65FEEF7882062A61C0BAD03664",
       "status": "playable",
       "notes": "Boots; team/roster select, pre-game rules/info pages, and football gameplay with playbook pages, offensive/defensive plays, yard-gain/loss banners, and scoreboard/clock/down HUD work.",
@@ -1241,6 +1248,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "3B52FA182C42E3D058D341AEE46FCFC63AE978EB",
+      "status": "playable",
+      "notes": "Boots; Nintendo title, 3-on-3/1-on-1 mode select, player/enemy selection, coin toss, and half-court basketball gameplay with 3-on-3 teams, GOAL!!, score/time HUD and pause work.",
+      "testedWith": "40ba01c",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "3B6ECF34043C0BCF2AC279EAF30B9D1B0D941E91",
       "status": "playable",
       "notes": "Boots; title/start, Ryu vs Balrog fight, movement/attacks, health bars, KO, and ranking screen work.",
@@ -1351,6 +1365,13 @@
       "notes": "Boots; main menu, character/CPU difficulty/court select, and tennis match gameplay with movement, shots, and scoreboard work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "4180A7A7F7E1F8DE07875246A3079A6D1507FA06",
+      "status": "playable",
+      "notes": "Boots; Nintendo title, game mode/player select, point-match/level settings, coin toss, and half-court basketball gameplay with players, ball, scoring and HUD work.",
+      "testedWith": "40ba01c",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "418203621B887CAA090215D97E3F509B79AFFD3E",
@@ -1675,11 +1696,25 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "4F4AA8353D230E3A65A7E68DBB3312AD871894DF",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Infogrames/Supercross Freestyle titles, language select, rider name/load menu, GET READY intro, and color side-view supercross racing with rider/bike, track hills, progress/goal and pause/controls screens work.",
+      "testedWith": "40ba01c",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "4F6F14588E385357206F52E2C74B07B44D16F78F",
       "status": "playable",
       "notes": "Boots; title/character select, world-map/story screen, and city-destruction gameplay with monster movement/attacks, buildings/vehicles/enemies, score/health HUD, and START=CONTINUE pause/resume work.",
       "testedWith": "ebd6a16",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "4F745FFA0146E21BB26408CF7431376887499919",
+      "status": "playable",
+      "notes": "Boots; QNEmu logo, Supreme Snowboarding language select, Challenge mode/Race Attack menu, rider/board select, Competition summary, and color snowboard racing gameplay with timer, rank, coins/time penalty prompts, course gates and pause menu work.",
+      "testedWith": "40ba01c",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "4F816EEC1B5DC79928ADE9F3A3C687B8AA5B2F87",
@@ -1876,6 +1911,13 @@
       "notes": "Boots; intro, fighter select, versus fight gameplay with movement, attacks, health bars, and round flow work.",
       "testedWith": "3b4fd29",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "59755C83DC26015C4084296AB06600FFC235F026",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Milton Bradley copyright, music/skill options, PICK A TILE, SELECT TILES, and gameboard gameplay with tile rack, timer, score/tiles-left HUD, options, blank-tile letter select, THINKING, TIME IS UP and computer turns work.",
+      "testedWith": "40ba01c",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "59C11DD527D47B24323F84FB8A1BB3D06A531F32",
@@ -3007,6 +3049,13 @@
       "status": "playable",
       "notes": "Boots; Nintendo/Elorg/BPS copyright, Super Bombliss title and 1PLAYER/2PLAYERS mode select, Select Stage screen, and falling-block puzzle gameplay with NEXT queue, Score/Stage/Grand Score HUD work.",
       "testedWith": "41b6429",
+      "testedOn": "2026-12-29"
+    },
+    {
+      "sha1": "8FD720D5B035939B553910A3EC45C1BD052484EB",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Konami logos, data menu, player/name entry, opening story with two characters, and color top-down exploration gameplay with character movement, dialogue and status HUD work.",
+      "testedWith": "40ba01c",
       "testedOn": "2026-12-29"
     },
     {
@@ -4872,6 +4921,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "E6C715042ADC4C1B52A7295E082953ADA79CF95E",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, intro story, HOME system menu, mail app with LB Center registration notice, LB Center access unlock, player name/gender entry, LB Center license card and tutorials, team status screens, 6-round command input, team/opponent status and command check screens work.",
+      "testedWith": "40ba01c",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "E7CF9EABEAD0E5C0D3228871BB8219643E5BD7E0",
       "status": "playable",
       "notes": "Boots; opening story text/scenes, colosseum sequence, and status/menu screens with HP/EXP/items work.",
@@ -5222,6 +5278,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "F4746AACE9190196CA82003B8E479A130926035E",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Yojigen/Spectrum HoloByte title, main menu (play/preview/grid/obstacles/1 player), and grid-based snake gameplay with snake movement, food/score, high/eaten/level HUD and pause work.",
+      "testedWith": "40ba01c",
+      "testedOn": "2026-12-29"
+    },
+    {
       "sha1": "F4CDC771299E9E6539443A9C9D62D3842877E618",
       "status": "playable",
       "notes": "Boots; title/intro, map overworld, and 2D platforming stage with character movement, collectibles, and score/lives/timer HUD work.",
@@ -5283,6 +5346,13 @@
       "notes": "Boots; title, intro dialogue cutscenes, and side-scrolling action gameplay with movement/attacks, enemies, and score/timer HUD work.",
       "testedWith": "5096192",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "F80ABBEAA2CF0631C1CDF812C13F13F1FEA41F18",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Konami logos, data menu, player/name entry, opening shipwreck story, and color island beach gameplay with top-down movement, dialogue and F/W/T status HUD work.",
+      "testedWith": "40ba01c",
+      "testedOn": "2026-12-29"
     },
     {
       "sha1": "F81FE7427484D9C2AF043819690FAE9B81B29813",
