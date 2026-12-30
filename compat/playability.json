@@ -1290,6 +1290,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "3B9F13100A797623D1700CCFEFF0B31DA52F5DC3",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title, story text, FERTILE FARM STAGE-1 READY screen with Flower/Player counters, then top-down garden action gameplay with player/enemies, score/life HUD and enclosed arena/boss section work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "3BFDA5EDB7D125EE99B9235434488876DC6D8245",
       "status": "playable",
       "notes": "Boots; intro story, title, mode select (2500ft Challenge), and vertical digging gameplay with Susumu movement/drilling, block clearing and scoring, DEPTH/SCORE/AIR/LEVEL/LIVES HUD, and pause/CANCEL menu work.",
@@ -1780,6 +1787,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "504D9096C9EACE691AD23B2119749BC24F6E7D45",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title, Fern Island item-select/map screen, and side-scrolling platformer gameplay with Takahashi, clouds/palms/terrain, enemies/items, score/lives HUD and Start item menu work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "5064F76557CE4235C8D1D4DA7BAC94E3AF352126",
       "status": "playable",
       "notes": "Boots; title/monster select, story panels, and city-destruction gameplay with George movement, attacks, buildings/vehicles/helicopters, score HUD, and pause/resume work.",
@@ -1841,6 +1855,13 @@
       "notes": "Boots; title/story scene with Snoopy, errand 1 card, and top-down town map exploration with Snoopy movement, HUD and event popups work.",
       "testedWith": "5c09d11",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "53995F1B9C8A0BF8545414BD5E5DEFEF617B7A55",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Taito title and GAME SELECT menu; all four included games launch: Bubble Bobble platform/action rooms, Elevator Action stage 1-1 building/elevators/doors, Chase H.Q. title/controls and road pursuit, and Sagaia options/shooter gameplay/game over/continue work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "53D7FA6FDAC65519F8A78F4A42E79E56162589AD",
@@ -2508,6 +2529,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "7368EC190BED39429812A26E18B2D3E153CF4E81",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Bandai title, CONTINUE/NEWGAME/OPTION menu, Laboratory egg select, name entry keyboard, egg hatching/pet room with status/heart and care icons, plus expanded Laboratory/time-speed/memory screens work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "7372E49DBE5CBB25B8201F52CA544737D06E0FB6",
       "status": "playable",
       "notes": "Boots; title screen and top-down maze action gameplay with movement, holes/traps, aliens, and score/lives HUD work.",
@@ -2639,6 +2667,13 @@
       "notes": "Boots; copyright/intro transition and side-scrolling platform gameplay with movement/jumping, bricks/hazards, HUD, and PAUSED overlay work.",
       "testedWith": "26a7b80",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "7A2B9864BF2A93D271694D9BC7EEDB55F0F15FAD",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title, level select (KENTA/KATORI), stage intro, and shooting gameplay with Fighbird, enemy fire/projectiles, score/lives HUD and pause work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "7A50FDF0B8AD15556C933DF0657FAE0A2CD8BC92",
@@ -4753,6 +4788,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "D6D90667EBF295016F01B4604AB03AB5B1876D00",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Nekogumi/Taito title, mode select (1P, 2P VS, Password, Option), target/type stats, member select, dispatch help, color city map with police/suspect markers and MOVE/TURBO/SUPPLY commands, and road pursuit driving with car/road/HUD and shooting/turbo controls work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "D7037C83E1AE5B39BDE3C30787637BA1D4C48CE2",
       "status": "playable",
       "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
@@ -4991,6 +5033,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "E354310C9946F48EB325C070E9C2C5CCB2E9F429",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Takeda title, options (keeper/time/foul/offside/music/zoomout/control), formation select, coin toss, and isometric soccer gameplay with players/ball/keeper, GOL/JPN score and match clock work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "E3B9B22E3E528EFC41E5B57FC9B3DCFA75DCD443",
       "status": "playable",
       "notes": "Boots; language select, title/menu, file select, and opening Hogwarts bedroom gameplay with movement and dialogue work.",
@@ -5003,6 +5052,13 @@
       "notes": "Boots; opening story scenes/dialogue with Dokin-chan and Baikinman, side-scrolling five-tower path gameplay with Anpanman movement/enemies, and options menu (kantan/data erase/high score/back) work.",
       "testedWith": "89cf022",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "E3FE857A1B7F00A6F7862D7DD401063F98FD0CB6",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Hudson title START/CONTINUE/PASSWORD, stage intro/status, and side-scrolling platformer gameplay with Takahashi, enemies/items/terrain, score/lives HUD and item menu work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "E413B0AB506CB12B68439CCC0A72E4664C112378",
@@ -5278,6 +5334,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "EF322F4160CEEBD8DA67758EBD73225190AF6D23",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Namco logo, opening story scenes, scenario/graphic credits, and color top-down RPG exploration with character movement, interior/town environments and dialogue work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "EF3EF15B791CEFF34D7D9BB5B3AF2E05842C8323",
       "status": "playable",
       "notes": "Boots; title/intro and Level 1 dungeon gameplay with walking/running, jumping, ledge/falling, hazards, timer HUD, and retry/death flow work.",
@@ -5479,6 +5542,13 @@
       "notes": "Boots; Acclaim/Software Creations title, Bart & the Beanstalk intro story, and side-scrolling platformer gameplay with Bart movement/jumping, enemies, and HUD work.",
       "testedWith": "0b5b2b7",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "F752E96602274A29006425A06086D8AB45E1075C",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Atlas/Tanimura/Byakuya Shobo/Good House copyright, title/menu, advice input screen, story dialogue, pachinko parlor scene with 打つ/キープ/データ/現在の状況 menu, and player status screen with totals/payout fields work.",
+      "testedWith": "eb27eaa",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "F7E5701E6FA8FE4440988D1207517668C35088C6",
