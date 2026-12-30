@@ -2144,6 +2144,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "60116A304E85F04209DC7EB64D9649DC41C963F6",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Warner Bros/Sunsoft copyright, title, Jungle Level 1 PRESS START, and side-scrolling platformer gameplay with Taz, enemies/objects/collectibles, hearts/lives/score and timer HUD work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "601453F98BA7D92EBE71F3E86952A584CBEA090C",
       "status": "playable",
       "notes": "Boots; title, intro, and side-scrolling platforming with movement/jumping, enemies, and lives/score HUD work.",
@@ -2368,6 +2375,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "6D036755C55C84B05FE1C015CC567F1889D27576",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Tasmania Monogatari title, Level Select (Slow/Fast), Stage 01 instructions (points/jump/attack/count), and single-screen puzzle-platform gameplay with crates/blocks/enemies, score/high/lives/time HUD work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "6D568438AA3B9B67C55ADED582CEC136B15C46D7",
       "status": "playable",
       "notes": "Boots; language select, title, and top-down action-adventure gameplay with movement, jumping, inventory grid, and hearts/ammo HUD work.",
@@ -2478,6 +2492,13 @@
       "notes": "Boots; title/team-select/lineup/bullpen menus, Today's Game screen, and baseball gameplay with pitching, batting/swings, strikes/outs, fielding views, and score/lineup HUD work.",
       "testedWith": "acdc34b",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "70E206BCD2C5C55EC1270BCB63CBFE8F5D049363",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Tasmania Story title, Level Select (Slow/Fast), Stage 01 instructions (points/jump/attack/count), and single-screen puzzle-platform gameplay with crates/blocks/enemies, score/high/lives/time HUD work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "714134877092DDB688DED5D3516D7DB4B22E329E",
@@ -2618,6 +2639,13 @@
       "notes": "Boots; title/intro, name entry/confirmation, and opening ship cabin movement and dialogue work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "76927FBF52A4C53DCD58208439EB3F285EC568FB",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Ubisoft/Visual Impact copyright, title/start, intro photos/dialogue, and color behind-car taxi driving gameplay with road/turns, traffic/hazards, speed/time/credits HUD and pause/continue menu work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "76CCF9AC82FAEBC7F9C4A4C8B5CD47DDEA46C486",
@@ -3241,6 +3269,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "920C9AA99A6DD0CA53694E2553DE6388B2D22EAC",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Activision/Syscom copyright, Japanese title/story screens, and color jungle platformer gameplay with Tarzan climbing/swinging, collectibles, enemies/hazards, HUD and pause menu work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "9308DADFEB1BECB81FE35015397DF6E8E8EAD06E",
       "status": "playable",
       "notes": "Boots; title/team select/position/strategy menus and soccer match gameplay with movement, kicks/actions, score/timer HUD, and final score/result screen work.",
@@ -3666,6 +3701,13 @@
       "notes": "Boots; title/comic intro, and room platforming with Buster movement, jumps, collectibles, enemies, and score/lives HUD work.",
       "testedWith": "25af9e0",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "A3D7559DB6AEBF77EC6A682B7D39C1976F80C7A1",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Tecmo title, SELECT YOUR TEAM/team list (Indianapolis, Miami, Cleveland, etc.), password option, play selection (RUN/PASS), and top-down football gameplay with players/field/score/time HUD work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "A468F7AD011C1B42EA3144E65607694493E7E4A7",
@@ -4578,6 +4620,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CD8D7F3EEA5DF5DCC257D07932C453303D0C64E1",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Activision copyright/logo, Tech Deck Skateboarding title/start, ROUND 1 GRAB THE TECH DECKS IN ORDER intro, and color isometric skateboarding gameplay with skater movement/kick flips, collectible Tech Decks, timer/score HUD, pause and TIMES UP work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "CE23EAA9AEF5909883252D1340CF94E3483652B3",
       "status": "playable",
       "notes": "Boots; title/intro and jungle platforming with movement, jumping, bananas/collectibles, enemies, and lives HUD work.",
@@ -5068,6 +5117,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "E43817C673D47B7587F542DCC9F74190C63629FF",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Ubisoft/Visual Impact/Europacorp credits, title/start, and color city taxi driving gameplay with road/city traffic, turns/collisions, speed/credits HUD and pause/continue menu work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "E61039C52C053A8AE1BDFFFA3F694934569BB570",
       "status": "playable",
       "notes": "Boots; title/intro scene and Fun House room platform-puzzle gameplay with Krusty movement, climbing/jumping, rats/obstacles, HUD, and Start pause/resume work.",
@@ -5152,6 +5208,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "E8C2465D0503FD02BCC50B81CB1040FFF63BF513",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Sunsoft logo, New Game/Password/Music/SFX menu, comic intro pages, and color top-down maze/forest gameplay with Taz, apples/collectibles/enemies, HUD and Game Over/Continue screen work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "E94128D58341CAAEE595ED75292908A9AC5A466D",
       "status": "playable",
       "notes": "Boots; Koei/dragon intro, 1P/2P and scenario/year/level select, and ruler-selection strategy map with prompt work.",
@@ -5220,6 +5283,13 @@
       "notes": "Boots; new game setup, name/rival entry, house exploration, and Start menu/item screens work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "EAFF826C9256358D7920DE3956A8AB563D004D51",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Gametek presents, Level One Witch Doctor story text, and side-scrolling jungle platformer gameplay with Tarzan/apes, trees/vines, collectibles/enemies, lives/count/score and timer HUD work.",
+      "testedWith": "56f4908",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "EB401C5DDFF1488013FF032918ED365E82104AE0",
