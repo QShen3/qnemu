@@ -58,6 +58,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "037B677A369FC892E08C268A8334D7F48B1FA05C",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title horse-racing prediction screen, prediction-data select/input flow, venue/race/day selection (中山競馬場, 第1回 etc.), and race-card/odds selection screen (1R, 10 horses, odds) work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "03901428FE3A791A0078C9295AA4E41994282013",
       "status": "playable",
       "notes": "Boots; title/cutscene scenes with character portraits and dialogue, plus character-select screen work.",
@@ -84,6 +91,13 @@
       "notes": "Boots; title menu and opening cutscene play without freezing.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "06A6AB3BA59286772F915053CFCD6E1E873358B1",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title, and side-scrolling action gameplay with SD hero jumping/attacks, walls/platforms/enemies, HP/stock HUD, item blocks and GAME OVER/Continue screen work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "06EFDB138FF56CD9522DECE44ADADD3FAE169C76",
@@ -443,6 +457,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "15FD427B7ED6ABE0B8D5685C17D01A96FA41DE49",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Konami title, Start/Password, select mode with four turtles/Help, and side-scrolling stage gameplay with turtle movement/attacks, enemies, life/score HUD, Game Over/Continue and password screens work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "162B0AB1FCFCF9B7AC888F137FEDC41264219CF9",
       "status": "playable",
       "notes": "Boots; title menu, new-game confirmation, street intro and house dialogue work.",
@@ -723,6 +744,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "1F17169D70365831537376BEB2477374649F830B",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Konami title, player select (Leonardo/Raphael/Michelangelo/Donatello), and side-scrolling beat-'em-up gameplay with turtle movement/weapon attacks, street enemies, life/score HUD, and death/player-select handoff work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "1FB714757E9A0AD02C96FEB57A0D04163E44DC74",
       "status": "playable",
       "notes": "Boots; STAR FISH presents Super Black Bass Pocket title, DATA1-3 new-game save slots, assistant intro dialogues, ENTRY name keyboard, STAGE MAP/tournament intro, and top-down lake/boat fishing gameplay with TIME/fish counters, lure selection grid and dialogue tips work.",
@@ -821,6 +849,13 @@
       "testedOn": "2026-12-28"
     },
     {
+      "sha1": "2447006C578E1DF0256E9155C8B65FA2A6B0004B",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Tecmo title, SELECT YOUR TEAM/team list, password option, RUN/PASS play selection, and top-down football gameplay with players/field/score/time HUD work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "2489B5C2572246EDF3F28F9D62ABCDA9D63B62BF",
       "status": "playable",
       "notes": "Boots; QNEmu boot logo, Ubisoft/Suzuki Alstare Extreme Racing title, TIME ATTACK/CHAMPIONSHIP/OPTIONS/DUAL RACE menu, and color motorcycle racing gameplay with track scenery, rider, lap/position/speed/time/gear HUD and pause work.",
@@ -910,6 +945,13 @@
       "notes": "Boots; Hudson/GB KISS title menu, opening room exploration, dialogue/choices, and NPC interactions work.",
       "testedWith": "0a413d9",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "27E254854D72195DE4BC5146D69D30CB3C10912A",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Konami/Mirage copyright, title/options (level/trigger/tech test), player select, ACT 1 Pizza Time cutscene, and side-scrolling sewer action gameplay with turtle movement/attacks, enemies and health/score HUD work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "282F9BBABD5A57D5E7755E5D00F4D65094F816D5",
@@ -1073,6 +1115,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "312BC91B1B857CC7EC0CB8BC7CFA80BFE10D7B4B",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title, opening story text with character portrait/landscape panels, and top-down RPG town/house exploration with player movement, building interaction and dialogue work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "32522DFCE902D564E69348541348AFC054307F65",
       "status": "playable",
       "notes": "Boots; title/intro, Adventure mode, Jungle Hijinxs platforming with movement, jumping, rolling, bananas, enemies, and map screens work.",
@@ -1232,6 +1281,13 @@
       "notes": "Boots; title/intro, four-character naming, and party battle/status menu gameplay work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "389CC31472B87EC70E3EA6487F8AD9198887BB89",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title and 1P/2P START/password selection, top-down scrolling tower exploration with D-pad movement, camera scrolling, timer/stage HUD, A/B actions and pause work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "38B5EC2C74316696B7731CD88E56BE4519084168",
@@ -2758,6 +2814,13 @@
       "notes": "Boots; title/main menu, career/training level select (Greenyville/Green Woods), and BMX park gameplay with rider movement/jumps/tricks, session timer/score HUD, and pause menu (Resume Play/View Goals/View Tricklist/Exit Run) work.",
       "testedWith": "551ad68",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "7D3CDCE222E27CB9AC958C590936D7B8270BA34D",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title, character select, and top-down action gameplay with many characters/enemies, projectiles, score/lives/time HUD work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "7D6424BFECFEB17AEE9F779DCB9BAC47114730CD",
@@ -5325,6 +5388,13 @@
       "notes": "Boots; language select, intro dialogue/cutscenes, options menu (difficulty/music/SFX), and overhead facility exploration gameplay work.",
       "testedWith": "c986954",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "EC45A932FB3FC21394FEF5E27E7FE9ECCD0C7F70",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title, Level 1-4 menu and match setup (level/player/computer/1 SET), then tennis match gameplay with court, players, ball, net, score/PLAY/FAULT indicators, pause and menu work.",
+      "testedWith": "f9e6fe6",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "EC4E5AB0B78B3A72778700907CCCAB6306BFD0EA",
