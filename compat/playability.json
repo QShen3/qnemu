@@ -1171,6 +1171,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "363EDD30041B562CE522F68E451FEEE5E94EF03F",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Acclaim/Ocean/Beam Software copyright, intro text, and side-scrolling run-and-gun shooter gameplay with player characters, gunfire, enemies/hazards, life/score HUD and continue/credits work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "369CE985157C55BBAD6C24F49A0AD4009DEC5F56",
       "status": "playable",
       "notes": "Boots; intro, area 1-01 gameplay with movement, bombs/enemies, rescue objective, game-over/continue, and recognition screen work.",
@@ -1626,6 +1633,13 @@
       "testedOn": "2026-12-29"
     },
     {
+      "sha1": "4BD7E9944BE0F71258B9955C77C0696484E9773A",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Towa Chiki setup screen (difficulty, opening 名月, first-player, record, sound select), 15x15 Renju board with black/white stone placement, moving cursor, turn indicator and match timer work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "4C22E06CB98119923126F6500568CE9F136A33C5",
       "status": "playable",
       "notes": "Boots; Accolade 1992 title and options prompt, vertically scrolling terrain shooter gameplay with ship movement/shots, enemies, SCORE/LIVES HUD, and game-over CONTINUE? YES/NO screen work.",
@@ -1848,6 +1862,13 @@
       "notes": "Boots; title/mode select and Stage 1 block-puzzle gameplay with cursor selection, block movement, timer/clear/block/stage HUD, and continue prompt work.",
       "testedWith": "5096192",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "55230E865958F7301076A4354B6B8B083A494BAE",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Natsume logo, Sylvanian Melodies title/start-continue, opening story scene, and color rhythm gameplay with 1-4 button lanes, falling notes, dancing rabbit characters, stage background and round/score HUD work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "556F6BF41D671A80B0B71D5897C4D8A6FFC7B5B1",
@@ -2289,6 +2310,13 @@
       "notes": "Boots; Konami title/copyright, STAGE 1-4 select, and side-scrolling skateboard gameplay with skater movement, ramps/bins, and score/time HUD work.",
       "testedWith": "0b5b2b7",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "6A30D328417E085DCD10588D0A5AF90FF4BFA40D",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Nekogumi/Taito copyright, Bubble Bobble title/START-PASSWORD, color Bubble Bobble platform rooms with bubble blowing, trapped enemies, score/lives HUD, intro and CONTINUE/password screens work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "6AB6890E8F688BCD87E97886A1748A4D9D341909",
@@ -2774,6 +2802,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "813B97785076D2A17B19FA48EE2E0047C54259E0",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Athena presents, title, timed shogi puzzle board with piece set and extra-piece list, cursor movement/selection, countdown timer, time-up notice and continue/next-problem prompt work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "819EFDE3EBD0F52B080A8307979803914D029035",
       "status": "untested",
       "notes": "Mobile Adapter GB is not emulated, so the download path is unavailable."
@@ -2959,6 +2994,13 @@
       "notes": "Boots; title/menu, player and stage select, and block-shooting gameplay with ship movement, shooting, stage/score/lives HUD, and pause work.",
       "testedWith": "42995cd",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "8999A54B27B51A078FB3776EC7842C56287F05DF",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Infogrames/Warner Bros/Looney Tunes copyrights, title, and color side-scrolling platformer gameplay with Sylvester/Tweety characters, obstacles/collectibles, enemies and score/lives HUD work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "89B7B2D4684D703EA5D323E3AAF4910DCDBC47D3",
@@ -3577,6 +3619,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "A362A05B2616BCA1375D3F4F979D12BDB9BCA53A",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Acclaim/Ocean/Beam Software copyright, intro text, and side-scrolling run-and-gun shooter gameplay with player characters, gunfire, enemies/hazards, life/score HUD and continue/credits work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "A3953E9ADE5367558F7D430D2DFB83D06C361170",
       "status": "playable",
       "notes": "Boots; title/comic intro, and room platforming with Buster movement, jumps, collectibles, enemies, and score/lives HUD work.",
@@ -3743,6 +3792,13 @@
       "notes": "Boots; title/intro dialogue and menu, overhead room movement, world-map selection, and side-scrolling shooter gameplay with ship movement/scrolling and terrain work.",
       "testedWith": "1104a31",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "AB279C72758CD2CA41A5F41CE3C9CAD9490AACA3",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Epoch logo, cloud title, chapter intro storybook scenes, house interior exploration with rabbit character movement, NPC dialogue/choices and storybook interludes work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "AB4D11EEE7FAEA42C637505469E0671C9D4A83F8",
@@ -4578,6 +4634,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "D23FE68A0D95A8EFB5D4536B03C0A3FC250E8258",
+      "status": "playable",
+      "notes": "Boots; QNEmu boot logo, Infogrames/Tabaluga/Neon Software copyright, title/START-OPTIONEN, and color top-down action-adventure gameplay with Tabaluga, fox dialogue, enemies, water/fences, area transitions and heart/item HUD work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
+    },
+    {
       "sha1": "D2E8A9ACEEC8639B528F712532A38FE0C2B0EDEF",
       "status": "playable",
       "notes": "Boots; title, Fish/Raise/Erase menu, name entry, and opening story dialogue work.",
@@ -4632,6 +4695,13 @@
       "notes": "Boots; title and mall exploration/platforming gameplay with Angelica movement and actions, shops/doors, level/points/required HUD, and pause/resume work.",
       "testedWith": "b573595",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "D448C5C63A0CCA4F7C4EE806FF928C564D40D386",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Taito title, STAGE 1 intro, and pseudo-3D chase driving gameplay with player car, traffic/turns, SCORE/TIME/SPEED/DAMAGE/DISTANCE HUD work.",
+      "testedWith": "5ae2654",
+      "testedOn": "2026-12-30"
     },
     {
       "sha1": "D46E6BB01129F0725E73B6B9ACA35A1ACEB7E415",
