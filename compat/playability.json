@@ -1409,6 +1409,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "3F2A6407C9900AD5817EE1CFB3609C5EE17400FC",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Tetris title and 1PLAYER/2PLAYER, A-TYPE LEVEL/TOP-SCORE screen, falling-block gameplay with next piece, SCORE/LEVEL/LINES HUD, start/continue prompts and 2P fields work.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "3FB6907D2352B34E0E60E3AE7B1D32F3E0C84FC9",
       "status": "playable",
       "notes": "Boots; title/level select (Easy/Normal/Hard/Hyper), falling block/Pac-Man puzzle gameplay with movement/actions, score/level HUD, and pause work.",
@@ -2571,6 +2578,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "71B425CBC02FA20B1F28A7612E7AC259BD1338B0",
+      "status": "minor-issues",
+      "notes": "Boots; QNEmu/Xantera credits, Main Menu (Single Race/Tournament/Patrol Chase/High Scores/Reset Data), Select Truck (Ford F-150 4x4), Select Track (Egypt), and color top-down off-road truck racing with rivals, checkpoints, timer/best/lap/pos/power/gear/mph HUD and pause menu work; rumble output is not implemented.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "71E605D62C80BD2905A5ED3CE6CC1590638F2F2F",
       "status": "playable",
       "notes": "Boots; title and Start into gameplay work.",
@@ -3164,6 +3178,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "8B34597B90D048C3D483ACBA60EBB49F86BD93CC",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Infogrames title, Change Name/Driver, Select Car (Lotus Elise, Purchase/Power-Up/Upgrade), Select Track (Germany), and color top-down racing gameplay with player/rival cars, track checkpoints, minimap, MPH/NITRO/PLACE/LAP/time HUD and pause menu work.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "8B4621471B376A6262FBED70C1191416AB3BE915",
       "status": "playable",
       "notes": "Boots; title/route-map intro, side-scrolling building action with movement, jumps, punches/kicks, enemies, score HUD, and multi-room progression work.",
@@ -3297,6 +3318,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "906F886C19C4800A7AC2612951E03A092665B22C",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Kemco title/start, QuickArcade/VS-COM menu, Track Select (Grassland), Weather Select, Car Select (stats), and Mode-7 rally racing with LAP/POS/time and speed/gear/RPM HUD, roadside scenery/signs work.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "9087B44139EA56D85C8ECADB2603A2D599C2A00B",
       "status": "playable",
       "notes": "Boots; Rare/Tradewest title with PRESS START, attract/demo scene, and side-scrolling platform gameplay with snake movement, jumping/attacks, enemies, and lives/score HUD work.",
@@ -3372,6 +3400,13 @@
       "notes": "Pinball tables, flippers, launching, scoring, ball save, and bonus rounds work; rumble output is not implemented.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "9506A7EA6664BB6C65DFCF0476F209B65D9306FB",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title Press Start, puzzle menu (Return To Game/New Tiles/New Game/End Game), 6x6 tile grid with cursor movement/selection, tile matches clearing, MOVES counter and TILES/MOSAIC HUD work.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
     },
     {
       "sha1": "951753904389332412D4B0A80B48D7AC61A494FC",
@@ -3876,6 +3911,13 @@
       "notes": "Boots; title/GameTek screens and pinball table gameplay with plunger launch, upper/lower playfield views, flipper/launch inputs, lights/targets, and SHOOT AGAIN/prompt flow work.",
       "testedWith": "7ba063e",
       "testedOn": "2026-12-26"
+    },
+    {
+      "sha1": "A8842E85F2C6DE4DB40B47C9640DAD59AE9D1C51",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Disney/Tetris copyright, title, Japanese name-entry keyboard, character select (Mickey etc.), difficulty select (EASY/NORMAL/EXPERT), story dialogue scenes and color top-down town/overworld exploration with player movement work.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
     },
     {
       "sha1": "A8D6ACB026B0D0A8A2BCAEA094951E915A3DEB80",
@@ -4788,6 +4830,13 @@
       "testedOn": "2026-12-30"
     },
     {
+      "sha1": "D2B94304971900DC2FF4945AD5CB445BFE434A5C",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Carolco/LJN copyright, title/portrait intro, and side-scrolling action gameplay with player movement/shooting, base/enemy scenery, SCORE/energy HUD, story/ending screens and Game Over/credits work.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "D2E8A9ACEEC8639B528F712532A38FE0C2B0EDEF",
       "status": "playable",
       "notes": "Boots; title, Fish/Raise/Erase menu, name entry, and opening story dialogue work.",
@@ -4989,6 +5038,13 @@
       "notes": "Boots; title/start, trainer select, name entry with on-screen kana keyboard, and opening room dialogue/scenes work.",
       "testedWith": "6512742",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "DBB20951409739F1E11FFBCD8B0AF1E802BF693A",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Jaleco presents, SELECT MODE (Classic) intro, falling-block gameplay with next piece, SCORE/LEVEL/LINES HUD and PAUSE work.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
     },
     {
       "sha1": "DC37DF322B54A5DF5D04BC637E26B011B84598BF",
@@ -5278,6 +5334,13 @@
       "testedOn": "2026-12-30"
     },
     {
+      "sha1": "E9242949661FB34CE6D6FD521B04EB1926EAD070",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Infogrames/H2D copyright, Purchase Bike/Select Bike, Select Track (Washington DC 1, best time/level/length), and color motorcycle racing gameplay with rider, road/traffic, RPM/SPD/MPH/clock HUD, countdown and crash/restart work.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "E94128D58341CAAEE595ED75292908A9AC5A466D",
       "status": "playable",
       "notes": "Boots; Koei/dragon intro, 1P/2P and scenario/year/level select, and ruler-selection strategy map with prompt work.",
@@ -5444,6 +5507,13 @@
       "notes": "Boots; title, driver-select screens with vehicle class/race/win/points stats and Start validation, map pointer movement, and Drivers/Garage/Shop panel navigation work.",
       "testedWith": "ad5e428",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "EE30C75E068AEFE131B880D611D987C41A421470",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Tetris Flash title, 1P SPEED LOW/MED/HI, ROUND and MUSIC A/B/C/OFF setup, falling-block gameplay with ROUND 01/SPEED HUD, SCORE/next display and PAUSE work.",
+      "testedWith": "3e3a06b",
+      "testedOn": "2026-12-31"
     },
     {
       "sha1": "EE9A375A16CA77883B7E30C92FC6BEB8F772DF5F",
