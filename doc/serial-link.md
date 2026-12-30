@@ -150,13 +150,13 @@ each other for two-player IR play.
   through ping, connection reporting, the `AA`/`CC` switch, transmission
   packets and the `FF` restart path.
 - `tests/gb/serial/GbFourPlayerLinkTest.cpp` runs four complete `Gb` systems
-  with the adapter and `tests/rom/four_player/four_player_test.gb`.  The ROM
+  with the adapter and `tests/rom/gb/four_player/four_player_test.gb`.  The ROM
   pings, enters transmission mode, sends each player's id and checks the next
   broadcast packet for `1,2,3,4`; each system writes its result to SRAM.
 - `tests/gb/infrared/GbInfraredTest.cpp` covers the RP register mask, read
   enable, peer LED visibility, signal fade and reset.
 - `tests/gb/infrared/GbInfraredLinkTest.cpp` runs two CGB systems with
-  `tests/rom/infrared/ir_sender.gb` and `ir_receiver.gb`; the sender pulses the
+  `tests/rom/gb/infrared/ir_sender.gb` and `ir_receiver.gb`; the sender pulses the
   LED, the receiver acknowledges, and both write a pass to SRAM.
 - `tests/gb/cartridge/mbc/GbHuc1Test.cpp`, `GbHuc3Test.cpp` and
   `GbMbcFactoryTest.cpp` cover the HuC1/HuC3 IR register, LED off on mode

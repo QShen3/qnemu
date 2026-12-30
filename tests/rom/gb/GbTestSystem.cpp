@@ -21,7 +21,7 @@
 #include "qnemu/gb/gpu/CgbPpu.h"
 #include "qnemu/gb/gpu/DmgPpu.h"
 #include "qnemu/save/SaveManager.h"
-#include "tests/rom/GbTestSystem.h"
+#include "tests/rom/gb/GbTestSystem.h"
 #include "tests/support/NullSound.h"
 
 namespace qnemuTest

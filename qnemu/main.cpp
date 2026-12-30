@@ -22,6 +22,7 @@
 #include <QtQuickControls2/QQuickStyle>
 
 #include "qnemu/core/CompositeSessionHost.h"
+#include "qnemu/fc/FcSessionHost.h"
 #include "qnemu/gb/GbSessionHost.h"
 #include "qnemu/ui/AppController.h"
 #include "qnemu/ui/EmulatorItem.h"
@@ -43,7 +44,7 @@ int main(int argc, char* argv[])
     // its own Qt platform-plugin option and would consume the argument.
     const QCommandLineOption platformOption(
         QStringList {"p", "launch-platform"},
-        "Override the launch platform for this run: gb, sgb or gbc.",
+        "Override the launch platform for this run: gb, sgb, gbc, fc, ntsc or pal.",
         "platform");
     parser.addOption(platformOption);
     const QCommandLineOption modelOption(
@@ -71,6 +72,7 @@ int main(int argc, char* argv[])
     // Every console registers its own host; the composite picks one per ROM.
     std::vector<std::unique_ptr<qnemu::SessionHost>> hosts;
     hosts.push_back(qnemu::createGbSessionHost());
+    hosts.push_back(qnemu::createFcSessionHost());
     auto sessionHost = std::make_unique<qnemu::CompositeSessionHost>(std::move(hosts));
     std::optional<std::string> platformOverride;
     if (parser.isSet(platformOption)) {
@@ -79,7 +81,7 @@ int main(int argc, char* argv[])
             sessionHost->normalizeLaunchOverride(platformName.toStdString());
         if (!normalized) {
             qCritical().noquote() << "Unknown platform:" << platformName
-                                  << "(expected gb, sgb or gbc)";
+                                  << "(expected gb, sgb, gbc, fc, ntsc or pal)";
             return 1;
         }
         platformOverride = *normalized;

@@ -20,7 +20,7 @@
 #include "qnemu/gb/cpu/Registers.h"
 #include "qnemu/display/FrameBuffer.h"
 #include "qnemu/ui/CameraImage.h"
-#include "tests/rom/GbTestSystem.h"
+#include "tests/rom/gb/GbTestSystem.h"
 
 namespace
 {

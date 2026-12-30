@@ -24,7 +24,7 @@ target_link_libraries(
     qnemu_ui
     PUBLIC
         gb
-        fc_cartridge
+        fc
         sound
         ${QNEMU_LIBARCHIVE_TARGET}
         Qt6::Core

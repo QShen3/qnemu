@@ -59,7 +59,7 @@ jobs:
             libgmock-dev
 
       - name: Fetch Acid2 ROMs
-        run: python3 tests/rom/fetch_acid2_roms.py
+        run: python3 tests/rom/gb/fetch_acid2_roms.py
 
       - name: Configure
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -83,7 +83,7 @@ jobs:
         run: brew install cmake ninja qt googletest libarchive
 
       - name: Fetch Acid2 ROMs
-        run: python3 tests/rom/fetch_acid2_roms.py
+        run: python3 tests/rom/gb/fetch_acid2_roms.py
 
       - name: Configure
         run: |

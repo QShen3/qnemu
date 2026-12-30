@@ -49,7 +49,15 @@ set(CORE_TEST_SRCS
     core/EmulationLoopTest.cpp)
 
 set(FC_TEST_SRCS
-    fc/cartridge/NesRomInspectorTest.cpp)
+    fc/cartridge/NesCartridgeTest.cpp
+    fc/cartridge/NesRomInspectorTest.cpp
+    fc/cpu/NesCpuTest.cpp
+    fc/io/NesControllerTest.cpp
+    fc/mmu/NesMmuTest.cpp
+    fc/ppu/NesPpuTest.cpp
+    fc/system/FcRegionTest.cpp
+    fc/system/FcSessionHostTest.cpp
+    fc/system/FcTest.cpp)
 
 set(HOST_TEST_SRCS
     save/SaveManagerTest.cpp
@@ -75,9 +83,9 @@ set_target_properties(qnemu_test PROPERTIES
 target_include_directories(qnemu_test PRIVATE ${PROJECT_SOURCE_DIR})
 target_compile_definitions(qnemu_test PRIVATE
     QNEMU_ROMDB_PATH="${PROJECT_SOURCE_DIR}/qnemu/data/romdb.json"
-    QNEMU_FOUR_PLAYER_TEST_ROM="${PROJECT_SOURCE_DIR}/tests/rom/four_player/four_player_test.gb"
-    QNEMU_IR_SENDER_ROM="${PROJECT_SOURCE_DIR}/tests/rom/infrared/ir_sender.gb"
-    QNEMU_IR_RECEIVER_ROM="${PROJECT_SOURCE_DIR}/tests/rom/infrared/ir_receiver.gb")
+    QNEMU_FOUR_PLAYER_TEST_ROM="${PROJECT_SOURCE_DIR}/tests/rom/gb/four_player/four_player_test.gb"
+    QNEMU_IR_SENDER_ROM="${PROJECT_SOURCE_DIR}/tests/rom/gb/infrared/ir_sender.gb"
+    QNEMU_IR_RECEIVER_ROM="${PROJECT_SOURCE_DIR}/tests/rom/gb/infrared/ir_receiver.gb")
 target_link_libraries(
     qnemu_test
     PRIVATE

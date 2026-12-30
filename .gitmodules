@@ -10,3 +10,6 @@
 [submodule "third_party/cgb-acid2"]
 	path = third_party/cgb-acid2
 	url = https://github.com/mattcurrie/cgb-acid2.git
+[submodule "third_party/nes-test-roms"]
+	path = third_party/nes-test-roms
+	url = https://github.com/christopherpow/nes-test-roms.git

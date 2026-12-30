@@ -25,32 +25,32 @@ result protocols:
 - The Mooneye `LD B, B` breakpoint with the Fibonacci register signature.
 
 ```bash
-./build/tests/rom/gb_test_runner path/to/test.gb
-./build/tests/rom/gb_test_runner path/to/test.gb --model dmg --max-cycles 300000000
+./build/tests/rom/gb/gb_test_runner path/to/test.gb
+./build/tests/rom/gb/gb_test_runner path/to/test.gb --model dmg --max-cycles 300000000
 
 # attach the real PPU (OAM DMA / LY / STAT / VRAM)
-./build/tests/rom/gb_test_runner path/to/test.gb --ppu
+./build/tests/rom/gb/gb_test_runner path/to/test.gb --ppu
 
 # attach the APU (sound register/length/sweep tests)
-./build/tests/rom/gb_test_runner path/to/test.gb --apu --model dmg
+./build/tests/rom/gb/gb_test_runner path/to/test.gb --apu --model dmg
 
 # render frames and compare against a reference PNG
-./build/tests/rom/gb_test_runner path/to/acid2.gb --frames 10 \
+./build/tests/rom/gb/gb_test_runner path/to/acid2.gb --frames 10 \
     --compare-image path/to/reference.png
 
 # patch ROM bytes before loading (repeatable, offset=hex)
-./build/tests/rom/gb_test_runner path/to/test.gb --patch 0x4401=000000
+./build/tests/rom/gb/gb_test_runner path/to/test.gb --patch 0x4401=000000
 
 # hold buttons for a frame range (repeatable; useful for headless play-tests)
-./build/tests/rom/gb_test_runner game.gb --ppu --frames 7200 \
+./build/tests/rom/gb/gb_test_runner game.gb --ppu --frames 7200 \
     --press 1100-1130:start --press 1600-1630:a
 
 # load/save battery RAM and RTC through SaveManager for multi-run tests
-./build/tests/rom/gb_test_runner game.gb --ppu --frames 7200 \
+./build/tests/rom/gb/gb_test_runner game.gb --ppu --frames 7200 \
     --save-dir build/saves/game
 
 # reproduce a model's post-boot CPU/DIV/I/O state without a boot ROM
-./build/tests/rom/gb_test_runner path/to/boot_test.gb \
+./build/tests/rom/gb/gb_test_runner path/to/boot_test.gb \
     --model dmg --boot-model dmgabc
 ```
 
@@ -78,7 +78,7 @@ The acid2 reference images are in the submodules, but the release ROMs are not
 stored in git. Fetch them once (SHA-256 verified):
 
 ```bash
-python3 tests/rom/fetch_acid2_roms.py
+python3 tests/rom/gb/fetch_acid2_roms.py
 ```
 
 The default destination is `build/test-roms/acid2`; use
@@ -105,10 +105,10 @@ directory tree, `-DQNEMU_TEST_ROMS_DIR=...` registers every `.gb` below it.
 To run a directory tree manually and get a summary:
 
 ```bash
-python3 tests/rom/run_test_roms.py third_party/gb-test-roms \
+python3 tests/rom/gb/run_test_roms.py third_party/gb-test-roms \
     --include 'cpu_instrs|instr_timing|mem_timing'
 
-python3 tests/rom/run_test_roms.py third_party/mooneye-test-roms/acceptance \
+python3 tests/rom/gb/run_test_roms.py third_party/mooneye-test-roms/acceptance \
     --include 'ppu/' --ppu
 ```
 

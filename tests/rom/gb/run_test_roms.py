@@ -51,7 +51,7 @@ def main() -> int:
     parser.add_argument(
         "--runner",
         type=pathlib.Path,
-        default=pathlib.Path("build/tests/rom/gb_test_runner"),
+        default=pathlib.Path("build/tests/rom/gb/gb_test_runner"),
         help="path to gb_test_runner",
     )
     parser.add_argument("--model", choices=["dmg", "cgb"], default="cgb")
