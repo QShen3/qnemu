@@ -149,6 +149,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "08948315649160C62546F541F173808595F75149",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Warner Bros/Konami title START/Sound Test, opening story dialogue, and side-scrolling platformer gameplay with Buster Bunny, enemies/collectibles, hearts/lives/score HUD work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "08AABD7BE3D4B78A8B124A58AFAE4FEC758B225F",
       "status": "playable",
       "notes": "Boots; title/player select, Stage 1 sewer gameplay, movement, jumps/attacks, enemies, and score HUD work.",
@@ -989,6 +996,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "2A32B1761F512616613E42DAF700B9D718883EB6",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Warner Bros/Konami title GAME START/Password, opening story panels/dialogue, and side-scrolling platformer gameplay with Buster Bunny, enemies/items, LIFE/TIME/score HUD work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "2A399B0524E9983FD361A98EC4B99D562361223B",
       "status": "playable",
       "notes": "Boots; title/attract and arena fighting gameplay with movement/attacks, multiple opponents, knockdowns, score/prize HUD, fight progression, and title/attract loop work.",
@@ -1176,6 +1190,13 @@
       "notes": "Boots; intro, title/new game, name entry, mission map/briefing, item select, and side-scrolling action gameplay with movement, grappling/swinging, attacks, enemies, and HUD work.",
       "testedWith": "60fed03",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "34AB01951490A9510A3E0D3493D25A2547761AEA",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Infogrames Tintin title, music/difficulty/password options, comic intro, and side-scrolling adventure gameplay with Tintin/Thomson movement, dialogue bubbles, lives/health HUD and room exploration work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
     },
     {
       "sha1": "3532462BE3AB1A569890261D20A1A37BFE79E1EA",
@@ -1603,6 +1624,13 @@
       "notes": "Boots; intro, title/new game, and opening stage gameplay with movement, enemies, and health HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "46E81D5E7D4F41B3B0A0AB8B55A3592ABE6911F3",
+      "status": "playable",
+      "notes": "Boots; QNEmu/EA Sports/THQ/Tiger Woods title, Main Menu/Modes/Courses/Settings, Hole 1 course map, and golf gameplay with shot swing, ball flight, top-down view, club/yardage/wind HUD, scorecard and tournament/password screens work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
     },
     {
       "sha1": "473D84E2BFDB2DC2615B2EA416188C62FEDB4ECF",
@@ -3227,6 +3255,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "8C7585E41B8E38F4BC76BA315DC5E7A768C0C516",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Carlton title, language flags, main menu (Introduction/Training/Start Game/Password/Options), music/SFX/difficulty options, and color top-down action gameplay with vehicle/maze, lives/timer/score HUD, plus Tracy Island transmissions/story screens work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "8C795B6D8EBC3A796821A6B2879F3E5CEBF9215C",
       "status": "playable",
       "notes": "Boots; Morning Star Multimedia/credits, title and version/players/brick-sound setup screen, and color brick-breaking gameplay with paddle movement, B-serve ball launch, ball bounce, brick destruction and ball/score HUD work.",
@@ -3766,6 +3801,13 @@
       "testedOn": "2026-12-26"
     },
     {
+      "sha1": "A26A769AAC6060705F24C3E0DDE367B62962E921",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Infogrames Tintin title, intro comic/portrait, and side-scrolling adventure/platformer gameplay with Tintin and Thomson movement, dialogue bubbles and lives/health HUD work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "A302CDDC085D65CA778153E2A591BD648CE963C9",
       "status": "playable",
       "notes": "Boots; intro cutscene, top-down facility gameplay, movement, and item-alert tutorial dialogue work.",
@@ -3806,6 +3848,13 @@
       "notes": "Boots; Nintendo/Tecmo title, SELECT YOUR TEAM/team list (Indianapolis, Miami, Cleveland, etc.), password option, play selection (RUN/PASS), and top-down football gameplay with players/field/score/time HUD work.",
       "testedWith": "56f4908",
       "testedOn": "2026-12-30"
+    },
+    {
+      "sha1": "A43EE2C068053E49DFC6E22A0CD781DF357905EC",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Imagineer title, Round 1 tournament bracket/team select, tactics selection (Zonal/Half-court/Full-court press), and top-down basketball gameplay with players/ball/court, quarter/score/time display, pause and result screens work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
     },
     {
       "sha1": "A468F7AD011C1B42EA3144E65607694493E7E4A7",
@@ -4949,6 +4998,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "D6D4EB47595B72C9C3AD77B5F9FA85B76F0ACF4C",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Take 2/Three Lions/Tarantula title, Friendly/International/Penalties/Options menu, squad/attributes/tactics screens, and soccer match gameplay with players/ball/pitch scrolling, scoreboard (ENG/GER), timer, fouls and pause menu work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "D6D90667EBF295016F01B4604AB03AB5B1876D00",
       "status": "playable",
       "notes": "Boots; QNEmu/Nekogumi/Taito title, mode select (1P, 2P VS, Password, Option), target/type stats, member select, dispatch help, color city map with police/suspect markers and MOVE/TURBO/SUPPLY commands, and road pursuit driving with car/road/HUD and shooting/turbo controls work.",
@@ -5243,6 +5299,13 @@
       "testedOn": "2026-12-30"
     },
     {
+      "sha1": "E4B8D9BED45083472141F6856A13B04825164166",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Warner Bros/Konami title, Game Mode Select (1P/2P), sport event instructions, and baseball mini-game gameplay with Dizzy/Buster batting/pitching, outs/base indicators, score and GAME OVER/results screen work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
+    },
+    {
       "sha1": "E61039C52C053A8AE1BDFFFA3F694934569BB570",
       "status": "playable",
       "notes": "Boots; title/intro scene and Fun House room platform-puzzle gameplay with Krusty movement, climbing/jumping, rats/obstacles, HUD, and Start pause/resume work.",
@@ -5521,6 +5584,13 @@
       "notes": "Boots; title/main menu, biographies, ring select, and wrestling gameplay with wrestler movement/attacks, health bars, and match HUD work.",
       "testedWith": "2ee62ed",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "EEF17D4A827EFAB90C03083EDB0BEE534CD64188",
+      "status": "playable",
+      "notes": "Boots; QNEmu/Infogrames Tintin title, and color side-scrolling platformer gameplay with Tintin on train/mountain route, lives x5/health bars, movement and pause work.",
+      "testedWith": "2479f03",
+      "testedOn": "2026-12-31"
     },
     {
       "sha1": "EF05291A6197E5F1D9790422466E2663E76F64D4",
