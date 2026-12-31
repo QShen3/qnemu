@@ -338,6 +338,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "0F64C4AFE74B6CFD693B6C65F0168DCB26224443",
+      "status": "playable",
+      "notes": "Boots; Konami title, data select, name/birthday/blood-type setup, opening story at Kirameki High, and color date/calendar, school stats, and command gameplay work.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "0F8670A583255CFF3E5B7CA71B5D7454D928FC48",
       "status": "playable",
       "notes": "Boots; new game, name entry, intro, lab dialogue, and interactive tutorial menu/pages work.",
@@ -618,11 +625,25 @@
       "testedOn": "2026-12-28"
     },
     {
+      "sha1": "1AA4F93A4AD0E0A273A723C70E01494F04B1F214",
+      "status": "playable",
+      "notes": "Boots; title, difficulty/level select (Lv 1-5), ruler stats and scenario intro, and strategy map gameplay with date/town/invasion prompts work.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "1AAFCEF0DD5FBB8E95188631E0B2DECDF84E9AED",
       "status": "playable",
       "notes": "Boots; title, intro, burger-assembly platforming, movement/actions, enemies, scoring, lives, and miss/death flow work.",
       "testedWith": "a65073f",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "1B3E161DCDE3709CC4B26D6D753CB879AB75C8C0",
+      "status": "playable",
+      "notes": "Boots; color title, name entry, opening French dialogue scenes with Mamie, training/move-list menu, and side-scrolling platforming with Titi, hearts/lives HUD, and item counter work.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "1B5AC034B1333B3340FBDC5C128BC12ABD310043",
@@ -777,6 +798,13 @@
       "notes": "Boots; title/boss-select intro, opening stage platforming with movement/jumps/shooting, enemies, and weapon/health HUD work.",
       "testedWith": "0a413d9",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "2025275BB55710594E990AB61CDE622947A2FA8D",
+      "status": "playable",
+      "notes": "Boots; Capcom/two tribes title, options (controls, music/SFX, clear save), intro, Select World, and color puzzle-platforming level with character movement, action/jump controls, and level timer work.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "2058964274D8BD596BB81BC24E9CFE306411C803",
@@ -1428,6 +1456,13 @@
       "notes": "Boots; title/main menu, player/CPU select, and versus fighting gameplay with movement/attacks, health bars, and round timer work.",
       "testedWith": "c5ab053",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "3EC16A3CE1CFDC03B6F3B04A455C8B5C54A37EEE",
+      "status": "playable",
+      "notes": "Boots; color Gremlin title, 1 Player/Easy/Hard setup, and color platforming with Titus movement/jumping, enemies, and score/lives/energy/bonus HUD; bonus/status and continue screens work.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "3F2A6407C9900AD5817EE1CFB3609C5EE17400FC",
@@ -3199,6 +3234,13 @@
       "testedOn": "2026-12-28"
     },
     {
+      "sha1": "8A759A627B436C2B3941C3AA480E38488AD16197",
+      "status": "playable",
+      "notes": "Boots; Codemasters/TOCA title and license, mode select (Single Race/Championship/Time Trial/Party Play), car and Donington GP setup, and color racing with speed/lap/time/position HUD and pause/quit overlay work.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "8AADD7DFB4ADD75D5AC5351658762E5F56E78C66",
       "status": "playable",
       "notes": "Boots; title, and city stage action gameplay with movement, jumping, attacks, enemies, LIFE/magic HUD, and pause work.",
@@ -4074,6 +4116,13 @@
       "testedOn": "2026-12-28"
     },
     {
+      "sha1": "ACFE7C9EDD20F7D6B155DEEBC9428703EDF28978",
+      "status": "playable",
+      "notes": "Boots; title and copyright, New Game/data select, name entry, first-entry confirm, entry card, stage map, and boat/lake fishing gameplay with fish-finder/rod HUD and prompts work.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "AE24E07E8906BAE07661CF5B8F50CD9B86A5C94D",
       "status": "playable",
       "notes": "Boots; logos/main menu, game-type/profile/player-order setup, tile drawing, board/rack gameplay, and pause menu work.",
@@ -4312,6 +4361,13 @@
       "testedOn": "2026-12-22"
     },
     {
+      "sha1": "BA0037AEB21DE0BBBA3F9294A7861D90AEFA5008",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Titus logos, title and 1 Player/Easy/Hard setup, Level 1 Part 1 intro, and side-scrolling platforming with Titus movement/jumping, enemies, and score/lives/energy/bonus HUD; bonus/status and continue screens work.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "BA004FAC4524B82FD74A9037A37734D0ABA07E50",
       "status": "playable",
       "notes": "Boots; language select, title/START, intro cutscene, and side-scrolling platforming with Bugs/Lola movement/jumps, train-car stages, and crates/enemies work.",
@@ -4373,6 +4429,13 @@
       "notes": "Boots; overworld exploration with knight movement, event/dialogue text, and encounter battle scenes with player/enemy sprites work.",
       "testedWith": "6512742",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "BC6AE2ADE135EF59AA1A213DF004252149937AA8",
+      "status": "major-issues",
+      "notes": "Boots; title/menu and mahjong table gameplay with 4 players, draws/discards, scores, and prompts work, but gameplay can freeze in a tile/sprite update path that jumps into zeroed WRAM; the same freeze reproduces in PyBoy, so it appears to be a game-side bug rather than a QNEmu issue.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "BCA2E328FE76D877F09251F2EFD5438116F0648C",
@@ -4786,6 +4849,13 @@
       "notes": "Boots; title/intro and jungle platforming with movement, jumping, bananas/collectibles, enemies, and lives HUD work.",
       "testedWith": "643d544",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "CE39FCF903BB3B0529205CAB4A412BFA0E8A2EBF",
+      "status": "playable",
+      "notes": "Boots; Konami title, data select, name/birthday/blood-type setup, opening story at Kirameki High, and color date/calendar, school stats, and command gameplay work.",
+      "testedWith": "8795737",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "CE68DF4DC2D604625164430266017B237B72303D",
