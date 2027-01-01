@@ -604,6 +604,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "192CCF904E028A44D0D959BFAE8FE4A9DCD4394E",
+      "status": "playable",
+      "notes": "Boots; title menu (Daifugo/Speed/Concentration), card-game table with player hands, draw/pass/outcome indicators, card selection, and scoring/round menus work.",
+      "testedWith": "df44c5a",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "1952D343BDFB5625BD23A8569CDE6FD61A911502",
       "status": "playable",
       "notes": "Boots; name entry/confirmation, intro dialogue, mode select, and deck/menu screens work.",
@@ -961,6 +968,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "257A73694A6535AAFA58D346B06D2EE386989578",
+      "status": "playable",
+      "notes": "Boots; title and intro, shogi problem board with piece layout, countdown timer, cursor/piece selection, and time-expired/answer notifications work.",
+      "testedWith": "df44c5a",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "25BF89B112C9B134B2E4D07354D1A762AB0D4E92",
       "status": "playable",
       "notes": "Boots; title, key/sound setup, team/circuit/mode select, practice setup, and top-down racing gameplay with steering/speed, lap/time HUD, and pause work.",
@@ -1178,6 +1192,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "2E54FAF9F97B6E590CAACB26294BDAFE40CA7214",
+      "status": "playable",
+      "notes": "Boots; Magical Company logo, difficulty menu (初級編/中級編/上級編/終了), problem intro (初級編 1問目 3手詰), and shogi board with timer, pieces, and moving cursor work.",
+      "testedWith": "df44c5a",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "2E5E0610A7C535980B6A185CAB83248F6D6096B3",
       "status": "playable",
       "notes": "Boots; Ubi Soft logo, Street Racer title and GAME SELECT (Practice/Time Challenge/Championship/Bumper/Survival/Exit), character bio/stats, and stadium circuit racing gameplay with LAP/TIME/POS/TURBO HUD and league table/continue/quit screens work.",
@@ -1246,6 +1267,13 @@
       "notes": "Boots; logos, main/campaign menus, briefing, and helicopter mission gameplay with flight over sea/land, weapon arming, enemies, and terrain work.",
       "testedWith": "c373389",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "326841285C54476C1FC231886A8CBD9C00E0195C",
+      "status": "playable",
+      "notes": "Boots; EA Sports/MLB/THQ/Handheld Games logos, main menu, Team Select (Orioles vs Red Sox), difficulty (Rookie), innings (5), player mode, stadium (Camden Yards), pre-game Play Ball, and color baseball gameplay with pitching/batting/fielding views, scoreboard, count/outs/inning, and batting-average HUD work.",
+      "testedWith": "df44c5a",
+      "testedOn": "2027-01-02"
     },
     {
       "sha1": "32C63BE36093DB84FB5FEC110AD5AF49BE78C4AF",
@@ -1855,6 +1883,13 @@
       "notes": "Boots; Nintendo/Towa Chiki setup screen (difficulty, opening 名月, first-player, record, sound select), 15x15 Renju board with black/white stone placement, moving cursor, turn indicator and match timer work.",
       "testedWith": "5ae2654",
       "testedOn": "2026-12-30"
+    },
+    {
+      "sha1": "4C16E7298713DE7741CEB6513FA50A8B12432578",
+      "status": "playable",
+      "notes": "Boots; Nintendo/title and Go problem screen with board positions, problem number/rank/time, answer yes/no prompts, result/rank and password screens work.",
+      "testedWith": "df44c5a",
+      "testedOn": "2027-01-02"
     },
     {
       "sha1": "4C22E06CB98119923126F6500568CE9F136A33C5",
@@ -3668,6 +3703,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "95DDA9821E6755C12FEC9D4C0C9DB8BB515843A6",
+      "status": "playable",
+      "notes": "Boots; LJN/True Lies title, START NEW GAME/SELECT PASSWORD menu, opening text, and top-down action gameplay with Harry movement, shooting, enemies, ammo/life HUD, and one-life warning work.",
+      "testedWith": "df44c5a",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "95F868358979C5BBDFA70920FB35B7D4E00BF8CC",
       "status": "playable",
       "notes": "Boots; Warner Bros./Sunsoft copyright, Speedy Gonzales Aztec Adventure title (NEW GAME/PASSWORD), WORLD MAP with Streets of Mexico City, and color side-scrolling platform gameplay with Speedy movement, enemies, and LIVES/SCORE/TIME HUD work.",
@@ -4274,6 +4316,13 @@
       "status": "playable",
       "notes": "Boots; Nintendo/Sunsoft title, and side-scrolling exploration/platforming with character movement/jumping, house/village scenery, slopes/platforms, and LIFE/SCORE/coin HUD work.",
       "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
+    },
+    {
+      "sha1": "AC526CF1B1463B2AF83E2B3EEF3680CAA5DAE94F",
+      "status": "playable",
+      "notes": "Boots; title menu (Daifugo/Page One/Shichinarabe), character selection grid, card-game table with player hands, card selection/CHANGE/PASS/OUTSET indicators, and scoring/round menus work.",
+      "testedWith": "df44c5a",
       "testedOn": "2027-01-02"
     },
     {
@@ -5271,6 +5320,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "D4D200C152B9FA1AF758333210BEF2649F0271EC",
+      "status": "playable",
+      "notes": "Boots; problem/hand-count selection and input-method menus (五手/七手/九手/十一手, problem select, confirmation prompts), and shogi puzzle board with timer, pieces, and piece/cursor movement work.",
+      "testedWith": "df44c5a",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "D5184C1849D8E0ADDD4E1D31812068931BF98ADC",
       "status": "playable",
       "notes": "Boots; Taito 1994 title and menu (1P START/VS PLAY START/OPTION), PARTS SELECT and Nancy at Chase H.Q. briefing, and pseudo-3D chase driving gameplay with B acceleration, road/scenery scrolling, SCORE/TIME/SPEED/DAMAGE/DISTANCE HUD work.",
@@ -5430,6 +5486,13 @@
       "notes": "Boots; gameplay, movement, and B/A inputs work without screen corruption or lockup.",
       "testedWith": "0181cff",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "DC4D0F608354E7CC32DF7501DBACF8C50D70E728",
+      "status": "playable",
+      "notes": "Boots; Capcom title/password screen and color bubble puzzle board with Level 01/Password HUD and bubble/gear puzzle activity responding to input work.",
+      "testedWith": "df44c5a",
+      "testedOn": "2027-01-02"
     },
     {
       "sha1": "DC4DC933C3138A05AB1D11BF77B4C7405CDD524B",
@@ -6312,6 +6375,13 @@
       "notes": "Boots; THQ/DreamWorks logos, Small Soldiers title and main menu (START/PASSCODE/OPTIONS/MUSIC TEST/MAIN), MUST FIND A HIDING PLACE opening briefing, and side-scrolling toy-store action gameplay with player/enemy movement, combat, and mission-complete screen work.",
       "testedWith": "5c09d11",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "FD8AF42FECEF8D1C826DF7FED7859E2B03D861BA",
+      "status": "playable",
+      "notes": "Boots; rule-settings and operation-guide screens, and card-game table with draw pile, outstanding cards, player hand, turn indicator, and card-play menus work.",
+      "testedWith": "df44c5a",
+      "testedOn": "2027-01-02"
     },
     {
       "sha1": "FD9116EFCD8EB9698F483CC5745F83B3674D7D13",
