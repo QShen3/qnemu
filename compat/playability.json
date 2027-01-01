@@ -352,6 +352,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "0F60CED77232215D86B9C4555CAF9880CCE008B7",
+      "status": "playable",
+      "notes": "Boots; Nintendo/HIRO title, SELECT GAME menu (New Game/Continue Game/Practice Event/2 Player Game), New Game name entry, event selection, and track-event gameplay with runner animation, scrolling stadium, player timers/scores, and GET SET start work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "0F64C4AFE74B6CFD693B6C65F0168DCB26224443",
       "status": "playable",
       "notes": "Boots; Konami title, data select, name/birthday/blood-type setup, opening story at Kirameki High, and color date/calendar, school stats, and command gameplay work.",
@@ -975,6 +982,13 @@
       "testedOn": "2026-12-23"
     },
     {
+      "sha1": "263D8612ECDF651115DF6F896737B8C498C970C0",
+      "status": "playable",
+      "notes": "Boots; Athena/Natsume title, main menu (GRAND PRIX/TIME TRIAL/MULTI GAME/PASS WORD), and color snowboard gameplay with snowboarder movement, ramps/boosters, items, obstacles, and HUD/time display work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "267D77866C798D33C973FFF25D246FFF584BF9A3",
       "status": "playable",
       "notes": "Boots; Nintendo/Banpresto title, 1P/2P mode, opening story text, robot team selection (Mazinger Z, Aphrodite A, Boss Borot, etc.), tactical grid map with robot sprites, command menu and unit/pilot status panels work.",
@@ -1533,6 +1547,13 @@
       "notes": "Boots; Nintendo/Tetris title and 1PLAYER/2PLAYER, A-TYPE LEVEL/TOP-SCORE screen, falling-block gameplay with next piece, SCORE/LEVEL/LINES HUD, start/continue prompts and 2P fields work.",
       "testedWith": "3e3a06b",
       "testedOn": "2026-12-31"
+    },
+    {
+      "sha1": "3F3A31ED7E47319C5815DD6E31CA27A52377423C",
+      "status": "playable",
+      "notes": "Boots; Nintendo title, TRAX MAIN GAME/MULTI GAME menu, and top-down tank action gameplay with tank movement, projectiles/obstacles, destructible blocks, pickups, and remaining-count HUD work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
     },
     {
       "sha1": "3FB6907D2352B34E0E60E3AE7B1D32F3E0C84FC9",
@@ -2151,6 +2172,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "577A9F03ADDA485855C9164B4B8A2A351C214E3B",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Konami logos, title/1 Event Competition Versus menu, SELECT THE EVENT list, and 100M Dash race with starting sequence, A/B running, speed bar, timer, rival CPU lane, world-record display, points result, and next-event transition work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "579579D660CDC84AF2428CCD1B30B40A2FB592FA",
       "status": "playable",
       "notes": "Boots; title/story, loading/passcode screens, TOY DOOR area, and side-view door/room exploration with movement, A/B actions, door transitions, and HUD work.",
@@ -2338,6 +2366,13 @@
       "notes": "Boots; title/intro, side-scrolling platforming with Rayman movement/jumps, collectibles, hazards/water, hearts/lives HUD, and GAME OVER flow work.",
       "testedWith": "a0b020f",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "5ECB205B1B85F6C88D36386BE071A6473DE87221",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Interplay title, SELECT GAME menu (New Game/Continue Game/Practice Event/2 Player Game), New Game name entry, event selection, and track-event gameplay with runner animation, scrolling stadium, player timers/scores, and GET SET start work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
     },
     {
       "sha1": "5EEF57753B7FAAE2B9710E38BE30662B0B77383A",
@@ -2534,6 +2569,13 @@
       "notes": "Boots; title, driver select, and active overhead road driving with movement/steering, traffic/scenery, and speed/time HUD work.",
       "testedWith": "864c9a5",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "6871DD15E2081432AB4C7727F88491F7BBD95099",
+      "status": "playable",
+      "notes": "Boots; Sunsoft 1992/2023 title and WORLD 1 intro, and color side-scrolling exploration/platforming with character movement/jumping, village/house scenery, slopes/platforms, and LIFE/SCORE/coin HUD work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
     },
     {
       "sha1": "68BF63BA6A6C9F3A71A933D6F00E5212C66DCD03",
@@ -4046,6 +4088,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "A5BA3E762A56801E997335EAF1F0B614EC54400C",
+      "status": "playable",
+      "notes": "Boots; Natsume title, STAGE intro, and color snowboard gameplay with snowboarder movement, ramps/boosters, items, obstacles, and HUD/time display work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "A5BE079336E48552E53706F0380F35829D91B3C0",
       "status": "playable",
       "notes": "Boots; FOX Interactive/Creation logos, opening house/treehouse scene, and side-scrolling action gameplay with Bart movement, score/health/time HUD, and PAUSE work.",
@@ -4219,6 +4268,13 @@
       "notes": "Boots; title Press A to Play, ONE PLAYER/TWO PLAYERS select, Football/Baseball selection, Innings, Team City (Cincinnati vs Atlanta), and baseball match gameplay with field view, pitcher/batter screens, pitch control and scoreboard/innings HUD work.",
       "testedWith": "46eb6cb",
       "testedOn": "2026-12-28"
+    },
+    {
+      "sha1": "AC19D49906E72AAEBEFFA9AB7106EB346A5EFA07",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Sunsoft title, and side-scrolling exploration/platforming with character movement/jumping, house/village scenery, slopes/platforms, and LIFE/SCORE/coin HUD work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
     },
     {
       "sha1": "ACCBA2ABD506321934E5E7B49A14BBBFAA261171",
@@ -4816,6 +4872,13 @@
       "testedOn": "2026-12-30"
     },
     {
+      "sha1": "C6C1E0365166B53D25A1F84BC380948A9661DF30",
+      "status": "playable",
+      "notes": "Boots; opening NAME: MASARU KADO/AGE 11 title card, hiragana name entry, story intro, color room/hall exploration, dialogue/text scenes, menu, and CARD HERO opening screens work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
+    },
+    {
       "sha1": "C71D031DA8206798A56BEAE6A90F143174A76947",
       "status": "playable",
       "notes": "Boots; Nintendo/Imagineer/Richard Naylor/Enigma Variations copyright, photo-portrait intro, and tile-sliding puzzle gameplay with cursor/block movement and TIME/LIVES HUD work.",
@@ -4891,6 +4954,13 @@
       "notes": "Boots; title, difficulty select, intro, Niagara stage gameplay, movement, cane actions, enemies, and HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "C9EB687F6DE7B821255FDD0CBF14F68AD789F97F",
+      "status": "playable",
+      "notes": "Boots; Nintendo/Kemco title, SELECT A SPY VS COM screen, agent selection, FIRST OPERATION TARGET/GOOD LUCK intro, and room-based action gameplay with spy movement, doors/items, TRAP TIME countdown, TIME UP screen, and VS COM HELP/NEW GAME/PASSWORD menu work.",
+      "testedWith": "4b1cc68",
+      "testedOn": "2027-01-02"
     },
     {
       "sha1": "CA0484363D1D427474DE028F037C7D566E9C1FEA",
