@@ -72,6 +72,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "04227FCD3E049465F4499FEFE6519322EE492A82",
+      "status": "playable",
+      "notes": "Boots; copyright/title, opening story text, and side-scrolling platforming with Woody movement/climbing/jumping, shelves/toys/enemies, collectibles, and HUD work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "05490AB94AE5E01DD02B4A578BFCCC5647816408",
       "status": "playable",
       "notes": "Boots; title, stage intro, and side-scrolling action gameplay with movement/attacks, enemies, and life/hammer HUD work.",
@@ -884,6 +891,13 @@
       "testedOn": "2026-12-24"
     },
     {
+      "sha1": "236420607BE545E0156F2DF0A5982C46BC6E10E3",
+      "status": "playable",
+      "notes": "Boots; Troma/Real Time Associates title and comic intro, and Stage 1-1 side-scrolling action with hero movement/attacks, enemies, platforms/terrain, health/score HUD, and screen scrolling work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "237A08ABE860BCE316F1CE337AFB11EE0E566037",
       "status": "playable",
       "notes": "Boots; title/options, mission select, briefing, and cockpit flight gameplay with controls, weapons, and speed/altitude/heading HUD work.",
@@ -945,6 +959,13 @@
       "notes": "Boots; title, key/sound setup, team/circuit/mode select, practice setup, and top-down racing gameplay with steering/speed, lap/time HUD, and pause work.",
       "testedWith": "ab7b210",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "25E5E07B4945145F2681F0C991583335826C4F82",
+      "status": "playable",
+      "notes": "Boots; title/copyright, story intro, and board/path map exploration with character movement, dice/card prompts, dialogue windows, and card-count/status panels work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "26137CA97B840C63A462BCF85677A5F3DB67FADF",
@@ -1078,6 +1099,13 @@
       "notes": "Boots; Sierra/copyright, title menu, player/skill setup, and 3D pinball table gameplay with table views, flippers/bumpers, and bonus displays work; rumble output is not implemented.",
       "testedWith": "723eb04",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "2BAABB0B3E846E31188388E43EF822A03C777EAD",
+      "status": "playable",
+      "notes": "Boots; title menu (MAIN GAME/MULTI GAME) and top-down tank action gameplay with tank movement, projectiles/obstacles, destructible blocks, pickups, and remaining-count HUD work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "2C00F5678D55DCB865B596FCB1DBECD2C9213988",
@@ -1309,6 +1337,13 @@
       "notes": "Boots; intro, area 1-01 gameplay with movement, bombs/enemies, rescue objective, game-over/continue, and recognition screen work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "369F53D1A8BC7E6F2D1CCD101E648C2744C39FC5",
+      "status": "playable",
+      "notes": "Boots; intro story, current date/time and wake/sleep time setup with confirmation, surname/given name/nickname entry, gender/birthday/blood-type profile setup, personality result/profile card, and Hamtaro notebook/menu screens work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "36ABF2BE4A16DF8E9FE30307CBD8CB949A9B9BDB",
@@ -1815,6 +1850,13 @@
       "testedOn": "2026-12-21"
     },
     {
+      "sha1": "4C98BEAB325CD058445102C85D30B3724325F2CE",
+      "status": "playable",
+      "notes": "Boots; title/copyright, main menu, story/intro scenes, and color classroom minigame with character movement, moving classmates/targets, TIME/SCORE HUD, round timer/time-up, and result screens work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "4CD1702228D3D82ABDA1672F21B79446385A2C68",
       "status": "playable",
       "notes": "Boots; Nintendo/SETA title and New Game, travel map with submarine movement and enemy ships, upgrade/menu screen (A), world map (B), and encounter/battle gameplay with firing, shields/points HUD, star-rated enemies, and sunk/point-lost result flow work.",
@@ -2268,6 +2310,13 @@
       "notes": "Boots; license/world-map level intro and side-scrolling platforming with Daffy movement/jumps/actions, enemies/collectibles, and score/lives/percentage HUD work.",
       "testedWith": "723eb04",
       "testedOn": "2026-12-24"
+    },
+    {
+      "sha1": "5DEB31321A86B260AA84CAB5E45A3FA36CE5EFBD",
+      "status": "playable",
+      "notes": "Boots; Activision/Tiertex title, main menu, Select a Racer (Buzz Lightyear), and color kart racing through track segments with driving/steering, jumps, item pickups, and race HUD work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "5E423DFAB8221B69A641D2E535EBFE1E3759A2E4",
@@ -4207,6 +4256,13 @@
       "testedOn": "2027-01-01"
     },
     {
+      "sha1": "ADB1D5242A62D41C6E435B31082685EA4EEC651A",
+      "status": "playable",
+      "notes": "Boots; title/map intro with cutscenes and dialogue, name entry/confirmation, and color town/overworld exploration with Hamtaro movement, NPC dialogue, notebook/menu screens, and room scenes work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "ADCF89690D0DAF0D8E007B6B404305EF4DEC689B",
       "status": "playable",
       "notes": "Boots; Altron/Tom & Jerry Part 2 title, LEVEL 1 THE STREET intro, and side-scrolling platforming with movement/jumping across fence/rooftop areas, enemies/collectibles, hearts, countdown timer, and level gameplay flow work; pause works.",
@@ -4928,6 +4984,13 @@
       "testedOn": "2026-12-20"
     },
     {
+      "sha1": "CD4317BBF8774370D7C84B216C950D4867342793",
+      "status": "playable",
+      "notes": "Boots; Nintendo logo and top-down maze gameplay with character movement through multi-screen rooms and areas work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "CD49BDE3C3641E34CFBC1D55FD08D54CCC5B099B",
       "status": "playable",
       "notes": "Boots; title/intro and LEGO city exploration/gameplay with character movement, dialogue, and interactions work.",
@@ -5388,6 +5451,13 @@
       "notes": "Boots; intro/mission briefing, map/weapon menu, and Area 1 stage gameplay with movement/shooting and weapon HUD work.",
       "testedWith": "1d01c8a",
       "testedOn": "2026-12-21"
+    },
+    {
+      "sha1": "E1324E5D7F61225366BD8DCF6079C171D23E89CA",
+      "status": "playable",
+      "notes": "Boots; TeleGames/JV Games title, party character creation/stats/portraits, and color first-person dungeon exploration with movement, encounters/combat, HUD, and death/load-file screen work.",
+      "testedWith": "38c2bfa",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "E138C3AC1BC2E23091E71CC1AA90788770622458",
