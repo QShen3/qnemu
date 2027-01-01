@@ -2032,6 +2032,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "5665F54D1CE0B1E0EF72D8F71A14594920ADF81D",
+      "status": "playable",
+      "notes": "Boots; Ubi Soft/DreamWorks/RFX title, main menu, world map (THE GARDEN), and side-scrolling platforming with character movement/jumping/actions, enemies/hazards, collectibles, hearts/score HUD, and Continue?/retry flow work.",
+      "testedWith": "7bca59c",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "569881BEA21CF5FD542FF3DFC40E1626C6748CEB",
       "status": "playable",
       "notes": "Boots; title/start, Round 01 platform gameplay with movement, jumping, bubble/enemy actions, score HUD, and Game Over/Continue flow work.",
@@ -2473,6 +2480,13 @@
       "testedOn": "2026-12-30"
     },
     {
+      "sha1": "6A86B7172C53A8E67F3D72F953116991640F6E71",
+      "status": "minor-issues",
+      "notes": "Boots; Hasbro Interactive/Tonka Raceway title, game setup/rumble options, player sign-in, and overhead truck racing with four trucks, steering, lap/time HUD, race progression, and last-place game-over screen work; rumble output is not implemented.",
+      "testedWith": "7bca59c",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "6AB6890E8F688BCD87E97886A1748A4D9D341909",
       "status": "playable",
       "notes": "Boots; title logo, menu, and intro text render correctly after fixing LYC=144/VBlank interrupt ordering.",
@@ -2681,6 +2695,13 @@
       "notes": "Boots; Imagineer logo/title and fortune-telling profile entry screens with name, birthday, blood type, and gender selection work.",
       "testedWith": "9d118f8",
       "testedOn": "2026-12-27"
+    },
+    {
+      "sha1": "732C02F610D5614FCE0A092D920CF3484D0CFD38",
+      "status": "playable",
+      "notes": "Boots; Hi-Tech/Beam copyright, title menu (One Player/Two Players/Password/Music On), and side-scrolling platforming with movement/jumping, obstacles/enemies, cheese/collectible counter, hearts, countdown timer, and pause work.",
+      "testedWith": "7bca59c",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "7368EC190BED39429812A26E18B2D3E153CF4E81",
@@ -3344,6 +3365,13 @@
       "notes": "Boots; title/menus, track/racer selection, and kart racing gameplay with driving and laps/time/position HUD work.",
       "testedWith": "2ca4882",
       "testedOn": "2026-12-22"
+    },
+    {
+      "sha1": "8E7AB2D9477F58254DB3DFEA749E12F535DC104C",
+      "status": "playable",
+      "notes": "Boots; GRC/Disney title screen, Start/Cinderella Castle opening, Mickey story scenes with Japanese dialogue, and castle interior exploration/platforming with movement/actions, doors, and item/status HUD work.",
+      "testedWith": "7bca59c",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "8E9EFBE195BCECFEC4B233921B22B2E7FCE38D3A",
@@ -4095,6 +4123,13 @@
       "testedOn": "2026-12-28"
     },
     {
+      "sha1": "ACCBA2ABD506321934E5E7B49A14BBBFAA261171",
+      "status": "playable",
+      "notes": "Boots; Altron/Tom & Jerry title, WHERE IS TUFFY? LEVEL 1 THE STREET intro, and side-scrolling platforming with movement/jumping, obstacles/enemies, cheese/collectible counter, hearts, and countdown timer work.",
+      "testedWith": "7bca59c",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "ACD93F152574A47E2BEF3BA739F722BEC90BADEF",
       "status": "playable",
       "notes": "Boots; title and side-scrolling/arena action gameplay with character movement, attacks, enemies/items, score/HUD counters, and GAME OVER/title loop work.",
@@ -4120,6 +4155,13 @@
       "status": "playable",
       "notes": "Boots; title and copyright, New Game/data select, name entry, first-entry confirm, entry card, stage map, and boat/lake fishing gameplay with fish-finder/rod HUD and prompts work.",
       "testedWith": "8795737",
+      "testedOn": "2027-01-01"
+    },
+    {
+      "sha1": "ADCF89690D0DAF0D8E007B6B404305EF4DEC689B",
+      "status": "playable",
+      "notes": "Boots; Altron/Tom & Jerry Part 2 title, LEVEL 1 THE STREET intro, and side-scrolling platforming with movement/jumping across fence/rooftop areas, enemies/collectibles, hearts, countdown timer, and level gameplay flow work; pause works.",
+      "testedWith": "7bca59c",
       "testedOn": "2027-01-01"
     },
     {
@@ -4380,6 +4422,13 @@
       "notes": "Boots; intro, file select, name entry, save slot creation, dialogue, overworld movement, and sword use work.",
       "testedWith": "e61ff85",
       "testedOn": "2026-12-20"
+    },
+    {
+      "sha1": "BA5A1889F63AC13A1081885F0FCBE4C351C63FEA",
+      "status": "playable",
+      "notes": "Boots; Atari/Midway/Digital Eclipse title and options/menu, high-score and channel select screens, and color river-rafting gameplay with raft steering, obstacles/enemies, item collection, and score/lives HUD work.",
+      "testedWith": "7bca59c",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "BA839BEA8F76BF955E3EDF7083D2CBE780244ADD",
@@ -5117,6 +5166,13 @@
       "testedOn": "2026-12-27"
     },
     {
+      "sha1": "D9ED647746CF23F2F9C7448D682AC34BB7F2EC1C",
+      "status": "playable",
+      "notes": "Boots; Ubi Soft title and language select, lab intro scene, and color side-scrolling platforming with Ed movement/jumping/actions, doors/portals, enemies/hazards, and health/status HUD work.",
+      "testedWith": "7bca59c",
+      "testedOn": "2027-01-01"
+    },
+    {
       "sha1": "DA48687F3A5EE547510A0EA9EB05859B4EA9531D",
       "status": "playable",
       "notes": "Boots; Nintendo/Taito title, SELECT GAME MODE (1 Player/VS Play), and vertical Space Invaders gameplay with cannon movement, shots, descending aliens, shields, SCORE/lives HUD, and ROUND READY restart flow work.",
@@ -5332,6 +5388,13 @@
       "notes": "Boots; Nintendo/Takeda title, options (keeper/time/foul/offside/music/zoomout/control), formation select, coin toss, and isometric soccer gameplay with players/ball/keeper, GOL/JPN score and match clock work.",
       "testedWith": "eb27eaa",
       "testedOn": "2026-12-30"
+    },
+    {
+      "sha1": "E38C16213C6BB0C1511ADE138E3E8EEABD7B8898",
+      "status": "playable",
+      "notes": "Boots; Planet Glenat/Canal J title, language select, main menu (MEGA CONTEST/PLAYGROUND EXPRESS/OPTIONS/PASSWORD/POSTER GALLERY), character/set/order setup, and color top-down action gameplay plus MEMORY TOILETS and LABYRINTH OF FEAR minigames with movement, enemies, collectibles, and HUD/score work.",
+      "testedWith": "7bca59c",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "E3B9B22E3E528EFC41E5B57FC9B3DCFA75DCD443",
@@ -5787,6 +5850,13 @@
       "notes": "Boots; title/menu, team/lineup setup, and NBA Jam court gameplay with player movement, ball actions, and scoreboard/game-clock HUD work.",
       "testedWith": "368f3df",
       "testedOn": "2026-12-23"
+    },
+    {
+      "sha1": "F38D776FF74D02C2EDCE0DCBC84EDD5601EE315A",
+      "status": "playable",
+      "notes": "Boots; Natsume logo, course select (JUNGLE/COAST/SABANNA/MYSTERY), overhead course view, and color golf gameplay with tee/approach/putt shots, power gauge, ball movement, and hole/par/yards/score HUD work.",
+      "testedWith": "7bca59c",
+      "testedOn": "2027-01-01"
     },
     {
       "sha1": "F3904D2069A888E45CA44878461324E4C2A8B03D",
